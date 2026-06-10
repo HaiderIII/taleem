@@ -18,7 +18,10 @@ import webbrowser
 from urllib.parse import parse_qs, quote
 from wsgiref.simple_server import make_server, WSGIRequestHandler
 
+import random
+
 from . import students as st
+from .core import REGISTRY, LEVEL_ORDER, themes_for
 from .worksheet import render
 
 LEVEL_LABEL = {"3e": "3e", "2nde": "Seconde", "1ere": "Premiere", "term": "Terminale"}
@@ -49,6 +52,11 @@ a{color:inherit;text-decoration:none;}
 .brand .ur{font-weight:400;opacity:.85;font-size:18px;}
 .brand .dot{font-size:22px;}
 .topbar .tag{font-size:13px;opacity:.9;}
+.topbar nav{display:flex;gap:8px;}
+.topbar nav a{padding:7px 14px;border-radius:8px;font-size:14px;font-weight:600;
+  background:rgba(255,255,255,.14);transition:background .12s ease;}
+.topbar nav a:hover{background:rgba(255,255,255,.28);}
+.topbar nav a.on{background:#fff;color:var(--brand);}
 
 .wrap{max-width:920px;margin:30px auto;padding:0 20px;}
 .page-h{display:flex;align-items:flex-end;justify-content:space-between;
@@ -157,6 +165,20 @@ summary::before{content:"▸ ";} details[open] summary::before{content:"▾ ";}
   padding:10px 14px;font-size:13.5px;margin-bottom:16px;}
 footer{max-width:920px;margin:10px auto 40px;padding:0 20px;color:#aab2c5;font-size:12.5px;text-align:center;}
 @media(max-width:560px){.prog{grid-template-columns:1fr 90px 60px;}}
+
+/* catalogue par theme */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px;}
+.filters .lab{font-size:13px;color:var(--muted);margin-right:2px;}
+.chipf{padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;
+  background:#eef1f5;color:#52607a;border:1px solid var(--line);}
+.chipf.on{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;border:0;}
+.theme h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.theme .lv{display:flex;gap:5px;}
+.cat{list-style:none;padding:0;margin:0;counter-reset:c;}
+.cat li{padding:11px 2px;border-bottom:1px solid var(--line);}
+.cat li:last-child{border-bottom:0;}
+.cat .q{font-size:15.5px;}
+.cat .meta{color:#aab2c5;font-size:12px;margin-left:6px;}
 """
 
 
@@ -179,7 +201,15 @@ def lvl_badge(level):
     return f"<span class='badge {LEVEL_CLASS.get(level,'')}'>{LEVEL_LABEL.get(level, level)}</span>"
 
 
-def page(title, body, script=""):
+def page(title, body, script="", nav=""):
+    def lnk(key, href, label):
+        on = " on" if nav == key else ""
+        return f"<a class='{on.strip()}' href='{href}'>{label}</a>"
+    navbar = ("<nav>"
+              + lnk("home", "/", "Accueil")
+              + lnk("math", "/catalog?subject=math", "📐 Maths")
+              + lnk("physique", "/catalog?subject=physique", "⚛️ Physique")
+              + "</nav>")
     return (f"<!doctype html><html lang='fr'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"<link rel='icon' href=\"{_FAVICON}\">"
@@ -187,7 +217,7 @@ def page(title, body, script=""):
             f"<div class='topbar'><div class='in'>"
             f"<a class='brand' href='/'><span class='dot'>📘</span>Taleem "
             f"<span class='ur'>تعلیم</span></a>"
-            f"<span class='tag'>soutien scolaire · math &amp; physique</span>"
+            f"{navbar}"
             f"</div></div>"
             f"<div class='wrap'>{body}</div>"
             f"<footer>Taleem · application locale ({title}) — rien n'est mis en ligne</footer>"
@@ -254,7 +284,75 @@ def view_home():
 
     head = (f"<div class='page-h'><div><h1>Mes élèves</h1>"
             f"<p>{len(rows)} élève(s) · génère des fiches personnalisées et suis leur progression</p></div></div>")
-    return page("Accueil", head + liste + "<div style='height:22px'></div>" + form)
+    intro = ("<div class='note'>Onglets <b>📐 Maths</b> et <b>⚛️ Physique</b> en haut : "
+             "tous les exercices classés par thème, 6 calculs par thème, avec un bouton "
+             "« nouveaux nombres ».</div>")
+    return page("Accueil", head + intro + liste + "<div style='height:22px'></div>" + form,
+                nav="home")
+
+
+# --------------------------------------------------------------------------
+# Catalogue par theme (onglets Maths / Physique)
+# --------------------------------------------------------------------------
+SUBJECT_TITLE = {"math": "Mathématiques", "physique": "Physique-Chimie"}
+THEMES_KEYS = ("math", "physique")
+PER_THEME = 6
+
+
+def _levels_of(topic_ids):
+    """Niveaux distincts couverts par une liste de topics, tries."""
+    lv = set()
+    for t in topic_ids:
+        lv.update(REGISTRY[t]["levels"])
+    return sorted(lv, key=lambda x: LEVEL_ORDER.get(x, 9))
+
+
+def view_catalog(subject, level):
+    subject = subject if subject in THEMES_KEYS else "math"
+    title = SUBJECT_TITLE[subject]
+
+    # filtres de niveau
+    chips = [("all", "Tous niveaux")] + [(lv, LEVEL_LABEL[lv]) for lv in st.LEVELS]
+    chip_html = []
+    for k, lab in chips:
+        on = " on" if level == k else ""
+        chip_html.append(f"<a class='chipf{on}' "
+                         f"href='/catalog?subject={subject}&level={k}'>{esc(lab)}</a>")
+    fbar = ("<div class='filters'><span class='lab'>Niveau :</span>"
+            + "".join(chip_html) + "</div>")
+
+    sections = []
+    for theme, ids in themes_for(subject):
+        topics = [t for t in ids if level == "all" or level in REGISTRY[t]["levels"]]
+        if not topics:
+            continue
+        # 6 calculs en faisant tourner les types du theme (configurations variees)
+        pool = topics[:]
+        random.shuffle(pool)
+        rows = []
+        for i in range(PER_THEME):
+            tid = pool[i % len(pool)]
+            ex = REGISTRY[tid]["fn"]()
+            steps = "".join(f"<div>{esc(s)}</div>" for s in ex.steps)
+            lo = min(ex.levels, key=lambda x: LEVEL_ORDER.get(x, 9))
+            rows.append(
+                f"<li><span class='q'>{esc(ex.question)}</span>"
+                f"<span class='meta'>{lvl_badge(lo)} {esc(ex.topic_label)}</span>"
+                f"<details><summary>réponse</summary>"
+                f"<div class='ans'>{esc(ex.answer)}</div>"
+                f"<div class='steps'>{steps}</div></details></li>")
+        badges = "".join(lvl_badge(lv) for lv in _levels_of(topics))
+        sections.append(
+            f"<div class='card theme'><h2>{esc(theme)} <span class='lv'>{badges}</span></h2>"
+            f"<ol class='cat'>{''.join(rows)}</ol></div>")
+
+    if not sections:
+        sections = ["<div class='card'><div class='empty'>Aucun exercice pour ce niveau.</div></div>"]
+
+    head = (f"<div class='page-h'><div><h1>{esc(title)} — par thème</h1>"
+            f"<p>6 calculs par thème · déplie « réponse » pour vérifier</p></div>"
+            f"<button class='btn' onclick='location.reload()'>🔄 Nouveaux nombres</button></div>")
+    return page(title, head + fbar + "".join(sections), nav=subject)
 
 
 def view_generate_form(name):
@@ -438,6 +536,9 @@ def application(environ, start_response):
         if method == "GET":
             if path == "/":
                 return resp(view_home())
+            if path == "/catalog":
+                return resp(view_catalog(query.get("subject", "math"),
+                                         query.get("level", "all")))
             if path == "/generate":
                 return resp(view_generate_form(query["name"]))
             if path == "/worksheet":

@@ -37,6 +37,12 @@ chiffres » pour la même fiche avec d'autres nombres), cocher les exercices rat
 imprimer l'énoncé/corrigé, voir la progression. Un port libre est choisi
 automatiquement. Options : `--port 9000`, `--no-open`.
 
+Deux modes :
+- **Onglets 📐 Maths / ⚛️ Physique** : tous les exercices classés par thème
+  (façon livret de liaison), avec le niveau, 6 calculs par thème et un bouton
+  « 🔄 Nouveaux nombres ». Un filtre permet de n'afficher qu'un niveau.
+- **Accueil** : élèves + fiches personnalisées + suivi adaptatif.
+
 ## Mettre en ligne (PythonAnywhere — synchro PC + portable)
 
 L'appli est une application **WSGI** (`app.webapp.application`), donc hébergeable

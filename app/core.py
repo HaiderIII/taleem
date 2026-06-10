@@ -54,6 +54,71 @@ def eligible_topics(level, subjects):
 
 
 # --------------------------------------------------------------------------
+# Themes : regroupement des topics par chapitre (ordre facon livret de liaison)
+# --------------------------------------------------------------------------
+LEVEL_ORDER = {"3e": 0, "2nde": 1, "1ere": 2, "term": 3}
+
+THEMES = {
+    "math": [
+        ("Calcul numérique",
+         ["priorites", "frac_add", "frac_mult", "puissances", "racine_simpl",
+          "radicaux_somme", "conjugue", "puiss_quotient", "pourcentage"]),
+        ("Calcul littéral",
+         ["distributivite", "identite_carre", "dev_double", "identite_axb",
+          "diff_carres", "dev_mixte", "facto_commun", "facto_diff2", "reduire_frac"]),
+        ("Équations",
+         ["equation1", "eq_produit", "second_degre", "forme_canonique",
+          "eq_exp_ln", "eq_rationnelle", "traduction_equation"]),
+        ("Étude de signes & inéquations",
+         ["inequation_produit", "inequation_second"]),
+        ("Fonction exponentielle",
+         ["exp_simplif", "exp_factor"]),
+        ("Dérivation",
+         ["derivee_poly", "derivee_composee", "derivee_produit", "derivee_quotient"]),
+        ("Primitives & intégrales",
+         ["primitive_poly", "integrale_poly"]),
+        ("Limites",
+         ["limite_poly"]),
+        ("Suites",
+         ["suite_arith", "suite_geo", "somme_arith", "somme_geo"]),
+        ("Fonctions affines",
+         ["fonction_image", "fonction_antecedent", "coef_directeur", "evolution"]),
+        ("Géométrie repérée & produit scalaire",
+         ["distance_pts", "produit_scalaire", "equation_droite"]),
+        ("Théorème de Pythagore",
+         ["pythagore"]),
+    ],
+    "physique": [
+        ("Conversions & unités", ["conversion", "conv_vitesse"]),
+        ("Vitesse & ondes", ["vitesse", "ondes", "periode"]),
+        ("Électricité", ["ohm", "puissance_elec"]),
+        ("Quantité de matière (mole)",
+         ["mole_masse", "mole_avogadro", "concentration", "concentration_masse"]),
+        ("Masse volumique", ["masse_vol"]),
+        ("Énergie", ["energie_cin"]),
+        ("Proportionnalité", ["produit_croix"]),
+    ],
+}
+
+
+def themes_for(subject):
+    """Liste ordonnee (theme, [topic_ids existants]) + un theme 'Autres' pour
+    tout topic non classe, afin de ne jamais perdre un exercice."""
+    groups = []
+    classified = set()
+    for theme, ids in THEMES.get(subject, []):
+        present = [t for t in ids if t in REGISTRY]
+        classified.update(present)
+        if present:
+            groups.append((theme, present))
+    leftovers = [t for t, m in REGISTRY.items()
+                 if m["subject"] == subject and t not in classified]
+    if leftovers:
+        groups.append(("Autres", leftovers))
+    return groups
+
+
+# --------------------------------------------------------------------------
 # Helpers nombres "calcul mental compatible"
 # --------------------------------------------------------------------------
 def ri(a, b):
