@@ -370,3 +370,308 @@ def limite_poly():
                     f"Calcule la limite en {inf} de f(x) = {f}", lim,
                     [f"En l'infini, on garde le terme dominant : {a}{suf}",
                      f"limite = {lim}"])
+
+
+# ==========================================================================
+# Inspires du livret de liaison Premiere -> Terminale (spe maths)
+# ==========================================================================
+
+# --- Calcul numerique : radicaux, conjugue, puissances --------------------
+@generator("radicaux_somme", "Somme de radicaux", ["1ere", "term"], "math")
+def radicaux_somme():
+    p = pick([2, 3, 5, 6, 7])
+    c1, a1 = ri(2, 5), ri(2, 5)
+    c2, a2 = ri(1, 4), ri(2, 4)
+    v1, v2 = a1*a1*p, a2*a2*p
+    s1, s2 = c1*a1, c2*a2
+    op = pick([1, -1])
+    if op == -1 and s1 < s2:        # garder un resultat positif
+        c1, a1, v1, s1, c2, a2, v2, s2 = c2, a2, v2, s2, c1, a1, v1, s1
+    res = s1 + op * s2
+    qs = "+" if op == 1 else "-"
+    return Exercise("radicaux_somme", "Somme de radicaux", ["1ere", "term"], "math",
+                    f"Ecris sous la forme a√{p} : {c1}√{v1} {qs} {c2}√{v2}",
+                    f"{res}√{p}",
+                    [f"{c1}√{v1} = {c1}×{a1}√{p} = {s1}√{p} ; {c2}√{v2} = {s2}√{p}",
+                     f"= ({s1} {qs} {s2})√{p} = {res}√{p}"])
+
+
+@generator("conjugue", "Quantite conjuguee", ["1ere", "term"], "math")
+def conjugue():
+    b = pick([2, 3, 5, 6, 7])
+    a = ri(3, 6)
+    num = a*a - b
+    return Exercise("conjugue", "Quantite conjuguee", ["1ere", "term"], "math",
+                    f"Ecris sans radical au denominateur : {num}/({a} + √{b})",
+                    f"{a} - √{b}",
+                    [f"On multiplie par la conjuguee ({a} - √{b}) :",
+                     f"denominateur = {a}² - {b} = {num}",
+                     f"= {num}({a} - √{b})/{num} = {a} - √{b}"])
+
+
+@generator("puiss_quotient", "Quotient de puissances", ["1ere", "term"], "math")
+def puiss_quotient():
+    base = pick([2, 3, 5])
+    e1, e2, e3 = ri(2, 6), nz(-3, 4), ri(1, 5)
+    k = e1 + e2 - e3
+    if k >= 0:
+        ans = str(base ** k) if k <= 5 else f"{base}{sup(k)}"
+    else:
+        ans = f"1/{base}{sup(-k)}"
+    return Exercise("puiss_quotient", "Quotient de puissances", ["1ere", "term"], "math",
+                    f"Ecris sous forme d'une puissance de {base} : "
+                    f"{base}{sup(e1)} × {base}{sup(e2)} / {base}{sup(e3)}", ans,
+                    [f"On additionne/soustrait les exposants : {e1} + ({e2}) - {e3} = {k}",
+                     f"= {base}{sup(k)} = {ans}"])
+
+
+# --- Calcul litteral : developpement, factorisation, fractions ------------
+@generator("dev_mixte", "Developper (identite + produit)", ["1ere"], "math")
+def dev_mixte():
+    k = pick([1, 2, 3])
+    a, b = nz(2, 4), nz(-4, 4)
+    c, d = nz(-4, 4), nz(-4, 4)
+    e, f = nz(-4, 4), nz(-4, 4)
+    # k(ax+b)^2 - (cx+d)(ex+f)
+    A2 = k*a*a - c*e
+    A1 = 2*k*a*b - (c*f + d*e)
+    A0 = k*b*b - d*f
+    expr = f"{k if k != 1 else ''}({join_terms([(a, 'x'), (b, '')])}){sup(2)} " \
+           f"- ({join_terms([(c, 'x'), (d, '')])})({join_terms([(e, 'x'), (f, '')])})"
+    return Exercise("dev_mixte", "Developper (identite + produit)", ["1ere"], "math",
+                    f"Developpe et reduis : {expr}",
+                    join_terms([(A2, X2), (A1, "x"), (A0, "")]),
+                    ["On developpe le carre, puis le produit, et on reduit.",
+                     f"= {join_terms([(A2, X2), (A1, 'x'), (A0, '')])}"])
+
+
+@generator("facto_commun", "Factoriser (facteur commun)", ["1ere"], "math")
+def facto_commun():
+    a, b = ri(2, 5), nz(-3, 3)
+    p, q = nz(1, 4), ri(2, 3)
+    fac = f"{a}x {pm(b)}"
+    expr = f"{q}({fac}){sup(2)} + {join_terms([(p*a, 'x'), (p*b, '')])}"
+    inner = join_terms([(q*a, "x"), (q*b + p, "")])
+    return Exercise("facto_commun", "Factoriser (facteur commun)", ["1ere"], "math",
+                    f"Factorise : {expr}", f"({fac})({inner})",
+                    [f"Facteur commun ({fac}) : {q}({fac})² + {p}({fac})",
+                     f"= ({fac})({q}({fac}) + {p}) = ({fac})({inner})"])
+
+
+@generator("facto_diff2", "Factoriser a²x² - (cx+d)²", ["1ere"], "math")
+def facto_diff2():
+    m = ri(3, 7)
+    c, d = nz(1, 4), nz(1, 5)
+    if c >= m:                       # eviter coefficient nul
+        c = m - 1
+    f1 = join_terms([(m + c, "x"), (d, "")])
+    f2 = join_terms([(m - c, "x"), (-d, "")])
+    return Exercise("facto_diff2", "Factoriser a²x² - (cx+d)²", ["1ere"], "math",
+                    f"Factorise : {m*m}{X2} - ({join_terms([(c, 'x'), (d, '')])}){sup(2)}",
+                    f"({f1})({f2})",
+                    [f"{m*m}x² = ({m}x)², on reconnait A² - B² = (A+B)(A-B)",
+                     f"= (({m}x) + ({join_terms([(c, 'x'), (d, '')])}))"
+                     f"(({m}x) - ({join_terms([(c, 'x'), (d, '')])}))",
+                     f"= ({f1})({f2})"])
+
+
+@generator("reduire_frac", "Reduire au meme denominateur", ["1ere"], "math")
+def reduire_frac():
+    k = nz(2, 6)
+    n = nz(-9, 9)
+    a, b = nz(1, 4), nz(-6, 6)
+    den = f"{join_terms([(a, 'x'), (b, '')])}"
+    num = join_terms([(k*a, "x"), (k*b + n, "")])
+    sgn = "+" if n > 0 else "-"
+    return Exercise("reduire_frac", "Reduire au meme denominateur", ["1ere"], "math",
+                    f"Ecris sous forme d'une seule fraction : {k} {sgn} {abs(n)}/({den})",
+                    f"({num})/({den})",
+                    [f"{k} = {k}({den})/({den})",
+                     f"= ({k}({den}) {sgn} {abs(n)})/({den}) = ({num})/({den})"])
+
+
+# --- Equations / inequations ---------------------------------------------
+@generator("eq_rationnelle", "Equation rationnelle", ["term"], "math")
+def eq_rationnelle():
+    a = nz(-5, 5)
+    c = ri(2, 6)
+    x1, x2 = -a + c, -a - c
+    return Exercise("eq_rationnelle", "Equation rationnelle", ["term"], "math",
+                    f"Resous : x {pm(a)} = {c*c}/(x {pm(a)})",
+                    f"x = {x1} ou x = {x2}",
+                    [f"Valeur interdite : x ≠ {-a}",
+                     f"(x {pm(a)})² = {c*c}  ->  x {pm(a)} = {c} ou {-c}",
+                     f"x = {x1} ou x = {x2}"])
+
+
+@generator("inequation_produit", "Inequation produit", ["1ere", "term"], "math")
+def inequation_produit():
+    r1 = nz(-6, 4)
+    r2 = r1 + ri(1, 6)
+    op = pick(["≤", "≥"])
+    f = f"(x {pm(-r1)})(x {pm(-r2)})"
+    if op == "≤":
+        sol = f"S = [{r1} ; {r2}]"
+    else:
+        sol = f"S = ]-∞ ; {r1}] ∪ [{r2} ; +∞["
+    return Exercise("inequation_produit", "Inequation produit", ["1ere", "term"], "math",
+                    f"Resous : {f} {op} 0", sol,
+                    [f"Racines : {r1} et {r2}. Tableau de signes (produit).",
+                     sol])
+
+
+@generator("inequation_second", "Inequation du second degre", ["term"], "math")
+def inequation_second():
+    r1 = nz(-5, 3)
+    r2 = r1 + ri(1, 5)
+    b, c = -(r1 + r2), r1 * r2
+    op = pick(["≤", "≥"])
+    expr = join_terms([(1, X2), (b, "x"), (c, "")])
+    if op == "≤":
+        sol = f"S = [{r1} ; {r2}]"
+    else:
+        sol = f"S = ]-∞ ; {r1}] ∪ [{r2} ; +∞["
+    return Exercise("inequation_second", "Inequation du second degre", ["term"], "math",
+                    f"Resous : {expr} {op} 0", sol,
+                    [f"Racines {r1} et {r2}, parabole tournee vers le haut (a>0).",
+                     sol])
+
+
+# --- Exponentielle --------------------------------------------------------
+@generator("exp_simplif", "Simplifier une expression exp", ["term"], "math")
+def exp_simplif():
+    a, b = nz(1, 3), nz(-3, 3)
+    c, d = nz(1, 3), nz(-3, 3)
+    e, f = nz(1, 3), nz(-3, 3)
+    ex = join_terms([(a + c - e, "x"), (b + d - f, "")])
+    ans = "1" if ex == "0" else f"e^({ex})"
+    l1 = join_terms([(a, "x"), (b, "")])
+    l2 = join_terms([(c, "x"), (d, "")])
+    l3 = join_terms([(e, "x"), (f, "")])
+    return Exercise("exp_simplif", "Simplifier une expression exp", ["term"], "math",
+                    f"Simplifie : e^({l1}) × e^({l2}) / e^({l3})", ans,
+                    ["e^a × e^b / e^c = e^(a+b-c)",
+                     f"exposant : ({l1}) + ({l2}) - ({l3}) = {ex}", f"= {ans}"])
+
+
+@generator("exp_factor", "Factoriser avec e^x", ["term"], "math")
+def exp_factor():
+    k = ri(2, 6)
+    return Exercise("exp_factor", "Factoriser avec e^x", ["term"], "math",
+                    f"Factorise : e^(2x) - {k}e^x", f"e^x(e^x - {k})",
+                    ["e^(2x) = e^x × e^x, facteur commun e^x",
+                     f"= e^x(e^x - {k})"])
+
+
+# --- Derivees produit / quotient -----------------------------------------
+@generator("derivee_produit", "Deriver un produit (·e^x)", ["term"], "math")
+def derivee_produit():
+    a, b, c = nz(1, 3), nz(-4, 4), nz(-5, 5)
+    P = join_terms([(a, X2), (b, "x"), (c, "")])
+    Pp = join_terms([(a, X2), (2*a + b, "x"), (b + c, "")])
+    return Exercise("derivee_produit", "Deriver un produit (·e^x)", ["term"], "math",
+                    f"Derive : f(x) = ({P})e^x", f"f'(x) = ({Pp})e^x",
+                    ["(u·v)' = u'v + uv', avec v = e^x (v' = e^x)",
+                     f"f'(x) = (P' + P)e^x = ({Pp})e^x"])
+
+
+@generator("derivee_quotient", "Deriver un quotient", ["term"], "math")
+def derivee_quotient():
+    a, b = nz(1, 5), nz(-6, 6)
+    c, d = nz(1, 4), nz(-6, 6)
+    num = a*d - b*c
+    return Exercise("derivee_quotient", "Deriver un quotient", ["term"], "math",
+                    f"Derive : f(x) = ({join_terms([(a, 'x'), (b, '')])})"
+                    f"/({join_terms([(c, 'x'), (d, '')])})",
+                    f"f'(x) = {num}/({join_terms([(c, 'x'), (d, '')])}){sup(2)}",
+                    ["(u/v)' = (u'v - uv')/v²",
+                     f"= ({a}({join_terms([(c, 'x'), (d, '')])}) "
+                     f"- {c}({join_terms([(a, 'x'), (b, '')])}))/(...)²",
+                     f"= {num}/({join_terms([(c, 'x'), (d, '')])})²"])
+
+
+# --- Suites : sommes ------------------------------------------------------
+@generator("somme_arith", "Somme d'une suite arithmetique", ["1ere", "term"], "math")
+def somme_arith():
+    u0 = nz(-4, 8)
+    r = nz(-3, 4)
+    n = ri(5, 12)
+    S = (n + 1) * u0 + r * (n * (n + 1) // 2)
+    return Exercise("somme_arith", "Somme d'une suite arithmetique", ["1ere", "term"], "math",
+                    f"Suite arithmetique u0 = {u0}, r = {r}. "
+                    f"Calcule S = u0 + u1 + ... + u{sup(n)}.", str(S),
+                    [f"u{sup(n)} = {u0} + {n}×({r}) = {u0 + n*r}",
+                     f"S = (n+1)(u0 + u_n)/2 = {n+1}×({u0} + {u0+n*r})/2 = {S}"])
+
+
+@generator("somme_geo", "Somme d'une suite geometrique", ["1ere", "term"], "math")
+def somme_geo():
+    u0 = ri(1, 4)
+    q = pick([2, 3])
+    n = ri(2, 5)
+    S = u0 * (q ** (n + 1) - 1) // (q - 1)
+    return Exercise("somme_geo", "Somme d'une suite geometrique", ["1ere", "term"], "math",
+                    f"Suite geometrique u0 = {u0}, q = {q}. "
+                    f"Calcule S = u0 + u1 + ... + u{sup(n)}.", str(S),
+                    [f"S = u0 × (1 - q^(n+1))/(1 - q) = {u0} × (1 - {q}{sup(n+1)})/(1 - {q})",
+                     f"= {S}"])
+
+
+# --- Geometrie reperee ----------------------------------------------------
+@generator("distance_pts", "Distance entre deux points", ["1ere"], "math")
+def distance_pts():
+    dx, dy, dist = pick([(3, 4, 5), (6, 8, 10), (5, 12, 13), (8, 15, 17),
+                         (9, 12, 15), (7, 24, 25)])
+    dx *= sign()
+    dy *= sign()
+    xa, ya = ri(-4, 4), ri(-4, 4)
+    xb, yb = xa + dx, ya + dy
+    return Exercise("distance_pts", "Distance entre deux points", ["1ere"], "math",
+                    f"A({xa} ; {ya}) et B({xb} ; {yb}). Calcule AB.", str(dist),
+                    [f"AB = √((xB-xA)² + (yB-yA)²) = √(({dx})² + ({dy})²)",
+                     f"= √{dx*dx + dy*dy} = {dist}"])
+
+
+@generator("produit_scalaire", "Produit scalaire (coordonnees)", ["1ere", "term"], "math")
+def produit_scalaire():
+    x, y = nz(-6, 6), nz(-6, 6)
+    xp, yp = nz(-6, 6), nz(-6, 6)
+    res = x*xp + y*yp
+    return Exercise("produit_scalaire", "Produit scalaire (coordonnees)", ["1ere", "term"], "math",
+                    f"u({x} ; {y}) et v({xp} ; {yp}). Calcule u·v.", str(res),
+                    [f"u·v = x·x' + y·y' = ({x})×({xp}) + ({y})×({yp})",
+                     f"= {x*xp} + {y*yp} = {res}"])
+
+
+@generator("traduction_equation", "Mise en equation (texte -> equation)",
+           ["3e", "2nde"], "math")
+def traduction_equation():
+    coefname, coef = pick([("double", 2), ("triple", 3), ("quadruple", 4)])
+    opword, opsign = pick([("augmente de", 1), ("diminue de", -1)])
+    x = nz(-6, 9)
+    b = ri(1, 12)
+    c = coef * x + opsign * b
+    eq = f"{coef}x {pm(opsign*b)} = {c}"
+    return Exercise("traduction_equation", "Mise en equation (texte -> equation)",
+                    ["3e", "2nde"], "math",
+                    f"Traduis par une equation puis resous : "
+                    f"« Le {coefname} d'un nombre, {opword} {b}, vaut {c}. »",
+                    f"x = {x}",
+                    [f"Equation : {eq}",
+                     f"{coef}x = {c} {pm(-opsign*b)} = {c - opsign*b}",
+                     f"x = {c - opsign*b} / {coef} = {x}"])
+
+
+@generator("equation_droite", "Equation reduite d'une droite", ["1ere"], "math")
+def equation_droite():
+    m, p = nz(-3, 3), nz(-5, 5)
+    xa = ri(-3, 0)
+    xb = xa + ri(1, 4)
+    ya, yb = m*xa + p, m*xb + p
+    return Exercise("equation_droite", "Equation reduite d'une droite", ["1ere"], "math",
+                    f"Determine l'equation reduite de (AB) avec "
+                    f"A({xa} ; {ya}) et B({xb} ; {yb}).",
+                    f"y = {join_terms([(m, 'x'), (p, '')])}",
+                    [f"m = (yB - yA)/(xB - xA) = ({yb} - ({ya}))/({xb} - ({xa})) = {m}",
+                     f"p : yA = m·xA + p -> p = {ya} - {m}×({xa}) = {p}",
+                     f"y = {join_terms([(m, 'x'), (p, '')])}"])
