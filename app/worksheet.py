@@ -1,13 +1,19 @@
 """Rendu HTML des fiches : enonce (a donner a l'eleve) + corrige (prof).
 
-HTML autonome, imprimable (Ctrl+P), sans dependance ni connexion.
+HTML imprimable (Ctrl+P). Le rendu mathematique utilise MathJax (chargé
+depuis un CDN) pour une belle ecriture (\\dfrac, racines, exposants).
 """
 from __future__ import annotations
 
 import html
 from pathlib import Path
 
+from .core import mathify
 from .students import OUTPUT
+
+_MJ = ("<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']]},"
+       "svg:{fontCache:'global'}};</script>"
+       "<script async src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js'></script>")
 
 _CSS = """
 * { box-sizing: border-box; }
@@ -33,9 +39,16 @@ def _esc(s):
     return html.escape(str(s))
 
 
+def _show(ex):
+    """Question/reponse : LaTeX pour les maths, texte sinon. Retourne (q, a)."""
+    if ex.subject == "math":
+        return mathify(ex.question), mathify(ex.answer)
+    return _esc(ex.question), _esc(ex.answer)
+
+
 def _page(title, meta, body):
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<title>{_esc(title)}</title><style>{_CSS}</style></head><body>
+<title>{_esc(title)}</title><style>{_CSS}</style>{_MJ}</head><body>
 <h1>{_esc(title)}</h1><div class="meta">{_esc(meta)}</div>
 <div class="noprint">Imprime cette page avec Ctrl+P (ou Cmd+P).</div>
 {body}</body></html>"""
@@ -49,8 +62,9 @@ def render(student, items, wid):
     # --- enonce ---
     lis = []
     for ex in items:
+        q, _a = _show(ex)
         lis.append(
-            f'<li>{_esc(ex.question)}'
+            f'<li>{q}'
             f'<span class="tag">[{_esc(ex.topic_label)}]</span></li>')
     enonce = _page(f"Entrainement — {niveau}", meta,
                    "<ol>" + "".join(lis) + "</ol>")
@@ -58,11 +72,12 @@ def render(student, items, wid):
     # --- corrige ---
     clis = []
     for ex in items:
+        q, a = _show(ex)
         steps = "".join(f'<span class="line">{_esc(s)}</span>' for s in ex.steps)
         clis.append(
-            f'<li>{_esc(ex.question)}'
+            f'<li>{q}'
             f'<span class="tag">[{_esc(ex.topic_label)}]</span><br>'
-            f'<span class="ans">Reponse : {_esc(ex.answer)}</span>'
+            f'<span class="ans">Reponse : {a}</span>'
             f'<div class="steps">{steps}</div></li>')
     corrige = _page(f"CORRIGE — {niveau}", meta,
                     "<ol>" + "".join(clis) + "</ol>")

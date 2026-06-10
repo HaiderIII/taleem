@@ -19,6 +19,7 @@ from pathlib import Path
 
 from . import gen_math   # noqa: F401  (enregistre les generateurs)
 from . import gen_physique  # noqa: F401
+from . import gen_francais  # noqa: F401
 from .core import REGISTRY, eligible_topics
 
 DATA = Path(__file__).parent / "data"

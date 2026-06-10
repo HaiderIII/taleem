@@ -6,7 +6,9 @@ par le moteur adaptatif pour produire des fiches personnalisees.
 """
 from __future__ import annotations
 
+import html
 import random
+import re
 from dataclasses import dataclass, field
 from math import gcd
 
@@ -56,7 +58,7 @@ def eligible_topics(level, subjects):
 # --------------------------------------------------------------------------
 # Themes : regroupement des topics par chapitre (ordre facon livret de liaison)
 # --------------------------------------------------------------------------
-LEVEL_ORDER = {"3e": 0, "2nde": 1, "1ere": 2, "term": 3}
+LEVEL_ORDER = {"primaire": -2, "college": -1, "3e": 0, "2nde": 1, "1ere": 2, "term": 3}
 
 THEMES = {
     "math": [
@@ -97,6 +99,13 @@ THEMES = {
         ("Masse volumique", ["masse_vol"]),
         ("Énergie", ["energie_cin"]),
         ("Proportionnalité", ["produit_croix"]),
+    ],
+    "francais": [
+        ("Homophones grammaticaux", ["homophones"]),
+        ("Conjugaison", ["conjugaison"]),
+        ("Pluriel des noms", ["pluriel_noms"]),
+        ("Accord de l'adjectif", ["accord_adjectif"]),
+        ("Nature des mots", ["classe_grammaticale"]),
     ],
 }
 
@@ -206,3 +215,49 @@ def join_terms(terms):
 # raccourcis exposants courants
 X2 = "x" + sup(2)
 X3 = "x" + sup(3)
+
+
+# --------------------------------------------------------------------------
+# Rendu LaTeX : convertit la notation texte des exercices en LaTeX (MathJax)
+# --------------------------------------------------------------------------
+_SUP_MAP = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5",
+            "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-"}
+_SUPC = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻"
+_WORD = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]{2,}")           # mots (>=2 lettres) = prose
+_ROOT = re.compile(r"√\s*(\([^()]*\)|[0-9]+|[A-Za-zΔπ]+)")
+_OPND = r"(?:[A-Za-z]+\^\([^()]*\)|[A-Za-z]+\^[0-9A-Za-z]+|\([^()]*\)[" + _SUPC + r"]*|[0-9A-Za-z.,]+[" + _SUPC + r"]*)"
+_FRAC = re.compile("(" + _OPND + r")\s*/\s*(" + _OPND + ")")
+_CARET = re.compile(r"\^\(([^()]*)\)")
+_SYMBOLS = [("⇐⇒", r"\iff "), ("<=>", r"\iff "), ("->", r"\to "), ("→", r"\to "),
+            ("×", r"\times "), ("÷", r"\div "), ("·", r"\cdot "),
+            ("≤", r"\le "), ("≥", r"\ge "), ("≠", r"\ne "), ("≈", r"\approx "),
+            ("∞", r"\infty "), ("∪", r"\cup "), ("∩", r"\cap "), ("∈", r"\in "),
+            ("∫", r"\int "), ("Δ", r"\Delta "), ("π", r"\pi ")]
+
+
+def _sup_run(m):
+    return "^{" + "".join(_SUP_MAP[c] for c in m.group(0)) + "}"
+
+
+def _frac(m):
+    def strip(t):
+        return t[1:-1] if t.startswith("(") and t.endswith(")") else t
+    return r"\dfrac{" + strip(m.group(1)) + "}{" + strip(m.group(2)) + "}"
+
+
+def mathify(text):
+    """Transforme une expression (notation texte des generateurs) en HTML
+    avec le math entre \\( \\) pour MathJax. La prose reste lisible (\\text)."""
+    s = html.escape(str(text))
+    s = _WORD.sub(lambda m: r"\text{" + m.group(0) + "}", s)   # prose -> \text
+    s = _ROOT.sub(lambda m: r"\sqrt{" + m.group(1) + "}", s)
+    prev = None
+    while prev != s:                                            # fractions imbriquees
+        prev = s
+        s = _FRAC.sub(_frac, s)
+    s = _CARET.sub(r"^{\1}", s)                                 # e^(...) -> e^{...}
+    s = re.sub("[" + _SUPC + "]+", _sup_run, s)                 # exposants unicode
+    for a, b in _SYMBOLS:
+        s = s.replace(a, b)
+    s = s.replace(" ", r"\ ")                                   # garder l'espacement
+    return r"\(" + s + r"\)"

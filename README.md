@@ -37,11 +37,16 @@ chiffres » pour la même fiche avec d'autres nombres), cocher les exercices rat
 imprimer l'énoncé/corrigé, voir la progression. Un port libre est choisi
 automatiquement. Options : `--port 9000`, `--no-open`.
 
-Deux modes :
-- **Onglets 📐 Maths / ⚛️ Physique** : tous les exercices classés par thème
-  (façon livret de liaison), avec le niveau, 6 calculs par thème et un bouton
-  « 🔄 Nouveaux nombres ». Un filtre permet de n'afficher qu'un niveau.
+Modes :
+- **Onglets 📐 Maths / ⚛️ Physique / ✏️ Français** : tous les exercices classés
+  par thème (façon livret de liaison), avec le niveau, 6 calculs par thème et un
+  bouton « 🔄 Nouveaux nombres ». Un filtre permet de n'afficher qu'un niveau
+  (3e→Term pour maths/physique, primaire/collège pour le français).
 - **Accueil** : élèves + fiches personnalisées + suivi adaptatif.
+
+Les maths sont rendues en **belle écriture (LaTeX via MathJax)** : `\dfrac`,
+racines, exposants. Le français couvre homophones, conjugaison, pluriels,
+accords et nature des mots.
 
 ## Mettre en ligne (PythonAnywhere — synchro PC + portable)
 

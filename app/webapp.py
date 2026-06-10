@@ -21,15 +21,28 @@ from wsgiref.simple_server import make_server, WSGIRequestHandler
 import random
 
 from . import students as st
-from .core import REGISTRY, LEVEL_ORDER, themes_for
+from .core import REGISTRY, LEVEL_ORDER, THEMES, mathify, themes_for
 from .worksheet import render
 
-LEVEL_LABEL = {"3e": "3e", "2nde": "Seconde", "1ere": "Premiere", "term": "Terminale"}
-LEVEL_CLASS = {"3e": "lv3", "2nde": "lv2", "1ere": "lv1", "term": "lvt"}
-SUBJ_ICON = {"math": "📐", "physique": "⚛️"}
+LEVEL_LABEL = {"3e": "3e", "2nde": "Seconde", "1ere": "Premiere", "term": "Terminale",
+               "primaire": "Primaire", "college": "Collège"}
+LEVEL_CLASS = {"3e": "lv3", "2nde": "lv2", "1ere": "lv1", "term": "lvt",
+               "primaire": "lvp", "college": "lvc"}
+SUBJ_ICON = {"math": "📐", "physique": "⚛️", "francais": "✏️"}
 
 _FAVICON = ("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' "
             "viewBox='0 0 100 100'><text y='.9em' font-size='88'>📘</text></svg>")
+
+# MathJax (CDN) : rend les \( ... \) en belle ecriture mathematique
+_MATHJAX = ("<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']]},"
+            "svg:{fontCache:'global'}};</script>"
+            "<script async src='https://cdn.jsdelivr.net/npm/"
+            "mathjax@3/es5/tex-svg.js'></script>")
+
+
+def show(ex_subject, text):
+    """Rendu d'une expression : LaTeX pour les maths, texte sinon."""
+    return mathify(text) if ex_subject == "math" else esc(text)
 
 _CSS = """
 :root{
@@ -89,6 +102,8 @@ a{color:inherit;text-decoration:none;}
 .badge.lv2{background:#e0f2fe;color:#0369a1;}
 .badge.lv1{background:#ede9fe;color:#6d28d9;}
 .badge.lvt{background:#fee2e2;color:#b91c1c;}
+.badge.lvp{background:#dcfce7;color:#15803d;}
+.badge.lvc{background:#fef9c3;color:#a16207;}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;
@@ -209,11 +224,13 @@ def page(title, body, script="", nav=""):
               + lnk("home", "/", "Accueil")
               + lnk("math", "/catalog?subject=math", "📐 Maths")
               + lnk("physique", "/catalog?subject=physique", "⚛️ Physique")
+              + lnk("francais", "/catalog?subject=francais", "✏️ Français")
               + "</nav>")
     return (f"<!doctype html><html lang='fr'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"<link rel='icon' href=\"{_FAVICON}\">"
-            f"<title>Taleem — {esc(title)}</title><style>{_CSS}</style></head><body>"
+            f"<title>Taleem — {esc(title)}</title><style>{_CSS}</style>"
+            f"{_MATHJAX}</head><body>"
             f"<div class='topbar'><div class='in'>"
             f"<a class='brand' href='/'><span class='dot'>📘</span>Taleem "
             f"<span class='ur'>تعلیم</span></a>"
@@ -294,8 +311,11 @@ def view_home():
 # --------------------------------------------------------------------------
 # Catalogue par theme (onglets Maths / Physique)
 # --------------------------------------------------------------------------
-SUBJECT_TITLE = {"math": "Mathématiques", "physique": "Physique-Chimie"}
-THEMES_KEYS = ("math", "physique")
+SUBJECT_TITLE = {"math": "Mathématiques", "physique": "Physique-Chimie",
+                 "francais": "Français"}
+THEMES_KEYS = ("math", "physique", "francais")
+SUBJECT_LEVELS = {"math": st.LEVELS, "physique": st.LEVELS,
+                  "francais": ["primaire", "college"]}
 PER_THEME = 6
 
 
@@ -311,8 +331,9 @@ def view_catalog(subject, level):
     subject = subject if subject in THEMES_KEYS else "math"
     title = SUBJECT_TITLE[subject]
 
-    # filtres de niveau
-    chips = [("all", "Tous niveaux")] + [(lv, LEVEL_LABEL[lv]) for lv in st.LEVELS]
+    # filtres de niveau (dependent de la matiere)
+    chips = ([("all", "Tous niveaux")]
+             + [(lv, LEVEL_LABEL[lv]) for lv in SUBJECT_LEVELS[subject]])
     chip_html = []
     for k, lab in chips:
         on = " on" if level == k else ""
@@ -336,10 +357,10 @@ def view_catalog(subject, level):
             steps = "".join(f"<div>{esc(s)}</div>" for s in ex.steps)
             lo = min(ex.levels, key=lambda x: LEVEL_ORDER.get(x, 9))
             rows.append(
-                f"<li><span class='q'>{esc(ex.question)}</span>"
+                f"<li><span class='q'>{show(ex.subject, ex.question)}</span>"
                 f"<span class='meta'>{lvl_badge(lo)} {esc(ex.topic_label)}</span>"
                 f"<details><summary>réponse</summary>"
-                f"<div class='ans'>{esc(ex.answer)}</div>"
+                f"<div class='ans'>{show(ex.subject, ex.answer)}</div>"
                 f"<div class='steps'>{steps}</div></details></li>")
         badges = "".join(lvl_badge(lv) for lv in _levels_of(topics))
         sections.append(
@@ -402,9 +423,9 @@ def _worksheet_page(student, items):
         <li>
           <div class='num'>{i}</div>
           <div class='body'>
-            <div class='q'>{esc(ex.question)} <span class='tag'>{esc(ex.topic_label)}</span></div>
+            <div class='q'>{show(ex.subject, ex.question)} <span class='tag'>{esc(ex.topic_label)}</span></div>
             <details><summary>voir la réponse</summary>
-              <div class='ans'>{esc(ex.answer)}</div><div class='steps'>{steps}</div></details>
+              <div class='ans'>{show(ex.subject, ex.answer)}</div><div class='steps'>{steps}</div></details>
           </div>
           <label class='miss'><input type='checkbox' name='wrong' value='{i}'> raté</label>
         </li>""")
