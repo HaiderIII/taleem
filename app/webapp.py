@@ -15,10 +15,22 @@ import html
 import os
 import platform
 import webbrowser
+from pathlib import Path
 from urllib.parse import parse_qs, quote
 from wsgiref.simple_server import make_server, WSGIRequestHandler
 
 import random
+
+PAGES_DIR = Path(__file__).resolve().parent / "pages"
+_STATIC_CT = {".html": "text/html; charset=utf-8",
+              ".js": "application/javascript; charset=utf-8",
+              ".css": "text/css; charset=utf-8"}
+# Fiches de revision riches (HTML autonomes) servies par /revision
+REVISIONS = {
+    "math": ("math.html", "📐 Maths", "Réflexes de calcul, 6e → Terminale"),
+    "physique": ("physique.html", "⚛️ Physique-Chimie", "Automatismes & exos, 3e → Terminale"),
+    "francais": ("francais.html", "✏️ Français", "Grammaire, dictées, jeux, CP → 3e"),
+}
 
 from . import students as st
 from .core import REGISTRY, LEVEL_ORDER, THEMES, mathify, themes_for
@@ -225,6 +237,7 @@ def page(title, body, script="", nav=""):
               + lnk("math", "/catalog?subject=math", "📐 Maths")
               + lnk("physique", "/catalog?subject=physique", "⚛️ Physique")
               + lnk("francais", "/catalog?subject=francais", "✏️ Français")
+              + lnk("revision", "/revision", "📖 Révisions")
               + "</nav>")
     return (f"<!doctype html><html lang='fr'><head><meta charset='utf-8'>"
             f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -325,6 +338,45 @@ def _levels_of(topic_ids):
     for t in topic_ids:
         lv.update(REGISTRY[t]["levels"])
     return sorted(lv, key=lambda x: LEVEL_ORDER.get(x, 9))
+
+
+def serve_static(filename):
+    """Sert un fichier de app/pages/ (html/js/css). Renvoie (bytes, content_type) ou None."""
+    name = os.path.basename(filename)            # pas de remontee de chemin
+    f = PAGES_DIR / name
+    ext = f.suffix.lower()
+    if ext not in _STATIC_CT or not f.is_file():
+        return None
+    return f.read_bytes(), _STATIC_CT[ext]
+
+
+def view_revision_index():
+    cards = []
+    for sid, (fname, label, desc) in REVISIONS.items():
+        cards.append(f"""
+        <div class='stu'>
+          <div class='top'><div class='avatar'>{esc(label.split()[0])}</div>
+            <div><div class='name'>{esc(' '.join(label.split()[1:]))}</div>
+            <div class='subj'>{esc(desc)}</div></div></div>
+          <div class='actions'>
+            <a class='btn sm' target='_blank' href='/revision?subject={sid}'>📖 Ouvrir la fiche</a>
+          </div>
+        </div>""")
+    head = ("<div class='page-h'><div><h1>Fiches de révision</h1>"
+            "<p>Pages complètes par matière : cours, mémos, automatismes, exercices "
+            "avec un bouton <b>« nouveaux chiffres »</b> sur chaque exercice, et jeux.</p></div></div>")
+    note = ("<div class='note'>Chaque exercice se régénère : clique sur "
+            "<b>🎲 nouveaux chiffres</b> pour obtenir le même type d'exercice avec d'autres "
+            "valeurs (et sa correction recalculée). Idéal pour s'entraîner en boucle sur feuille.</div>")
+    return page("Révisions", head + note + f"<div class='grid'>{''.join(cards)}</div>",
+                nav="revision")
+
+
+def view_revision(subject):
+    if subject not in REVISIONS:
+        return None
+    served = serve_static(REVISIONS[subject][0])
+    return served[0] if served else None
 
 
 def view_catalog(subject, level):
@@ -560,6 +612,20 @@ def application(environ, start_response):
             if path == "/catalog":
                 return resp(view_catalog(query.get("subject", "math"),
                                          query.get("level", "all")))
+            if path == "/revision":
+                subject = query.get("subject", "")
+                if not subject:
+                    return resp(view_revision_index())
+                body = view_revision(subject)
+                if body is None:
+                    return resp(page("404", "<div class='card'><div class='empty'>Fiche introuvable. "
+                                     "<a href='/revision'>← Révisions</a></div></div>"), "404 Not Found")
+                return resp(body)
+            if path.startswith("/pages/"):
+                served = serve_static(path[len("/pages/"):])
+                if served is None:
+                    return resp(b"", "404 Not Found", "text/plain; charset=utf-8")
+                return resp(served[0], ctype=served[1])
             if path == "/generate":
                 return resp(view_generate_form(query["name"]))
             if path == "/worksheet":
