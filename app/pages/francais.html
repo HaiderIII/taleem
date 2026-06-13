@@ -252,6 +252,15 @@ button{font-family:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+
+.texte_grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:8px 0}
+.texte_card{background:#fff;border:2px solid #e0ddd8;border-radius:10px;padding:14px 12px;
+  text-align:left;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:6px}
+.texte_card:hover{border-color:var(--lvl_color);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.texte_num{font-size:.8em;color:#888}
+.texte_titre{font-weight:700;font-size:.95em;color:#333;line-height:1.3}
+.texte_meta{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.ttype{font-size:.7em;font-weight:700;color:#fff;border-radius:4px;padding:1px 5px}
 </style>
 </head>
 <body>
@@ -911,7 +920,8 @@ const TABS = [
   {id:'exos', label:'✍️ Exercices'},
   {id:'dictees', label:'🎧 Dictées'},
   {id:'jeux', label:'🎮 Jeux'},
-  {id:'methode', label:'🧭 Méthode'}
+  {id:'methode', label:'🧭 Méthode'},
+  {id:'textes', label:'📚 Textes'}
 ];
 function render_level(){
   const lvl = LEVELS_DATA[current_level];
@@ -941,6 +951,7 @@ function render_tab(){
   else if (current_tab === 'dictees') zone.innerHTML = render_dictees();
   else if (current_tab === 'jeux') { zone.innerHTML = render_games_menu(); }
   else if (current_tab === 'methode') zone.innerHTML = render_method();
+  else if (current_tab === 'textes') render_textes(zone);
 }
 
 /* ---------- TAB: memos ---------- */
@@ -1364,6 +1375,812 @@ function render_method(){
       Ma dictée préparée du week-end : ____.<br>
       Les 2 règles de mon carnet d'erreurs : ____ et ____. »</p>
     </div>`;
+}
+
+/* ---- TEXTES_DATA ---- */
+const TEXTES_DATA = {
+  cp:[
+    {id:"cp1",titre:"Rex et la balle",
+      texte:"Jules a un chien. Il s'appelle Rex. Rex est petit et blanc. Il aime jouer dans le jardin. Jules lui lance une balle rouge. Rex saute et la rapporte.",
+      items:[
+        {t:"C",q:"Comment s'appelle le chien ?",a:"Le chien s'appelle Rex.",why:"Réponse directe."},
+        {t:"C",q:"De quelle couleur est la balle ?",a:"Rouge.",why:"Adjectif de couleur."},
+        {t:"C",q:"Que fait Jules avec la balle ?",a:"Jules la lance à Rex.",why:"Verbe lancer."},
+        {t:"V",q:"Synonyme de « petit »",a:"Minuscule, tout petit.",why:"Synonyme adj. taille."},
+        {t:"V",q:"Que veut dire « rapporte » ?",a:"Rex ramène la balle.",why:"Sens contextuel."},
+        {t:"G",q:"Pluriel de « un chien blanc »",a:"des chiens blancs",why:"un→des ; +s aux deux."},
+        {t:"G",q:"Nature de « balle » dans « une balle rouge »",a:"Nom commun féminin.",why:"Nature du mot."},
+        {t:"G",q:"Genre de : jardin, balle, ami.",a:"masc. ; fém. ; masc.",why:"Genre des noms."},
+        {t:"J",q:"Conjugue JOUER au présent : il.",a:"il joue",why:"Verbe -er : radical+e."},
+        {t:"J",q:"Conjugue ÊTRE au présent : je.",a:"je suis",why:"Irrégulier."},
+        {t:"O",q:"Son [ou] dans « rouge » : quelle graphie ?",a:"ou → [ou].",why:"Graphie principale du son [ou]."},
+        {t:"E",q:"Décris Rex en 2 phrases.",a:"Rex est petit et blanc. Il aime jouer.",why:"Adj. + verbe d'action."}
+      ]},
+    {id:"cp2",titre:"La ferme de Théo",
+      texte:"Théo habite à la ferme. Il y a des vaches, des poules et des moutons. Le matin, Théo donne du grain aux poules. Elles font cot-cot. Papa trait les vaches pour avoir du lait frais.",
+      items:[
+        {t:"C",q:"Où habite Théo ?",a:"À la ferme.",why:"Réponse directe."},
+        {t:"C",q:"Que donne Théo aux poules ?",a:"Du grain.",why:"Action décrite."},
+        {t:"C",q:"Pourquoi trait-on les vaches ?",a:"Pour avoir du lait frais.",why:"But avec « pour »."},
+        {t:"V",q:"Cite 3 animaux du texte.",a:"Vaches, poules, moutons.",why:"Extraction directe."},
+        {t:"V",q:"Que veut dire « trait » ici ?",a:"On presse le pis pour obtenir le lait.",why:"Verbe traire."},
+        {t:"G",q:"Pluriel de « une vache noire »",a:"des vaches noires",why:"une→des ; +s aux deux."},
+        {t:"G",q:"Article dans « du lait »",a:"du = article partitif (de+le).",why:"Quantité indéfinie."},
+        {t:"G",q:"Genre de : grain, vache, matin.",a:"masc. ; fém. ; masc.",why:"Genre des noms."},
+        {t:"J",q:"Conjugue AVOIR au présent : ils.",a:"ils ont",why:"Irrégulier."},
+        {t:"J",q:"Conjugue DONNER au présent : tu.",a:"tu donnes",why:"Verbe -er : tu+radical+es."},
+        {t:"O",q:"Son [an] dans « manger, dans, grand » : graphie ?",a:"an, an, an → graphie an.",why:"Son [an] : an, en, am, em."},
+        {t:"E",q:"Décris un animal de la ferme en 2 phrases.",a:"Le mouton est blanc. Il dit bêê.",why:"Adj. + son de l'animal."}
+      ]},
+    {id:"cp3",titre:"La rentrée de Léa",
+      texte:"C'est la rentrée. Léa a un nouveau cartable rouge. Dans son sac, il y a des crayons, une gomme et un cahier. La maîtresse s'appelle madame Martin. Elle est gentille. Léa est contente d'aller à l'école.",
+      items:[
+        {t:"C",q:"Couleur du cartable de Léa ?",a:"Rouge.",why:"Adjectif de couleur."},
+        {t:"C",q:"Que contient le cartable ?",a:"Des crayons, une gomme et un cahier.",why:"Énumération."},
+        {t:"C",q:"Nom de la maîtresse ?",a:"Madame Martin.",why:"Réponse directe."},
+        {t:"V",q:"Synonyme de « contente »",a:"Heureuse, ravie.",why:"Synonyme."},
+        {t:"V",q:"Que veut dire « la rentrée » ?",a:"Le premier jour d'école après les vacances.",why:"Sens culturel."},
+        {t:"G",q:"Pluriel de « un nouveau cartable »",a:"des nouveaux cartables",why:"nouveau→nouveaux ; +s."},
+        {t:"G",q:"Noms dans « Léa a des crayons et une gomme »",a:"Léa, crayons, gomme.",why:"Noms = êtres ou objets."},
+        {t:"G",q:"Genre de : cartable, gomme, cahier.",a:"masc. ; fém. ; masc.",why:"Genre des fournitures."},
+        {t:"J",q:"Conjugue ALLER au présent : elle.",a:"elle va",why:"Irrégulier."},
+        {t:"J",q:"Conjugue S'APPELER au présent : je.",a:"je m'appelle",why:"Pronominal, double l."},
+        {t:"O",q:"Lettres muettes dans cartable, cahier.",a:"cartable : -e muet ; cahier : -r muet.",why:"Lettres muettes finales."},
+        {t:"E",q:"Décris ton cartable en 2 phrases.",a:"Mon cartable est bleu. Il y a des livres dedans.",why:"Adj. + contenu."}
+      ]},
+    {id:"cp4",titre:"Le gâteau d'anniversaire",
+      texte:"Aujourd'hui, c'est l'anniversaire de Lou. Sa maman a fait un gâteau au chocolat. Lou souffle ses six bougies d'un coup ! Tout le monde applaudit. Sa mamie lui donne un cadeau enveloppé dans du papier doré.",
+      items:[
+        {t:"C",q:"Qui fête son anniversaire ?",a:"Lou.",why:"Réponse directe."},
+        {t:"C",q:"Combien de bougies souffle Lou ?",a:"Six.",why:"Nombre explicite."},
+        {t:"C",q:"Que fait la mamie ?",a:"Elle donne un cadeau à Lou.",why:"Verbe donner."},
+        {t:"V",q:"Que veut dire « impatiente » ?",a:"Qui ne peut pas attendre.",why:"Préfixe im- négatif."},
+        {t:"V",q:"Contraire de « impatiente »",a:"Patiente.",why:"Contraire sans im-."},
+        {t:"G",q:"Pluriel de « une bougie dorée »",a:"des bougies dorées",why:"une→des ; +s aux deux."},
+        {t:"G",q:"Verbe dans « Tout le monde applaudit »",a:"applaudit.",why:"Nature : verbe conjugué."},
+        {t:"G",q:"Nature de : gâteau, doré, ouvrir.",a:"nom ; adj. ; verbe.",why:"Trois natures."},
+        {t:"J",q:"Conjugue FAIRE au présent : elle.",a:"elle fait",why:"Irrégulier."},
+        {t:"J",q:"Conjugue APPLAUDIR au présent : ils.",a:"ils applaudissent",why:"En -ir : -issent."},
+        {t:"O",q:"Son [o] dans « gâteau » : graphie ?",a:"eau → [o].",why:"Graphies : o, au, eau."},
+        {t:"E",q:"Décris un gâteau en 2 phrases.",a:"Le gâteau est rond et blanc. Il a des fraises dessus.",why:"Description + contenu."}
+      ]},
+    {id:"cp5",titre:"La promenade en forêt",
+      texte:"Dimanche, la famille de Tom est allée en forêt. Tom a ramassé des feuilles rouges et jaunes. Sa sœur a trouvé un petit champignon. Papa a expliqué que certains champignons sont dangereux. Il ne faut jamais en manger sans demander à un adulte.",
+      items:[
+        {t:"C",q:"Quand la famille est-elle allée en forêt ?",a:"Dimanche.",why:"CC de temps."},
+        {t:"C",q:"Qu'a ramassé Tom ?",a:"Des feuilles rouges et jaunes.",why:"Couleurs + nom."},
+        {t:"C",q:"Pourquoi ne faut-il pas manger les champignons ?",a:"Certains sont dangereux.",why:"Cause."},
+        {t:"V",q:"Que veut dire « dangereux » ?",a:"Qui peut faire du mal.",why:"Sens adj."},
+        {t:"V",q:"2 adjectifs de couleur dans le texte.",a:"rouges, jaunes.",why:"Extraction directe."},
+        {t:"G",q:"Singulier de « des feuilles rouges »",a:"une feuille rouge.",why:"Tout passe au sing."},
+        {t:"G",q:"Sujet de « Papa a expliqué »",a:"Papa.",why:"Qui explique ?"},
+        {t:"G",q:"Pluriel de « un petit champignon »",a:"des petits champignons.",why:"Tout passe au plur."},
+        {t:"J",q:"Conjugue ALLER au passé composé : ils.",a:"ils sont allés",why:"Auxiliaire ÊTRE."},
+        {t:"J",q:"Conjugue TROUVER au présent : elle.",a:"elle trouve",why:"Verbe -er."},
+        {t:"O",q:"Son [ij] dans feuille, famille : graphie ?",a:"euill, ill → [ij].",why:"Graphie ill/euill."},
+        {t:"E",q:"Raconte en 2 phrases une promenade.",a:"Je suis allé au parc. J'ai vu des canards.",why:"Passé composé."}
+      ]}
+  ],
+  ce1:[
+    {id:"ce1_1",titre:"Les quatre saisons",
+      texte:"L'année a quatre saisons. En hiver, il fait froid et il neige parfois. Au printemps, les fleurs poussent et les oiseaux chantent. En été, le soleil brille et les enfants jouent dehors. En automne, les feuilles tombent et les jours raccourcissent.",
+      items:[
+        {t:"C",q:"Combien de saisons a l'année ?",a:"Quatre.",why:"Réponse directe."},
+        {t:"C",q:"Que se passe-t-il au printemps ?",a:"Les fleurs poussent et les oiseaux chantent.",why:"Double action."},
+        {t:"C",q:"En quelle saison les feuilles tombent-elles ?",a:"En automne.",why:"Repérage."},
+        {t:"V",q:"Que veut dire « raccourcissent » ?",a:"Les jours deviennent plus courts.",why:"Sens verbe."},
+        {t:"V",q:"Contraire de « raccourcissent »",a:"s'allongent.",why:"Contraire."},
+        {t:"G",q:"Singulier de « les fleurs poussent »",a:"la fleur pousse.",why:"Tout au sing."},
+        {t:"G",q:"Nature de : froid, neige, brille, dehors.",a:"adj. ; nom ; verbe ; adv.",why:"Quatre natures."},
+        {t:"J",q:"Conjugue CHANTER au présent (6 personnes).",a:"je chante, tu chantes, il chante, nous chantons, vous chantez, ils chantent.",why:"Verbe -er complet."},
+        {t:"J",q:"Conjugue FAIRE au présent : il.",a:"il fait",why:"Irrégulier."},
+        {t:"O",q:"a ou à ? : « Il ___ froid. / Il va ___ l'école. »",a:"a (=AVAIT→avoir) ; à (préposition).",why:"Test AVAIT."},
+        {t:"O",q:"et ou est ? : « Le soleil ___ chaud. / Tom ___ Léa jouent. »",a:"est (=ÉTAIT→être) ; et (=ET PUIS).",why:"Test ÉTAIT."},
+        {t:"E",q:"Décris ta saison préférée en 3 phrases.",a:"J'aime l'été. Le soleil brille. Je joue dehors.",why:"Présent + adj."}
+      ]},
+    {id:"ce1_2",titre:"La lettre à mamie",
+      texte:"Ma chère Mamie, je t'écris pour te donner de mes nouvelles. À l'école, j'apprends à lire et à écrire. Ma maîtresse est gentille. Mon frère a eu une mauvaise note en maths, mais il a travaillé dur. Nous viendrons te voir dimanche. Je t'embrasse très fort. Tom.",
+      items:[
+        {t:"C",q:"Qui écrit la lettre ?",a:"Tom.",why:"Signature."},
+        {t:"C",q:"Que fait Tom à l'école ?",a:"Il apprend à lire et à écrire.",why:"Double infinitif."},
+        {t:"C",q:"Quand Tom viendra-t-il ?",a:"Dimanche.",why:"CC temps."},
+        {t:"V",q:"Que veut dire « de mes nouvelles » ?",a:"Des informations sur ce que je fais.",why:"Expression."},
+        {t:"V",q:"Synonyme de « gentille »",a:"Sympathique, aimable.",why:"Synonyme."},
+        {t:"G",q:"Verbes dans « j'apprends à lire et à écrire »",a:"apprends, lire, écrire.",why:"Trois formes verbales."},
+        {t:"G",q:"Pluriel de « ma maîtresse gentille »",a:"mes maîtresses gentilles.",why:"Tout au pluriel."},
+        {t:"G",q:"Nature de : chère, mauvaise, dur, fort.",a:"adj. ; adj. ; adj. ; adv.",why:"Adj. vs adv."},
+        {t:"J",q:"Conjugue ÉCRIRE au présent : je.",a:"j'écris",why:"Irrégulier."},
+        {t:"J",q:"Conjugue VENIR au présent : nous.",a:"nous venons",why:"Irrégulier."},
+        {t:"O",q:"a ou à ? : « Tom ___ une sœur. / Elle va ___ Paris. »",a:"a (=AVAIT) ; à (prép.).",why:"Test AVAIT."},
+        {t:"E",q:"Écris 3 phrases d'une lettre à un ami.",a:"Cher Pablo, je t'écris pour te dire bonjour. Je vais bien. Je t'embrasse.",why:"Formule d'appel + nouvelles + formule finale."}
+      ]},
+    {id:"ce1_3",titre:"Le marché du dimanche",
+      texte:"Chaque dimanche, Maman emmène Clara au marché. Il y a des fruits colorés, des légumes frais et du fromage. Clara aime les fraises rouges et les cerises sucrées. Le marchand lui donne toujours un petit morceau à goûter. Clara remercie poliment. Sur le chemin du retour, elle mange une pêche bien mûre.",
+      items:[
+        {t:"C",q:"Quand vont-elles au marché ?",a:"Chaque dimanche.",why:"CC temps."},
+        {t:"C",q:"Qu'aime Clara au marché ?",a:"Les fraises rouges et les cerises sucrées.",why:"Deux COD."},
+        {t:"C",q:"Que fait le marchand ?",a:"Il donne un morceau à goûter à Clara.",why:"Verbe donner."},
+        {t:"V",q:"Que veut dire « sucrées » ?",a:"Qui contiennent du sucre, douces.",why:"Adjectif de saveur."},
+        {t:"V",q:"Contraire de « frais »",a:"Rassis, vieux.",why:"Contraire adj."},
+        {t:"G",q:"Singulier de « des légumes frais »",a:"un légume frais.",why:"Sing. : frais reste frais au masc."},
+        {t:"G",q:"Sujet de « Le marchand lui donne un morceau »",a:"Le marchand.",why:"Qui donne ?"},
+        {t:"G",q:"Nature de : colorés, morceau, remercie, poliment.",a:"adj. ; nom ; verbe ; adv.",why:"Quatre natures."},
+        {t:"J",q:"Conjugue AIMER au présent (6 personnes).",a:"j'aime, tu aimes, il aime, nous aimons, vous aimez, ils aiment.",why:"Conjugaison complète."},
+        {t:"J",q:"Conjugue EMMENER au présent : elle.",a:"elle emmène",why:"Alternance è/e."},
+        {t:"O",q:"m devant b/m/p : emb___rasser, lam___pe.",a:"embrasser (mb) ; lampe (mp).",why:"Règle m devant b,m,p."},
+        {t:"E",q:"Décris un marché en 3 phrases.",a:"Il y a des fruits et des légumes. Les couleurs sont belles. Ça sent bon.",why:"Description + sens."}
+      ]},
+    {id:"ce1_4",titre:"L'orage",
+      texte:"Ce soir, un gros orage arrive. Le ciel devient tout noir. Des éclairs illuminent la campagne. Le tonnerre gronde très fort. Mamie dit : « Ne reste pas près de la fenêtre ! » Emma a un peu peur, mais elle sait que l'orage passera bientôt. Elle se blottit contre son chat et attend.",
+      items:[
+        {t:"C",q:"Quel temps fait-il ?",a:"Il y a un orage.",why:"Thème central."},
+        {t:"C",q:"Que conseille mamie à Emma ?",a:"De ne pas rester près de la fenêtre.",why:"Injonction."},
+        {t:"C",q:"Comment Emma surmonte-t-elle sa peur ?",a:"Elle se blottit contre son chat et attend.",why:"Deux actions."},
+        {t:"V",q:"Que veut dire « gronde » ?",a:"Fait un bruit fort et sourd.",why:"Sens contextuel."},
+        {t:"V",q:"Synonyme de « illuminent »",a:"Éclairent.",why:"Synonyme verbe."},
+        {t:"G",q:"Pluriel de « un gros orage »",a:"des gros orages.",why:"un→des ; gros reste gros ; +s."},
+        {t:"G",q:"Sujet de « Des éclairs illuminent la campagne »",a:"Des éclairs.",why:"Sujet."},
+        {t:"G",q:"Nature de : noir, bientôt, contre.",a:"adj. ; adv. ; prép.",why:"Trois natures."},
+        {t:"J",q:"Conjugue PASSER au futur : il.",a:"il passera",why:"Futur : radical+-a."},
+        {t:"J",q:"Conjugue SAVOIR au présent : elle.",a:"elle sait",why:"Irrégulier."},
+        {t:"O",q:"et ou est ? : « Le ciel ___ noir. / La pluie ___ le tonnerre arrivent. »",a:"est (=ÉTAIT) ; et (=ET PUIS).",why:"Test ÉTAIT."},
+        {t:"E",q:"Raconte en 3 phrases un moment où tu as eu peur.",a:"Un soir, j'ai entendu un bruit. J'avais peur. Mais c'était juste la fenêtre.",why:"PC + état + conclusion."}
+      ]},
+    {id:"ce1_5",titre:"La bibliothèque magique",
+      texte:"La bibliothèque du quartier est grande et silencieuse. Les livres sont rangés par couleur et par taille. Hugo adore venir le mercredi. La bibliothécaire lui conseille toujours un livre passionnant. Aujourd'hui, elle lui a prêté un album sur les explorateurs. Hugo a hâte de commencer sa lecture.",
+      items:[
+        {t:"C",q:"Comment est la bibliothèque ?",a:"Grande et silencieuse.",why:"Deux adj. attributs."},
+        {t:"C",q:"Comment sont rangés les livres ?",a:"Par couleur et par taille.",why:"Double CC manière."},
+        {t:"C",q:"Quel livre a eu Hugo ?",a:"Un album sur les explorateurs.",why:"COD."},
+        {t:"V",q:"Que veut dire « passionnant » ?",a:"Très intéressant, qu'on veut lire.",why:"Adj. verbal."},
+        {t:"V",q:"Que veut dire « a hâte de » ?",a:"Est impatient de, veut commencer vite.",why:"Expression idiomatique."},
+        {t:"G",q:"Pluriel de « la bibliothécaire conseille un livre »",a:"Les bibliothécaires conseillent des livres.",why:"Tout au pluriel."},
+        {t:"G",q:"COD dans « elle lui a prêté un album »",a:"un album.",why:"COD : prêté quoi ?"},
+        {t:"G",q:"Nature de : silencieuse, passionnant, toujours.",a:"adj. ; adj. ; adv.",why:"Trois natures."},
+        {t:"J",q:"Conjugue PRÊTER au passé composé : elle.",a:"elle a prêté",why:"Aux. avoir + PP."},
+        {t:"J",q:"Conjugue VENIR au présent : il.",a:"il vient",why:"Irrégulier."},
+        {t:"O",q:"a ou à ? : « Hugo ___ hâte. / Il va ___ la bibliothèque. »",a:"a (=AVAIT) ; à (prép.).",why:"Test AVAIT."},
+        {t:"E",q:"Décris ton livre préféré en 3 phrases.",a:"Mon livre préféré s'appelle... Il parle de... Je l'aime parce que...",why:"Titre + résumé + opinion."}
+      ]}
+  ],
+  ce2:[
+    {id:"ce2_1",titre:"Le voyage en train",
+      texte:"Pour les vacances, la famille Martin a pris le train. Clara regardait défiler les champs par la fenêtre. Soudain, le train entra dans un tunnel : tout devint noir. Les enfants crièrent de surprise. Quelques secondes plus tard, la lumière revint. Maman dit : « On arrive bientôt ! »",
+      items:[
+        {t:"C",q:"Pourquoi la famille prend-elle le train ?",a:"Pour les vacances.",why:"But."},
+        {t:"C",q:"Que faisait Clara dans le train ?",a:"Elle regardait défiler les champs.",why:"Imparfait = fond."},
+        {t:"C",q:"Pourquoi les enfants ont-ils crié ?",a:"Tout est devenu noir dans le tunnel.",why:"Cause."},
+        {t:"V",q:"Que veut dire « défiler » ?",a:"Passer rapidement devant soi.",why:"Sens du verbe."},
+        {t:"V",q:"Synonyme de « soudain »",a:"Tout à coup, brusquement.",why:"Adv. de temps."},
+        {t:"G",q:"Sujet et verbe dans « Maman dit : on arrive »",a:"sujet : Maman ; verbe : dit.",why:"Analyse minimale."},
+        {t:"G",q:"Nature de : un, long, tunnel.",a:"art. ; adj. ; nom.",why:"GN analysé."},
+        {t:"G",q:"ou ou où ? : « Il entre ___ il ressort. / ___ es-tu ? »",a:"ou (=OU BIEN) ; où (lieu, accent).",why:"Accent = lieu."},
+        {t:"J",q:"Conjugue REGARDER à l'imparfait : elle.",a:"elle regardait",why:"Imparfait : radical+-ait."},
+        {t:"J",q:"Conjugue ENTRER au passé simple : il.",a:"il entra",why:"PS 1er groupe : -a."},
+        {t:"O",q:"son ou sont ? : « Les enfants ___ surpris. / ___ cartable est lourd. »",a:"sont (=étaient) ; son (=le sien).",why:"Test ÉTAIENT vs LE SIEN."},
+        {t:"E",q:"Raconte en 4 phrases un voyage.",a:"L'été dernier, j'ai pris le train. Nous sommes allés en Bretagne. J'ai vu la mer. C'était magnifique.",why:"PC + descriptions."}
+      ]},
+    {id:"ce2_2",titre:"La classe de neige",
+      texte:"Cette semaine, la classe de CM1 part en montagne pour la classe de neige. Les enfants ont chargé leurs valises dans le car. Pendant le trajet, ils ont chanté et joué aux cartes. À l'arrivée, il neigeait à gros flocons. Tom n'avait jamais vu autant de neige. Il a mis ses skis pour la première fois et il est tombé trois fois, mais il riait quand même.",
+      items:[
+        {t:"C",q:"Où part la classe ?",a:"En montagne pour la classe de neige.",why:"CC lieu + but."},
+        {t:"C",q:"Que faisaient les enfants dans le car ?",a:"Ils chantaient et jouaient aux cartes.",why:"Deux actions."},
+        {t:"C",q:"Qu'est-il arrivé à Tom ?",a:"Il a mis ses skis et il est tombé trois fois.",why:"Deux événements."},
+        {t:"V",q:"Que veut dire « flocons » ?",a:"Petits morceaux de neige qui tombent.",why:"Définition."},
+        {t:"V",q:"Synonyme de « trajet »",a:"Voyage, parcours.",why:"Synonyme."},
+        {t:"G",q:"Singulier de « ils ont chanté des chansons »",a:"il a chanté une chanson.",why:"Tout au sing."},
+        {t:"G",q:"Sujet de « Il neigeait »",a:"il (impersonnel).",why:"Il impersonnel = temps qu'il fait."},
+        {t:"G",q:"on ou ont ? : « Les enfants ___ chargé. / ___ part demain. »",a:"ont (=ils avaient) ; on (pronom sujet).",why:"Test AVAIENT."},
+        {t:"J",q:"Conjugue PARTIR au passé composé : elle.",a:"elle est partie",why:"Auxiliaire ÊTRE."},
+        {t:"J",q:"Conjugue RIRE à l'imparfait : il.",a:"il riait",why:"Imparfait : ri+-ait."},
+        {t:"O",q:"7 pluriels en -oux.",a:"bijoux, cailloux, choux, genoux, hiboux, joujoux, poux.",why:"Mnémo : Beau Chou..."},
+        {t:"E",q:"Décris en 4 phrases une activité sportive essayée.",a:"J'ai essayé le vélo l'an dernier. Je tombais souvent. Mais j'ai persévéré. Maintenant je roule bien.",why:"Début → difficulté → progrès."}
+      ]},
+    {id:"ce2_3",titre:"Le jardin secret",
+      texte:"Derrière la vieille maison de grand-père, un jardin était envahi par les herbes folles. Un jour, Léa découvrit une porte cachée sous un lierre. Elle l'ouvrit avec difficulté et pénétra dans un espace magnifique : des rosiers sauvages, un bassin de nénuphars et des papillons partout. Léa était émerveillée. Elle décida de revenir chaque mardi pour s'occuper de ce jardin oublié.",
+      items:[
+        {t:"C",q:"Où se trouve le jardin ?",a:"Derrière la vieille maison de grand-père.",why:"CC lieu."},
+        {t:"C",q:"Que découvre Léa derrière la porte ?",a:"Des rosiers, un bassin de nénuphars, des papillons.",why:"Énumération."},
+        {t:"C",q:"Que décide Léa à la fin ?",a:"De revenir chaque mardi pour s'occuper du jardin.",why:"Décision."},
+        {t:"V",q:"Que veut dire « émerveillée » ?",a:"Remplie d'admiration, éblouie.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « envahi » ?",a:"Recouvert complètement.",why:"PP en emploi d'adj."},
+        {t:"G",q:"Nature de : vieille, oublié, magnifique, partout.",a:"adj. ; adj. ; adj. ; adv.",why:"Quatre natures."},
+        {t:"G",q:"Pluriel de « un rosier sauvage »",a:"des rosiers sauvages.",why:"Tout au pluriel."},
+        {t:"G",q:"COD de « elle l'ouvrit »",a:"l' = la porte.",why:"Pronom COD."},
+        {t:"J",q:"Conjugue DÉCOUVRIR au passé simple : elle.",a:"elle découvrit",why:"PS 3e groupe : -it."},
+        {t:"J",q:"Conjugue ÊTRE à l'imparfait : elle.",a:"elle était",why:"Imparfait irrégulier."},
+        {t:"O",q:"ou ou où ? : « Tu veux du lait ___ du jus ? / Je sais ___ elle est. »",a:"ou (=OU BIEN) ; où (lieu).",why:"Accent = lieu."},
+        {t:"E",q:"Décris en 4 phrases un endroit que tu aimes.",a:"J'aime le parc près de chez moi. Il y a des arbres énormes. Je m'y assieds souvent. C'est mon coin préféré.",why:"Lieu + contenu + habitude + sentiment."}
+      ]},
+    {id:"ce2_4",titre:"La compétition de natation",
+      texte:"Samedi matin, Luca a participé à sa première compétition de natation. Son cœur battait très vite avant le départ. Le coup de sifflet retentit et Luca plongea dans l'eau froide. Il nagea aussi vite qu'il pouvait. Il termina deuxième de sa série. Sur le podium, il reçut une médaille d'argent.",
+      items:[
+        {t:"C",q:"Quelle était la première fois de Luca ?",a:"Sa première compétition de natation.",why:"Superlatif."},
+        {t:"C",q:"Comment Luca se sentait-il avant le départ ?",a:"Son cœur battait très vite (stressé/ému).",why:"Inférence."},
+        {t:"C",q:"Quelle récompense a-t-il reçue ?",a:"Une médaille d'argent.",why:"COD."},
+        {t:"V",q:"Que veut dire « retentit » ?",a:"Résonna très fort.",why:"Sens verbe."},
+        {t:"V",q:"Synonyme de « termina »",a:"Finit, arriva, acheva.",why:"Synonyme."},
+        {t:"G",q:"Sujet de « Son cœur battait »",a:"cœur.",why:"Sujet avec déterm. poss."},
+        {t:"G",q:"son ou sont ? : « Ses parents ___ contents. / ___ premier plongeon. »",a:"sont (=étaient) ; son (=le sien).",why:"Test ÉTAIENT vs LE SIEN."},
+        {t:"G",q:"Nature de : froide, deuxième, fort.",a:"adj. ; adj. ordinal ; adv.",why:"Trois natures."},
+        {t:"J",q:"Conjugue NAGER à l'imparfait : il.",a:"il nageait",why:"Attention : nager→nageait (e de confort)."},
+        {t:"J",q:"Conjugue PLONGER au passé simple : il.",a:"il plongea",why:"PS 1er groupe : -a."},
+        {t:"O",q:"Accorde : « Luca et Léa sont content___ »",a:"contents (masc. plur. mixte).",why:"Accord mixte → masc. plur."},
+        {t:"E",q:"Raconte en 4 phrases un moment de fierté.",a:"Le jour de mon spectacle, j'étais stressée. Mais j'ai bien dansé. Tout le monde a applaudi. J'étais fière de moi.",why:"Contexte → action → résultat → ressenti."}
+      ]},
+    {id:"ce2_5",titre:"La fête de quartier",
+      texte:"Chaque été, les habitants du quartier organisent une grande fête. Il y a des jeux, de la musique et de la nourriture. Cette année, on a installé un manège pour les petits. Les enfants ont joué au lancer de cerceaux. Le soir, un feu d'artifice illumina le ciel. Tout le monde rentra heureux et fatigué.",
+      items:[
+        {t:"C",q:"Quand a lieu la fête ?",a:"Chaque été.",why:"CC temps."},
+        {t:"C",q:"Qu'a-t-on installé pour les petits ?",a:"Un manège.",why:"COD."},
+        {t:"C",q:"Comment rentra tout le monde ?",a:"Heureux et fatigué.",why:"Attributs sujet."},
+        {t:"V",q:"Que veut dire « feu d'artifice » ?",a:"Spectacle lumineux et coloré dans le ciel.",why:"Définition."},
+        {t:"V",q:"Synonyme de « illumina »",a:"Éclaira, embrasa.",why:"Synonyme verbe."},
+        {t:"G",q:"Singulier de « des jeux »",a:"un jeu (pluriel irrégulier jeu→jeux).",why:"Pluriel en -x."},
+        {t:"G",q:"Nature de : heureux, fatigué, chaque.",a:"adj. ; adj. ; déterminant.",why:"Trois natures."},
+        {t:"G",q:"on ou ont ? : « Les enfants ___ joué. / ___ a installé. »",a:"ont (=ils avaient) ; on (pronom).",why:"Test AVAIENT."},
+        {t:"J",q:"Conjugue ORGANISER au passé composé : ils.",a:"ils ont organisé.",why:"Aux. avoir + PP."},
+        {t:"J",q:"Conjugue ILLUMINER au passé simple : il.",a:"il illumina",why:"PS 1er groupe : -a."},
+        {t:"O",q:"Accorde : « une fête grand___ / des jeux amusant___ »",a:"grande (-e fém.) ; amusants (-s masc. plur.).",why:"Accord en genre et nombre."},
+        {t:"E",q:"Décris en 4 phrases une fête que tu as aimée.",a:"Cet été, il y avait une fête dans mon quartier. Il y avait de la musique. J'ai mangé une barbe à papa. C'était une belle soirée.",why:"Passé + contenu + détail + bilan."}
+      ]}
+  ],
+  cm1:[
+    {id:"cm1_1",titre:"L'expédition au musée",
+      texte:"Mercredi, la classe de CM1 visita le musée des sciences. Le guide, un homme passionné aux cheveux gris, leur expliqua comment fonctionnait un volcan. Les élèves pouvaient toucher des roches volcaniques et observer des fossiles. Hugo prit des notes dans son carnet : il voulait devenir géologue. À la fin, ils regardèrent un film sur les tremblements de terre.",
+      items:[
+        {t:"C",q:"Qu'expliqua le guide ?",a:"Comment fonctionne un volcan.",why:"Contenu de l'explication."},
+        {t:"C",q:"Que voulait faire Hugo plus tard ?",a:"Devenir géologue.",why:"Projet professionnel."},
+        {t:"C",q:"Quelle était la dernière activité ?",a:"Un film sur les tremblements de terre.",why:"Ordre chronologique."},
+        {t:"V",q:"Que veut dire « fossiles » ?",a:"Restes d'êtres vivants préhistoriques conservés dans la roche.",why:"Définition scientifique."},
+        {t:"V",q:"Que veut dire « pertinentes » (questions) ?",a:"Bien adaptées, intelligentes.",why:"Sens adj."},
+        {t:"G",q:"Analyse le GN « des roches volcaniques »",a:"des : art. ; roches : nom fém. plur. ; volcaniques : adj. épithète.",why:"GN complet."},
+        {t:"G",q:"COD de « Hugo prit des notes »",a:"des notes.",why:"COD : prit quoi ?"},
+        {t:"G",q:"ces ou ses ? : « Il rangea ___ affaires. / ___ livres sont lourds. »",a:"ses (=les siennes) ; ces (dém.).",why:"Test LES SIENNES vs VOILÀ."},
+        {t:"J",q:"Conjugue VISITER à l'imparfait : nous.",a:"nous visitions.",why:"Imparfait : radical+-ions."},
+        {t:"J",q:"Conjugue POUVOIR au présent : ils.",a:"ils peuvent.",why:"Irrégulier."},
+        {t:"O",q:"c'est ou ces ? : « ___ une découverte. / ___ archéologues travaillent. »",a:"c'est (=cela est) ; ces (dém. plur.).",why:"Test CELA EST."},
+        {t:"E",q:"Décris en 5 phrases une visite culturelle.",a:"L'an dernier, nous avons visité le musée. Un guide nous a tout expliqué. J'ai vu des fossiles de dinosaures. C'était impressionnant. Je voudrais y retourner.",why:"Lieu + guide + observation + ressenti + projet."}
+      ]},
+    {id:"cm1_2",titre:"La nuit des étoiles",
+      texte:"Chaque été, des milliers de personnes sortent la nuit pour observer les étoiles filantes. Papa installa un télescope dans le jardin. La lune était absente, ce qui rendait les étoiles encore plus brillantes. Emma compta dix-sept étoiles filantes. Son père lui expliqua que ces traînées lumineuses étaient des débris de comètes brûlant dans l'atmosphère.",
+      items:[
+        {t:"C",q:"Qu'est-ce qu'une étoile filante selon le père ?",a:"Des débris de comètes brûlant dans l'atmosphère.",why:"Définition dans le texte."},
+        {t:"C",q:"Pourquoi les étoiles étaient-elles plus visibles ?",a:"La lune était absente.",why:"Cause."},
+        {t:"C",q:"Combien Emma compta-t-elle d'étoiles ?",a:"Dix-sept.",why:"Nombre explicite."},
+        {t:"V",q:"Que veut dire « traînées lumineuses » ?",a:"Traces de lumière dans le ciel.",why:"GN descriptif."},
+        {t:"V",q:"Que veut dire « absente » ?",a:"Qui n'est pas visible, disparue.",why:"Sens adj."},
+        {t:"G",q:"Analyse le GN « des milliers de personnes »",a:"des : art. ; milliers : nom ; de personnes : CN.",why:"GN avec complément du nom."},
+        {t:"G",q:"Fonction de « dans le jardin » dans « papa installa un télescope dans le jardin »",a:"Complément circonstanciel de lieu.",why:"CC lieu : où ?"},
+        {t:"G",q:"COD de « son père lui expliqua que... »",a:"que ces traînées étaient des débris (sub. COD).",why:"Prop. sub. conjonctive COD."},
+        {t:"J",q:"Conjugue BRÛLER au futur : elles.",a:"elles brûleront.",why:"Futur : radical+-ont."},
+        {t:"J",q:"Conjugue RENDRE à l'imparfait : il.",a:"il rendait.",why:"Imparfait 3e gr. : radical+-ait."},
+        {t:"O",q:"Justifie l'accord de « traînées lumineuses »",a:"fém. plur. → lumineuses (-es).",why:"Accord adj. épithète."},
+        {t:"E",q:"Décris en 5 phrases le ciel la nuit.",a:"Quand je regarde le ciel, je vois des milliers d'étoiles. La lune brille parfois. Je cherche la Grande Ourse. Je me sens tout petit. Un jour j'aimerais voir une étoile filante.",why:"Observation + sentiment + projet."}
+      ]},
+    {id:"cm1_3",titre:"Le chantier de fouilles",
+      texte:"Cet été, des archéologues ont découvert les restes d'une villa romaine sous un champ. Les ouvriers creusent lentement avec de petits outils pour ne pas abîmer les vestiges. Ils ont trouvé des pièces de monnaie, des tessons de poteries et un sol en mosaïque. Le directeur déclara : « Cette découverte pourrait changer notre vision de l'histoire locale. »",
+      items:[
+        {t:"C",q:"Qu'a-t-on découvert ?",a:"Les restes d'une villa romaine.",why:"Réponse directe."},
+        {t:"C",q:"Pourquoi utilise-t-on de petits outils ?",a:"Pour ne pas abîmer les vestiges.",why:"But."},
+        {t:"C",q:"Que pense le directeur ?",a:"Que la découverte pourrait changer la vision de l'histoire locale.",why:"Opinion."},
+        {t:"V",q:"Que veut dire « vestiges » ?",a:"Restes d'une construction ancienne.",why:"Définition."},
+        {t:"V",q:"Que veut dire « tessons » ?",a:"Morceaux de poterie cassée.",why:"Terme spécialisé."},
+        {t:"G",q:"Nature et fonction de « lentement »",a:"Adverbe / CC de manière.",why:"Adv. en -ment."},
+        {t:"G",q:"COD de « Ils ont trouvé des pièces de monnaie »",a:"des pièces de monnaie.",why:"COD : trouvé quoi ?"},
+        {t:"G",q:"c'est ou ces ? : « ___ une belle trouvaille. / ___ ouvriers travaillent. »",a:"c'est (=cela est) ; ces (dém.).",why:"Test CELA EST."},
+        {t:"J",q:"Conjugue DÉCOUVRIR au passé composé : ils.",a:"ils ont découvert.",why:"Aux. avoir + PP."},
+        {t:"J",q:"Conjugue CREUSER à l'imparfait : nous.",a:"nous creusions.",why:"Imparfait : radical+-ions."},
+        {t:"O",q:"Justifie l'accord de « de petits outils »",a:"petits : adj. masc. plur. (outils).",why:"Accord adj. épithète."},
+        {t:"E",q:"Décris en 5 phrases une découverte qui te passionne.",a:"Je suis fasciné par les fouilles archéologiques. Les chercheurs trouvent des objets vieux de mille ans. Ils nous apprennent comment vivaient les Romains. J'aimerais participer à des fouilles. Ce serait une aventure extraordinaire.",why:"Opinion + info + projet."}
+      ]},
+    {id:"cm1_4",titre:"Le défi des montagnes",
+      texte:"Paul avait décidé de gravir le mont Blanc avec son oncle Antoine. Ils s'entraînèrent pendant des mois : marche, musculation, exercices de souffle. Le jour du départ, Paul sentit son cœur battre fort. Ils progressèrent lentement sur la neige gelée. À mi-chemin, un nuage épais cacha le sommet. Paul voulut renoncer, mais Antoine dit : « La montagne n'est pas vaincue par ceux qui abandonnent. » Ils atteignirent finalement le sommet.",
+      items:[
+        {t:"C",q:"Quel était l'objectif de Paul ?",a:"Gravir le mont Blanc avec son oncle.",why:"Réponse directe."},
+        {t:"C",q:"Comment se préparèrent-ils ?",a:"Marche, musculation, exercices de souffle.",why:"Énumération."},
+        {t:"C",q:"Quel obstacle rencontrèrent-ils ?",a:"Un nuage épais cacha le sommet.",why:"Événement perturbateur."},
+        {t:"V",q:"Que veut dire « renoncer » ?",a:"Abandonner, décider d'arrêter.",why:"Sens verbe."},
+        {t:"V",q:"Que veut dire « vaincue » ?",a:"Battue, conquise.",why:"Sens PP passif."},
+        {t:"G",q:"Identifie la prop. sub. dans « Antoine dit que la montagne n'est pas vaincue... »",a:"que la montagne n'est pas vaincue... (sub. conjonctive COD).",why:"Prop. sub. COD."},
+        {t:"G",q:"COI de « Antoine lui dit »",a:"lui (=à Paul).",why:"COI : dit à qui ?"},
+        {t:"G",q:"Analyse le GN « la neige gelée »",a:"la (art.) + neige (nom fém.) + gelée (adj. épithète).",why:"GN complet."},
+        {t:"J",q:"Conjugue PROGRESSER à l'imparfait : ils.",a:"ils progressaient.",why:"Imparfait : radical+-aient."},
+        {t:"J",q:"Conjugue VOULOIR au passé simple : il.",a:"il voulut.",why:"PS irrégulier."},
+        {t:"O",q:"Formation adv. : fort → fortement, lent → lentement.",a:"adj. fém. + -ment : forte→fortement ; lente→lentement.",why:"Règle des adv. en -ment."},
+        {t:"E",q:"Raconte en 5 phrases un défi relevé.",a:"J'ai voulu apprendre la guitare. Au début, mes doigts faisaient mal. J'ai répété chaque jour pendant trois mois. C'était difficile. Mais j'ai réussi à jouer ma première chanson.",why:"Projet → difficulté → effort → résultat."}
+      ]},
+    {id:"cm1_5",titre:"Le journal de Manon",
+      texte:"Chère Journal, aujourd'hui, j'ai eu une grande surprise : ma meilleure amie Zoé a déménagé dans une autre ville. Je suis triste, mais je comprends que ses parents n'avaient pas le choix. Nous avons promis de nous écrire chaque semaine et de nous appeler le dimanche. La maîtresse nous a dit que l'amitié résiste à la distance. J'espère que c'est vrai.",
+      items:[
+        {t:"C",q:"Pourquoi Manon est-elle triste ?",a:"Parce que son amie Zoé a déménagé.",why:"Cause."},
+        {t:"C",q:"Que se sont-elles promis ?",a:"De s'écrire chaque semaine et de s'appeler le dimanche.",why:"Double promesse."},
+        {t:"C",q:"Quelle leçon la maîtresse a-t-elle donnée ?",a:"Que l'amitié résiste à la distance.",why:"Discours indirect."},
+        {t:"V",q:"Que veut dire « résiste » ?",a:"Tient bon malgré les difficultés.",why:"Sens verbe."},
+        {t:"V",q:"Que veut dire « précieusement » ?",a:"Avec soin, comme un trésor.",why:"Adv. de manière."},
+        {t:"G",q:"CC de temps dans « de nous écrire chaque semaine »",a:"chaque semaine.",why:"CC temps : quand ?"},
+        {t:"G",q:"Nature de : triste, précieusement, résiste, chaque.",a:"adj. ; adv. ; verbe ; déterminant.",why:"Quatre natures."},
+        {t:"G",q:"Sujet et verbe dans « j'espère que c'est vrai »",a:"sujet : je ; verbe : espère.",why:"Analyse S+V."},
+        {t:"J",q:"Conjugue PROMETTRE au passé composé : nous.",a:"nous avons promis.",why:"Aux. avoir + PP."},
+        {t:"J",q:"Conjugue ÉCRIRE au futur : nous.",a:"nous écrirons.",why:"Futur irrégulier."},
+        {t:"O",q:"c'est ou ses ? : « ___ amis sont là. / ___ difficile de partir. »",a:"ses (adj. poss.) ; c'est (=cela est).",why:"Test CELA EST."},
+        {t:"E",q:"Écris 5 phrases de journal intime.",a:"Cher Journal, aujourd'hui j'ai passé une bonne journée. Ce matin, j'avais maths. L'après-midi, je suis allé au parc. Nous avons joué au foot. Je suis rentré épuisé mais content.",why:"Date + activités + ressenti."}
+      ]}
+  ],
+  cm2:[
+    {id:"cm2_1",titre:"Le naufrage",
+      texte:"La tempête avait éclaté sans prévenir. Les marins luttaient contre des vagues de dix mètres. Le capitaine ordonna d'abandonner le navire. Emma, seize ans, attrapa un gilet de sauvetage et sauta dans la mer déchaînée. Après deux heures de lutte, les secours arrivèrent. Emma fut hissée à bord de l'hélicoptère, trempée mais vivante.",
+      items:[
+        {t:"C",q:"Pourquoi abandonne-t-on le navire ?",a:"À cause de la tempête et des vagues de dix mètres.",why:"Cause."},
+        {t:"C",q:"Comment Emma est-elle sauvée ?",a:"Elle est hissée à bord d'un hélicoptère.",why:"Voix passive."},
+        {t:"C",q:"Comment est Emma à la fin ?",a:"Trempée mais vivante.",why:"Deux attributs."},
+        {t:"V",q:"Que veut dire « déchaînée » ?",a:"Très agitée, en furie.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « épuisante » ?",a:"Qui use toutes les forces.",why:"Adj. verbal."},
+        {t:"G",q:"PP épithète dans la dernière phrase : justifie l'accord de « trempée ».",a:"trempée : attribut du sujet Emma (fém. sing.) → -e.",why:"Accord PP avec sujet."},
+        {t:"G",q:"Fonction de « sans prévenir »",a:"CC de manière.",why:"Gérondif négatif."},
+        {t:"G",q:"Justifie l'accord de « Emma fut hissée ».",a:"Voix passive avec être : accord avec sujet Emma (fém. sing.) → hissée.",why:"Accord PP voix passive."},
+        {t:"J",q:"Conjugue LUTTER au passé simple : ils.",a:"ils luttèrent.",why:"PS 1er gr. : -èrent."},
+        {t:"J",q:"Conjugue ORDONNER au plus-que-parfait : il.",a:"il avait ordonné.",why:"PQP : imparfait avoir + PP."},
+        {t:"O",q:"la, là, l'a ? : « ___ mer est froide. / Il ___ vu. / Pose-le ___. »",a:"la (article) ; l'a (pronom+aux.) ; là (adv. lieu).",why:"Trois homophones."},
+        {t:"E",q:"Raconte en 5 phrases une situation dangereuse.",a:"Une nuit, une tempête nous a bloqués sur l'autoroute. La visibilité était nulle. Mon père s'est arrêté sur le bas-côté. Nous avons attendu deux heures. Les secours sont finalement arrivés.",why:"Tension narrative."}
+      ]},
+    {id:"cm2_2",titre:"L'atelier du peintre",
+      texte:"L'atelier de Maître Antonelli était encombré de toiles, de pinceaux et de tubes multicolores. La lumière entrait par une baie vitrée orientée vers le nord. Jules avait obtenu le droit de poser pour un portrait. Il devait rester immobile pendant deux heures. Ses jambes commencèrent à le faire souffrir. Maître Antonelli dit : « La souffrance rend les visages plus vrais. »",
+      items:[
+        {t:"C",q:"Comment était l'atelier ?",a:"Encombré de toiles, pinceaux et tubes multicolores.",why:"Description."},
+        {t:"C",q:"Pourquoi Jules devait-il rester immobile ?",a:"Pour poser pour un portrait.",why:"But."},
+        {t:"C",q:"Que dit Maître Antonelli ?",a:"La souffrance rend les visages plus vrais.",why:"Discours direct."},
+        {t:"V",q:"Que veut dire « encombré » ?",a:"Plein de choses qui gênent.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « orientée vers le nord » ?",a:"Qui fait face au nord (lumière stable).",why:"Sens technique."},
+        {t:"G",q:"PP épithètes dans la 1re phrase : justifie leurs accords.",a:"encombré (masc. sing.=atelier) ; multicolores (masc. plur.=tubes).",why:"Accord PP épithète."},
+        {t:"G",q:"Nature et fonction de « multicolores »",a:"Adj. qualificatif épithète (modifie tubes).",why:"Adj. épithète."},
+        {t:"G",q:"COI de « Maître Antonelli lui dit »",a:"lui (=à Jules).",why:"COI : dit à qui ?"},
+        {t:"J",q:"Conjugue COMMENCER à l'imparfait : elles.",a:"elles commençaient (ç devant -ait).",why:"Cédille devant a/o."},
+        {t:"J",q:"Conjugue OBTENIR au passé composé : il.",a:"il a obtenu.",why:"Aux. avoir + PP."},
+        {t:"O",q:"-é ou -er ? : « Il avait décid___ de pos___ »",a:"décidé (PP : test MORDU) ; poser (infinitif : MORDRE).",why:"Test MORDRE/MORDU."},
+        {t:"E",q:"Décris en 5 phrases un artiste que tu admires.",a:"J'admire Van Gogh. Il a vécu au 19e siècle. Ses tableaux sont très colorés. Il a peint des tournesols et des nuits étoilées. Ses œuvres me fascinent.",why:"Artiste + époque + style + œuvres + ressenti."}
+      ]},
+    {id:"cm2_3",titre:"La migration des oiseaux",
+      texte:"Chaque automne, des millions d'oiseaux quittent l'Europe pour rejoindre l'Afrique. Les hirondelles, qui avaient niché sous les toits tout l'été, disparaissent les premières. Elles suivent des routes aériennes fixes, appelées voies de migration. Des scientifiques ont découvert que certains oiseaux se guidaient grâce au champ magnétique de la Terre. Cette capacité reste encore mystérieuse.",
+      items:[
+        {t:"C",q:"Que font les oiseaux chaque automne ?",a:"Ils quittent l'Europe pour rejoindre l'Afrique.",why:"Action principale."},
+        {t:"C",q:"Qu'est-ce qu'une voie de migration ?",a:"Une route aérienne fixe que les oiseaux suivent.",why:"Définition."},
+        {t:"C",q:"Comment certains oiseaux se guident-ils ?",a:"Grâce au champ magnétique de la Terre.",why:"Moyen."},
+        {t:"V",q:"Que veut dire « mystérieuse » ?",a:"Inexpliquée, difficile à comprendre.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « niché » ?",a:"Construit et habité un nid.",why:"Sens PP."},
+        {t:"G",q:"Prop. relative et antécédent dans « les hirondelles, qui avaient niché... »",a:"qui avaient niché (antécédent : hirondelles).",why:"Prop. relative."},
+        {t:"G",q:"leur ou leurs ? : « Elles suivent ___ routes. / On ___ a dit de partir. »",a:"leurs (adj. poss. plur.) ; leur (pronom COI).",why:"Adj. poss. vs pronom."},
+        {t:"G",q:"Antécédent de « qui » dans « les hirondelles, qui avaient niché »",a:"les hirondelles.",why:"Repérage antécédent."},
+        {t:"J",q:"Conjugue NICHER au plus-que-parfait : elles.",a:"elles avaient niché.",why:"PQP : imparfait avoir + PP."},
+        {t:"J",q:"Conjugue DÉCOUVRIR au passé composé : ils.",a:"ils ont découvert.",why:"Aux. avoir + PP."},
+        {t:"O",q:"-é ou -er ? : « Les oiseaux ont quitt___ l'Europe pour rejoindr___ l'Afrique. »",a:"quitté (PP avec avoir) ; rejoindre (infinitif après pour).",why:"Test MORDRE/MORDU."},
+        {t:"E",q:"Décris en 5 phrases un phénomène naturel qui t'étonne.",a:"Chaque printemps, les cigognes reviennent d'Afrique. Elles parcourent des milliers de kilomètres. Je ne comprends pas comment elles retrouvent leur nid. Ce sens de l'orientation me fascine. Je voudrais être ornithologue.",why:"Phénomène + explication + ressenti."}
+      ]},
+    {id:"cm2_4",titre:"Le chef cuisinier",
+      texte:"Mehdi avait rêvé de devenir chef cuisinier. À seize ans, il entra en apprentissage dans un grand restaurant parisien. Son chef était exigeant mais juste. Mehdi apprit à éplucher les légumes à vitesse incroyable et à préparer des sauces complexes. Un soir, son chef tomba malade : Mehdi dut préparer le service seul. Il réussit. Cette nuit-là, il comprit qu'il était prêt.",
+      items:[
+        {t:"C",q:"Quel était le rêve de Mehdi ?",a:"Devenir chef cuisinier.",why:"Rêve + infinitif."},
+        {t:"C",q:"Pourquoi Mehdi dut-il préparer seul ?",a:"Son chef était tombé malade.",why:"Cause."},
+        {t:"C",q:"Que comprit Mehdi cette nuit-là ?",a:"Qu'il était prêt.",why:"Conclusion."},
+        {t:"V",q:"Que veut dire « exigeant » ?",a:"Qui demande beaucoup d'efforts et de perfection.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « apprentissage » ?",a:"Formation pratique dans un métier.",why:"Sens nom."},
+        {t:"G",q:"Nature et fonction de « seul » dans « il prépara le service seul »",a:"Adj. / attribut du sujet.",why:"Attr. sans copule."},
+        {t:"G",q:"la, là, l'a ? : « ___ chance était là. / Il ___ compris. »",a:"la (article) ; l'a (il+a).",why:"Homophones."},
+        {t:"G",q:"Infinitifs COD dans la 4e phrase.",a:"éplucher, préparer (après apprendre à).",why:"Infinitif après apprendre à."},
+        {t:"J",q:"Conjugue DEVOIR au passé simple : il.",a:"il dut.",why:"PS irrégulier."},
+        {t:"J",q:"Conjugue COMPRENDRE au passé composé : il.",a:"il a compris.",why:"Aux. avoir + PP."},
+        {t:"O",q:"prêt ou près ? : « Il était ___ à travailler. / Il était ___ du chef. »",a:"prêt (adj. = ready) ; près de (prép. = close to).",why:"Deux homophones."},
+        {t:"E",q:"Décris en 5 phrases un métier que tu aimerais exercer.",a:"Plus tard, j'aimerais être vétérinaire. Ce métier consiste à soigner les animaux malades. Il faut faire de longues études. C'est un métier difficile mais passionnant. J'aime les animaux depuis tout petit.",why:"Métier + description + formation + ressenti."}
+      ]},
+    {id:"cm2_5",titre:"La traversée du désert",
+      texte:"Arnaud et Sophie entreprirent la traversée du Sahara à pied et à vélo. Ils emportèrent des dizaines de litres d'eau et un équipement de survie complet. Les premières journées furent éprouvantes : chaleur torride, sable à perte de vue, silence absolu. Le huitième jour, leur GPS tomba en panne. Ils durent naviguer à la boussole. Trente jours après leur départ, ils arrivèrent, épuisés mais fiers.",
+      items:[
+        {t:"C",q:"Quel défi relevèrent Arnaud et Sophie ?",a:"Traverser le Sahara à pied et à vélo.",why:"Sujet."},
+        {t:"C",q:"Quel problème eurent-ils le huitième jour ?",a:"Leur GPS tomba en panne.",why:"Événement perturbateur."},
+        {t:"C",q:"Comment arrivèrent-ils à destination ?",a:"Épuisés mais fiers.",why:"Attributs."},
+        {t:"V",q:"Que veut dire « éprouvantes » ?",a:"Très difficiles, qui mettent les forces à l'épreuve.",why:"Adj. verbal."},
+        {t:"V",q:"Que veut dire « torride » ?",a:"Extrêmement chaud.",why:"Intensificateur adj."},
+        {t:"G",q:"Sujet de « leur GPS tomba en panne »",a:"leur GPS.",why:"Sujet + poss."},
+        {t:"G",q:"leur ou leurs ? : « ___ GPS était cassé. / Ils prirent ___ vélos. »",a:"leur (poss. sing.) ; leurs (poss. plur.).",why:"Accord avec le nom."},
+        {t:"G",q:"Accorde : « épuisé___ mais fier___ »",a:"épuisés, fiers (masc. plur. mixte).",why:"Accord mixte."},
+        {t:"J",q:"Conjugue DEVOIR au passé simple : ils.",a:"ils durent.",why:"PS irrégulier."},
+        {t:"J",q:"Conjugue CHANGER au plus-que-parfait : elle.",a:"elle avait changé.",why:"PQP."},
+        {t:"O",q:"-é ou -er ? : « L'aventure avait chang___ leur vision. »",a:"changé (PP avec avoir : MORDU).",why:"Test MORDU."},
+        {t:"E",q:"Décris en 5 phrases une aventure que tu rêves de vivre.",a:"Un jour, j'aimerais traverser la Patagonie à cheval. Je voyagerais pendant des semaines. Je camperais sous les étoiles. Ce serait physiquement difficile. Mais je reviendrais transformé.",why:"Conditionnel + description + ressenti."}
+      ]}
+  ],
+  sixieme:[
+    {id:"6e_1",titre:"Ulysse et le Cyclope (adapté)",
+      texte:"Ulysse et ses compagnons pénétrèrent dans la grotte de Polyphème, le Cyclope. Elle sentait le fromage et était vaste comme une cathédrale. Quand Polyphème revint, il ferma l'entrée d'un roc et dévora deux Grecs sans cérémonie. Ulysse, rusé, offrit du vin au géant. Polyphème but et s'endormit. Alors Ulysse et ses hommes enfoncèrent un pieu brûlant dans l'œil unique du Cyclope. Aveuglé, Polyphème ouvrit la grotte — et les Grecs s'enfuirent cachés sous les toisons de ses moutons.",
+      items:[
+        {t:"C",q:"Comment Polyphème ferma-t-il l'entrée ?",a:"Avec un roc.",why:"Action directe."},
+        {t:"C",q:"Quel stratagème Ulysse utilisa-t-il ?",a:"Il offrit du vin pour endormir Polyphème, puis lui creva l'œil.",why:"Deux étapes."},
+        {t:"C",q:"Comment les Grecs s'évadèrent-ils ?",a:"Cachés sous les toisons des moutons.",why:"Ruse finale."},
+        {t:"V",q:"Que veut dire « sans cérémonie » ?",a:"Sans hésiter, brusquement, sans politesse.",why:"Locution."},
+        {t:"V",q:"Que veut dire « rusé » ?",a:"Habile dans les situations difficiles.",why:"Sens adj."},
+        {t:"G",q:"Nature et fonction de « rusé » dans « Ulysse, rusé, offrit... »",a:"Adj. qualificatif / apposition.",why:"Apposition adj."},
+        {t:"G",q:"Identifie les temps de : pénétrèrent, revint, but, s'endormit.",a:"Passé simple de l'indicatif.",why:"PS : événements du récit."},
+        {t:"G",q:"Emploi de l'imparfait vs passé simple dans ce texte.",a:"Imparfait : description (sentait, était) ; PS : actions ponctuelles (ferma, dévora).",why:"Décor vs coup de théâtre."},
+        {t:"J",q:"Conjugue BOIRE au passé simple : il.",a:"il but.",why:"PS irrégulier."},
+        {t:"J",q:"Conjugue APERCEVOIR au passé simple : il.",a:"il aperçut.",why:"PS irrégulier."},
+        {t:"O",q:"mais, mes, met ? : « ___ amis arrivent. / Il ___ la table. / ___ pourquoi ? »",a:"mes (adj. poss.) ; met (verbe) ; mais (conj.).",why:"Trois homophones."},
+        {t:"E",q:"Raconte en 6 phrases la ruse d'un héros (conte, mythe ou histoire).",a:"Ulysse voulait s'échapper. Il réfléchit à un plan. Il offrit du vin au Cyclope. Le géant s'endormit. Les Grecs lui crevèrent l'œil. Puis ils s'enfuirent sous les moutons.",why:"Ruse en 6 étapes narratives."}
+      ]},
+    {id:"6e_2",titre:"Le Corbeau et le Renard (La Fontaine, résumé)",
+      texte:"Maître Corbeau, sur un arbre perché, tenait en son bec un fromage. Maître Renard, alléché par l'odeur, s'approcha et flatta le Corbeau : « Que vous êtes joli ! Votre voix doit être belle ! » Le Corbeau, flatté, ouvrit le bec pour chanter. Il laissa tomber son fromage. Le Renard s'en saisit et dit : « Tout flatteur vit aux dépens de celui qui l'écoute. »",
+      items:[
+        {t:"C",q:"Comment le Renard obtient-il le fromage ?",a:"En flattant le Corbeau pour qu'il ouvre le bec.",why:"Ruse."},
+        {t:"C",q:"Quelle est la morale de la fable ?",a:"Tout flatteur vit aux dépens de celui qui l'écoute.",why:"Morale explicite."},
+        {t:"C",q:"Que veut dire cette morale ?",a:"La flatterie est dangereuse : celui qui écoute les flatteurs en paie le prix.",why:"Interprétation."},
+        {t:"V",q:"Que veut dire « alléché » ?",a:"Attiré par une odeur appétissante.",why:"Sens PP."},
+        {t:"V",q:"Que veut dire « flatta » ?",a:"Dit des compliments exagérés pour manipuler.",why:"Sens verbe."},
+        {t:"G",q:"Identifie la nature et la fonction de « perché » dans « sur un arbre perché »",a:"PP / épithète du sujet Corbeau.",why:"PP épithète."},
+        {t:"G",q:"Temps de : tenait, s'approcha, ouvrit, laissa, s'en saisit.",a:"tenait : imparfait ; les autres : passé simple.",why:"Imparfait vs PS."},
+        {t:"G",q:"Identifie la proposition subordonnée relative dans la dernière phrase.",a:"qui l'écoute (antécédent : celui).",why:"Prop. relative."},
+        {t:"J",q:"Conjugue TENIR au passé simple : il.",a:"il tint.",why:"PS irrégulier."},
+        {t:"J",q:"Conjugue LAISSER au présent : il.",a:"il laisse.",why:"Verbe -er."},
+        {t:"O",q:"tout ou tous ? : « ___ les oiseaux chantent. / Il est ___ content. »",a:"tous (adj. masc. plur.) ; tout (adv. = complètement).",why:"Adj. vs adv."},
+        {t:"E",q:"Réécris la fable en 6 phrases de prose, puis donne ta propre morale.",a:"Un corbeau avait trouvé un fromage. Un renard le lui demanda de la part de sa belle voix. Le corbeau chanta et laissa tomber le fromage. Le renard le prit et s'enfuit. Le corbeau avait tout perdu. Morale : ne fais jamais confiance aux flatteurs.",why:"Prose + morale personnelle."}
+      ]},
+    {id:"6e_3",titre:"Robin des Bois (adapté)",
+      texte:"Au temps du roi Richard Cœur de Lion, Robin Hood vivait dans la forêt de Sherwood avec sa troupe de joyeux compagnons. Ils volaient aux riches pour donner aux pauvres. Le shérif de Nottingham, corrompu et cruel, voulait les arrêter. Robin était un archer prodigieux : il pouvait diviser une flèche en deux à cent mètres. Malgré les pièges tendus par le shérif, Robin ne fut jamais capturé. Le peuple l'aimait comme un libérateur.",
+      items:[
+        {t:"C",q:"Que faisait Robin avec ses compagnons ?",a:"Ils volaient aux riches pour donner aux pauvres.",why:"Action principale."},
+        {t:"C",q:"Pourquoi le peuple aimait-il Robin ?",a:"Il le considérait comme un libérateur.",why:"Sentiment populaire."},
+        {t:"C",q:"Comment était le shérif de Nottingham ?",a:"Corrompu et cruel.",why:"Deux adj."},
+        {t:"V",q:"Que veut dire « corrompu » ?",a:"Malhonnête, qui trahit son devoir.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « prodigieux » ?",a:"Extraordinaire, d'une habileté remarquable.",why:"Sens adj."},
+        {t:"G",q:"Identifie la prop. relative dans « une troupe de joyeux compagnons »",a:"(il n'y a pas de prop. relative ici ; en revanche « qui » ou « que » introduirait une relative).",why:"Attention : pas de relative implicite ici."},
+        {t:"G",q:"Temps de : vivait, voulait, pouvait, aimait / fut capturé.",a:"imparfait ; passé simple passif.",why:"Imparfait (description) vs PS."},
+        {t:"G",q:"Classe et fonction de « comme un libérateur »",a:"Groupe comparatif / CC de manière.",why:"Comparatif."},
+        {t:"J",q:"Conjugue VIVRE au passé simple : il.",a:"il vécut.",why:"PS irrégulier."},
+        {t:"J",q:"Conjugue POUVOIR à l'imparfait : il.",a:"il pouvait.",why:"Imparfait."},
+        {t:"O",q:"mais, mes, met ? : « ___ il s'enfuit. / ___ amis sont là. / Il ___ une flèche. »",a:"mais (conj.) ; mes (poss.) ; met (verbe).",why:"Trois homophones."},
+        {t:"E",q:"Invente en 6 phrases une aventure de Robin des Bois.",a:"Robin apprit qu'un noble avait volé les récoltes de paysans. La nuit, il pénétra dans son château. Il trouva les sacs de blé. Il les distribua au village. Les paysans le remercièrent. Le shérif ne sut jamais rien.",why:"Récit en 6 étapes."}
+      ]},
+    {id:"6e_4",titre:"La création du monde selon les Grecs",
+      texte:"Au commencement, il n'y avait que le Chaos, vide immense et obscur. Du Chaos naquit Gaïa, la Terre, puis Ouranos, le Ciel étoilé. Leurs enfants, les Titans, furent emprisonnés dans les profondeurs de la Terre par leur père. Le plus jeune, Cronos, se révolta et prit le pouvoir. Pour ne pas être renversé à son tour, Cronos avalait ses enfants à leur naissance. Sa femme Rhéa cacha Zeus et donna à Cronos une pierre emmaillotée. Zeus grandit en secret et vainquit son père.",
+      items:[
+        {t:"C",q:"Qu'est-ce que le Chaos ?",a:"Un vide immense et obscur au commencement.",why:"Définition dans le texte."},
+        {t:"C",q:"Pourquoi Cronos avalait-il ses enfants ?",a:"Pour ne pas être renversé.",why:"But."},
+        {t:"C",q:"Comment Rhéa sauva-t-elle Zeus ?",a:"Elle le cacha et donna une pierre à Cronos à sa place.",why:"Stratagème."},
+        {t:"V",q:"Que veut dire « se révolta » ?",a:"Se rebella, refusa d'obéir.",why:"Sens verbe."},
+        {t:"V",q:"Que veut dire « emmaillotée » ?",a:"Enveloppée dans du tissu comme un bébé.",why:"Sens PP."},
+        {t:"G",q:"Temps verbaux dans le texte et leur emploi.",a:"Imparfait : états habituels (Cronos avalait) ; PS : événements ponctuels (naquit, vainquit).",why:"Imparfait vs PS."},
+        {t:"G",q:"Nature et fonction de « monstrueux » (si présent) — ou : classe et fonction de « obscur »",a:"obscur : adj. qualificatif / épithète du sujet Chaos.",why:"Adj. épithète."},
+        {t:"G",q:"Prop. sub. dans « Pour ne pas être renversé à son tour »",a:"Proposition infinitive CC de but.",why:"Prop. inf. de but."},
+        {t:"J",q:"Conjugue NAÎTRE au passé simple : il.",a:"il naquit.",why:"PS irrégulier."},
+        {t:"J",q:"Conjugue VAINCRE au passé simple : il.",a:"il vainquit.",why:"PS irrégulier."},
+        {t:"O",q:"tout ou tous ? : « ___ les Titans étaient puissants. / Cronos mangea ___ ses enfants. »",a:"tous (adj. masc. plur.) ; tous (adj. masc. plur.).",why:"Adj. masc. plur. = tous."},
+        {t:"E",q:"Raconte en 6 phrases un mythe que tu connais.",a:"Prométhée était un Titan qui aimait les humains. Il leur vola le feu de l'Olympe. Zeus se vengea en l'enchaînant à un rocher. Un aigle lui dévorait le foie chaque jour. La nuit, le foie repoussait. Héraclès le délivra finalement.",why:"Mythe en 6 phrases narratives."}
+      ]},
+    {id:"6e_5",titre:"Ali Baba et les quarante voleurs (adapté)",
+      texte:"Ali Baba vivait dans une ville de Perse. Un jour, il observa des cavaliers s'arrêter devant une falaise. Leur chef cria : « Sésame, ouvre-toi ! » et une porte s'ouvrit dans le roc. Les cavaliers entrèrent, puis ressortirent chargés de sacs. Ali Baba prononça les mots magiques et pénétra dans la caverne. Elle était remplie d'or, de pierres précieuses et de tapis brodés. Il prit quelques sacs et rentra chez lui. Mais un voleur avait remarqué ses traces.",
+      items:[
+        {t:"C",q:"Où se trouve la porte secrète ?",a:"Dans une falaise (dans le roc).",why:"CC lieu."},
+        {t:"C",q:"Comment Ali Baba ouvre-t-il la porte ?",a:"En prononçant les mots magiques.",why:"Moyen."},
+        {t:"C",q:"Quel danger courait Ali Baba à la fin ?",a:"Un voleur avait remarqué ses traces et le cherchait.",why:"Menace."},
+        {t:"V",q:"Que veut dire « brodés » ?",a:"Décorés de motifs cousus avec du fil.",why:"Sens PP."},
+        {t:"V",q:"Que veut dire « chargés » ici ?",a:"Qui portaient un poids lourd.",why:"Sens contextuel."},
+        {t:"G",q:"Temps et emploi de « Ali Baba vivait »",a:"Imparfait : état habituel / situation initiale.",why:"Imparfait = cadre."},
+        {t:"G",q:"Antécédent de « ils » dans « attendit qu'ils soient partis »",a:"Les cavaliers/voleurs.",why:"Repérage antécédent."},
+        {t:"G",q:"Prop. infinitive dans « il observa des cavaliers s'arrêter »",a:"s'arrêter devant une falaise (prop. inf. COD).",why:"Prop. infinitive."},
+        {t:"J",q:"Conjugue S'OUVRIR au passé simple : elle.",a:"elle s'ouvrit.",why:"PS 3e groupe : -it."},
+        {t:"J",q:"Conjugue REMARQUER au plus-que-parfait : il.",a:"il avait remarqué.",why:"PQP."},
+        {t:"O",q:"mais ou mes ? : « ___ amis veulent venir. / Il a peur, ___ il continue. »",a:"mes (adj. poss.) ; mais (conj.).",why:"Deux homophones."},
+        {t:"E",q:"Raconte en 6 phrases la suite de l'histoire d'Ali Baba.",a:"Le voleur découvrit la maison d'Ali Baba. Il marqua sa porte d'une croix. Mais la servante Marjane l'effaça. Le lendemain, le voleur perdit sa trace. Il retourna à la caverne, furieux. Ali Baba était sauvé.",why:"Suite narrative logique."}
+      ]}
+  ],
+  cinquieme:[
+    {id:"5e_1",titre:"Le Roman de Renart (adapté)",
+      texte:"Renart le goupil était le plus rusé de tous les animaux. Un jour, il rencontra Ysengrin le loup affamé et lui proposa un marché : il lui enseignerait à pêcher en plongeant sa queue dans un trou dans la glace. Ysengrin accepta. La nuit était glaciale. Au matin, la queue du loup était prise dans la glace. Des villageois arrivèrent et le battirent. Renart, qui observait de loin, se tordait de rire. Cette fable médiévale montre que la ruse triomphe de la force brute.",
+      items:[
+        {t:"C",q:"Quel piège Renart tendit-il à Ysengrin ?",a:"Il lui dit de plonger sa queue dans la glace pour pêcher.",why:"Stratagème."},
+        {t:"C",q:"Quelle conséquence subit Ysengrin ?",a:"Sa queue resta prise dans la glace et les villageois le battirent.",why:"Conséquence."},
+        {t:"C",q:"Quelle leçon tire-t-on de cette histoire ?",a:"La ruse triomphe de la force brute.",why:"Morale."},
+        {t:"V",q:"Que veut dire « goupil » ?",a:"Le renard en vieux français.",why:"Vocabulaire médiéval."},
+        {t:"V",q:"Que veut dire « affamé » ?",a:"Qui a très faim.",why:"Sens adj."},
+        {t:"G",q:"Prop. relative et antécédent dans « Renart, qui observait de loin »",a:"qui observait de loin (antécédent : Renart).",why:"Prop. relative."},
+        {t:"G",q:"Mode et valeur de « il lui enseignerait »",a:"Conditionnel présent : discours indirect rapportant un futur.",why:"Concordance des temps."},
+        {t:"G",q:"Voix de « la queue du loup était prise dans la glace »",a:"Voix passive (sujet : queue, agent sous-entendu : glace).",why:"Voix passive."},
+        {t:"J",q:"Conjugue ENSEIGNER au conditionnel présent : il.",a:"il enseignerait.",why:"Conditionnel : radical futur + terminaisons imparfait."},
+        {t:"J",q:"Conjugue SE TORDRE à l'imparfait : il.",a:"il se tordait.",why:"Imparfait pronominal."},
+        {t:"O",q:"si ou s'y ? : « ___ je pouvais, j'irais. / Il ___ connaît bien. »",a:"si (conj. condition) ; s'y (=se+y).",why:"Graphie de l'homophone."},
+        {t:"E",q:"Raconte en 6 phrases une ruse que tu connais ou inventes.",a:"Un jour, Renart vit un pot de miel gardé par un ours. Il dit à l'ours : je t'apprendrai un jeu meilleur. L'ours accepta. Renart proposa de courir jusqu'au pot le premier. L'ours s'élança. Renart mangea le miel tranquillement.",why:"Ruse en 6 étapes narratives."}
+      ]},
+    {id:"5e_2",titre:"Les aventures de Don Quichotte (adapté)",
+      texte:"Alonso Quijano lisait tant de romans de chevalerie qu'il finit par perdre la raison. Il se convainquit d'être un chevalier errant, se baptisa Don Quichotte et se trouva un écuyer, Sancho Panza, un paysan plein de bon sens. Un jour, apercevant des moulins à vent, Don Quichotte cria que c'étaient des géants et chargea. Sa lance s'accrocha à une aile et il fut projeté loin. Sancho Panza soupira : « Ce sont des moulins, Monsieur. »",
+      items:[
+        {t:"C",q:"Pourquoi Alonso devint-il Don Quichotte ?",a:"Il lut trop de romans de chevalerie et perdit la raison.",why:"Cause."},
+        {t:"C",q:"Qui était Sancho Panza ?",a:"Un paysan plein de bon sens, l'écuyer de Don Quichotte.",why:"Description."},
+        {t:"C",q:"Pourquoi Don Quichotte chargea-t-il des moulins ?",a:"Il croyait que c'étaient des géants.",why:"Méprise."},
+        {t:"V",q:"Que veut dire « errant » ?",a:"Qui voyage sans destination fixe.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « écuyer » ?",a:"Serviteur d'un chevalier qui porte ses armes.",why:"Vocabulaire médiéval."},
+        {t:"G",q:"Prop. infinitive dans « Il se convainquit d'être un chevalier errant »",a:"d'être un chevalier errant (prop. inf. COD).",why:"Prop. inf. COD."},
+        {t:"G",q:"Temps de : avait perdu, se baptisa, fut projeté.",a:"PQP ; PS ; PS passif.",why:"Trois temps."},
+        {t:"G",q:"Prop. sub. dans « Don Quichotte cria que c'étaient des géants »",a:"que c'étaient des géants (prop. sub. COD).",why:"Sub. conjonctive COD."},
+        {t:"J",q:"Conjugue CONVAINCRE au passé simple : il.",a:"il convainquit.",why:"PS irrégulier."},
+        {t:"J",q:"Conjugue APERCEVOIR au gérondif.",a:"en apercevant.",why:"Gérondif = en + participe présent."},
+        {t:"O",q:"ni ou n'y ? : « Il ___ avait ___ géants ___ moulins ici. »",a:"n'y avait ni géants ni moulins (n'y=ne+y ; ni...ni=coord. nég.).",why:"n'y vs ni."},
+        {t:"E",q:"Décris en 6 phrases un personnage de roman que tu aimes.",a:"J'aime le personnage de Hermione Granger. Elle est intelligente, courageuse et loyale. Elle apparaît dans Harry Potter de J.K. Rowling. Elle aide toujours ses amis avec sa magie. Sans elle, Harry n'aurait pas survécu. C'est mon personnage préféré.",why:"Identité + caractère + œuvre + rôle + avis."}
+      ]},
+    {id:"5e_3",titre:"Lettre d'un poilu (fictif)",
+      texte:"Ma chère Marguerite, je t'écris du fond des tranchées. La boue monte jusqu'aux genoux et le froid est insupportable. La nuit, les obus sifflent. Pourtant, on tient bon grâce à nos camarades. J'ai repensé à notre jardin, à l'odeur des roses en juin. Si je reviens — et je reviendrai — nous planterons un cerisier devant la maison. Je t'embrasse comme si mes bras pouvaient traverser les cent kilomètres qui nous séparent. Ton Henri.",
+      items:[
+        {t:"C",q:"D'où Henri écrit-il ?",a:"Du fond des tranchées.",why:"CC lieu."},
+        {t:"C",q:"Quelles sont les conditions dans les tranchées ?",a:"Boue, froid, bruits d'obus.",why:"Énumération."},
+        {t:"C",q:"Quelle promesse Henri fait-il ?",a:"Ils planteront un cerisier devant la maison.",why:"Promesse au futur."},
+        {t:"V",q:"Que veut dire « on tient bon » ?",a:"On résiste, on continue malgré les difficultés.",why:"Expression."},
+        {t:"V",q:"Que veut dire « obus » ?",a:"Projectile explosif tiré par un canon.",why:"Vocabulaire de guerre."},
+        {t:"G",q:"Prop. sub. conditionnelle dans le texte.",a:"Si je reviens (prop. sub. de condition).",why:"Prop. conditionnelle."},
+        {t:"G",q:"Mode et temps de « nous planterons » et pourquoi.",a:"Futur de l'indicatif : résultat de la condition réelle (si+présent→futur).",why:"Système hypothétique réel."},
+        {t:"G",q:"Figure de style dans « mes bras pouvaient traverser les cent kilomètres »",a:"Hyperbole / métaphore : l'affection transcende la distance.",why:"Identification de figure."},
+        {t:"J",q:"Conjugue TENIR au présent : on.",a:"on tient.",why:"Irrégulier."},
+        {t:"J",q:"Conjugue REVENIR au futur : je.",a:"je reviendrai.",why:"Futur irrégulier."},
+        {t:"O",q:"Système hypothétique — futur ou conditionnel ? : « Si je reviens, nous planterons. / S'il revenait, nous planterions. »",a:"planterons = futur (si+présent→futur) ; planterions = conditionnel (si+imparfait→conditionnel).",why:"Deux systèmes hypothétiques."},
+        {t:"E",q:"Écris une lettre de 6 phrases de quelqu'un qui est loin de sa famille.",a:"Cher Papa, je t'écris depuis mon nouveau quartier. La ville est belle mais je pense souvent à la maison. Les habitants sont accueillants. Je mange bien et je travaille beaucoup. Quand pourras-tu me rendre visite ? Je t'embrasse fort.",why:"Structure épistolaire."}
+      ]},
+    {id:"5e_4",titre:"Le tour du monde en 80 jours (Verne, adapté)",
+      texte:"Phileas Fogg était un homme d'une précision mécanique. Un soir au Reform Club, il paria qu'il ferait le tour du monde en quatre-vingts jours exactement. Le lendemain, il partait avec son domestique Passepartout. Ils traversèrent l'Inde en éléphant, l'Amérique en traîneau à voile et l'Atlantique en paquebot. Chaque escale était une course contre la montre. Fogg arriva à Londres avec une seconde de retard, crut-il. Mais il avait oublié qu'il avait gagné un jour en voyageant vers l'est.",
+      items:[
+        {t:"C",q:"Quel était le pari de Phileas Fogg ?",a:"Faire le tour du monde en 80 jours exactement.",why:"Pari."},
+        {t:"C",q:"Comment traversèrent-ils l'Inde ?",a:"En éléphant.",why:"Moyen de transport."},
+        {t:"C",q:"Comment Fogg gagna-t-il son pari ?",a:"Il avait gagné un jour en voyageant vers l'est.",why:"Explication finale."},
+        {t:"V",q:"Que veut dire « une vie réglée comme une horloge » ?",a:"Très organisée, précise (comparaison).",why:"Figure de style."},
+        {t:"V",q:"Que veut dire « escale » ?",a:"Arrêt dans un voyage, dans un port ou une ville.",why:"Sens nom."},
+        {t:"G",q:"Identifie la comparaison et analyse-la.",a:"réglée comme une horloge : comparé=vie ; outil=comme ; comparant=horloge.",why:"Structure de la comparaison."},
+        {t:"G",q:"Prop. sub. dans « il avait oublié qu'il avait gagné »",a:"qu'il avait gagné un jour (sub. COD).",why:"Sub. conjonctive COD."},
+        {t:"G",q:"Justifie les plus-que-parfaits dans « il avait oublié / il avait gagné »",a:"Actions antérieures à un moment du passé (il crut qu'il avait perdu, mais avait gagné avant).",why:"Antériorité dans le passé."},
+        {t:"J",q:"Conjugue PARIER au passé simple : il.",a:"il paria.",why:"PS 1er groupe."},
+        {t:"J",q:"Conjugue TRAVERSER au passé simple : ils.",a:"ils traversèrent.",why:"PS 1er groupe."},
+        {t:"O",q:"si ou s'y ? : « Il ne ___ retrouvait pas. / ___ tu voulais, tu pourrais. »",a:"s'y (=se+y) ; si (conj.).",why:"Graphie homophone."},
+        {t:"E",q:"Décris en 6 phrases un voyage imaginaire autour du monde.",a:"Si je pouvais faire le tour du monde, je commencerais par le Japon. Je visiterais ensuite l'Inde et ses monuments. Puis je traverserais l'Afrique à vélo. Après, je découvrirais l'Amazonie en pirogue. Enfin, je terminerais par New York. Ce serait une aventure inoubliable.",why:"Conditionnel + étapes + ressenti."}
+      ]},
+    {id:"5e_5",titre:"L'île mystérieuse (Verne, adapté)",
+      texte:"Cinq prisonniers s'évadèrent d'une ville assiégée en s'envolant dans un ballon. La tempête les emporta sur une île inconnue. Ils décidèrent de ne pas se laisser abattre. L'ingénieur Cyrus Smith organisa la survie du groupe : fabrication d'outils, construction d'un abri, culture de légumes. Des semaines passèrent. Ils découvrirent des traces de présence humaine. Quelqu'un semblait veiller sur eux — les aidant en secret sans jamais se montrer.",
+      items:[
+        {t:"C",q:"Comment les personnages arrivent-ils sur l'île ?",a:"En s'évadant dans un ballon que la tempête emporte.",why:"Cause + conséquence."},
+        {t:"C",q:"Qui organisait la survie du groupe ?",a:"L'ingénieur Cyrus Smith.",why:"Personnage + rôle."},
+        {t:"C",q:"Quel mystère découvrent-ils ?",a:"Des traces humaines et quelqu'un qui les aide en secret.",why:"Double mystère."},
+        {t:"V",q:"Que veut dire « assiégée » ?",a:"Encerclée par des ennemis.",why:"Sens PP passif."},
+        {t:"V",q:"Que veut dire « s'accumulaient » (si présent) — ou : « abattre » ici ?",a:"Abattre = décourager, faire perdre courage.",why:"Sens contextuel."},
+        {t:"G",q:"Prop. inf. COD dans « ils décidèrent de ne pas se laisser abattre »",a:"de ne pas se laisser abattre.",why:"Prop. inf. COD."},
+        {t:"G",q:"Fonction de « sans jamais se montrer » dans la dernière phrase.",a:"CC de manière (gérondif négatif).",why:"Gérondif."},
+        {t:"G",q:"Voix de « Ils découvrirent des traces de présence humaine »",a:"Voix active (sujet=ils, COD=des traces).",why:"Voix active."},
+        {t:"J",q:"Conjugue S'ÉVADER au passé simple : ils.",a:"ils s'évadèrent.",why:"PS 1er groupe pronominal."},
+        {t:"J",q:"Conjugue VEILLER au conditionnel présent : il.",a:"il veillerait.",why:"Conditionnel."},
+        {t:"O",q:"ni ou n'y ? : « Il ___ avait ___ eau ___ nourriture au début. »",a:"n'y avait ni eau ni nourriture.",why:"n'y + ni...ni."},
+        {t:"E",q:"Imagine en 6 phrases la suite : qui est le mystérieux protecteur ?",a:"Le mystérieux protecteur s'appelait Ayrton. Il vivait seul sur l'île depuis dix ans. Il avait été abandonné là en punition. En voyant les naufragés, il décida de les aider sans se montrer. Finalement, les hommes le découvrirent. Il fut accueilli dans la communauté comme l'un des leurs.",why:"Suite narrative cohérente."}
+      ]}
+  ],
+  quatrieme:[
+    {id:"4e_1",titre:"Gavroche (Hugo, adapté)",
+      texte:"Gavroche était un gamin de Paris, âgé de douze ans. Il n'avait ni toit ni famille : Paris était sa famille et les rues son toit. Il dormait dans un éléphant de bronze abandonné place de la Bastille. Espiègle, bavard, courageux, il portait des messages et ramassait des cartouches sous les balles. Dans la fusillade, il fut touché. Il tomba, regarda le ciel une dernière fois et s'éteignit, comme une bougie que le vent couche.",
+      items:[
+        {t:"C",q:"Quelle était la situation de Gavroche ?",a:"Il n'avait ni toit ni famille ; Paris était sa famille.",why:"Paradoxe."},
+        {t:"C",q:"Quel rôle jouait Gavroche dans la révolution ?",a:"Il portait des messages et ramassait des cartouches.",why:"Deux fonctions."},
+        {t:"C",q:"Comment Hugo décrit-il la mort de Gavroche ?",a:"Comme une bougie que le vent couche.",why:"Figure de style."},
+        {t:"V",q:"Que veut dire « espiègle » ?",a:"Malicieux, facétieux, joueur.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « fusillade » ?",a:"Échange intense de coups de feu.",why:"Sens nom."},
+        {t:"G",q:"Identifie la figure de style dans la dernière phrase et analyse-la.",a:"Comparaison : comme une bougie que le vent couche ; comparé : Gavroche ; comparant : bougie.",why:"Structure comparaison."},
+        {t:"G",q:"Nature et fonction de « espiègle, bavard, courageux » dans la 4e phrase.",a:"Adj. qualificatifs / appositions au sujet il.",why:"Triple apposition."},
+        {t:"G",q:"Mode et temps dans ce texte : justifie le choix du passé simple.",a:"PS : récit d'événements fictifs passés (était, dormait = imparfait description ; tomba, s'éteignit = PS actions).",why:"Imparfait vs PS."},
+        {t:"J",q:"Conjugue S'ÉTEINDRE au passé simple : il.",a:"il s'éteignit.",why:"PS 3e groupe."},
+        {t:"J",q:"Conjugue TOMBER au passé simple : il.",a:"il tomba.",why:"PS 1er groupe."},
+        {t:"O",q:"même ou mêmes ? : « ___ blessé, il continua. / Ses ___ amis l'abandonnèrent. »",a:"même (adv. invariable) ; mêmes (adj. = ses propres amis).",why:"Adj. vs adv."},
+        {t:"E",q:"Décris en 6 phrases un personnage courageux (lu ou inventé).",a:"Le personnage que j'admire le plus est Antigone. Elle est jeune mais très déterminée. Elle brave l'ordre du roi Créon pour enterrer son frère. Elle sait qu'elle va mourir mais ne renonce pas. Sa mort est tragique et belle à la fois. Elle symbolise la résistance morale.",why:"Personnage + caractère + action + conséquence + interprétation."}
+      ]},
+    {id:"4e_2",titre:"Le Malade imaginaire (Molière, adapté)",
+      texte:"Argan passe ses journées à compter ses factures de médecin. Il est convaincu d'être très malade, bien que les médecins ne trouvent rien. Sa fille Angélique aime un jeune homme, Cléante. Mais Argan veut la marier à un médecin pour avoir des soins gratuits. Sa servante Toinette décide d'aider les amoureux en se déguisant en médecin et en ridiculisant Argan. Molière montre ainsi comment l'aveuglement et l'égoïsme rendent les hommes ridicules.",
+      items:[
+        {t:"C",q:"Pourquoi Argan veut-il marier sa fille à un médecin ?",a:"Pour avoir des soins gratuits.",why:"Motif égoïste."},
+        {t:"C",q:"Comment Toinette aide-t-elle les amoureux ?",a:"En se déguisant en médecin et en ridiculisant Argan.",why:"Double moyen."},
+        {t:"C",q:"Quelle critique Molière fait-il ?",a:"Il critique l'aveuglement, l'égoïsme et la médecine de son époque.",why:"Visée satirique."},
+        {t:"V",q:"Que veut dire « aveuglement » ?",a:"Le fait de ne pas voir la réalité, de se tromper.",why:"Sens nom."},
+        {t:"V",q:"Que veut dire « ridiculisant » ?",a:"Faisant paraître ridicule, se moquant.",why:"Participe présent."},
+        {t:"G",q:"Prop. concessive dans « bien que les médecins ne trouvent rien »",a:"bien que + subjonctif (prop. sub. concessive).",why:"Conjonction de concession."},
+        {t:"G",q:"Mode de « ne trouvent » dans « bien que... ne trouvent rien » — pourquoi ?",a:"Subjonctif présent : bien que exige le subjonctif.",why:"Subjonctif obligatoire."},
+        {t:"G",q:"Identifie les gérondifs dans la 5e phrase.",a:"en se déguisant ; en ridiculisant.",why:"Gérondif = en + part. présent."},
+        {t:"J",q:"Conjugue VOULOIR au subjonctif présent : qu'il.",a:"qu'il veuille.",why:"Subjonctif irrégulier."},
+        {t:"J",q:"Conjugue SE DÉGUISER au passé composé : elle.",a:"elle s'est déguisée.",why:"PC pronominal + accord."},
+        {t:"O",q:"quoique ou quoi que ? : « ___ malade, il sort. / ___ tu fasses, il résistera. »",a:"Quoique (conj. = bien que) ; quoi que (pron. rel. indéf.).",why:"Deux graphies, deux sens."},
+        {t:"E",q:"Rédige en 6 phrases une scène de comédie où un personnage est trompé.",a:"Le marchand Harpagon comptait son or chaque soir. Sa servante Frosine décida de le piéger. Elle colla une fausse pièce sur sa chaise. Harpagon s'assit dessus et crut avoir trouvé un trésor. Il courut annoncer la nouvelle au village. Tous éclatèrent de rire.",why:"Scène : mise en place + action + chute."}
+      ]},
+    {id:"4e_3",titre:"Bel-Ami (Maupassant, adapté)",
+      texte:"Georges Duroy arriva à Paris sans argent et sans relations. Il était beau, hardi et sans scrupules. Il comprit vite que le succès social reposait moins sur le talent que sur les apparences et la séduction. Il séduisit des femmes influentes qui lui ouvrirent des portes. En quelques années, il gravit tous les échelons de la presse. Maupassant décrit un monde où l'ambition personnelle écrase la morale. Le roman est une satire acerbe de la IIIe République.",
+      items:[
+        {t:"C",q:"Comment Duroy gravit-il les échelons sociaux ?",a:"En séduisant des femmes influentes.",why:"Moyen."},
+        {t:"C",q:"Quelle leçon Duroy tire-t-il ?",a:"Le succès repose moins sur le talent que sur les apparences.",why:"Thèse personnage."},
+        {t:"C",q:"Que critique Maupassant ?",a:"Un monde où l'ambition écrase la morale ; la IIIe République.",why:"Visée critique."},
+        {t:"V",q:"Que veut dire « acerbe » ?",a:"Très critique, mordant, sévère.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « hardi » ?",a:"Audacieux, qui ose.",why:"Sens adj."},
+        {t:"G",q:"Prop. comparative dans « moins sur le talent que sur les apparences »",a:"que sur les apparences (prop. comp. d'infériorité).",why:"Comparatif d'infériorité."},
+        {t:"G",q:"Temps de : comprit, gravit, décrit.",a:"comprit : PS ; gravit : PS ; décrit : présent.",why:"Présent de commentaire vs PS."},
+        {t:"G",q:"Justifie l'emploi du présent dans « Maupassant décrit »",a:"Présent de vérité générale / présent de narration critique.",why:"Présent intemporel."},
+        {t:"J",q:"Conjugue COMPRENDRE au passé simple : il.",a:"il comprit.",why:"PS irrégulier."},
+        {t:"J",q:"Conjugue GRAVIR au passé simple : il.",a:"il gravit.",why:"PS 3e groupe."},
+        {t:"O",q:"demi : « une ___ heure / à ___ chemin / les ___ frères »",a:"une demi-heure (épithète, invariable, trait d'union) ; à demi chemin (adv., sans trait d'union) ; les demi-frères (composé, trait d'union).",why:"Règle de demi."},
+        {t:"E",q:"Décris en 6 phrases un personnage ambitieux.",a:"Balzac a créé le personnage de Rastignac, un jeune homme qui vient de province. Il débarque à Paris sans argent mais avec une ambition dévorante. Il observe la société parisienne et apprend ses codes. Il fréquente des salons pour se faire des relations. Sa seule règle est d'arriver coûte que coûte. À la fin du roman, il défie Paris du haut du Père-Lachaise.",why:"Personnage + contexte + méthode + ambition."}
+      ]},
+    {id:"4e_4",titre:"Candide (Voltaire, adapté)",
+      texte:"Candide avait été élevé dans un château selon les principes de son précepteur Pangloss, qui enseignait que tout allait pour le mieux dans le meilleur des mondes possibles. Un jour, chassé du château pour avoir embrassé Cunégonde, Candide commença un voyage qui le mena de catastrophe en catastrophe : guerre, esclavage, tremblement de terre. À chaque épreuve, Pangloss répétait sa devise. Mais Candide, au terme de ses aventures, conclut : « Il faut cultiver notre jardin. »",
+      items:[
+        {t:"C",q:"Quelle était la philosophie de Pangloss ?",a:"Que tout allait pour le mieux dans le meilleur des mondes.",why:"Thèse optimiste."},
+        {t:"C",q:"Pourquoi Candide est-il chassé du château ?",a:"Il a embrassé Cunégonde.",why:"Cause."},
+        {t:"C",q:"Quelle conclusion Candide tire-t-il ?",a:"Il faut cultiver notre jardin (= agir plutôt que philosopher).",why:"Morale pragmatique."},
+        {t:"V",q:"Que veut dire « précepteur » ?",a:"Professeur particulier qui éduque un enfant chez lui.",why:"Sens nom."},
+        {t:"V",q:"Que veut dire « épreuve » dans le texte ?",a:"Difficulté, situation douloureuse.",why:"Sens contextuel."},
+        {t:"G",q:"Prop. sub. COD dans « Pangloss enseignait que tout allait pour le mieux »",a:"que tout allait pour le mieux (sub. conjonctive COD).",why:"Sub. COD."},
+        {t:"G",q:"Prop. relative et antécédent dans « un voyage qui le mena de catastrophe en catastrophe »",a:"qui le mena... (antécédent : voyage).",why:"Prop. relative."},
+        {t:"G",q:"Identifie la forme verbale et son type dans « chassé du château »",a:"Participe passé en emploi de prop. participiale CC de cause.",why:"Prop. participiale."},
+        {t:"J",q:"Conjugue ENSEIGNER à l'imparfait : il.",a:"il enseignait.",why:"Imparfait."},
+        {t:"J",q:"Conjugue CONCLURE au passé simple : il.",a:"il conclut.",why:"PS irrégulier."},
+        {t:"O",q:"quelque ou quel que ? : « ___ soit ta décision, j'approuve. / Il a ___ argent. »",a:"quel que soit (adj.+que+subj.) ; quelque argent (adj. indéfini).",why:"Deux graphies."},
+        {t:"E",q:"Décris en 6 phrases un personnage qui change de vision du monde.",a:"Raskolnikov, dans Crime et Châtiment, croit d'abord que certains hommes sont au-dessus des lois. Il commet un meurtre pour le prouver. Mais la culpabilité le ronge peu à peu. Il finit par se livrer à la police. En prison, il remet en question ses idées. Il comprend que la vie humaine est sacrée.",why:"Évolution d'un personnage."}
+      ]},
+    {id:"4e_5",titre:"Le Portrait de Dorian Gray (Wilde, adapté)",
+      texte:"Le peintre Basil Hallward fit le portrait de Dorian Gray, un jeune homme d'une beauté extraordinaire. Lord Henry Wotton souffla à Dorian que sa beauté passerait. Dorian souhaita alors que le portrait vieillisse à sa place. Son vœu fut exaucé mystérieusement. Les années passèrent : Dorian restait beau et jeune, mais son portrait devenait de plus en plus hideux, reflétant ses vices. Dorian comprit que la laideur de l'âme finit par triompher de la beauté physique.",
+      items:[
+        {t:"C",q:"Quel est le souhait de Dorian Gray ?",a:"Que le portrait vieillisse à sa place.",why:"Souhait."},
+        {t:"C",q:"Que représente le portrait au fil du temps ?",a:"Les vices et la laideur morale de Dorian.",why:"Symbolisme."},
+        {t:"C",q:"Quelle est la morale du roman ?",a:"La laideur de l'âme finit par triompher de la beauté physique.",why:"Morale."},
+        {t:"V",q:"Que veut dire « cynique » (si utilisé) — ou : « hideux » ?",a:"hideux : très laid, repoussant.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « souffla » ici ?",a:"Murmura, suggéra discrètement.",why:"Sens contextuel."},
+        {t:"G",q:"Prop. sub. dans « Lord Henry souffla à Dorian que sa beauté passerait »",a:"que sa beauté passerait (sub. COD).",why:"Sub. conjonctive COD."},
+        {t:"G",q:"Justifie le conditionnel dans « que sa beauté passerait »",a:"Discours indirect : verbe principal au passé → futur devient conditionnel.",why:"Concordance des temps."},
+        {t:"G",q:"Figure de style dans « Dorian restait beau et jeune, mais son portrait devenait hideux »",a:"Antithèse : beau/hideux, jeune/vieillissant.",why:"Antithèse."},
+        {t:"J",q:"Conjugue EXAUCER au passé simple : il.",a:"il exauça.",why:"PS 1er groupe avec ç."},
+        {t:"J",q:"Conjugue TRIOMPHER au subjonctif présent : que... (dans une but).",a:"pour que... il triomphe.",why:"Subjonctif."},
+        {t:"O",q:"tout ou tous/toutes ? : « ___ les vices apparurent. / Il était ___ beau. / Elles étaient ___ là. »",a:"tous les vices (adj.) ; tout beau (adv. = complètement) ; toutes là (adj. fém. plur.).",why:"Accord de tout."},
+        {t:"E",q:"Décris en 6 phrases le portrait physique et moral d'un personnage littéraire.",a:"Julien Sorel, dans Le Rouge et le Noir, est un jeune homme brun aux yeux vifs. Il est intelligent, ambitieux et hypersensible. Son apparence trahit souvent ses émotions intenses. Il aspire à s'élever dans la société mais reste maladroit en société. Il est à la fois sincère et calculateur. Ce paradoxe en fait un personnage fascinant.",why:"Portrait physique + moral + paradoxe."}
+      ]}
+  ],
+  troisieme:[
+    {id:"3e_1",titre:"Récit à la première personne (texte d'auteur)",
+      texte:"Ce matin-là, j'ai appris que mon oncle Henri était mort dans la nuit. Je n'ai pas pleuré. Je me suis demandé si quelque chose n'allait pas en moi. Mais les larmes ne venaient pas. J'ai pris un café, j'ai regardé par la fenêtre les gens qui marchaient dans la rue sans savoir. La vie continuait. C'est curieux, la mort : elle est plus banale que dans les films. Plus froide. Je devais aller à l'enterrement le lendemain.",
+      items:[
+        {t:"C",q:"Quelle est la nouvelle que reçoit le narrateur ?",a:"La mort de son oncle Henri.",why:"Événement déclencheur."},
+        {t:"C",q:"Comment réagit-il émotionnellement ?",a:"Il ne pleure pas, il s'interroge sur cette absence de larmes.",why:"Inférence."},
+        {t:"C",q:"Que représente « la vie continuait » ?",a:"L'indifférence du monde face à la mort individuelle.",why:"Interprétation."},
+        {t:"V",q:"Que veut dire « banale » ?",a:"Ordinaire, sans caractère exceptionnel.",why:"Sens adj."},
+        {t:"V",q:"Que veut dire « sans savoir » dans le contexte ?",a:"Sans savoir qu'un homme venait de mourir, ignorants de la mort du narrateur.",why:"Sens contextuel."},
+        {t:"G",q:"Identifie les propositions dans la 5e phrase.",a:"j'ai pris un café / j'ai regardé par la fenêtre / les gens qui marchaient dans la rue sans savoir.",why:"Juxtaposition de propositions."},
+        {t:"G",q:"Identifie la figure de style dans « C'est curieux, la mort : elle est plus banale. Plus froide. »",a:"Ellipse et asyndète (phrases nominales) ; gradation décroissante.",why:"Figure rhétorique."},
+        {t:"G",q:"Justifie l'imparfait dans « les gens qui marchaient »",a:"Action de fond, description continue au moment de l'observation.",why:"Valeur de l'imparfait."},
+        {t:"J",q:"Conjugue APPRENDRE au PC et au PQP : j'.",a:"j'ai appris ; j'avais appris.",why:"PC vs PQP."},
+        {t:"J",q:"Conjugue DEVOIR au conditionnel passé : je.",a:"j'aurais dû.",why:"Conditionnel passé."},
+        {t:"O",q:"davantage ou plus ? : « Je n'en pouvais ___. / Il était ___ fatigué que moi. »",a:"davantage (=plus, sans complément) ; plus...que (comparatif avec terme de comparaison).",why:"Davantage vs plus."},
+        {t:"E",q:"Rédigez en 6-8 phrases un récit à la première personne d'un événement marquant, en travaillant le ton.",a:"Ce jour-là, j'avais dix ans et je me souviens de chaque détail. Il faisait chaud. Je regardais la télévision quand ma mère est entrée. Elle m'a dit quelque chose que je n'avais pas envie d'entendre. J'ai hoché la tête. Je ne comprenais pas encore. Ce n'est que le soir que j'ai pleuré.",why:"Ton sobre + détails sensoriels + temporalité."}
+      ]},
+    {id:"3e_2",titre:"Antigone (Anouilh, adapté)",
+      texte:"Antigone est seule face à Créon, le roi. Elle refuse d'obéir à l'édit qui interdit d'enterrer son frère Polynice. Créon tente de la convaincre : « L'ordre d'un État ne peut fléchir pour un individu. » Antigone répond : « Je suis là pour dire non et mourir. » Créon lui dit qu'il ne la hait pas. Mais Antigone est inflexible. Elle choisit la mort plutôt que la compromission. Anouilh écrit en pleine Occupation : la pièce est une allégorie de la Résistance.",
+      items:[
+        {t:"C",q:"Pourquoi Antigone s'oppose-t-elle à Créon ?",a:"Elle refuse l'édit qui interdit d'enterrer son frère.",why:"Conflit central."},
+        {t:"C",q:"Quel est l'argument de Créon ?",a:"L'ordre de l'État ne peut fléchir pour un individu.",why:"Argument politique."},
+        {t:"C",q:"Comment la pièce est-elle lue en contexte historique ?",a:"Comme une allégorie de la Résistance face à l'Occupation.",why:"Lecture contextuelle."},
+        {t:"V",q:"Que veut dire « compromission » ?",a:"Le fait de céder sur ses valeurs, de se compromettre.",why:"Sens nom."},
+        {t:"V",q:"Que veut dire « inflexible » ?",a:"Qui ne cède pas, qui ne change pas.",why:"Sens adj."},
+        {t:"G",q:"Type et valeur de la phrase « Je suis là pour dire non et mourir. »",a:"Déclarative ; valeur : refus catégorique, programme de vie.",why:"Type et valeur."},
+        {t:"G",q:"Mode de « fléchir » dans « ne peut fléchir » ?",a:"Infinitif (complément de pouvoir).",why:"Infinitif après pouvoir."},
+        {t:"G",q:"Figure de style dans « Je suis là pour dire non et mourir. »",a:"Gradation (refus puis mort) ; économie de mots → force dramatique.",why:"Gradation + ellipse."},
+        {t:"J",q:"Conjugue OBÉIR au subjonctif présent : qu'elle.",a:"qu'elle obéisse.",why:"Subjonctif 2e groupe."},
+        {t:"J",q:"Conjugue TENTER au passé simple : il.",a:"il tenta.",why:"PS 1er groupe."},
+        {t:"O",q:"prêt ou près ? : « Elle est ___ à mourir. / Elle se tient ___ de lui. »",a:"prête (adj. fém. = ready) ; près de (prép. = close to).",why:"Homophone."},
+        {t:"E",q:"En 8 phrases, analysez la posture d'Antigone : acte héroïque ou rigidité ?",a:"La posture d'Antigone peut être vue comme héroïque : elle défend la loi divine contre la loi humaine. Son courage face à la mort est admirable. Cependant, on peut aussi la juger rigide : elle refuse tout compromis, même pour sauver sa vie. Créon, lui, tente de préserver l'ordre social. Dans le contexte de l'Occupation, Anouilh suggère que résister comporte toujours un sacrifice. La pièce ne donne pas de réponse définitive. C'est cette ambiguïté qui la rend grande. Chaque spectateur doit choisir son camp.",why:"Thèse + antithèse + synthèse + contexte."}
+      ]},
+    {id:"3e_3",titre:"Description littéraire (texte d'auteur)",
+      texte:"Le vieux port s'éveillait lentement. Les barques balançaient doucement sur l'eau grise, encore endormies dans la brume du matin. Une odeur de sel et de gasoil flottait dans l'air. Les premiers marins descendaient sur les quais, silhouettes sombres dans la lumière naissante. Aucun ne parlait. La mer semblait tenir la ville en haleine, comme si respirer trop fort pouvait la réveiller. Plus loin, une ligne d'horizon couleur d'ardoise annonçait la pluie.",
+      items:[
+        {t:"C",q:"À quel moment de la journée se situe cette description ?",a:"Au petit matin (brume, lumière naissante).",why:"Repérage temporel."},
+        {t:"C",q:"Quelle est l'atmosphère générale ?",a:"Calme, silencieuse, presque inquiétante.",why:"Caractérisation."},
+        {t:"C",q:"Quels sens sont mobilisés ?",a:"La vue (brume, silhouettes), l'odorat (sel, gasoil), l'ouïe implicite (silence).",why:"Registres sensoriels."},
+        {t:"V",q:"Que veut dire « lumière naissante » ?",a:"La lumière qui commence à apparaître, à l'aube.",why:"Sens métaphorique."},
+        {t:"V",q:"Que veut dire « tenir en haleine » ?",a:"Maintenir dans l'attente, captiver.",why:"Expression."},
+        {t:"G",q:"Identifie la comparaison et analyse ses effets.",a:"comme si respirer trop fort pouvait la réveiller : comparé=la mer ; outil=comme si ; effet=tension douce, peur du bruit.",why:"Comparaison à l'irréel."},
+        {t:"G",q:"Mode de « pouvait » dans « comme si... pouvait » — justifie.",a:"Conditionnel implicite (irréel du présent : comme si + imparfait).",why:"Système hypothétique irréel."},
+        {t:"G",q:"Nature et fonction de : doucement, sombres, lentement, couleur d'ardoise.",a:"adv. de manière ; adj. épithète ; adv. de manière ; CN (ou adj. de couleur).",why:"Quatre natures."},
+        {t:"J",q:"Conjugue S'ÉVEILLER à l'imparfait : le port.",a:"le port s'éveillait.",why:"Imparfait pronominal."},
+        {t:"J",q:"Conjugue ANNONCER au conditionnel présent : elle.",a:"elle annoncerait.",why:"Conditionnel."},
+        {t:"O",q:"censé ou sensé ? : « Il est ___ partir demain. / Sois ___ dans tes décisions. »",a:"censé (=supposé faire) ; sensé (=raisonnable).",why:"Deux homophones."},
+        {t:"E",q:"En 8 phrases, décris un lieu au petit matin en mobilisant plusieurs sens.",a:"Ce matin, la forêt s'éveillait doucement. Une brume légère flottait entre les arbres. On entendait le premier oiseau, encore hésitant. L'herbe était froide et humide sous les pieds. Une odeur de mousse et de terre montait du sol. Les couleurs étaient encore grises et bleues. Puis un rayon de soleil perça les feuillages. Le jour s'installait, tendre et silencieux.",why:"Plusieurs sens + temporalité de l'aube."}
+      ]},
+    {id:"3e_4",titre:"Texte réaliste (inspiré de Zola)",
+      texte:"L'usine Martineau dominait la ville depuis cent ans. Ses cheminées crachaient une fumée noire qui teignait les façades. Édouard travaillait là depuis l'âge de quatorze ans, comme son père avant lui. Il connaissait chaque bruit de machine, chaque odeur. Un jour, un accident écrasa la main droite d'un collègue. L'ingénieur nota l'incident dans un registre et repartit. Édouard regarda ses propres mains. Il comprit ce soir-là que sa vie n'appartenait pas à lui-même.",
+      items:[
+        {t:"C",q:"Depuis combien de temps l'usine existait-elle ?",a:"Depuis cent ans.",why:"Durée."},
+        {t:"C",q:"Que révèle l'attitude de l'ingénieur après l'accident ?",a:"L'indifférence du patronat face aux accidents ouvriers.",why:"Critique sociale."},
+        {t:"C",q:"Que comprend Édouard à la fin ?",a:"Que sa vie ne lui appartient pas (aliénation ouvrière).",why:"Prise de conscience."},
+        {t:"V",q:"Que veut dire « teignait » ?",a:"Colorait, salissait (de teindre, imparfait).",why:"Sens verbe."},
+        {t:"V",q:"Que veut dire « aliénation » (concept implicite) ?",a:"Le fait de ne plus s'appartenir, d'être dépossédé de soi.",why:"Concept marxiste."},
+        {t:"G",q:"Identifie la gradation dans « comme son père avant lui »",a:"Gradation temporelle : Édouard → père → grand-père (hérédité).",why:"Gradation + accumulation."},
+        {t:"G",q:"Figure de style dans « les cheminées crachaient »",a:"Personnification : crachaient attribue une action humaine aux cheminées.",why:"Personnification."},
+        {t:"G",q:"Justifie imparfait vs PS dans ce texte.",a:"Imparfait : états durables/habituels (connaissait, teignait) ; PS : événements ponctuels (nota, repartit, comprit).",why:"Opposition aspectuelle."},
+        {t:"J",q:"Conjugue APPARTENIR au passé composé : elle.",a:"elle a appartenu.",why:"Aux. avoir + PP."},
+        {t:"J",q:"Conjugue CONNAÎTRE à l'imparfait : il.",a:"il connaissait.",why:"Imparfait irrégulier."},
+        {t:"O",q:"voire ou voir ? : « Une réforme, ___ une révolution, était nécessaire. / Il faut ___ pour croire. »",a:"voire (=et même, conj.) ; voir (infinitif).",why:"Deux homophones."},
+        {t:"E",q:"En 8 phrases, décris un lieu de travail en utilisant des figures de style.",a:"L'atelier ronronnait comme une bête mécanique. Les machines avalaient le tissu et crachaient des vêtements. Les ouvrières, courbées sur leurs tables, ne parlaient pas. Leurs mains volaient d'un geste à l'autre, précises et épuisées. Une odeur de coton et de graisse imprégnait l'air. La lumière artificielle ne laissait jamais entrer le jour. On oubliait l'heure, la saison, la vie dehors. On n'était plus une personne : on était un geste.",why:"Personnifications + métaphores + atmosphère."}
+      ]},
+    {id:"3e_5",titre:"Texte argumentatif : la lecture à l'ère du numérique",
+      texte:"La lecture est-elle encore utile à l'ère du numérique ? Certains affirment que les écrans ont remplacé les livres. Pourtant, de nombreuses études montrent que lire développe le vocabulaire, la concentration et l'empathie. Lire un roman, c'est habiter une autre vie, voir le monde avec d'autres yeux. Les plateformes numériques produisent elles-mêmes des textes en quantité croissante. Apprendre à lire avec discernement est donc plus crucial que jamais. Ce n'est pas la lecture qui est menacée, mais la qualité de l'attention.",
+      items:[
+        {t:"C",q:"Quelle question ce texte soulève-t-il ?",a:"Si la lecture est encore utile à l'ère du numérique.",why:"Question directrice."},
+        {t:"C",q:"Quels arguments l'auteur donne-t-il en faveur de la lecture ?",a:"Elle développe le vocabulaire, la concentration et l'empathie.",why:"Arguments."},
+        {t:"C",q:"Quelle est la thèse finale ?",a:"Ce n'est pas la lecture qui est menacée, mais la qualité de l'attention.",why:"Thèse finale."},
+        {t:"V",q:"Que veut dire « discernement » ?",a:"Capacité à distinguer, à juger avec clairvoyance.",why:"Sens nom."},
+        {t:"V",q:"Que veut dire « empathie » ?",a:"Capacité à se mettre à la place d'autrui.",why:"Sens nom."},
+        {t:"G",q:"Connecteur logique et valeur de « Pourtant... »",a:"Pourtant : conj. d'opposition/concession.",why:"Connecteur argumentatif."},
+        {t:"G",q:"Identifie la métaphore dans « Lire un roman, c'est habiter une autre vie »",a:"habiter une autre vie : métaphore (lire = vivre dans l'œuvre).",why:"Métaphore."},
+        {t:"G",q:"Identifie les propositions dans la dernière phrase.",a:"Ce n'est pas la lecture qui est menacée (principale) ; mais la qualité de l'attention (coordonnée).",why:"Coordination."},
+        {t:"J",q:"Conjugue AFFIRMER au subjonctif présent : que certains.",a:"que certains affirment.",why:"Subjonctif."},
+        {t:"J",q:"Conjugue ÊTRE au conditionnel passé : la lecture.",a:"la lecture aurait été.",why:"Conditionnel passé."},
+        {t:"O",q:"davantage ou d'avantage ? : « Je lis ___ qu'avant. / Il avait l'___ de parler vite. »",a:"davantage (adv. = plus) ; l'avantage (nom = l'atout).",why:"Homophone."},
+        {t:"E",q:"En 8-10 phrases, rédigez un paragraphe argumentatif sur : l'IA menace-t-elle l'écriture ?",a:"L'intelligence artificielle est capable de produire des textes en quelques secondes. Certains craignent qu'elle ne remplace les écrivains. Pourtant, écrire n'est pas seulement produire des mots : c'est exprimer une vision du monde unique. L'IA imite les formes mais n'a pas d'expérience vécue. Elle peut aider à rédiger, à corriger, à suggérer. Mais le sens profond d'un texte vient de la subjectivité humaine. La vraie menace n'est pas l'IA, mais la paresse intellectuelle qu'elle peut encourager. Apprendre à écrire reste indispensable pour penser clairement.",why:"Thèse + arguments + nuance + conclusion."}
+      ]}
+  ]
+};
+
+let texte_state={lvl:null,idx:null,q:0,revealed:false};
+
+/* ---------- TAB: textes ---------- */
+const TYPE_LABELS = {C:'Compréhension',V:'Vocabulaire',G:'Grammaire',J:'Conjugaison',O:'Orthographe',E:'Expression'};
+const TYPE_COLORS = {C:'#2e6fb7',V:'#3d8b57',G:'#c14f7e',J:'#6a4fa3',O:'#e8842c',E:'#54585f'};
+
+function render_textes(zone){
+  const lvl = TEXTES_DATA[current_level];
+  const ts = texte_state;
+  if(ts.lvl !== current_level){ ts.lvl=current_level; ts.idx=null; ts.q=0; ts.revealed=false; }
+  if(ts.idx === null){
+    // grid
+    const cards = lvl.map((t,i)=>{
+      const types=[...new Set(t.items.map(x=>x.t))];
+      const dots = types.map(tp=>`<span class="ttype" style="background:${TYPE_COLORS[tp]||'#888'}">${tp}</span>`).join('');
+      return `<button class="texte_card" onclick="open_texte(${i})">
+        <span class="texte_num">📄 ${i+1}</span>
+        <span class="texte_titre">${esc(t.titre)}</span>
+        <span class="texte_meta">${dots} <b>${t.items.length} q.</b></span>
+      </button>`;
+    }).join('');
+    zone.innerHTML = `<div class="paper_banner"><span class="ic">📚</span>
+      <div><b>Études de textes</b> — Lis le texte sur ta feuille, puis réponds aux questions.</div></div>
+      <div class="texte_grid">${cards}</div>`;
+  } else {
+    const t = lvl[ts.idx];
+    const it = t.items[ts.q];
+    const prog = `${ts.q+1} / ${t.items.length}`;
+    const tlabel = TYPE_LABELS[it.t]||it.t;
+    const tcolor = TYPE_COLORS[it.t]||'#888';
+    const fbEl = ts.revealed
+      ? `<div class="game_feedback ok"><b>Réponse :</b> ${esc(it.a)}<br><span class="why">${it.why}</span></div>`
+      : `<div class="paper_banner" style="border-color:${tcolor}"><span class="ic">✏️</span>
+          <div>Écris ta réponse sur ta feuille, puis clique pour voir la correction.</div></div>`;
+    const nextBtn = ts.q+1 < t.items.length
+      ? `<button class="btn" onclick="texte_next()">Question suivante →</button>`
+      : `<button class="btn green" onclick="texte_state.idx=null;texte_state.q=0;texte_state.revealed=false;render_tab()">✓ Texte terminé !</button>`;
+    zone.innerHTML = `
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+        <button class="btn secondary" onclick="texte_state.idx=null;render_tab()">← Textes</button>
+        <span style="flex:1;font-weight:700;color:var(--lvl_color)">${esc(t.titre)}</span>
+        <span class="pill" style="background:${tcolor}">${prog}</span>
+      </div>
+      <div class="seyes" style="font-size:.95em;margin-bottom:12px;max-height:220px;overflow:auto">${esc(t.texte)}</div>
+      <div style="margin-bottom:8px">
+        <span class="pill" style="background:${tcolor}">${tlabel}</span>
+        <span style="margin-left:8px;font-weight:600">${esc(it.q)}</span>
+      </div>
+      ${fbEl}
+      <div class="btn_row">
+        ${ts.revealed ? '' : `<button class="btn" onclick="texte_state.revealed=true;render_tab()">👁 Voir la correction</button>`}
+        ${ts.revealed ? nextBtn : ''}
+      </div>`;
+  }
+}
+function open_texte(i){
+  texte_state.idx=i; texte_state.q=0; texte_state.revealed=false;
+  render_tab();
+}
+function texte_next(){
+  texte_state.q++; texte_state.revealed=false;
+  render_tab();
 }
 
 /* ---------- boot ---------- */
