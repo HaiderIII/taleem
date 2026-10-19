@@ -1,16 +1,6 @@
-# Données et fichiers générés (ne pas versionner)
-app/data/
-
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-env/
-
 # Éditeurs / OS
 .vscode/
 .idea/
 .DS_Store
 *.swp
+Thumbs.db
