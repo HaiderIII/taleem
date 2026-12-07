@@ -14,9 +14,11 @@
  *   node outils/taleem.mjs echec <demande> "<raison>"      marque la demande en échec
  *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|melange|controle|memo --matiere <m>
  *        --titre "<titre>" [--notion "<n>"] [--resume "<r>"] --enonce <pdf> [--corrige <pdf>]
- *        [--tex <fichier.tex>] [--demande <id>] [--sources <sources.json>]
+ *        [--tex <fichier.tex>] [--demande <id>] [--sources <sources.json>] [--duree <minutes>]
  *                                                          dépose la fiche sur le site ; sources.json :
  *                                                          [{ "id": "<id bibliothèque>", "pages": "12-13", "exercices": "ex. 4 et 7" }]
+ *   node outils/taleem.mjs corrige <fiche> <corrige.pdf>   ajoute le corrigé à une fiche déjà publiée
+ *   node outils/taleem.mjs deja-fait <eleve>              ses fiches récentes : exercices pris, formats, contextes
  *   node outils/taleem.mjs profil <eleve> <fichier.md>     remplace le « point de Claude »
  *   node outils/taleem.mjs notions <eleve> <fichier.json>  met à jour la carte des notions
  *   node outils/taleem.mjs analyse <copie> <fichier.txt> [--fiche <id>]
@@ -76,6 +78,28 @@ function options(args) {
 const afficher = v => console.log(JSON.stringify(v, null, 2))
 const lire = f => readFileSync(f, 'utf8')
 
+/**
+ * Ce que l'élève a déjà eu, pour ne pas lui resservir les mêmes exercices ni le même
+ * enchaînement de questions : pages déjà prises, formats et contextes des fiches récentes.
+ */
+export function dejaFait(contexte, n = 10) {
+  const fiches = (contexte.fiches ?? []).slice(0, n)
+  if (!fiches.length) return 'Aucune fiche encore : rien à éviter.'
+  const lignes = ['Ses fiches récentes (la plus récente d’abord) :']
+  const pages = new Set()
+  for (const f of fiches) {
+    let sources = []
+    try { sources = JSON.parse(f.sources ?? '[]') } catch {}
+    const formats = sources.map(s => s.format).filter(Boolean)
+    const contextes = sources.map(s => s.contexte).filter(Boolean)
+    lignes.push(`- ${String(f.cree_le).slice(0, 10)} · ${f.type} · ${f.matiere} · « ${f.titre} »` +
+      (formats.length ? ` · formats : ${formats.join(', ')}` : '') + (contextes.length ? ` · contextes : ${contextes.join(', ')}` : ''))
+    for (const s of sources) if (s.id) pages.add(`${s.id} p. ${s.pages}${s.exercices ? ` (${s.exercices})` : ''}`)
+  }
+  if (pages.size) lignes.push('', 'Exercices déjà pris (ne pas reprendre) :', ...[...pages].map(p => `- ${p}`))
+  return lignes.join('\n')
+}
+
 /** Les ressources citées, avec le titre et l'adresse tirés du catalogue de la bibliothèque. */
 function sourcesDe(fichier) {
   const cat = lireCatalogue().ressources
@@ -84,7 +108,8 @@ function sourcesDe(fichier) {
   return liste.map(s => {
     const r = cat.find(x => x.id === s.id)
     if (!r) throw new Error(`sources : « ${s.id} » n’est pas dans la bibliothèque (node outils/ressources.mjs liste)`)
-    return { id: r.id, titre: r.titre, url: r.url, pages: String(s.pages ?? ''), exercices: String(s.exercices ?? '') }
+    return { id: r.id, titre: r.titre, url: r.url, pages: String(s.pages ?? ''), exercices: String(s.exercices ?? ''),
+      format: String(s.format ?? ''), contexte: String(s.contexte ?? '') }
   })
 }
 
@@ -164,12 +189,25 @@ const commandes = {
     fd.set('eleve_id', o.eleve); fd.set('type', o.type); fd.set('matiere', o.matiere); fd.set('titre', o.titre)
     if (o.notion) fd.set('notion', o.notion)
     if (o.resume) fd.set('resume', o.resume)
+    if (o.duree) fd.set('duree_min', String(o.duree))
     if (o.demande) fd.set('demande_id', o.demande)
     fd.set('enonce', new File([await openAsBlob(o.enonce)], basename(o.enonce), { type: 'application/pdf' }))
     if (o.corrige) fd.set('corrige', new File([await openAsBlob(o.corrige)], basename(o.corrige), { type: 'application/pdf' }))
     if (o.tex) fd.set('tex', lire(o.tex))
     if (o.sources) fd.set('sources', JSON.stringify(sourcesDe(o.sources)))
     afficher(await appel('/agent/fiches', { method: 'POST', body: fd }))
+  },
+
+  async corrige(o) {
+    const [fiche, pdf] = o._
+    if (!fiche || !pdf) throw new Error('usage : corrige <fiche> <corrige.pdf>')
+    const fd = new FormData()
+    fd.set('corrige', new File([await openAsBlob(pdf)], basename(pdf), { type: 'application/pdf' }))
+    afficher(await appel(`/agent/fiches/${fiche}/corrige`, { method: 'POST', body: fd }))
+  },
+
+  async 'deja-fait'(o) {
+    console.log(dejaFait(await appel(`/agent/eleves/${o._[0]}/contexte`)))
   },
 
   async profil(o) { afficher(await appel(`/agent/eleves/${o._[0]}/profil`, json('PUT', { profil: lire(o._[1]) }))) },

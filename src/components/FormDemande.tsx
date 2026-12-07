@@ -3,10 +3,12 @@ import { Button, Champ, Choix, Erreur, Input, Select, Textarea } from './ui'
 import MacStatut from './MacStatut'
 import { api } from '../lib/api'
 import { useDonnees } from '../lib/useDonnees'
-import { nomEleve, type EleveListe } from '../lib/types'
-import { MATIERES, TYPES_FICHE, TYPES_FORMULAIRE, type Matiere, type TypeFiche } from '../../shared/scolaire'
+import { nomEleve, type EleveListe, type Fiche } from '../lib/types'
+import ListeFiches from './ListeFiches'
+import { DUREES_FICHE, MATIERES, TYPES_FICHE, TYPES_FORMULAIRE, dureeLisible, type Matiere, type TypeFiche } from '../../shared/scolaire'
 
 const TYPES = TYPES_FORMULAIRE.map(id => ({ id, label: TYPES_FICHE[id].label }))
+const DUREES = [{ id: 'libre', label: 'Peu importe' }, ...DUREES_FICHE.map(m => ({ id: String(m), label: dureeLisible(m) }))]
 
 /** Demander une fiche à Claude : le Mac la fabrique (LaTeX → PDF) et la dépose sur le site. */
 export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; onEnvoyee?: () => void }) {
@@ -17,6 +19,7 @@ export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; 
   const [notion, setNotion] = useState('')
   const [consignes, setConsignes] = useState('')
   const [urgent, setUrgent] = useState(false)
+  const [duree, setDuree] = useState('libre')
   const [erreur, setErreur] = useState<string | null>(null)
   const [envoi, setEnvoi] = useState(false)
   const [ok, setOk] = useState(false)
@@ -25,14 +28,23 @@ export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; 
   const choisi = eleves?.find(e => e.id === eleve)
   useEffect(() => { if (choisi && !matiere && choisi.matieres[0]) setMatiere(choisi.matieres[0]) }, [choisi, matiere])
 
+  // Les fiches déjà prêtes pour lui (réserve) : à imprimer tout de suite, sans attendre.
+  const qui = eleveId ?? eleve
+  const reserve = useDonnees<Fiche[]>(qui ? `/fiches?eleve=${qui}&statut=reserve` : null)
+  // Avec une durée demandée, seulement celles qui tiennent à peu près ce temps (± 1/3).
+  const minutes = duree === 'libre' ? null : Number(duree)
+  const pretes = (reserve.donnees ?? []).filter(f =>
+    (type === 'melange' ? f.type === 'melange' : f.type !== 'melange' && (!matiere || f.matiere === matiere)) &&
+    (!minutes || (!!f.duree_min && Math.abs(f.duree_min - minutes) <= minutes / 3)))
+
   async function envoyer(e: FormEvent) {
     e.preventDefault()
     setEnvoi(true); setErreur(null); setOk(false)
     try {
       await api.post('/demandes', type === 'melange'
-        ? { eleve_id: eleve, type, matiere: 'plusieurs', notion: '', consignes, urgent }
-        : { eleve_id: eleve, type, matiere, notion, consignes, urgent })
-      setNotion(''); setConsignes(''); setUrgent(false); setOk(true)
+        ? { eleve_id: eleve, type, matiere: 'plusieurs', notion: '', consignes, urgent, duree_min: minutes }
+        : { eleve_id: eleve, type, matiere, notion, consignes, urgent, duree_min: minutes })
+      setNotion(''); setConsignes(''); setUrgent(false); setDuree('libre'); setOk(true)
       onEnvoyee?.()
     } catch (err) {
       setErreur((err as Error).message)
@@ -68,9 +80,23 @@ export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; 
           <Input value={notion} onChange={e => setNotion(e.target.value)} placeholder="Ex. fractions, accord du participe passé" maxLength={200} />
         </Champ>
       </div>}
-      <Champ label="Précisions" aide="Ce que tu as vu aujourd’hui, le temps qu’il reste, ce qui l’intéresse…">
+      <div>
+        <span className="mb-1.5 block text-label font-semibold">Combien de temps l’occuper</span>
+        <Choix label="Durée de la fiche" options={DUREES} value={duree} onChange={v => v && setDuree(v)} className="grid grid-cols-4 sm:flex" />
+        <p className="mt-1.5 text-micro text-muted">{minutes
+          ? `Claude dose la fiche pour ${dureeLisible(minutes)} de travail à son rythme, avec un bonus pour s’il finit avant.`
+          : 'Sinon, une fiche normale : 20 à 30 minutes, 10 à 20 pour un jeu.'}</p>
+      </div>
+      {pretes.length > 0 && (
+        <section className="rounded-xl border-2 border-success/40 bg-success/5 px-4 pt-3" aria-label="Fiches déjà prêtes">
+          <p className="text-body font-semibold text-ink">Déjà prête{pretes.length > 1 ? 's' : ''} pour {choisi ? choisi.prenom : 'lui'} : rien à attendre</p>
+          <p className="text-body-sm text-muted">Claude les a préparées d’avance d’après son suivi. Sinon, demande une nouvelle fiche plus bas.</p>
+          <ListeFiches fiches={pretes.slice(0, 3)} onChange={() => void reserve.recharger()} vide="" />
+        </section>
+      )}
+      <Champ label="Précisions" aide="Ce que tu as vu aujourd’hui, ce qui l’intéresse…">
         <Textarea value={consignes} onChange={e => setConsignes(e.target.value)} maxLength={2000}
-          placeholder="Ex. il a fini ses devoirs, 20 minutes, il adore le foot. Il confond encore numérateur et dénominateur." />
+          placeholder="Ex. il a fini ses devoirs, il adore le foot. Il confond encore numérateur et dénominateur." />
       </Champ>
       <label className="flex min-h-[44px] items-center gap-3">
         <input type="checkbox" checked={urgent} onChange={e => setUrgent(e.target.checked)} className="h-5 w-5" />

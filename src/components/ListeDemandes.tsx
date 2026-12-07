@@ -4,7 +4,7 @@ import Progression from './Progression'
 import { api } from '../lib/api'
 import { quand } from '../lib/dates'
 import { nomEleve, type Demande } from '../lib/types'
-import { MATIERES, TYPES_FICHE } from '../../shared/scolaire'
+import { MATIERES, TYPES_FICHE, dureeLisible } from '../../shared/scolaire'
 
 /** Les fiches demandées : où en est chacune (barre de progression), annuler, réessayer. */
 export default function ListeDemandes({ demandes, avecEleve = false, onChange }: { demandes: Demande[]; avecEleve?: boolean; onChange: () => void }) {
@@ -20,6 +20,7 @@ export default function ListeDemandes({ demandes, avecEleve = false, onChange }:
                 {avecEleve && `${nomEleve(d)} · `}{TYPES_FICHE[d.type].label}
                 {d.type !== 'melange' && `, ${MATIERES[d.matiere]}`}{d.notion && ` : ${d.notion}`}
               </span>
+              {!!d.duree_min && <Chip tone="neutre">{dureeLisible(d.duree_min)}</Chip>}
             </p>
             <p className="mt-0.5 text-micro text-muted">Demandée {quand(d.cree_le)}{d.par && ` par ${d.par}`}</p>
           </div>

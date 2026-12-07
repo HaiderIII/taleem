@@ -24,7 +24,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { appel } from './taleem.mjs'
+import { appel, dejaFait } from './taleem.mjs'
+import { chercher, classeAvant } from './ressources.mjs'
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
 const env = (k, d) => process.env[k] ?? lireEnvAgent()[k] ?? d
@@ -40,6 +41,8 @@ const MODELES = {
 // Jeton longue durée (`claude setup-token`) : seulement pour les Claude lancés par le
 // veilleur, pas dans le shell (Remote Control le refuse). Facultatif.
 const JETON_CLAUDE = env('CLAUDE_CODE_OAUTH_TOKEN', '')
+// Effort de réflexion (low, medium, high) : plus bas = plus rapide. Vide : celui de Claude Code.
+const EFFORT = env('TALEEM_EFFORT', '')
 const ATTENTE_COPIES_MS = 10 * 60e3
 // La nuit (heures du Mac), quand rien n'attend, Claude indexe la bibliothèque : un PDF à la
 // fois, au plus TALEEM_INDEX_PAR_NUIT par nuit, pour ne pas entamer le quota de la semaine.
@@ -110,7 +113,7 @@ export function finDeQuota(sortie, maintenant = new Date()) {
 export function etapeDe(outil, entree = {}) {
   const cmd = String(entree.command ?? ''), fichier = String(entree.file_path ?? '')
   // La bibliothèque (outils/ressources.mjs, ressources/…) : Claude choisit ses exercices.
-  if (cmd.includes('ressources.mjs') || /(^|\/)ressources\/(pdf|texte|index)\//.test(fichier) || /\/biblio\//.test(fichier)) return 'sources'
+  if (cmd.includes('ressources.mjs') || /(^|\/)ressources\/(pdf|texte|index)\//.test(fichier) || /\/biblio\/|bibliotheque\.txt$/.test(fichier)) return 'sources'
   if (outil === 'Bash') {
     if (cmd.includes('taleem.mjs publier')) return 'depot'
     if (cmd.includes('tectonic')) return 'pdf'
@@ -140,6 +143,8 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
     mkdirSync(dossier, { recursive: true })
     const args = [
       '-p', consigne,
+      // Pas de serveurs MCP ni d'historique de session : un démarrage plus court.
+      '--strict-mcp-config', '--no-session-persistence',
       '--permission-mode', 'acceptEdits',
       '--allowedTools',
       'Bash(node outils/taleem.mjs:*)', 'Bash(node outils/ressources.mjs:*)', 'Bash(tectonic:*)', 'Bash(mkdir:*)', 'Bash(cd:*)', 'Bash(ls:*)',
@@ -147,12 +152,14 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
       '--output-format', 'stream-json', '--verbose',
     ]
     if (modele) args.push('--model', modele)
+    if (EFFORT) args.push('--effort', EFFORT)
     journal(`→ Claude (${modele || 'défaut'}) : ${etiquette}`)
     const p = spawn('claude', args, {
       cwd: racine, stdio: ['ignore', 'pipe', 'pipe'],
       env: JETON_CLAUDE ? { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: JETON_CLAUDE } : process.env,
     })
     let sortie = '', reste = '', rang = -1
+    const debut = Date.now(), reperes = []
     // Une ligne JSON par événement : on y repère les outils utilisés et le texte final.
     p.stdout.on('data', d => {
       const lignes = (reste + d).split('\n')
@@ -165,7 +172,7 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
         for (const b of ev.message?.content ?? []) {
           if (b.type !== 'tool_use') continue
           const e = etapeDe(b.name, b.input)
-          if (e && ORDRE.indexOf(e) > rang) { rang = ORDRE.indexOf(e); surEtape(e) }
+          if (e && ORDRE.indexOf(e) > rang) { rang = ORDRE.indexOf(e); reperes.push(`${e} ${Math.round((Date.now() - debut) / 1000)} s`); surEtape(e) }
         }
       }
     })
@@ -173,7 +180,7 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
     const minuterie = setTimeout(() => { journal('trop long, arrêt'); p.kill('SIGTERM') }, DUREE_MAX_MS)
     p.on('close', code => {
       clearTimeout(minuterie)
-      journal(`← Claude (${code}) : ${sortie.trim().split('\n').slice(-3).join(' | ').slice(0, 400)}`)
+      journal(`← Claude (${code}) en ${Math.round((Date.now() - debut) / 1000)} s${reperes.length ? ` [${reperes.join(', ')}]` : ''} : ${sortie.trim().split('\n').slice(-3).join(' | ').slice(0, 400)}`)
       const quota = code !== 0 ? finDeQuota(sortie) : null
       if (quota) {
         pauseJusqua = quota
@@ -185,6 +192,40 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
   })
 }
 
+/**
+ * Prépare le travail avant de lancer Claude, pour lui épargner des allers-retours : le
+ * dossier de l'élève, ce qu'il a déjà eu (deja-fait.txt) et les pages de la bibliothèque
+ * les plus proches de la notion (bibliotheque.txt).
+ */
+export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}) {
+  mkdirSync(dossier, { recursive: true })
+  const ctx = await appel(`/agent/eleves/${eleveId}/contexte`)
+  writeFileSync(join(dossier, 'contexte.json'), JSON.stringify(ctx, null, 2))
+  writeFileSync(join(dossier, 'deja-fait.txt'), dejaFait(ctx))
+  const e = ctx.eleve
+  let pages = []
+  if (notion && matiere && matiere !== 'plusieurs') {
+    const f = { matiere, classe: e.classe, filiere: e.filiere ?? undefined }
+    pages = chercher(notion, { ...f, max: 8 })
+    if (e.niveau === 'difficulte') {
+      pages.push(...chercher(notion, { ...f, public: 'soutien', max: 5 }))
+      const avant = classeAvant(e.classe)
+      if (avant) pages.push(...chercher(notion, { ...f, classe: avant, filiere: undefined, max: 5 }))
+    } else if (e.niveau === 'avance') pages.push(...chercher(notion, { ...f, public: 'approfondi', max: 4 }))
+    const vu = new Set()
+    pages = pages.filter(p => !vu.has(`${p.id}#${p.page}`) && vu.add(`${p.id}#${p.page}`))
+  }
+  writeFileSync(join(dossier, 'bibliotheque.txt'), pages.length
+    ? `Pages de la bibliothèque les plus proches de « ${notion} » (lire les pages avec node outils/ressources.mjs page <id> <n>) :\n\n` +
+      pages.map(p => `${p.id} p. ${p.page} (${p.public}, corrigé : ${p.corrige})${p.chapitre ? ` · ${p.chapitre}` : ''}\n   ${p.titre}\n   « ${p.extrait} »`).join('\n')
+    : 'Pas de recherche préparée (notion à choisir ou rien trouvé) : cherche avec node outils/ressources.mjs chercher.')
+  return ctx
+}
+
+const PREPARE = dossier => `Tout est déjà préparé dans ${dossier}/ : contexte.json (son dossier, ne relance pas contexte), ` +
+  `deja-fait.txt (ce qu'il a déjà eu : à ne pas resservir) et bibliotheque.txt (les pages les plus proches ; ` +
+  `cherche autre chose seulement si elles ne suffisent pas). `
+
 export async function traiterDemande(d) {
   try { await appel(`/agent/demandes/${d.id}/prendre`, { method: 'POST' }) } catch { return }
   travailEnCours = `fiche pour ${d.prenom}`
@@ -192,6 +233,11 @@ export async function traiterDemande(d) {
   const progres = etape => appel(`/agent/demandes/${d.id}/progres`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ etape }),
   }).catch(e => journal('progrès :', e.message))
+  const dossier = `travail/${d.id}`
+  if (!d.lecon_id) {
+    try { await preparerDossier(d.eleve_id, join(racine, dossier), d); await progres('dossier') }
+    catch (e) { journal('préparation :', e.message) }
+  }
   const lecon = d.lecon_id
     ? `Cette fiche part d'une leçon photographiée : commence par node outils/taleem.mjs lecon ${d.lecon_id} travail/${d.id} ` +
       `et suis la partie « Leçon » du skill (${d.type === 'memo' ? 'mémo : corrige d’abord ses réponses s’il y en a de nouvelles' : 'contrôle de leçon'}). `
@@ -202,8 +248,10 @@ export async function traiterDemande(d) {
     `Type : ${d.type}. Matière : ${d.matiere}. ` +
     `${d.lecon_id ? 'Leçon' : 'Notion'} : ${d.notion || (d.lecon_id ? 'voir les photos' : 'à choisir d’après son suivi')}. ` +
     `Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` + lecon +
-    `L'élève attend peut-être : va droit au but. ` +
-    `Travaille dans travail/${d.id}/. Publie avec --demande ${d.id}. Termine par une ligne de résumé.`,
+    (d.duree_min ? `Durée voulue : ${d.duree_min} minutes, la fiche doit l'occuper ce temps-là (partie « Une durée demandée » du skill, publier avec --duree ${d.duree_min}). ` : '') +
+    (d.lecon_id ? '' : PREPARE(dossier)) +
+    `L'élève attend : va droit au but, publie l'énoncé dès qu'il est prêt (avec --demande ${d.id}), puis fais le corrigé. ` +
+    `Travaille dans ${dossier}/. Termine par une ligne de résumé.`,
     `demande ${d.id}`,
     progres,
     // Le mémo commence par corriger ses réponses manuscrites : le modèle des copies.
@@ -239,6 +287,8 @@ async function remplirReserve(r) {
   await pouls()
   // Toujours une fiche mélange d'avance (pour « il a fini »), puis exercices et jeux.
   const type = !r.types.includes('melange') ? 'melange' : 'au choix'
+  const dossier = `travail/reserve-${r.eleve_id}-${Date.now()}`
+  try { await preparerDossier(r.eleve_id, join(racine, dossier)) } catch (e) { journal('préparation :', e.message) }
   const { ok } = await claude(
     `Prépare une fiche d'avance (réserve) pour l'élève Taleem ${r.eleve_id} (${r.prenom}, ${r.classe}${r.filiere ? ` ${r.filiere}` : ''}) en suivant ` +
     `.claude/skills/taleem-fiche/SKILL.md, sans demande. ` +
@@ -246,7 +296,7 @@ async function remplirReserve(r) {
       ? `Type : melange (matière plusieurs). `
       : `Choisis toi-même la matière et la notion d'après son suivi et ce que sa classe voit en ce moment (travaux), ` +
         `et le type : exercices, ou un mini-jeu si sa dernière fiche était des exercices. `) +
-    `Travaille dans travail/reserve-${r.eleve_id}-${Date.now()}/. Termine par une ligne de résumé.`,
+    PREPARE(dossier) + `Publie avec --duree (ton estimation en minutes). Travaille dans ${dossier}/. Termine par une ligne de résumé.`,
     `réserve de ${r.prenom}`,
   )
   if (ok) noterReserve()

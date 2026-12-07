@@ -39,6 +39,10 @@ const SOURCES_ACCEPTEES = [
   /(^|\.)laclassedemallory\.net$/, /(^|\.)sujetdebac\.fr$/, /(^|\.)fondation-lamap\.org$/,
 ]
 
+const ORDRE_CLASSES = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2de', '1re', 'Tle']
+/** La classe d'avant (pour un élève en difficulté), ou null. */
+export const classeAvant = c => { const i = ORDRE_CLASSES.indexOf(c); return i > 0 ? ORDRE_CLASSES[i - 1] : null }
+
 export const lireCatalogue = () => JSON.parse(readFileSync(CATALOGUE, 'utf8'))
 const ecrireCatalogue = c => writeFileSync(CATALOGUE, JSON.stringify(c, null, 2) + '\n')
 export const cheminPdf = r => join(DOSSIER_PDF, r.matiere, `${r.id}.pdf`)

@@ -160,3 +160,18 @@ export const PHOTO_MAX_OCTETS = 1_500_000
 export const PDF_MAX_OCTETS = 1_800_000
 /** Au-delà de cette durée sans pouls, le Mac est considéré comme éteint. */
 export const POULS_MAX_MS = 90_000
+
+/** Durées proposées au bénévole pour « occuper l'élève tant de minutes ». */
+export const DUREES_FICHE = [10, 20, 30, 45, 60, 90] as const
+export const DUREE_MIN = 5, DUREE_MAX = 120
+/** « 45 min », « 1 h », « 1 h 30 » */
+export function dureeLisible(min: number): string {
+  if (min < 60) return `${min} min`
+  const h = Math.floor(min / 60), m = min % 60
+  return m ? `${h} h ${String(m).padStart(2, '0')}` : `${h} h`
+}
+/** Une durée valide en minutes, ou null. */
+export function lireDuree(v: unknown): number | null {
+  const n = typeof v === 'string' ? Number(v) : v
+  return typeof n === 'number' && Number.isInteger(n) && n >= DUREE_MIN && n <= DUREE_MAX ? n : null
+}

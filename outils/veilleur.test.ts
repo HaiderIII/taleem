@@ -50,6 +50,7 @@ describe('etapeDe : la bibliothèque', () => {
     expect(etapeDe('Bash', { command: 'node outils/ressources.mjs chercher "fractions" --classe 5e' })).toBe('sources')
     expect(etapeDe('Read', { file_path: '/Users/x/taleem/ressources/pdf/maths/buffon-1re.pdf' })).toBe('sources')
     expect(etapeDe('Read', { file_path: 'travail/d/biblio/buffon-1re_p12.png' })).toBe('sources')
+    expect(etapeDe('Read', { file_path: 'travail/d/bibliotheque.txt' })).toBe('sources')
     expect(etapeDe('Read', { file_path: 'travail/d/enonce.pdf' })).toBe('relecture')
   })
 })

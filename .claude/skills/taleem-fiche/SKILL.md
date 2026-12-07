@@ -32,6 +32,28 @@ Si une demande est traitée, ses champs priment : `type`, `matiere`, `notion`,
 Sans notion donnée, choisir d'après le suivi : une notion `difficile` ou `en_cours` de
 la matière demandée, sinon la notion du programme de sa classe la plus utile en ce moment.
 
+**Quand le veilleur a tout préparé** (sa consigne le dit) : `contexte.json`,
+`deja-fait.txt` et `bibliotheque.txt` sont déjà dans le dossier de travail. Les lire
+plutôt que relancer les commandes : chaque aller-retour fait attendre l'élève.
+
+## Pas de redite : l'élève ne doit pas voir de motif
+
+`deja-fait.txt` (ou `node outils/taleem.mjs deja-fait <eleve>`) liste ses fiches
+récentes : les exercices déjà pris (ressource et page), les formats et les contextes.
+- Ne jamais reprendre un exercice déjà pris pour lui (même page, même numéro), même
+  adapté. Changer de ressource quand c'est possible.
+- Varier les **formats** d'une fiche à l'autre : calcul direct, texte à trous, QCM,
+  vrai/faux, relier, tableau à compléter, problème rédigé, figure ou schéma à compléter,
+  question de cours, réécriture, erreur à corriger, classement, carte ou frise, défi ou
+  énigme. Pas deux fiches de suite qui commencent par le même format ; au moins deux
+  formats absents de sa fiche précédente ; pas toujours le même nombre d'exercices
+  (3 à 5) ni le même ordre.
+- Varier les **contextes** : ses goûts au plus une fois par fiche, pas dans deux fiches
+  de suite ; des prénoms, des objets, des situations qui changent.
+- Varier les titres et la façon de poser les consignes.
+- Dans `sources.json`, noter pour chaque exercice son `format` et son `contexte` : c'est
+  ce qui permet d'éviter les redites la fois suivante.
+
 ## 1 bis. Une fiche qui part d'une leçon (types `controle` et `memo`)
 
 Le bénévole a photographié la leçon que l'élève devait apprendre. Récupérer tout le fil :
@@ -107,8 +129,9 @@ node outils/ressources.mjs page <id> <n> --image travail/<id>/biblio    # son im
   --classes …`), puis s'en servir. Si vraiment rien : pour une demande,
   `echec <demande> "La bibliothèque n'a rien sur … pour la …"` ; pour la réserve, une
   autre notion.
-- Garder une trace pour la publication : `travail/<id>/sources.json`,
-  `[{ "id": "<id bibliothèque>", "pages": "12-13", "exercices": "ex. 1 et 3, nombres changés" }]`.
+- Garder une trace pour la publication : `travail/<id>/sources.json`, un élément par
+  exercice : `[{ "id": "<id bibliothèque>", "pages": "12", "exercices": "ex. 3, nombres changés",
+  "format": "tableau à compléter", "contexte": "magasin de sport" }]`.
 - Le rappel, le corrigé et les coups de pouce, tu les écris, mais d'après le cours de la
   ressource et les attendus de sa classe. Vocabulaire et notations de l'école française.
 - Aucune donnée inventée présentée comme vraie : pas de date historique, de loi physique
@@ -144,7 +167,8 @@ Commandes : `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `exo` av
 d'`\include` d'un autre fichier, pour que le `.tex` déposé sur le site se recompile seul.
 
 Règles de toutes les fiches :
-- Une à deux pages pour l'énoncé. 20 à 30 minutes de travail (10 à 20 pour un jeu).
+- Une à deux pages pour l'énoncé. 20 à 30 minutes de travail (10 à 20 pour un jeu),
+  sauf si la demande donne une durée (voir « Une durée demandée »).
 - La première question est réussie à coup sûr (confiance), puis ★ → ★★★.
 - Assez de place pour écrire sur la feuille. Au primaire : `primaire`, peu de texte,
   consignes d'une phrase, `\seyes`.
@@ -171,23 +195,55 @@ Selon le type :
 
 - **controle**, **memo** : voir « 1 bis » plus haut.
 
+### Une durée demandée
+
+Le bénévole peut demander une fiche qui occupe l'élève un temps donné (10 min à 1 h 30) :
+il a d'autres élèves à aider pendant ce temps. La fiche doit tenir **ce temps-là, au
+rythme de cet élève**, ni beaucoup moins (il attendrait sans rien faire) ni beaucoup plus.
+
+- Compter le temps de chaque exercice pour lui : lire la consigne, chercher, écrire. Un
+  élève en difficulté ou en fiche aérée met environ deux fois plus de temps ; au primaire,
+  une consigne courte prend déjà 3 à 5 minutes. Viser la durée avec les exercices
+  principaux, puis ajouter **« Si tu as fini »** : un ou deux bonus (★★★ ou un petit jeu)
+  pour celui qui va plus vite, sans qu'il soit puni de devoir les faire.
+- Écrire la durée prévue sur la feuille, à côté de chaque partie (« environ 10 min »),
+  pour que l'élève et le bénévole se repèrent.
+- Au-delà de 30 minutes : des **parties** qui alternent (exercices, jeu, exercices,
+  défi), une notion fragile reprise sous deux formes différentes, et un point d'étape
+  (« Montre ta feuille à un bénévole ») vers la moitié. L'élève doit pouvoir avancer
+  seul : consignes claires, un exemple résolu en tête de partie si utile, aucune question
+  qui bloque tout le reste.
+- Le nombre de pages suit la durée (une page pour 20 minutes environ, trois au plus pour
+  1 h 30 ; recto verso compte double).
+- Publier avec `--duree <minutes>` (la durée demandée). Pour une fiche de réserve, ta propre
+  estimation : le site la propose ensuite quand un bénévole cherche une fiche de ce temps.
+
 **Le corrigé**, document à part avec l'option `corrige`, est pour le bénévole :
 les réponses avec les étapes, les erreurs probables à surveiller, et pour chaque
 exercice un « coup de pouce » à donner sans donner la réponse. Pour une évaluation, ce
 que chaque item dit de la notion (acquis / en cours / difficile). En bas du corrigé, une
 section « Sources » : pour chaque exercice, le titre de la ressource et la page.
 
-## 4. Compiler et relire
+## 4 et 5. L'énoncé d'abord, le corrigé ensuite
 
-```bash
-cd travail/<id> && tectonic -X compile enonce.tex && tectonic -X compile corrige.tex
-```
+L'élève attend devant le bénévole : il doit avoir sa feuille au plus vite. Le corrigé ne
+sert au bénévole qu'une fois l'élève au travail.
 
-Puis lire les deux PDF (outil Read sur le PDF) : rien ne déborde, pas de page presque
-vide, les cases et les lignes sont à leur place, les réponses du corrigé sont justes.
-Corriger et recompiler tant que ce n'est pas propre.
+1. Écrire `enonce.tex`, compiler (`cd travail/<id> && tectonic -X compile enonce.tex`),
+   relire le PDF une fois (rien ne déborde, pas de page presque vide, cases et lignes à
+   leur place) ; corriger seulement si c'est nécessaire.
+2. Publier l'énoncé tout de suite (commande ci-dessous, sans `--corrige`) : la demande
+   passe à « Prête » et la fiche s'imprime.
+3. Puis écrire `corrige.tex`, compiler, vérifier les réponses, et l'ajouter :
+   `node outils/taleem.mjs corrige <fiche_id> travail/<id>/corrige.pdf` (l'id de la fiche est
+   dans la réponse de `publier`).
 
-## 5. Publier
+Pour la réserve (personne n'attend), on peut publier énoncé et corrigé ensemble.
+
+Vérifier les calculs et les réponses avant de publier l'énoncé : un énoncé faux ne se
+rattrape pas une fois imprimé.
+
+## Publier
 
 La barre de progression du site suit ce que tu fais (lire le dossier, la leçon, chercher
 dans la bibliothèque, écrire le .tex, compiler, relire le PDF, publier) : garder cet
@@ -197,8 +253,9 @@ ordre, sans détour.
 node outils/taleem.mjs publier --eleve <eleve_id> --type <type> --matiere <matiere> \
   --notion "<notion>" --titre "<titre court>" \
   --resume "<pour le bénévole : ce que ça travaille, durée>" \
-  --enonce travail/<id>/enonce.pdf --corrige travail/<id>/corrige.pdf \
-  --tex travail/<id>/enonce.tex --sources travail/<id>/sources.json [--demande <demande_id>]
+  --enonce travail/<id>/enonce.pdf [--corrige travail/<id>/corrige.pdf] \
+  --tex travail/<id>/enonce.tex --sources travail/<id>/sources.json [--demande <demande_id>] \
+  [--duree <minutes>]
 ```
 
 `--sources` est obligatoire sauf pour un contrôle de leçon : le site montre au bénévole

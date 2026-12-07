@@ -12,7 +12,7 @@ import {
 } from '../shared/session'
 import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
-  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, aujourdhui, cycle, estDate, estFiliere, estMatiere,
+  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
 
 export interface Env {
@@ -103,15 +103,31 @@ async function ecrireEtat(db: D1Database, cle: string, valeur: unknown) {
     .bind(cle, JSON.stringify(valeur)).run()
 }
 
+/** La médiane, arrondie à la seconde (null sans données). */
+function mediane(v: number[]): number | null {
+  const t = v.filter(x => Number.isFinite(x) && x > 0).sort((a, b) => a - b)
+  if (!t.length) return null
+  const m = t.length >> 1
+  return Math.round(t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2)
+}
+
 app.get('/etat', async c => {
   const pouls = await lireEtat<{ vu_le: string; travail?: string; pause?: string | null }>(c.env.DB, 'pouls')
   const enLigne = !!pouls && Date.now() - Date.parse(pouls.vu_le) < POULS_MAX_MS
   // Quota Claude atteint : le Mac est allumé mais ne fabrique plus jusqu'à `pause`.
   const pause = enLigne && pouls?.pause && Date.parse(pouls.pause) > Date.now() ? pouls.pause : null
-  const file = await c.env.DB.prepare(
-    "SELECT COUNT(*) AS n FROM demandes WHERE statut IN ('en_attente', 'en_cours')",
-  ).first<{ n: number }>()
-  return c.json({ mac: { en_ligne: enLigne, vu_le: pouls?.vu_le ?? null, travail: enLigne && !pause ? pouls?.travail ?? null : null, pause }, file: file?.n ?? 0 })
+  const [file, durees] = await c.env.DB.batch([
+    c.env.DB.prepare("SELECT COUNT(*) AS n FROM demandes WHERE statut IN ('en_attente', 'en_cours')"),
+    // Le temps réel des dernières fiches (prise → prête), pour annoncer une attente honnête.
+    c.env.DB.prepare(`SELECT (julianday(faite_le) - julianday(prise_le)) * 86400 AS s FROM demandes
+      WHERE statut = 'faite' AND prise_le IS NOT NULL AND faite_le IS NOT NULL AND faite_le > prise_le
+      ORDER BY faite_le DESC LIMIT 12`),
+  ])
+  return c.json({
+    mac: { en_ligne: enLigne, vu_le: pouls?.vu_le ?? null, travail: enLigne && !pause ? pouls?.travail ?? null : null, pause },
+    file: (file.results[0] as { n: number } | undefined)?.n ?? 0,
+    duree_s: mediane((durees.results as { s: number }[]).map(r => r.s)),
+  })
 })
 
 // ── Élèves ───────────────────────────────────────────────────────────────────
@@ -216,13 +232,13 @@ const avecEnonces = (t: Record<string, unknown>) => ({ ...t, enonces: JSON.parse
  * Les colonnes d'une demande pour le site, avec sa place dans la file (`avant` : combien
  * passent avant elle, celle que le Mac fabrique comprise) pour la barre de progression.
  */
-const DEMANDE_COLS = `d.id, d.eleve_id, d.type, d.matiere, d.notion, d.consignes, d.urgent, d.par, d.statut, d.erreur,
+const DEMANDE_COLS = `d.id, d.eleve_id, d.type, d.matiere, d.notion, d.consignes, d.urgent, d.duree_min, d.par, d.statut, d.erreur,
   d.fiche_id, d.lecon_id, d.etape, d.progres, d.cree_le, d.prise_le, d.faite_le,
   CASE WHEN d.statut = 'en_attente' THEN
     (SELECT COUNT(*) FROM demandes x WHERE x.statut = 'en_cours'
        OR (x.statut = 'en_attente' AND (x.urgent > d.urgent OR (x.urgent = d.urgent AND x.cree_le < d.cree_le))))
   END AS avant`
-const FICHE_COLS = `f.id, f.eleve_id, f.type, f.matiere, f.notion, f.titre, f.resume, f.statut, f.demande_id, f.lecon_id, f.sources,
+const FICHE_COLS = `f.id, f.eleve_id, f.type, f.matiere, f.notion, f.titre, f.resume, f.statut, f.demande_id, f.lecon_id, f.sources, f.duree_min,
   f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige`
 
 async function dossier(db: D1Database, id: string) {
@@ -484,7 +500,7 @@ app.get('/fiches', async c => {
   if (eleve) { conds.push('f.eleve_id = ?'); vals.push(eleve) }
   const { results } = await c.env.DB.prepare(`
     SELECT f.id, f.eleve_id, e.prenom, e.initiale, e.classe, e.filiere, f.type, f.matiere, f.notion, f.titre, f.resume,
-      f.statut, f.lecon_id, f.sources, f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige
+      f.statut, f.lecon_id, f.sources, f.duree_min, f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige
     FROM fiches f JOIN eleves e ON e.id = f.eleve_id
     ${conds.length ? 'WHERE ' + conds.join(' AND ') : ''}
     ORDER BY f.cree_le DESC LIMIT 200`).bind(...vals).all()
@@ -537,9 +553,10 @@ app.post('/demandes', async c => {
   const e = await c.env.DB.prepare('SELECT id FROM eleves WHERE id = ?').bind(b.eleve_id).first()
   if (!e) return refus(c, 404, 'Élève introuvable.')
   const id = nouvelId()
-  await c.env.DB.prepare(`INSERT INTO demandes (id, eleve_id, type, matiere, notion, consignes, urgent, par, cree_le)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
-    id, b.eleve_id, b.type, b.matiere, texte(b.notion, 200), texte(b.consignes, 2000), b.urgent ? 1 : 0, c.get('qui'), maintenant(),
+  if (b.duree_min != null && lireDuree(b.duree_min) === null) return refus(c, 400, `Durée : entre ${DUREE_MIN} et ${DUREE_MAX} minutes.`)
+  await c.env.DB.prepare(`INSERT INTO demandes (id, eleve_id, type, matiere, notion, consignes, urgent, duree_min, par, cree_le)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    id, b.eleve_id, b.type, b.matiere, texte(b.notion, 200), texte(b.consignes, 2000), b.urgent ? 1 : 0, lireDuree(b.duree_min), c.get('qui'), maintenant(),
   ).run()
   return c.json({ id }, 201)
 })
@@ -753,6 +770,7 @@ function lireSources(v: unknown): string | null | false {
     return {
       titre: texte(o.titre, 200), url: /^https?:\/\//.test(url) ? url : '',
       pages: texte(o.pages, 60), exercices: texte(o.exercices, 300),
+      format: texte(o.format, 80), contexte: texte(o.contexte, 80),
     }
   }).filter(s => s.titre)
   return propres.length ? JSON.stringify(propres) : null
@@ -773,11 +791,11 @@ app.post('/agent/fiches', async c => {
     : null)
   const sources = lireSources(f.get('sources'))
   if (sources === false) return refus(c, 400, 'sources : JSON attendu, [{ "titre", "url", "pages", "exercices" }].')
-  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, sources, cree_le)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, sources, duree_min, cree_le)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
     id, eleveId, type, matiere, champ('notion', 200), champ('titre', 200), champ('resume', 1000),
     await enonce.arrayBuffer(), corrige instanceof File ? await corrige.arrayBuffer() : null,
-    texte(f.get('tex'), 200_000), demandeId, lecon || null, sources, maintenant(),
+    texte(f.get('tex'), 200_000), demandeId, lecon || null, sources, lireDuree(champ('duree_min')), maintenant(),
   )]
   if (demandeId) {
     stmts.push(c.env.DB.prepare("UPDATE demandes SET statut = 'faite', faite_le = ?, fiche_id = ?, erreur = NULL, etape = NULL, progres = 100 WHERE id = ?")
@@ -785,6 +803,18 @@ app.post('/agent/fiches', async c => {
   }
   await c.env.DB.batch(stmts)
   return c.json({ id }, 201)
+})
+
+/**
+ * Le corrigé arrive après l'énoncé : l'élève commence pendant que Claude l'écrit.
+ */
+app.post('/agent/fiches/:id/corrige', async c => {
+  const f = await c.req.formData().catch(() => null)
+  const corrige = f?.get('corrige')
+  if (!(corrige instanceof File) || corrige.size > PDF_MAX_OCTETS) return refus(c, 400, 'PDF du corrigé manquant ou trop lourd.')
+  const res = await c.env.DB.prepare('UPDATE fiches SET corrige = ?, sources = COALESCE(?, sources) WHERE id = ?')
+    .bind(await corrige.arrayBuffer(), lireSources(f?.get('sources')) || null, c.req.param('id')).run()
+  return res.meta.changes ? c.json({ ok: true }) : refus(c, 404, 'Fiche introuvable.')
 })
 
 app.notFound(c => refus(c, 404, 'Adresse inconnue.'))

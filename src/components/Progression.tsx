@@ -4,11 +4,9 @@ import { Button, cx } from './ui'
 import { api } from '../lib/api'
 import { useDonnees } from '../lib/useDonnees'
 import type { Demande } from '../lib/types'
-import { heure, type Etat } from './MacStatut'
+import { dureeFiche, heure, type Etat } from './MacStatut'
 import { ETAPES } from '../../shared/scolaire'
 
-/** Durée habituelle d'une fiche, pour annoncer le temps qui reste. */
-const DUREE_TYPE_MIN = 5
 
 /** Recharge toutes les `ms` tant que `actif` (une fiche est en fabrication). */
 export function useRafraichir(actif: boolean, recharger: () => unknown, ms = 4000) {
@@ -46,8 +44,10 @@ export default function Progression({ d, onChange, compact = false }: { d: Deman
   } else if (d.statut === 'en_cours') {
     pct = Math.max(3, d.progres ?? 0)
     texte = d.etape ? ETAPES[d.etape].label : 'Claude se met au travail'
-    const reste = Math.ceil(DUREE_TYPE_MIN * (100 - pct) / 100)
-    detail = reste >= 2 ? `Encore ${reste} minutes environ.` : 'Encore une minute ou deux.'
+    // Le temps réel des dernières fiches (médiane), sinon 2 minutes.
+    const total = etat?.duree_s ?? 120
+    const reste = Math.ceil(total * (100 - pct) / 100 / 60)
+    detail = reste >= 2 ? `Encore ${reste} minutes environ.` : 'Encore une minute environ.'
   } else if (etat?.mac.pause) {
     pct = 0; texte = `En attente : reprise vers ${heure(etat.mac.pause)}`
     detail = 'Claude a atteint sa limite d’utilisation pour le moment. La fiche se fera toute seule à la reprise.'
@@ -58,7 +58,8 @@ export default function Progression({ d, onChange, compact = false }: { d: Deman
     pct = 1
     const avant = d.avant ?? 0
     texte = avant > 0 ? `En file : ${avant} fiche${avant > 1 ? 's' : ''} avant la sienne` : 'Le Mac va s’y mettre'
-    detail = avant > 0 ? `Environ ${DUREE_TYPE_MIN * (avant + 1)} minutes en tout.` : `Prête dans ${DUREE_TYPE_MIN} minutes environ.`
+    const min = Math.max(1, Math.round((etat?.duree_s ?? 120) / 60))
+    detail = avant > 0 ? `Environ ${min * (avant + 1)} minutes en tout.` : `Prête dans ${dureeFiche(etat?.duree_s)}.`
   }
 
   return (

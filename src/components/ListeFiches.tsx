@@ -5,7 +5,7 @@ import { ClasseChip, MatiereChip } from './Teintes'
 import { api } from '../lib/api'
 import { quand } from '../lib/dates'
 import { nomEleve, sourcesDe, type Fiche } from '../lib/types'
-import { STATUTS_FICHE, TYPES_FICHE, type StatutFiche } from '../../shared/scolaire'
+import { STATUTS_FICHE, TYPES_FICHE, dureeLisible, type StatutFiche } from '../../shared/scolaire'
 
 /** Les fiches PDF : ouvrir l'énoncé pour l'imprimer, le corrigé pour le bénévole, et les marquer. */
 export default function ListeFiches({ fiches, avecEleve = false, onChange, vide }: {
@@ -23,6 +23,7 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide 
           <div className="flex flex-wrap items-center gap-2">
             <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' ? 'now' : f.type === 'memo' ? 'succes' : f.type === 'controle' ? 'attention' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
             <MatiereChip matiere={f.matiere} />
+            {!!f.duree_min && <Chip tone="neutre">{dureeLisible(f.duree_min)}</Chip>}
             {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{STATUTS_FICHE[f.statut]}</Chip>}
             <span className="text-micro text-muted">{quand(f.cree_le)}</span>
           </div>
@@ -40,6 +41,11 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide 
               className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-body-sm font-semibold text-on-accent no-underline transition-colors duration-court hover:bg-accent/90">
               <Printer size={16} aria-hidden /> Ouvrir pour imprimer
             </a>
+            {!f.a_corrige && Date.now() - Date.parse(f.cree_le) < 20 * 60e3 && (
+              <span className="inline-flex min-h-[44px] items-center gap-2 px-2 text-body-sm text-muted motion-safe:animate-pulse">
+                <FileText size={16} aria-hidden /> Corrigé en préparation…
+              </span>
+            )}
             {!!f.a_corrige && (
               <a href={`/api/fiches/${f.id}/corrige`} target="_blank" rel="noreferrer"
                 className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border border-line/20 px-4 text-body-sm font-semibold text-ink no-underline transition-colors duration-court hover:border-line/50">

@@ -40,6 +40,10 @@ cookie signé (`shared/session.ts`).
   (`ressources/index/`, modèle Haiku).
 - Modèles du veilleur : Sonnet pour les fiches, Opus pour lire les copies et corriger
   (mémo), Haiku pour l'index ; à changer dans `.env.agent` (`TALEEM_MODELE_*`).
+- Vitesse : le veilleur prépare le dossier avant de lancer Claude (`contexte.json`,
+  `deja-fait.txt`, `bibliotheque.txt`), Claude publie l'énoncé d'abord puis le corrigé
+  (`taleem.mjs corrige`). `deja-fait.txt` liste formats, contextes et pages déjà pris :
+  pas de redite d'une fiche à l'autre. Une demande peut porter une durée (`duree_min`).
 - Élève : `filiere` au lycée (STMG, STI2D, bac pro, CAP…), `niveau` (en difficulté, au
   niveau, à l'aise) et `fiches_aerees` guident le choix des ressources et la mise en page.
 - Sources pédagogiques : `ressources/sources.md`. La page Ressources du site lit
