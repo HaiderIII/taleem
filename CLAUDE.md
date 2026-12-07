@@ -26,7 +26,8 @@ cookie signé (`shared/session.ts`).
   fichier `.env.agent`). `node outils/taleem.mjs` sans argument affiche l'aide.
 - `outils/veilleur.mjs` : tourne en fond sur le Mac (launchd, `outils/installer-veilleur.sh`),
   traite la file de demandes, lit les copies, garde 2 fiches d'avance par élève, en
-  lançant `claude -p` dans ce dépôt. Journal : `~/Library/Logs/taleem-veilleur.log`.
+  lançant `claude -p` dans ce dépôt. Jusqu'à 3 demandes à la fois (`TALEEM_EN_MEME_TEMPS`,
+  `FICHES_EN_MEME_TEMPS` côté site), jamais deux pour le même élève. Journal : `~/Library/Logs/taleem-veilleur.log`.
 - Skills : `.claude/skills/taleem-fiche/` (fabriquer une fiche) et
   `.claude/skills/taleem-copies/` (lire les copies, notions, profil).
 - LaTeX : `latex/taleem.cls`, exemples dans `latex/exemples/`, idées de jeux dans

@@ -2,8 +2,9 @@ import { useEffect } from 'react'
 import { useDonnees } from '../lib/useDonnees'
 import { quand } from '../lib/dates'
 import { cx } from './ui'
+import { FICHES_EN_MEME_TEMPS } from '../../shared/scolaire'
 
-export interface Etat { mac: { en_ligne: boolean; vu_le: string | null; travail: string | null; pause?: string | null }; file: number; duree_s?: number | null }
+export interface Etat { mac: { en_ligne: boolean; vu_le: string | null; travail: string | null; pause?: string | null }; file: number; en_cours?: number; duree_s?: number | null }
 
 /** « 2 minutes environ », d'après le temps réel des dernières fiches. */
 export function dureeFiche(s: number | null | undefined): string {
@@ -24,15 +25,20 @@ export default function MacStatut({ compact = false }: { compact?: boolean }) {
   }, [recharger])
   if (!donnees) return null
   const { mac, file, duree_s } = donnees
-  const pret = mac.en_ligne && !mac.pause && !mac.travail && file === 0
+  const enCours = donnees.en_cours ?? 0
+  // Il fait plusieurs fiches à la fois : une demande part tout de suite tant qu'une place est libre.
+  const libres = Math.max(0, FICHES_EN_MEME_TEMPS - enCours)
+  const pret = mac.en_ligne && !mac.pause && file === 0 && libres > 0
   const texte = mac.pause
     ? `Claude a atteint sa limite d’utilisation : les fiches reprennent vers ${heure(mac.pause)}. Les fiches en réserve restent disponibles.`
     : !mac.en_ligne
     ? `Le Mac est éteint${mac.vu_le ? ` (vu ${quand(mac.vu_le)})` : ''} : les demandes attendent son retour. Pense aux fiches en réserve.`
-    : pret
+    : pret && !mac.travail
     ? `Le Mac est prêt à faire des fiches : l’énoncé arrive en ${dureeFiche(duree_s)}.`
+    : pret
+    ? `Le Mac travaille (${mac.travail}) et peut faire encore ${libres} fiche${libres > 1 ? 's' : ''} en même temps : une nouvelle demande démarre tout de suite.`
     : mac.travail
-    ? `Le Mac travaille : ${mac.travail}.${file > 0 ? ` ${file} demande${file > 1 ? 's' : ''} dans la file.` : ' Une nouvelle demande passera juste après.'}`
+    ? `Le Mac travaille : ${mac.travail}.${file > 0 ? ` ${file} demande${file > 1 ? 's' : ''} attend${file > 1 ? 'ent' : ''} une place.` : ''}`
     : `${file} demande${file > 1 ? 's' : ''} dans la file : le Mac s’en occupe.`
   return (
     <p className={cx('flex items-start gap-2.5 text-body-sm', compact ? 'text-muted' : 'rounded-lg bg-sunken px-4 py-3 text-ink')} aria-live="polite">

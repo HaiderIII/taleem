@@ -175,3 +175,9 @@ export function lireDuree(v: unknown): number | null {
   const n = typeof v === 'string' ? Number(v) : v
   return typeof n === 'number' && Number.isInteger(n) && n >= DUREE_MIN && n <= DUREE_MAX ? n : null
 }
+
+/** Fiches que le Mac fabrique en même temps (TALEEM_EN_MEME_TEMPS du veilleur, 3 par défaut). */
+export const FICHES_EN_MEME_TEMPS = 3
+/** Minutes d'attente pour une demande qui a `avant` demandes devant elle (en cours comprises). */
+export const attenteMinutes = (avant: number, dureeS = 120, enMemeTemps = FICHES_EN_MEME_TEMPS) =>
+  Math.max(1, Math.round(dureeS / 60)) * (Math.floor(avant / enMemeTemps) + 1)

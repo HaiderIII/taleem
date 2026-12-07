@@ -54,3 +54,27 @@ describe('etapeDe : la bibliothèque', () => {
     expect(etapeDe('Read', { file_path: 'travail/d/enonce.pdf' })).toBe('relecture')
   })
 })
+
+// @ts-expect-error module JavaScript sans types
+import { aLancer } from './veilleur.mjs'
+import { attenteMinutes } from '../shared/scolaire'
+
+describe('plusieurs fiches en même temps', () => {
+  const d = (id: string, eleve: string) => ({ id, eleve_id: eleve })
+  it('prend les demandes dans l’ordre, jusqu’au nombre de places', () => {
+    expect(aLancer([d('1', 'a'), d('2', 'b'), d('3', 'c'), d('4', 'd')], [], 3).map((x: { id: string }) => x.id)).toEqual(['1', '2', '3'])
+  })
+  it('jamais deux fiches du même élève à la fois', () => {
+    expect(aLancer([d('1', 'a'), d('2', 'a'), d('3', 'b')], [], 3).map((x: { id: string }) => x.id)).toEqual(['1', '3'])
+    expect(aLancer([d('2', 'a'), d('3', 'b')], ['demande:1', 'eleve:a'], 2).map((x: { id: string }) => x.id)).toEqual(['3'])
+  })
+  it('ne relance pas une demande déjà partie', () => {
+    expect(aLancer([d('1', 'a')], ['demande:1', 'eleve:a'], 3)).toEqual([])
+  })
+  it('estime l’attente par vagues de 3', () => {
+    expect(attenteMinutes(0, 120)).toBe(2)
+    expect(attenteMinutes(2, 120)).toBe(2)
+    expect(attenteMinutes(3, 120)).toBe(4)
+    expect(attenteMinutes(7, 120)).toBe(6)
+  })
+})

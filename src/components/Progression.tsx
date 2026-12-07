@@ -5,7 +5,7 @@ import { api } from '../lib/api'
 import { useDonnees } from '../lib/useDonnees'
 import type { Demande } from '../lib/types'
 import { dureeFiche, heure, type Etat } from './MacStatut'
-import { ETAPES } from '../../shared/scolaire'
+import { ETAPES, FICHES_EN_MEME_TEMPS, attenteMinutes } from '../../shared/scolaire'
 
 
 /** Recharge toutes les `ms` tant que `actif` (une fiche est en fabrication). */
@@ -57,9 +57,10 @@ export default function Progression({ d, onChange, compact = false }: { d: Deman
   } else {
     pct = 1
     const avant = d.avant ?? 0
-    texte = avant > 0 ? `En file : ${avant} fiche${avant > 1 ? 's' : ''} avant la sienne` : 'Le Mac va s’y mettre'
-    const min = Math.max(1, Math.round((etat?.duree_s ?? 120) / 60))
-    detail = avant > 0 ? `Environ ${min * (avant + 1)} minutes en tout.` : `Prête dans ${dureeFiche(etat?.duree_s)}.`
+    // Le Mac fait plusieurs fiches à la fois : tant qu'une place est libre, elle part tout de suite.
+    const place = avant < FICHES_EN_MEME_TEMPS
+    texte = place ? 'Le Mac va s’y mettre' : `En file : ${avant} fiche${avant > 1 ? 's' : ''} avant la sienne`
+    detail = place ? `Prête dans ${dureeFiche(etat?.duree_s)}.` : `Environ ${attenteMinutes(avant, etat?.duree_s ?? 120)} minutes en tout.`
   }
 
   return (

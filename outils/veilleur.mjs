@@ -49,6 +49,9 @@ const ATTENTE_COPIES_MS = 10 * 60e3
 const NUIT = [Number(env('TALEEM_NUIT_DEBUT', 1)), Number(env('TALEEM_NUIT_FIN', 6))]
 const INDEX_PAR_NUIT = Number(env('TALEEM_INDEX_PAR_NUIT', 8))
 const DUREE_MAX_MS = 15 * 60e3
+// Demandes de fiches traitées en même temps (une seule à la fois par élève, pour qu'elles
+// ne se répètent pas). Le reste (copies, réserve, index) attend que la file soit vide.
+const EN_MEME_TEMPS = Math.max(1, Number(env('TALEEM_EN_MEME_TEMPS', 3)))
 const fichierEtat = join(homedir(), '.taleem-veilleur.json')
 
 function lireEnvAgent() {
@@ -80,7 +83,21 @@ function noterIndex() {
 const indexDeLaNuit = () => { const e = etat(); return e.nuit === nuitDe() ? e.index ?? 0 : 0 }
 const reserveDuJour = () => { const e = etat(); return e.jour === jour() ? e.reserve ?? 0 : 0 }
 
+/** Ce qui tourne en ce moment : clé → libellé (« fiche pour Lina »). */
+const enCours = new Map()
 let travailEnCours = ''
+/**
+ * Lance une tâche sans l'attendre, et la retire de la liste quand elle finit.
+ * `travailEnCours` (envoyé au site) liste tout ce qui tourne.
+ */
+function lancer(cle, libelle, tache) {
+  enCours.set(cle, libelle)
+  travailEnCours = [...enCours.values()].join(', ')
+  void pouls()
+  return Promise.resolve().then(tache)
+    .catch(e => journal(`erreur (${libelle}) :`, e.message))
+    .finally(() => { enCours.delete(cle); travailEnCours = [...enCours.values()].join(', '); void pouls() })
+}
 /** Quota Claude atteint : plus rien n'est lancé avant cette date (ms). */
 let pauseJusqua = 0
 async function pouls() {
@@ -228,8 +245,6 @@ const PREPARE = dossier => `Tout est déjà préparé dans ${dossier}/ : context
 
 export async function traiterDemande(d) {
   try { await appel(`/agent/demandes/${d.id}/prendre`, { method: 'POST' }) } catch { return }
-  travailEnCours = `fiche pour ${d.prenom}`
-  await pouls()
   const progres = etape => appel(`/agent/demandes/${d.id}/progres`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ etape }),
   }).catch(e => journal('progrès :', e.message))
@@ -271,8 +286,6 @@ export async function traiterDemande(d) {
 }
 
 async function lireCopies(c) {
-  travailEnCours = `lecture des copies de ${c.prenom}`
-  await pouls()
   await claude(
     `Lis les copies Taleem non lues de l'élève ${c.eleve_id} (${c.prenom}) en suivant .claude/skills/taleem-copies/SKILL.md. ` +
     `Travaille dans travail/copies-${c.eleve_id}/. Termine par une ligne de résumé.`,
@@ -283,8 +296,6 @@ async function lireCopies(c) {
 }
 
 async function remplirReserve(r) {
-  travailEnCours = `réserve de ${r.prenom}`
-  await pouls()
   // Toujours une fiche mélange d'avance (pour « il a fini »), puis exercices et jeux.
   const type = !r.types.includes('melange') ? 'melange' : 'au choix'
   const dossier = `travail/reserve-${r.eleve_id}-${Date.now()}`
@@ -314,8 +325,6 @@ function aIndexer() {
 }
 
 async function indexer(r) {
-  travailEnCours = 'rangement de la bibliothèque'
-  await pouls()
   const { ok } = await claude(
     `Indexe le PDF « ${r.titre} » de la bibliothèque Taleem (id ${r.id}, ${r.pages} pages, ${r.matiere}, ${r.classes.join(', ')}). ` +
     `Lis son texte page par page (${r.texte} ; les pages sont séparées par un saut de page, ou node outils/ressources.mjs page ${r.id} <n>). ` +
@@ -330,30 +339,57 @@ async function indexer(r) {
   if (ok) noterIndex()
 }
 
+/**
+ * Les demandes à lancer maintenant : dans l'ordre de la file, autant que de places
+ * libres, jamais deux pour le même élève (ni une pour un élève déjà servi en ce moment).
+ */
+export function aLancer(demandes, occupes, places) {
+  const pris = new Set(occupes)
+  const choix = []
+  for (const d of demandes) {
+    if (choix.length >= places) break
+    if (pris.has(`demande:${d.id}`) || pris.has(`eleve:${d.eleve_id}`)) continue
+    pris.add(`eleve:${d.eleve_id}`)
+    choix.push(d)
+  }
+  return choix
+}
+
+const clesOccupees = () => [...enCours.keys()].flatMap(k => k.split('|'))
+
 async function tour() {
   if (pauseJusqua > Date.now()) return
   const t = await appel('/agent/travail')
-  if (t.demandes.length) return traiterDemande(t.demandes[0])
+  const demandes = [...enCours.keys()].filter(k => k.startsWith('demande:')).length
+  const fond = [...enCours.keys()].some(k => k.startsWith('fond:'))
+  // Une tâche de fond (réserve, copies) occupe une place tant qu'elle tourne.
+  const places = EN_MEME_TEMPS - demandes - (fond ? 1 : 0)
+  for (const d of aLancer(t.demandes, clesOccupees(), places)) {
+    void lancer(`demande:${d.id}|eleve:${d.eleve_id}`, `fiche pour ${d.prenom}`, () => traiterDemande(d))
+  }
+  // Le reste, un à la fois, seulement quand aucune demande n'attend ni ne tourne.
+  if (t.demandes.length || enCours.size) return
   const copie = t.copies.find(c => Date.now() - Date.parse(c.derniere) > ATTENTE_COPIES_MS)
-  if (copie) return lireCopies(copie)
+  if (copie) return void lancer(`fond:copies|eleve:${copie.eleve_id}`, `lecture des copies de ${copie.prenom}`, () => lireCopies(copie))
   if (reserveDuJour() < RESERVE_PAR_JOUR) {
     const r = t.reserve.filter(x => x.n < RESERVE_MIN).sort((a, b) => a.n - b.n)[0]
-    if (r) return remplirReserve(r)
+    if (r) return void lancer(`fond:reserve|eleve:${r.eleve_id}`, `réserve de ${r.prenom}`, () => remplirReserve(r))
   }
   if (estLaNuit() && indexDeLaNuit() < INDEX_PAR_NUIT) {
     const r = await aIndexer()
-    if (r) return indexer(r)
+    if (r) return void lancer('fond:index', 'rangement de la bibliothèque', () => indexer(r))
   }
 }
 
 async function boucle() {
-  journal(`veilleur démarré (réserve ${RESERVE_MIN} par élève, ${RESERVE_PAR_JOUR} par jour)`)
+  journal(`veilleur démarré (${EN_MEME_TEMPS} fiches en même temps, réserve ${RESERVE_MIN} par élève, ${RESERVE_PAR_JOUR} par jour)`)
   setInterval(() => void pouls(), 30_000)
   for (;;) {
     await pouls()
     try { await tour() } catch (e) { journal('erreur :', e.message) }
-    travailEnCours = ''
-    await new Promise(r => setTimeout(r, 15_000))
+    // Plus souvent quand il travaille (une nouvelle demande prend vite une place libre) ;
+    // au calme toutes les 15 s, pour rester loin du quota gratuit de lectures D1.
+    await new Promise(r => setTimeout(r, enCours.size ? 5_000 : 15_000))
   }
 }
 

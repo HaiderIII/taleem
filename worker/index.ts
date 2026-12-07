@@ -117,7 +117,8 @@ app.get('/etat', async c => {
   // Quota Claude atteint : le Mac est allumé mais ne fabrique plus jusqu'à `pause`.
   const pause = enLigne && pouls?.pause && Date.parse(pouls.pause) > Date.now() ? pouls.pause : null
   const [file, durees] = await c.env.DB.batch([
-    c.env.DB.prepare("SELECT COUNT(*) AS n FROM demandes WHERE statut IN ('en_attente', 'en_cours')"),
+    c.env.DB.prepare(`SELECT COUNT(*) FILTER (WHERE statut = 'en_attente') AS n, COUNT(*) FILTER (WHERE statut = 'en_cours') AS c
+      FROM demandes WHERE statut IN ('en_attente', 'en_cours')`),
     // Le temps réel des dernières fiches (prise → prête), pour annoncer une attente honnête.
     c.env.DB.prepare(`SELECT (julianday(faite_le) - julianday(prise_le)) * 86400 AS s FROM demandes
       WHERE statut = 'faite' AND prise_le IS NOT NULL AND faite_le IS NOT NULL AND faite_le > prise_le
@@ -126,6 +127,7 @@ app.get('/etat', async c => {
   return c.json({
     mac: { en_ligne: enLigne, vu_le: pouls?.vu_le ?? null, travail: enLigne && !pause ? pouls?.travail ?? null : null, pause },
     file: (file.results[0] as { n: number } | undefined)?.n ?? 0,
+    en_cours: (file.results[0] as { c: number } | undefined)?.c ?? 0,
     duree_s: mediane((durees.results as { s: number }[]).map(r => r.s)),
   })
 })
