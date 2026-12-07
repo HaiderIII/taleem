@@ -34,6 +34,27 @@ l'ajoute dans « Liens trouvés » de la matière, avec le chapitre et la classe
 - ★ **Louis-le-Grand** : en ligne, surtout la prépa. Pour le lycée :
   - 3e → 2de (2021) : https://www.louislegrand.fr/wp-content/uploads/2021/07/Livret-3eme-2nde.pdf
   - Terminale → prépa, exercices ★★★ : https://www.louislegrand.fr/wp-content/uploads/2022/01/EXOS-TERMINALE3-3-AVECDESSIN.pdf
+- ★ **Buffon** (Paris 15e), page des livrets :
+  https://www.lycee-buffon.fr/fr/lycee/livres-conseils-de-lecture-et-travail-pour-les-vacances/livrets-de-mathematiques-pour-la-rentree
+  - entrée en 2de (2021) : https://www.lycee-buffon.fr/images/pdf/travail/mathematiques-livret-seconde-rentree-2021.pdf
+  - 2de → 1re (2025), énoncés et corrigés :
+    https://www.lycee-buffon.fr/images/pdf/travail/20250702_R%C3%A9visions_Seconde___Premi%C3%A8re.pdf ,
+    https://www.lycee-buffon.fr/images/pdf/travail/20250702_R%C3%A9visions_Seconde___Premi%C3%A8re_-_Corrections.pdf
+  - 1re → Tle, 36 exercices par chapitre avec « Ce qu'il faut savoir » (bon modèle de
+    rappel), et corrigé :
+    https://www.lycee-buffon.fr/images/pdf/travail/mathematiques-revisions-de-votre-annee-de-premiere.pdf ,
+    https://www.lycee-buffon.fr/images/pdf/travail/mathematiques-revisions-de-votre-annee-de-premiere-cor-2.pdf
+- ★ **Pasteur** (Neuilly, lycée et collège). Le nouveau site (2025) a retiré les livrets ;
+  copies sur web.archive.org :
+  - cahier d'automatismes avant la 2de, 61 pages par thème :
+    https://web.archive.org/web/20250925215113/https://lyc-pasteur-neuilly.ac-versailles.fr/IMG/pdf/cahier_d_automatismes_pour_bien_preparer_la_2de-pasteur.pdf
+  - cahier de vacances vers la 6e (maths de CM2), 37 pages :
+    https://web.archive.org/web/20250928074215/https://lyc-pasteur-neuilly.ac-versailles.fr/IMG/pdf/cahier_de_vacances_vers_la_6e_maths.pdf
+  - Il existait aussi des cahiers d'automatismes vers la 6e, 5e, 4e et 3e
+    (`cahier_d_automatismes_pour_bien_preparer_la_<classe>-pasteur.pdf`), mal archivés :
+    réessayer sur web.archive.org si besoin.
+  - Prépa (terminales très à l'aise) :
+    https://lyc-pasteur-neuilly.ac-versailles.fr/cpge/admissions-et-candidatures/article/conseils-et-exercices-pour-preparer-sa-rentree
 - **Chateaubriand** (Rennes, 2026) : avant la spé maths de 1re
   https://lycee-chateaubriand.eu/wp-content/uploads/2026/04/Se-preparer-pour-l_entree-en-specialite-mathematiques-premiere.pdf ;
   tronc commun de 1re
