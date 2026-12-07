@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Geist, servie par le site (licence OFL, public/fonts/OFL-geist.txt) : rien n'est chargé ailleurs. */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/*
+ * Charte Taleem, « la trousse » (docs/charte.md). Thème clair seulement.
+ *   bleu stylo        agir (boutons, liens, onglet choisi)
+ *   vert tableau      acquis, fait
+ *   jaune surligneur  aujourd'hui, maintenant
+ *   rouge correcteur  ce qui demande de l'attention
+ *   violet Seyès      les mini-jeux
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg:        255 255 255;
+    --card:      255 255 255;
+    --sunken:    243 245 250;
+    --ink:       20 30 56;     /* bleu nuit, l'encre */
+    --muted:     74 84 110;
+    --subtle:    100 110 134;
+    --line:      20 30 56;
+
+    --accent:    35 72 184;    /* bleu stylo */
+    --on-accent: 255 255 255;
+    --success:   26 110 78;    /* vert tableau */
+    --now:       255 212 59;   /* surligneur */
+    --now-ink:   112 84 0;
+    --attention: 196 36 56;    /* correcteur */
+    --jeu:       110 84 186;   /* lignes Seyès */
+
+    --vert:      31 135 84;
+    --orange:    214 116 0;
+    --rouge:     204 45 45;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased text-body;
+    font-feature-settings: 'tnum' 1;
+    text-rendering: optimizeLegibility;
+  }
+  input, select, textarea { font-size: max(16px, 1em); }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select { min-height: 44px; }
+  input:focus, select:focus, textarea:focus { border-color: rgb(var(--accent)); }
+  input::placeholder, textarea::placeholder { color: rgb(var(--subtle)); }
+  input[type="checkbox"], input[type="radio"] { accent-color: rgb(var(--accent)); }
+  :focus:not(:focus-visible) { outline: none; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: rgb(var(--now) / 0.6); color: rgb(var(--ink)); }
+
+  /* Rien n'est coupé : les titres ni justifiés ni coupés, les boutons et liens courts sur une ligne. */
+  h1, h2, h3 { hyphens: manual; text-wrap: balance; }
+  button, a { hyphens: manual; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Le texte respecte la marge : 32 px sur téléphone, 80 px sur ordinateur, colonne de 80rem centrée. */
+  .colonne { @apply mx-auto w-full max-w-colonne px-marge; }
+
+  /* Paragraphes : alignés à gauche sur téléphone, justifiés avec coupure à partir de 768 px. */
+  .prose-taleem p, .prose-taleem li, .texte {
+    hyphens: auto;
+  }
+  @media (min-width: 768px) {
+    .prose-taleem p, .prose-taleem li, .texte { text-align: justify; }
+  }
+
+  /* Apparition au défilement (src/lib/apparition.ts) ; immobile sans JavaScript ou en mouvement réduit. */
+  .js-apparition .apparait { opacity: 0; transform: translateY(12px); }
+  .js-apparition .apparait.vu {
+    opacity: 1; transform: none;
+    transition: opacity 560ms cubic-bezier(.2,.7,.2,1), transform 560ms cubic-bezier(.2,.7,.2,1);
+  }
+}
+
+@layer utilities {
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .pb-bar { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}

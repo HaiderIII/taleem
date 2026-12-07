@@ -1,0 +1,30 @@
+// Taleem sur Cloudflare, comme Rozaana : un Worker (worker/index.ts) sert l'API sous
+// /api et le site construit dans dist/. Les données (élèves, présences, photos des
+// copies, PDF des fiches) sont dans la base D1 `taleem`.
+//
+// Publier : `npm run deploy`. Migrations : `npm run db:prod`.
+// Secrets (`npx wrangler secret put <NOM>`) :
+//   TALEEM_CODE         le code d'accès commun des bénévoles
+//   TALEEM_SECRET       la clé qui signe les sessions (longue, aléatoire)
+//   TALEEM_AGENT_TOKEN  le jeton du Mac (veilleur et outils/taleem.mjs)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "taleem",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "taleem",
+      "database_id": "A_REMPLIR",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

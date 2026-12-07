@@ -4,3 +4,12 @@
 .DS_Store
 *.swp
 Thumbs.db
+
+# Projet
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env.agent
+travail/
+*.log
