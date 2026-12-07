@@ -1,0 +1,53 @@
+import { FileText, Printer, Check, Archive } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Button, Chip, Vide } from './ui'
+import { api } from '../lib/api'
+import { quand } from '../lib/dates'
+import { nomEleve, type Fiche } from '../lib/types'
+import { MATIERES, STATUTS_FICHE, TYPES_FICHE, type StatutFiche } from '../../shared/scolaire'
+
+/** Les fiches PDF : ouvrir l'énoncé pour l'imprimer, le corrigé pour le bénévole, et les marquer. */
+export default function ListeFiches({ fiches, avecEleve = false, onChange, vide }: {
+  fiches: Fiche[]; avecEleve?: boolean; onChange: () => void; vide: string
+}) {
+  async function marquer(id: string, statut: StatutFiche) {
+    await api.patch(`/fiches/${id}`, { statut })
+    onChange()
+  }
+  if (!fiches.length) return <Vide>{vide}</Vide>
+  return (
+    <ul className="divide-y divide-line/10">
+      {fiches.map(f => (
+        <li key={f.id} className="apparait py-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <Chip tone={f.type === 'jeu' ? 'jeu' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
+            <Chip>{MATIERES[f.matiere]}</Chip>
+            {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{STATUTS_FICHE[f.statut]}</Chip>}
+            <span className="text-micro text-muted">{quand(f.cree_le)}</span>
+          </div>
+          <p className="mt-1.5 text-body font-semibold text-ink">
+            {avecEleve && f.eleve_id && <><Link to={`/eleves/${f.eleve_id}`} className="text-accent no-underline">{nomEleve(f)}</Link><span className="text-muted"> ({f.classe}) · </span></>}
+            {f.titre}
+          </p>
+          {f.resume && <p className="mt-0.5 text-body-sm text-muted">{f.resume}</p>}
+          {f.imprimee_le && <p className="mt-0.5 text-micro text-muted">Imprimée {quand(f.imprimee_le)}{f.imprimee_par && ` par ${f.imprimee_par}`}</p>}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <a href={`/api/fiches/${f.id}/enonce`} target="_blank" rel="noreferrer"
+              onClick={() => f.statut === 'reserve' && void marquer(f.id, 'imprimee')}
+              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-body-sm font-semibold text-on-accent no-underline transition-colors duration-court hover:bg-accent/90">
+              <Printer size={16} aria-hidden /> Ouvrir pour imprimer
+            </a>
+            {!!f.a_corrige && (
+              <a href={`/api/fiches/${f.id}/corrige`} target="_blank" rel="noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border border-line/20 px-4 text-body-sm font-semibold text-ink no-underline transition-colors duration-court hover:border-line/50">
+                <FileText size={16} aria-hidden /> Corrigé
+              </a>
+            )}
+            {f.statut === 'imprimee' && <Button onClick={() => void marquer(f.id, 'faite')}><Check size={16} aria-hidden /> Faite</Button>}
+            {f.statut !== 'archivee' && <Button variant="ghost" onClick={() => void marquer(f.id, 'archivee')}><Archive size={16} aria-hidden /> Archiver</Button>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

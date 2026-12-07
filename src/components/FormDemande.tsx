@@ -1,0 +1,82 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { Button, Champ, Choix, Erreur, Input, Select, Textarea } from './ui'
+import MacStatut from './MacStatut'
+import { api } from '../lib/api'
+import { useDonnees } from '../lib/useDonnees'
+import { nomEleve, type EleveListe } from '../lib/types'
+import { MATIERES, TYPES_FICHE, type Matiere, type TypeFiche } from '../../shared/scolaire'
+
+const TYPES = (Object.keys(TYPES_FICHE) as TypeFiche[]).map(id => ({ id, label: TYPES_FICHE[id].label }))
+
+/** Demander une fiche à Claude : le Mac la fabrique (LaTeX → PDF) et la dépose sur le site. */
+export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; onEnvoyee?: () => void }) {
+  const { donnees: eleves } = useDonnees<EleveListe[]>(eleveId ? null : '/eleves')
+  const [eleve, setEleve] = useState(eleveId ?? '')
+  const [type, setType] = useState<TypeFiche>('exercices')
+  const [matiere, setMatiere] = useState<Matiere | ''>('')
+  const [notion, setNotion] = useState('')
+  const [consignes, setConsignes] = useState('')
+  const [urgent, setUrgent] = useState(false)
+  const [erreur, setErreur] = useState<string | null>(null)
+  const [envoi, setEnvoi] = useState(false)
+  const [ok, setOk] = useState(false)
+
+  // Matière par défaut : la première de l'élève choisi.
+  const choisi = eleves?.find(e => e.id === eleve)
+  useEffect(() => { if (choisi && !matiere && choisi.matieres[0]) setMatiere(choisi.matieres[0]) }, [choisi, matiere])
+
+  async function envoyer(e: FormEvent) {
+    e.preventDefault()
+    setEnvoi(true); setErreur(null); setOk(false)
+    try {
+      await api.post('/demandes', { eleve_id: eleve, type, matiere, notion, consignes, urgent })
+      setNotion(''); setConsignes(''); setUrgent(false); setOk(true)
+      onEnvoyee?.()
+    } catch (err) {
+      setErreur((err as Error).message)
+    } finally {
+      setEnvoi(false)
+    }
+  }
+
+  return (
+    <form onSubmit={envoyer} className="space-y-5">
+      <MacStatut />
+      {!eleveId && (
+        <Champ label="Pour qui">
+          <Select value={eleve} onChange={e => { setEleve(e.target.value); setMatiere('') }} required>
+            <option value="">Choisir un élève</option>
+            {eleves?.filter(e => e.actif).map(e => <option key={e.id} value={e.id}>{nomEleve(e)} ({e.classe})</option>)}
+          </Select>
+        </Champ>
+      )}
+      <div>
+        <span className="mb-1.5 block text-label font-semibold">Quoi</span>
+        <Choix label="Type de fiche" options={TYPES} value={type} onChange={v => v && setType(v)} />
+        <p className="mt-1.5 text-micro text-muted">{TYPES_FICHE[type].aide}</p>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Champ label="Matière">
+          <Select value={matiere} onChange={e => setMatiere(e.target.value as Matiere)} required>
+            <option value="">Choisir</option>
+            {(Object.keys(MATIERES) as Matiere[]).map(m => <option key={m} value={m}>{MATIERES[m]}</option>)}
+          </Select>
+        </Champ>
+        <Champ label="Notion" aide="Laisse vide pour que Claude choisisse d’après le suivi.">
+          <Input value={notion} onChange={e => setNotion(e.target.value)} placeholder="Ex. fractions, accord du participe passé" maxLength={200} />
+        </Champ>
+      </div>
+      <Champ label="Précisions" aide="Ce que tu as vu aujourd’hui, le temps qu’il reste, ce qui l’intéresse…">
+        <Textarea value={consignes} onChange={e => setConsignes(e.target.value)} maxLength={2000}
+          placeholder="Ex. il a fini ses devoirs, 20 minutes, il adore le foot. Il confond encore numérateur et dénominateur." />
+      </Champ>
+      <label className="flex min-h-[44px] items-center gap-3">
+        <input type="checkbox" checked={urgent} onChange={e => setUrgent(e.target.checked)} className="h-5 w-5" />
+        <span className="text-body">J’en ai besoin tout de suite (passe en tête de file)</span>
+      </label>
+      {erreur && <Erreur>{erreur}</Erreur>}
+      {ok && <p className="text-body-sm font-semibold text-success" role="status">Demande envoyée. La fiche apparaîtra dans « File » puis « À imprimer ».</p>}
+      <Button variant="primary" type="submit" disabled={envoi || !(eleveId || eleve) || !matiere}>{envoi ? 'Envoi…' : 'Demander la fiche'}</Button>
+    </form>
+  )
+}

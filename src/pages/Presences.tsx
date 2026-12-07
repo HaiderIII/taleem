@@ -1,0 +1,150 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { Block, Button, Chargement, Choix, Erreur, Page, PageHeader, Tabs, Vide, cx, useTabParam } from '../components/ui'
+import DateSeance from '../components/DateSeance'
+import { api } from '../lib/api'
+import { aujourdhui, dateCourte } from '../lib/dates'
+import { useDonnees } from '../lib/useDonnees'
+import { nomEleve, type EleveListe, type LigneSeance } from '../lib/types'
+import { PRESENCES, type Presence } from '../../shared/scolaire'
+
+const OPTIONS = (Object.keys(PRESENCES) as Presence[]).map(id => ({ id, label: PRESENCES[id] }))
+const TONS: Partial<Record<Presence, string>> = {
+  present: 'border-success bg-success text-white',
+  retard:  'border-orange bg-orange text-white',
+  absent:  'border-attention bg-attention text-white',
+  excuse:  'border-ink bg-ink text-white',
+}
+const ONGLETS = ['appel', 'historique'] as const
+
+export default function Presences() {
+  const [onglet, setOnglet] = useTabParam<typeof ONGLETS[number]>('appel', ONGLETS)
+  return (
+    <Page>
+      <PageHeader section="presences" subtitle="L’appel de la séance, et l’assiduité de chaque élève sur le mois." />
+      <Tabs tabs={[{ id: 'appel', label: 'Appel' }, { id: 'historique', label: 'Historique' }]} value={onglet} onChange={setOnglet} />
+      {onglet === 'appel' ? <Appel /> : <Historique />}
+    </Page>
+  )
+}
+
+function Appel() {
+  const [date, setDate] = useState(aujourdhui)
+  const { donnees, erreur, setDonnees } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
+  const [echec, setEchec] = useState<string | null>(null)
+
+  async function pointer(id: string, statut: Presence | null) {
+    setDonnees(l => l?.map(e => e.id === id ? { ...e, presence: statut } : e) ?? null)
+    try {
+      setEchec(null)
+      await api.put('/presences', { eleve_id: id, date, statut })
+    } catch (e) {
+      setEchec((e as Error).message)
+    }
+  }
+
+  const compte = useMemo(() => {
+    const c = { present: 0, retard: 0, absent: 0, excuse: 0, rien: 0 }
+    donnees?.forEach(e => { c[e.presence ?? 'rien']++ })
+    return c
+  }, [donnees])
+
+  return (
+    <>
+      <DateSeance date={date} onChange={setDate} />
+      {erreur && <Erreur>{erreur}</Erreur>}
+      {echec && <Erreur>Pas enregistré : {echec}</Erreur>}
+      {!donnees ? <Chargement /> : donnees.length === 0 ? (
+        <Vide>Aucun élève pour l’instant. <Link to="/eleves" className="font-semibold text-accent">Ajouter les élèves</Link></Vide>
+      ) : (
+        <Block aside={`${compte.present + compte.retard} présents · ${compte.absent + compte.excuse} absents · ${compte.rien} à pointer`}>
+          <ul className="divide-y divide-line/10">
+            {donnees.map(e => (
+              <li key={e.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:gap-4">
+                <Link to={`/eleves/${e.id}`} className="min-w-0 flex-1 no-underline">
+                  <span className="text-body font-semibold text-ink">{nomEleve(e)}</span>
+                  <span className="ml-2 text-body-sm text-muted">{e.classe}</span>
+                </Link>
+                <Choix label={`Présence de ${e.prenom}`} options={OPTIONS} value={e.presence} onChange={v => void pointer(e.id, v)} tons={TONS} />
+              </li>
+            ))}
+          </ul>
+        </Block>
+      )}
+    </>
+  )
+}
+
+const LETTRE: Record<Presence, { l: string; c: string }> = {
+  present: { l: 'P', c: 'bg-success/15 text-success' },
+  retard:  { l: 'R', c: 'bg-orange/15 text-orange' },
+  absent:  { l: 'A', c: 'bg-attention/15 text-attention' },
+  excuse:  { l: 'E', c: 'bg-sunken text-muted' },
+}
+
+function Historique() {
+  const [mois, setMois] = useState(() => aujourdhui().slice(0, 7))
+  const debut = `${mois}-01`, fin = `${mois}-31`
+  const { donnees: lignes, erreur } = useDonnees<{ eleve_id: string; date: string; statut: Presence }[]>(`/presences?debut=${debut}&fin=${fin}`)
+  const { donnees: eleves } = useDonnees<EleveListe[]>('/eleves')
+
+  const decalerMois = (n: number) => {
+    const [a, m] = mois.split('-').map(Number)
+    const d = new Date(a, m - 1 + n, 1)
+    setMois(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+  }
+  const dates = useMemo(() => [...new Set(lignes?.map(l => l.date))].sort(), [lignes])
+  const table = useMemo(() => {
+    const t = new Map<string, Presence>()
+    lignes?.forEach(l => t.set(`${l.eleve_id}|${l.date}`, l.statut))
+    return t
+  }, [lignes])
+  const libelle = new Date(`${mois}-15`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
+
+  return (
+    <>
+      <div className="mb-6 flex items-center gap-2">
+        <Button variant="ghost" onClick={() => decalerMois(-1)} aria-label="Mois précédent" className="px-2.5"><ChevronLeft size={20} /></Button>
+        <p className="flex-1 text-center text-title font-semibold first-letter:uppercase">{libelle}</p>
+        <Button variant="ghost" onClick={() => decalerMois(1)} disabled={mois >= aujourdhui().slice(0, 7)} aria-label="Mois suivant" className="px-2.5"><ChevronRight size={20} /></Button>
+      </div>
+      {erreur && <Erreur>{erreur}</Erreur>}
+      {!lignes || !eleves ? <Chargement /> : dates.length === 0 ? <Vide>Pas d’appel enregistré ce mois-ci.</Vide> : (
+        <div className="-mx-marge overflow-x-auto px-marge">
+          <table className="w-full border-collapse text-body-sm">
+            <thead>
+              <tr>
+                <th className="sticky left-0 bg-bg py-2 pr-4 text-left font-semibold">Élève</th>
+                {dates.map(d => <th key={d} className="px-1 py-2 text-center font-semibold text-muted whitespace-nowrap">{dateCourte(d)}</th>)}
+                <th className="px-2 py-2 text-right font-semibold">Venues</th>
+              </tr>
+            </thead>
+            <tbody>
+              {eleves.filter(e => e.actif || dates.some(d => table.has(`${e.id}|${d}`))).map(e => {
+                const venues = dates.filter(d => ['present', 'retard'].includes(table.get(`${e.id}|${d}`) ?? '')).length
+                return (
+                  <tr key={e.id} className="border-t border-line/10">
+                    <td className="sticky left-0 bg-bg py-2 pr-4 font-medium whitespace-nowrap">
+                      <Link to={`/eleves/${e.id}`} className="text-ink no-underline hover:text-accent">{nomEleve(e)}</Link>
+                    </td>
+                    {dates.map(d => {
+                      const s = table.get(`${e.id}|${d}`)
+                      return (
+                        <td key={d} className="px-1 py-1.5 text-center">
+                          {s ? <span title={PRESENCES[s]} className={cx('inline-flex h-7 w-7 items-center justify-center rounded font-semibold', LETTRE[s].c)}>{LETTRE[s].l}</span> : <span className="text-subtle">·</span>}
+                        </td>
+                      )
+                    })}
+                    <td className="px-2 py-2 text-right font-semibold">{venues}/{dates.length}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+          <p className="mt-4 text-micro text-muted">P présent · R en retard · A absent · E excusé</p>
+        </div>
+      )}
+    </>
+  )
+}
