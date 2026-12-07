@@ -1,13 +1,14 @@
 /**
- * Les ressources de la page Ressources. Seulement des adresses vérifiées (le 2026-12-07) :
+ * Les ressources de la page Ressources. Seulement des adresses vérifiées (le 2026-12-07 ;
+ * les sites gouv.fr et l'IREM de Lyon refusent les robots : trouvés par recherche web) :
  * ministère (Éduscol, education.gouv.fr), services publics, académies, et quelques
  * associations de professeurs en accès libre, signalées comme telles.
  * Pour Claude : ressources/sources.md et ressources/pdf/ restent ses sources de travail.
  */
 
-export type TypeRessource = 'programmes' | 'exercices' | 'examens' | 'evaluations' | 'accompagner' | 'orientation'
+export type TypeRessource = 'programmes' | 'fiches' | 'exercices' | 'jeux' | 'examens' | 'evaluations' | 'accompagner' | 'orientation'
 export type Niveau = 'primaire' | 'college' | 'lycee'
-export type Origine = 'Ministère' | 'Service public' | 'Académie' | 'Profs, en accès libre'
+export type Origine = 'Ministère' | 'Service public' | 'Académie' | 'Lycée public' | 'IREM (université)' | 'Profs, en accès libre' | 'Autre'
 
 export interface Ressource {
   titre: string
@@ -21,7 +22,9 @@ export interface Ressource {
 
 export const TYPES_RESSOURCE: Record<TypeRessource, string> = {
   programmes:  'Programmes',
+  fiches:      'Fiches et livrets de profs',
   exercices:   'Exercices et cours',
+  jeux:        'Jeux et énigmes',
   examens:     'Brevet et bac',
   evaluations: 'Évaluations',
   accompagner: 'Accompagner',
@@ -102,6 +105,84 @@ export const RESSOURCES: Ressource[] = [
   // ── Évaluations ──
   { titre: 'L’évaluation des acquis, du CP au lycée', url: 'https://www.education.gouv.fr/l-evaluation-des-acquis-des-eleves-du-cp-au-lycee-12089',
     description: 'Les évaluations nationales de chaque année : ce qu’elles mesurent et quand elles ont lieu.', type: 'evaluations', niveaux: TOUS, origine: 'Ministère' },
+
+  // ── Fiches et livrets de profs ──
+  { titre: 'Lycée Henri-IV : travail et lectures conseillés', url: 'https://lycee-henri4.com/lectures-conseillees/',
+    description: 'La page où l’équipe d’Henri-IV publie ses livrets de travail d’été, classe par classe.', type: 'fiches', niveaux: ['college', 'lycee'], origine: 'Lycée public' },
+  { titre: 'Henri-IV et Louis-le-Grand : livret de la 3e à la 2de', url: 'https://lycee-henri4.com/wp-content/uploads/2023/06/Livret-3eme-2nde.pdf',
+    description: 'Exercices de maths sur une grande partie du programme de 3e, pour entrer en seconde (édition 2023).', type: 'fiches', niveaux: ['college', 'lycee'], origine: 'Lycée public', format: 'PDF' },
+  { titre: 'Louis-le-Grand : livret de la 3e à la 2de', url: 'https://www.louislegrand.fr/wp-content/uploads/2021/07/Livret-3eme-2nde.pdf',
+    description: 'La même idée, édition 2021 : revoir les savoirs et techniques de 3e avant la seconde.', type: 'fiches', niveaux: ['college', 'lycee'], origine: 'Lycée public', format: 'PDF' },
+  { titre: 'Henri-IV : livret de la 2de à la 1re', url: 'https://lycee-henri4.com/wp-content/uploads/2024/07/Livret-2nde-1ere-2024-07.pdf',
+    description: 'Exercices de maths sur le programme de seconde, pour entrer en première (2024).', type: 'fiches', niveaux: ['lycee'], origine: 'Lycée public', format: 'PDF' },
+  { titre: 'Henri-IV : livret de la 1re à la terminale', url: 'https://lycee-henri4.com/wp-content/uploads/2024/07/Livret-1ere-Term-2024-07-.pdf',
+    description: 'Exercices de spécialité maths sur le programme de première : calcul, équations, fonctions… (2024).', type: 'fiches', niveaux: ['lycee'], origine: 'Lycée public', format: 'PDF' },
+  { titre: 'Louis-le-Grand : du lycée aux classes prépa', url: 'https://www.louislegrand.fr/wp-content/uploads/2022/01/EXOS-TERMINALE3-3-AVECDESSIN.pdf',
+    description: 'Exercices de maths de terminale exigeants, pour les élèves qui visent une prépa scientifique.', type: 'fiches', niveaux: ['lycee'], origine: 'Lycée public', format: 'PDF' },
+  { titre: 'Lycée Chateaubriand : se préparer à la spécialité maths en 1re', url: 'https://lycee-chateaubriand.eu/wp-content/uploads/2026/04/Se-preparer-pour-l_entree-en-specialite-mathematiques-premiere.pdf',
+    description: 'Livret de révision de seconde avant la spécialité maths de première (Rennes, 2026).', type: 'fiches', niveaux: ['lycee'], origine: 'Lycée public', format: 'PDF' },
+  { titre: 'Lycée Chateaubriand : maths du tronc commun en 1re', url: 'https://lycee-chateaubriand.eu/wp-content/uploads/2026/06/Se-preparer-pour-les-mathematiques-premiere-tronc-commun.pdf',
+    description: 'La même chose pour les élèves qui ne prennent pas la spécialité (2026).', type: 'fiches', niveaux: ['lycee'], origine: 'Lycée public', format: 'PDF' },
+  { titre: 'Lycée Jeanne-d’Albret : livret de la 2de à la spécialité maths', url: 'https://lyc-albret-st-germain-laye.ac-versailles.fr/wp-content/uploads/sites/258/2025/06/1_Livret-dexercices-maths-specialite_2nde_1ere_jda_version2025.pdf',
+    description: 'Livret d’exercices pour passer de seconde en spécialité maths (2025).', type: 'fiches', niveaux: ['lycee'], origine: 'Lycée public', format: 'PDF' },
+  { titre: 'Lycée Pissarro : préparer l’entrée en 2de', url: 'https://lyc-pissarro-pontoise.ac-versailles.fr/IMG/pdf/3e_-_preparation_entree_en_2de.pdf',
+    description: 'Exercices de 3e à faire avant la seconde, avec renvois vers des corrigés.', type: 'fiches', niveaux: ['college', 'lycee'], origine: 'Lycée public', format: 'PDF' },
+  { titre: 'Livret de révision de 4e en maths', url: 'https://abretagne.loire-atlantique.e-lyco.fr/wp-content/uploads/2021/07/Livret_4e.pdf',
+    description: 'Fiches thématiques pour revoir les notions de 4e, chacune en plusieurs rubriques.', type: 'fiches', niveaux: ['college'], origine: 'Académie', format: 'PDF' },
+  { titre: 'Calcul mental en 6e (IREM de Lorraine)', url: 'https://irem.univ-lorraine.fr/wp-content/uploads/2025/10/02-calcul-mental-en-classe-de-6e.pdf',
+    description: 'Des séries de calcul mental pour la 6e, par un groupe de professeurs et de chercheurs.', type: 'fiches', niveaux: ['college'], origine: 'IREM (université)', format: 'PDF' },
+  { titre: 'Maths et tiques (Yvan Monka)', url: 'https://www.maths-et-tiques.fr',
+    description: 'Cours, exercices et vidéos de maths du collège au lycée, par un professeur agrégé.', type: 'fiches', niveaux: ['college', 'lycee'], origine: 'Profs, en accès libre' },
+  { titre: 'ChingMath', url: 'https://chingmath.fr',
+    description: 'Exercices de maths du lycée classés par chapitre, presque tous corrigés.', type: 'fiches', niveaux: ['lycee'], origine: 'Profs, en accès libre' },
+  { titre: 'La classe de Mallory', url: 'https://laclassedemallory.net',
+    description: 'Le site d’une enseignante de primaire : fiches et exercices à imprimer.', type: 'fiches', niveaux: ['primaire'], origine: 'Profs, en accès libre' },
+  { titre: 'Exercices de français CM1 (La classe de Mallory)', url: 'https://laclassedemallory.net/wp-content/uploads/2025/07/exercices-francais-cm1.pdf',
+    description: 'Un fichier d’exercices de français pour le CM1 (2025).', type: 'fiches', niveaux: ['primaire'], origine: 'Profs, en accès libre', format: 'PDF' },
+  { titre: 'Lutin Bazar', url: 'https://lutinbazar.fr',
+    description: 'Le site d’une enseignante de primaire : outils, poésies et fiches pour la classe.', type: 'fiches', niveaux: ['primaire'], origine: 'Profs, en accès libre' },
+  { titre: 'Fichier mémo de français, CE2 au CM2', url: 'https://warlencourt-eaucourt.etab.ac-lille.fr/files/2016/11/fichier-memo-Francais-CE2-CM1-CM2-2023.pdf',
+    description: 'Les leçons de français en fiches mémo, d’une école de l’académie de Lille (2023).', type: 'fiches', niveaux: ['primaire'], origine: 'Académie', format: 'PDF' },
+  { titre: 'Les fiches de l’école (MAIF)', url: 'https://www.maif.fr/enseignants/solutions-educatives/fiches-de-lecole',
+    description: 'Fiches pédagogiques gratuites de la maternelle au CM2, renouvelées tous les deux mois.', type: 'fiches', niveaux: ['primaire'], origine: 'Autre' },
+  { titre: 'Repères d’histoire-géo pour le brevet', url: 'https://clg-segonzac-boussy.ac-versailles.fr/IMG/pdf/liste_des_reperes_DNB_Hitoire-geo.pdf',
+    description: 'La liste des dates et lieux repères à connaître pour le brevet, d’un collège de l’académie de Versailles.', type: 'fiches', niveaux: ['college'], origine: 'Académie', format: 'PDF' },
+
+  // ── Exercices (suite) ──
+  { titre: 'MathsMentales', url: 'https://mathsmentales.net',
+    description: 'Calcul mental et automatismes de l’école au lycée, avec des fiches à imprimer.', type: 'exercices', niveaux: TOUS, origine: 'Profs, en accès libre' },
+  { titre: 'Mathenpoche (Sésamath)', url: 'https://mathenpoche.sesamath.net',
+    description: 'Exercices de maths du collège classés par chapitre.', type: 'exercices', niveaux: ['college'], origine: 'Profs, en accès libre' },
+  { titre: 'J’ai compris', url: 'https://jaicompris.com',
+    description: 'Cours et exercices de maths corrigés en vidéo, de la seconde à la terminale.', type: 'exercices', niveaux: ['lycee'], origine: 'Profs, en accès libre' },
+  { titre: 'Lelivrescolaire.fr', url: 'https://www.lelivrescolaire.fr',
+    description: 'Manuels de la 6e à la terminale, consultables gratuitement en ligne.', type: 'exercices', niveaux: ['college', 'lycee'], origine: 'Autre' },
+  { titre: 'Français facile', url: 'https://www.francaisfacile.com',
+    description: 'Des milliers d’exercices de grammaire, conjugaison et orthographe.', type: 'exercices', niveaux: ['primaire', 'college'], origine: 'Autre' },
+  { titre: 'Anglais facile', url: 'https://www.anglaisfacile.com',
+    description: 'Cours et exercices d’anglais classés par difficulté.', type: 'exercices', niveaux: ['college', 'lycee'], origine: 'Autre' },
+  { titre: 'BBC Learning English', url: 'https://www.bbc.co.uk/learningenglish',
+    description: 'Leçons gratuites de la BBC : vocabulaire, grammaire, prononciation.', type: 'exercices', niveaux: ['college', 'lycee'], origine: 'Autre' },
+
+  // ── Jeux et énigmes ──
+  { titre: 'Coloriages magiques (Maths et tiques)', url: 'https://maths-et-tiques.fr/telech/coloriages.pdf',
+    description: 'Des coloriages magiques de calcul à imprimer.', type: 'jeux', niveaux: ['primaire', 'college'], origine: 'Profs, en accès libre', format: 'PDF' },
+  { titre: 'Pixel Art mathématiques (IREM de Lyon)', url: 'https://math.univ-lyon1.fr/IREM/IMG/pdf/Pixel_Art_Mathematiques.pdf',
+    description: '59 coloriages magiques pour le CM1 à la 3e, avec des modèles vides à personnaliser.', type: 'jeux', niveaux: ['primaire', 'college'], origine: 'IREM (université)', format: 'PDF' },
+  { titre: 'Énigmes de l’Âne au Zèbre (IREM de Lyon)', url: 'https://math.univ-lyon1.fr/IREM/IMG/pdf/Enigmes_de_Ane_a_Zebre_Enonces.pdf',
+    description: 'Plusieurs centaines d’énigmes mathématiques classées de A à Z.', type: 'jeux', niveaux: ['primaire', 'college'], origine: 'IREM (université)', format: 'PDF' },
+  { titre: 'Défis mathémagiques (IREM de Lille)', url: 'https://irem.univ-lille.fr/panoramath/panoramath6/Defis_Mathemagiques.pdf',
+    description: 'Des défis à faire en 5e et en 4e.', type: 'jeux', niveaux: ['college'], origine: 'IREM (université)', format: 'PDF' },
+  { titre: 'Ludimaths (IREM de Lille)', url: 'https://irem.univ-lille.fr/panoramath/panoramath5/Ludimaths.pdf',
+    description: '10 énigmes ludiques à manipuler.', type: 'jeux', niveaux: ['primaire', 'college'], origine: 'IREM (université)', format: 'PDF' },
+  { titre: 'Rallye mathématique des écoles (IREM de Dijon)', url: 'https://irem.ube.fr/wp-content/uploads/2013/07/2012-brochurerallyeecole.pdf',
+    description: 'Les problèmes du rallye des écoles de Côte-d’Or, avec corrigés.', type: 'jeux', niveaux: ['primaire'], origine: 'IREM (université)', format: 'PDF' },
+  { titre: 'Énigmes de la semaine des maths (académie de Bordeaux)', url: 'https://ent2d.ac-bordeaux.fr/disciplines/semaine-des-maths/category/enigmes/',
+    description: 'Des énigmes et un livret pour les cycles 1 à 3.', type: 'jeux', niveaux: ['primaire'], origine: 'Académie' },
+  { titre: 'Rallye mathématique de l’académie de Lyon', url: 'https://rallye-math.univ-lyon1.fr',
+    description: 'Les sujets du rallye mathématique, à faire en équipe.', type: 'jeux', niveaux: ['college', 'lycee'], origine: 'IREM (université)' },
+  { titre: 'Championnat des jeux mathématiques (FFJM)', url: 'https://www.ffjm.org',
+    description: 'Énigmes de logique et de maths, du CE au lycée.', type: 'jeux', niveaux: TOUS, origine: 'Autre' },
 
   // ── Orientation ──
   { titre: 'Onisep', url: 'https://www.onisep.fr',

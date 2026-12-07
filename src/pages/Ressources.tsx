@@ -33,7 +33,7 @@ export default function Ressources() {
 
   return (
     <Page>
-      <PageHeader section="ressources" subtitle="Les sites officiels de l’Éducation nationale et quelques outils libres de professeurs, vérifiés. Chaque lien dit d’où il vient." />
+      <PageHeader section="ressources" subtitle="Les sites officiels de l’Éducation nationale, les livrets de grands lycées et les fiches que des professeurs publient. Chaque lien a été vérifié et dit d’où il vient." />
       <div className="mb-5 max-w-md">
         <Input type="search" value={q} onChange={e => maj('q', e.target.value || null)} placeholder="Chercher : fractions, brevet, lecture…" aria-label="Chercher une ressource" />
       </div>
@@ -51,7 +51,7 @@ export default function Ressources() {
                   <span className="block text-body font-semibold text-ink group-hover:text-accent">{r.titre}</span>
                   <span className="mt-0.5 block text-body-sm text-muted">{r.description}</span>
                   <span className="mt-2 flex flex-wrap gap-1.5">
-                    <Chip tone={r.origine === 'Ministère' ? 'accent' : r.origine === 'Profs, en accès libre' ? 'neutre' : 'succes'}>{r.origine}</Chip>
+                    <Chip tone={r.origine === 'Ministère' ? 'accent' : r.origine === 'Profs, en accès libre' || r.origine === 'Autre' ? 'neutre' : 'succes'}>{r.origine}</Chip>
                     <Chip>{TYPES_RESSOURCE[r.type]}</Chip>
                     {r.niveaux.length < 3 && r.niveaux.map(n => <Chip key={n}>{NIVEAUX[n]}</Chip>)}
                     {r.format && <Chip tone="now">{r.format}</Chip>}
