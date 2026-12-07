@@ -1237,6 +1237,394 @@
       "type": "jeux",
       "corrige": "inclus",
       "origine": "IREM (université)"
+    },
+    {
+      "id": "yourcenar-entree-1re-stmg",
+      "titre": "Livret d'exercices pour entrer en 1re STMG (lycée Yourcenar, Morangis)",
+      "url": "https://lyc-yourcenar-morangis.ac-versailles.fr/wp-content/uploads/sites/110/2022/06/1-STMG.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "soutien",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Lycée",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "yourcenar-entree-tle-stmg",
+      "titre": "Livret d'exercices pour entrer en terminale STMG (lycée Yourcenar, Morangis)",
+      "url": "https://lyc-yourcenar-morangis.ac-versailles.fr/wp-content/uploads/sites/110/2022/06/T-STMG.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Lycée",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "cassin-entree-1re-stmg",
+      "titre": "Je révise avant d'entrer en 1re STMG (lycée Cassin, Arpajon)",
+      "url": "https://lyc-cassin-arpajon.ac-versailles.fr/IMG/pdf/je_revise_avant_d_entrer_en_1ere_stmg.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "soutien",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Lycée",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "doisneau-cahier-stmg",
+      "titre": "Cahier de maths, de la 1re vers la terminale STMG (lycée Doisneau, Corbeil)",
+      "url": "https://lyc-doisneau-corbeil.ac-versailles.fr/wp-content/uploads/sites/386/2022/06/Cahier1STMG_TSTMG.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Lycée",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "lille-automatismes-sti2d",
+      "titre": "Les automatismes en maths en STI2D (académie de Lille)",
+      "url": "https://pedagogie.ac-lille.fr/mathematiques/wp-content/uploads/sites/51/2025/03/Formation-STI2D-J1-Atelier-2-Automatismes.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "filieres": [
+        "STI2D",
+        "STL"
+      ],
+      "public": "soutien",
+      "type": "automatismes",
+      "corrige": "non",
+      "origine": "Académie",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "versailles-ressource-1re-sti2d",
+      "titre": "Maths, physique-chimie et ingénierie en 1re STI2D, ressource interdisciplinaire (Éduscol, académie de Versailles)",
+      "url": "https://euler.ac-versailles.fr/IMG/pdf/document_ressource_maths_1ere_sti2d_232301.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STI2D"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Académie",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "strasbourg-eaf-techno-2022",
+      "titre": "Bac de français techno 2022, sujet et corrigé (académie de Strasbourg)",
+      "url": "https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/lettres/Examens/EAF/2022/EAF_2022_Septembre_Metropole_Technologique_Corrige.pdf",
+      "matiere": "francais",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STMG",
+        "STI2D",
+        "STL",
+        "ST2S",
+        "STD2A",
+        "STHR",
+        "S2TMD"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "inclus",
+      "origine": "Académie",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "eaf-techno-2024",
+      "titre": "Bac de français techno 2024, sujet (Éduscol)",
+      "url": "https://eduscol.education.fr/document/63806/download",
+      "matiere": "francais",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STMG",
+        "STI2D",
+        "STL",
+        "ST2S",
+        "STD2A",
+        "STHR",
+        "S2TMD"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "eaf-techno-2025",
+      "titre": "Bac de français techno 2025, sujet (Éduscol)",
+      "url": "https://eduscol.education.fr/document/67055/download",
+      "matiere": "francais",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STMG",
+        "STI2D",
+        "STL",
+        "ST2S",
+        "STD2A",
+        "STHR",
+        "S2TMD"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "eaf-techno-2025-b",
+      "titre": "Bac de français techno 2025, autre sujet (Éduscol)",
+      "url": "https://eduscol.education.fr/document/69435/download",
+      "matiere": "francais",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STMG",
+        "STI2D",
+        "STL",
+        "ST2S",
+        "STD2A",
+        "STHR",
+        "S2TMD"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "guyane-cartel-euro-3000",
+      "titre": "Le cartel Euro 3000, dossier élève d'économie-gestion (académie de Guyane)",
+      "url": "https://eco-gestion.dis.ac-guyane.fr/IMG/pdf/cartel_euro_3000_dossier_eleve_459777.pdf",
+      "matiere": "gestion",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Académie",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "guyane-parcours-sgn-1re",
+      "titre": "Parcours de sciences de gestion et numérique, 1re STMG (académie de Guyane)",
+      "url": "https://dane.ins.ac-guyane.fr/IMG/pdf/parcours_sciences_de_gestion_et_numerique_-_1ere_stmg.pdf",
+      "matiere": "gestion",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Académie",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "bac-sti2d-2i2d-2021-corrige",
+      "titre": "Bac STI2D 2021, ingénierie (2I2D) : corrigé officiel",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2021/sti2d-spe-ingenierie-innov-dev-durable-2021-metropole-remplacement-corrige-officiel.pdf",
+      "matiere": "techno",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STI2D"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "bac-st2s-cbph-2025",
+      "titre": "Bac ST2S 2025, chimie, biologie et physiopathologie humaines : sujet",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2025/st2s-spe-chimie-bio-physiopat-humaines-2025-metropole-sujet-officiel.pdf",
+      "matiere": "sante",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "ST2S"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "bac-st2s-2sss-2025",
+      "titre": "Bac ST2S 2025, sciences et techniques sanitaires et sociales : sujet",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2025/st2s-spe-sciences-sanitaires-sociales-2025-metropole-sujet-officiel.pdf",
+      "matiere": "sante",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "ST2S"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "bac-sti2d-itec-2025-corrige",
+      "titre": "Bac STI2D 2025 (Nouvelle-Calédonie), 2I2D innovation technologique et éco-conception : corrigé officiel",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2025/sti2d-spe-2i2d-innovation-techno-eco-2025-nouvelle-caledonie-corrige-officiel.pdf",
+      "matiere": "techno",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STI2D"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "bac-sti2d-itec-2025",
+      "titre": "Bac STI2D 2025 (Nouvelle-Calédonie), 2I2D innovation technologique et éco-conception : sujet",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2025/sti2d-spe-2i2d-innovation-techno-eco-2025-nouvelle-caledonie-sujet-officiel.pdf",
+      "matiere": "techno",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STI2D"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "bac-sti2d-itec-2025-corrige",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "bac-sti2d-2i2d-2021",
+      "titre": "Bac STI2D 2021, ingénierie (2I2D) : sujet",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2021/sti2d-spe-ingenierie-innov-dev-durable-2021-metropole-remplacement-sujet-officiel.pdf",
+      "matiere": "techno",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STI2D"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "bac-sti2d-2i2d-2021-corrige",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "bac-st2s-cbph-2026",
+      "titre": "Bac ST2S 2026, chimie, biologie et physiopathologie humaines : sujet",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2026/st2s-spe-chimie-bio-physiopat-humaines-2026-metropole-sujet-officiel.pdf",
+      "matiere": "sante",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "ST2S"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "bac-sti2d-itec-2026",
+      "titre": "Bac STI2D 2026, 2I2D innovation technologique et éco-conception : sujet",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2026/sti2d-spe-2i2d-innovation-techno-eco-2026-metropole-sujet-officiel.pdf",
+      "matiere": "techno",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STI2D"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "bac-stmg-msgn-2026",
+      "titre": "Bac STMG 2026, management, sciences de gestion et numérique : sujet",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2026/stmg-spe-management-gestion-numerique-2026-metropole-sujet-officiel.pdf",
+      "matiere": "gestion",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-07"
     }
   ]
 }
