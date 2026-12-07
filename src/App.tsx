@@ -6,6 +6,8 @@ import Presences from './pages/Presences'
 import Comportement from './pages/Comportement'
 import Eleves from './pages/Eleves'
 import Eleve from './pages/Eleve'
+import NouvelleLecon from './pages/NouvelleLecon'
+import Lecon from './pages/Lecon'
 import Fiches from './pages/Fiches'
 import Travaux from './pages/Travaux'
 import Travail from './pages/Travail'
@@ -23,6 +25,8 @@ export default function App() {
             <Route path="comportement" element={<Comportement />} />
             <Route path="eleves" element={<Eleves />} />
             <Route path="eleves/:id" element={<Eleve />} />
+            <Route path="eleves/:id/lecon" element={<NouvelleLecon />} />
+            <Route path="lecons/:id" element={<Lecon />} />
             <Route path="travaux" element={<Travaux />} />
             <Route path="travaux/:id" element={<Travail />} />
             <Route path="fiches" element={<Fiches />} />

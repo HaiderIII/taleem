@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Camera, Trash2 } from 'lucide-react'
+import { BookOpenCheck, Camera, ChevronRight, Trash2 } from 'lucide-react'
 import {
   Block, Button, Chargement, Chip, Erreur, LienBouton, Page, PageHeader, Pastille, Tabs, Vide, cx, useTabParam,
 } from '../components/ui'
@@ -10,20 +10,25 @@ import ListeFiches from '../components/ListeFiches'
 import ListeDemandes from '../components/ListeDemandes'
 import { Vignettes } from '../components/Photos'
 import IlAFini from '../components/IlAFini'
+import { estActive, useRafraichir } from '../components/Progression'
+import { etatLecon } from './Lecon'
 import NotePassation from '../components/NotePassation'
+import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { dateCourte, dateLongue, quand } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type Dossier, type Notion } from '../lib/types'
 import { ETATS_NOTION, MATIERES, ORIGINES, PRESENCES, cycle, type EtatNotion, type Matiere } from '../../shared/scolaire'
 
-const ONGLETS = ['suivi', 'fiches', 'copies', 'historique', 'reglages'] as const
+const ONGLETS = ['suivi', 'lecons', 'fiches', 'copies', 'historique', 'reglages'] as const
 type Onglet = typeof ONGLETS[number]
 
 export default function Eleve() {
   const { id = '' } = useParams()
   const { donnees: d, erreur, recharger } = useDonnees<Dossier>(`/eleves/${id}`)
   const [onglet, setOnglet] = useTabParam<Onglet>('suivi', ONGLETS)
+  // Une fiche en fabrication : on suit son avancement.
+  useRafraichir(!!d?.demandes.some(estActive), recharger)
 
   if (erreur) return <Page><PageHeader section="eleves" /><Erreur>{erreur}</Erreur></Page>
   if (!d) return <Page><PageHeader section="eleves" /><Chargement /></Page>
@@ -33,16 +38,21 @@ export default function Eleve() {
   return (
     <Page>
       <PageHeader section="eleves" title={nomEleve(e)}
-        subtitle={<>{e.classe} · {e.matieres.map(m => MATIERES[m]).join(', ') || 'matières à préciser'}{!e.actif && ' · ne vient plus'}</>}
-        actions={e.actif && <IlAFini d={d} recharger={recharger} />} />
+        subtitle={<span className="flex flex-wrap items-center gap-2"><ClasseChip classe={e.classe} />{e.matieres.length ? e.matieres.map(m => <MatiereChip key={m} matiere={m} />) : 'matières à préciser'}{!e.actif && ' · ne vient plus'}</span>}
+        actions={e.actif && <>
+          <LienBouton variant="primary" to={`/eleves/${e.id}/lecon`}><BookOpenCheck size={18} aria-hidden /> Contrôler une leçon</LienBouton>
+          <IlAFini d={d} recharger={recharger} />
+        </>} />
       <Tabs value={onglet} onChange={setOnglet} tabs={[
         { id: 'suivi', label: 'Suivi' },
+        { id: 'lecons', label: `Leçons${d.lecons.length ? ` (${d.lecons.length})` : ''}` },
         { id: 'fiches', label: `Fiches${reserve ? ` (${reserve})` : ''}` },
         { id: 'copies', label: `Travaux${d.travaux.length ? ` (${d.travaux.length})` : ''}` },
         { id: 'historique', label: 'Historique' },
         { id: 'reglages', label: 'Modifier' },
       ]} />
       {onglet === 'suivi' && <Suivi d={d} />}
+      {onglet === 'lecons' && <Lecons d={d} />}
       {onglet === 'fiches' && (
         <>
           <Block title="À imprimer" aside={`${reserve} en réserve`}>
@@ -110,6 +120,43 @@ function Suivi({ d }: { d: Dossier }) {
   )
 }
 
+// ── Leçons ───────────────────────────────────────────────────────────────────
+
+function Lecons({ d }: { d: Dossier }) {
+  return (
+    <>
+      <Block>
+        <p className="mb-4 text-body-sm text-muted">Il avait une leçon à apprendre ? Prends-la en photo : Claude prépare un petit contrôle. Ensuite, la photo de ses réponses, et Claude corrige et fait un mémo pour réviser ce qui reste.</p>
+        <LienBouton variant="primary" to={`/eleves/${d.eleve.id}/lecon`}><BookOpenCheck size={18} aria-hidden /> Contrôler une leçon</LienBouton>
+      </Block>
+      <Block title="Ses leçons">
+        {d.lecons.length === 0 ? <Vide>Aucune leçon pour l’instant.</Vide> : (
+          <ul className="divide-y divide-line/10">
+            {d.lecons.map(l => {
+              const fiches = d.fiches.filter(f => f.lecon_id === l.id)
+              const etat = etatLecon(fiches, d.demandes.filter(x => x.lecon_id === l.id), d.copies)
+              return (
+                <li key={l.id} className="apparait">
+                  <Link to={`/lecons/${l.id}`} className="group flex min-h-[64px] items-center gap-3 py-3 no-underline">
+                    {l.photos[0] && <img src={`/api/lecon-photos/${l.photos[0]}/image`} alt="" loading="lazy" className="h-14 w-11 shrink-0 rounded-md border border-line/15 object-cover" />}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-body font-semibold text-ink group-hover:text-accent">{l.titre || `Leçon de ${MATIERES[l.matiere].toLowerCase()}`}</span>
+                      <span className="mt-1 flex flex-wrap items-center gap-2 text-micro text-muted">
+                        <MatiereChip matiere={l.matiere} />{dateCourte(l.date)}<Chip tone={etat.ton}>{etat.texte}</Chip>
+                      </span>
+                    </span>
+                    <ChevronRight size={18} className="shrink-0 text-subtle" aria-hidden />
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </Block>
+    </>
+  )
+}
+
 // ── Travaux ──────────────────────────────────────────────────────────────────
 
 function Copies({ d, recharger }: { d: Dossier; recharger: () => void }) {
@@ -131,7 +178,7 @@ function Copies({ d, recharger }: { d: Dossier; recharger: () => void }) {
                 <li key={t.id} className="apparait">
                   <Link to={`/travaux/${t.id}?eleve=${d.eleve.id}`} className="flex flex-wrap items-center gap-2 no-underline">
                     <Chip tone={t.origine === 'controle' ? 'attention' : 'neutre'}>{ORIGINES[t.origine]}</Chip>
-                    {t.matiere && <Chip>{MATIERES[t.matiere]}</Chip>}
+                    <MatiereChip matiere={t.matiere} />
                     <span className="text-body font-semibold text-ink hover:text-accent">{t.titre || 'Sans titre'}</span>
                     <span className="text-micro text-muted">{dateCourte(t.date)}</span>
                     {note && <Chip tone="now">Note : {note}</Chip>}

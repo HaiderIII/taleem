@@ -3,11 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { Plus } from 'lucide-react'
 import { Block, Button, Chargement, Erreur, Input, Page, PageHeader, Row, Vide } from '../components/ui'
 import FormEleve from '../components/FormEleve'
+import { Avatar, ClasseChip, MatiereChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe } from '../lib/types'
-import { CLASSES, MATIERES } from '../../shared/scolaire'
+import { CLASSES } from '../../shared/scolaire'
 
 export default function Eleves() {
   const { donnees, erreur } = useDonnees<EleveListe[]>('/eleves')
@@ -40,17 +41,17 @@ export default function Eleves() {
         <>
           <div className="mb-6 max-w-sm"><Input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Chercher un prénom ou une classe" aria-label="Chercher un élève" /></div>
           {groupes.map(([classe, liste]) => (
-            <Block key={classe} title={classe} aside={`${liste.length} élève${liste.length > 1 ? 's' : ''}`}>
+            <Block key={classe} title={<ClasseChip classe={classe} className="px-3 py-1 text-body" />} aside={`${liste.length} élève${liste.length > 1 ? 's' : ''}`}>
               {liste.map(e => (
-                <Row key={e.id} to={`/eleves/${e.id}`} label={nomEleve(e)}
-                  detail={e.matieres.map(m => MATIERES[m]).join(', ') || 'Matières à préciser'}
+                <Row key={e.id} to={`/eleves/${e.id}`} label={nomEleve(e)} icon={<Avatar prenom={e.prenom} classe={e.classe} />}
+                  detail={e.matieres.length ? <span className="mt-1 flex flex-wrap gap-1.5">{e.matieres.map(m => <MatiereChip key={m} matiere={m} />)}</span> : 'Matières à préciser'}
                   value={[e.reserve ? `${e.reserve} en réserve` : null, e.derniere_venue ? `venu le ${dateCourte(e.derniere_venue)}` : null].filter(Boolean).join(' · ')} />
               ))}
             </Block>
           ))}
           {anciens.length > 0 && (
             <Block title="Ne viennent plus" aside={`${anciens.length}`}>
-              {anciens.map(e => <Row key={e.id} to={`/eleves/${e.id}`} label={nomEleve(e)} detail={e.classe} />)}
+              {anciens.map(e => <Row key={e.id} to={`/eleves/${e.id}`} label={nomEleve(e)} icon={<Avatar prenom={e.prenom} classe={e.classe} />} detail={e.classe} />)}
             </Block>
           )}
         </>

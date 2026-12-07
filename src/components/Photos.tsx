@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react'
-import { Camera } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Camera, X } from 'lucide-react'
 import { Button, Erreur, cx } from './ui'
 import { reduirePhoto } from '../lib/image'
 import { PHOTO_MAX_OCTETS } from '../../shared/scolaire'
@@ -63,5 +63,41 @@ export function Vignettes({ urls, petit = false }: { urls: { url: string; alt: s
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * Des photos gardées sur le téléphone avant l'envoi (réduites tout de suite) : vignettes
+ * avec une croix pour en retirer une, et le bouton pour en prendre d'autres.
+ */
+export function PhotosLocales({ photos, onChange, libelle, encore }: {
+  photos: File[]; onChange: (p: File[]) => void; libelle: string; encore: string
+}) {
+  const [urls, setUrls] = useState<string[]>([])
+  useEffect(() => {
+    const u = photos.map(p => URL.createObjectURL(p))
+    setUrls(u)
+    return () => u.forEach(x => URL.revokeObjectURL(x))
+  }, [photos])
+  // Les photos d'un même choix arrivent une à une : on les ajoute toutes à la fin.
+  const ajout = useRef<File[]>([])
+  return (
+    <div className="space-y-3">
+      {urls.length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {urls.map((u, i) => (
+            <li key={u} className="relative">
+              <img src={u} alt={`Photo ${i + 1}`} className="h-32 w-24 rounded-lg border border-line/15 object-cover" />
+              <button type="button" aria-label={`Retirer la photo ${i + 1}`} onClick={() => onChange(photos.filter((_, j) => j !== i))}
+                className="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full border border-line/20 bg-card text-ink shadow-sm">
+                <X size={16} aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <AjoutPhotos variant={photos.length ? 'secondary' : 'primary'} libelle={photos.length ? encore : libelle}
+        envoyer={async f => { ajout.current.push(f) }} onFini={() => { if (ajout.current.length) onChange([...photos, ...ajout.current.splice(0)]) }} />
+    </div>
   )
 }

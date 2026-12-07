@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Trash2 } from 'lucide-react'
 import { Block, Button, Champ, Chargement, Chip, Erreur, Input, Page, PageHeader, Select, Textarea, Vide } from '../components/ui'
@@ -7,7 +8,7 @@ import { api } from '../lib/api'
 import { dateLongue } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe, type Travail as T } from '../lib/types'
-import { MATIERES, ORIGINES } from '../../shared/scolaire'
+import { ORIGINES } from '../../shared/scolaire'
 
 /** Un travail : l'énoncé, puis la copie de chaque élève qui l'a fait. */
 export default function Travail() {
@@ -31,7 +32,7 @@ export default function Travail() {
       <PageHeader section="travaux" title={t.titre || 'Travail sans titre'}
         subtitle={<span className="flex flex-wrap items-center gap-2">
           <Chip tone={t.origine === 'controle' ? 'attention' : 'neutre'}>{ORIGINES[t.origine]}</Chip>
-          {t.matiere && <Chip>{MATIERES[t.matiere]}</Chip>}
+          <MatiereChip matiere={t.matiere} />
           <span className="first-letter:uppercase">{dateLongue(t.date)}</span>
           {t.par && <span className="text-micro">déposé par {t.par}</span>}
         </span>} />
@@ -61,7 +62,7 @@ export default function Travail() {
               <li key={eleveId} className="apparait">
                 <p className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Link to={`/eleves/${eleveId}?tab=copies`} className="text-body font-semibold text-ink no-underline hover:text-accent">{nomEleve(copies[0])}</Link>
-                  <span className="text-body-sm text-muted">{copies[0].classe}</span>
+                  <ClasseChip classe={copies[0].classe} />
                   {copies.find(c => c.note_ecole)?.note_ecole && <Chip tone="now">Note : {copies.find(c => c.note_ecole)!.note_ecole}</Chip>}
                 </p>
                 {copies.find(c => c.commentaire)?.commentaire && <p className="mb-2 text-body-sm">{copies.find(c => c.commentaire)!.commentaire}</p>}

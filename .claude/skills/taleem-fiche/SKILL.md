@@ -1,6 +1,6 @@
 ---
 name: taleem-fiche
-description: Fabriquer une fiche Taleem (exercices, mini-jeu, quiz, évaluation ou fiche mélange) en LaTeX pour un élève de l'aide aux devoirs, la compiler en PDF et la déposer sur le site. À utiliser pour traiter une demande de la file, remplir la réserve d'un élève, ou quand Faiz demande une fiche.
+description: Fabriquer une fiche Taleem (exercices, mini-jeu, quiz, évaluation, fiche mélange, contrôle de leçon ou mémo) en LaTeX pour un élève de l'aide aux devoirs, la compiler en PDF et la déposer sur le site. À utiliser pour traiter une demande de la file, remplir la réserve d'un élève, ou quand Faiz demande une fiche.
 ---
 
 # Fabriquer une fiche Taleem
@@ -29,6 +29,49 @@ Si une demande est traitée, ses champs priment : `type`, `matiere`, `notion`,
 `consignes` (ce que le bénévole a vu, le temps qu'il reste, ce qui intéresse l'élève).
 Sans notion donnée, choisir d'après le suivi : une notion `difficile` ou `en_cours` de
 la matière demandée, sinon la notion du programme de sa classe la plus utile en ce moment.
+
+## 1 bis. Une fiche qui part d'une leçon (types `controle` et `memo`)
+
+Le bénévole a photographié la leçon que l'élève devait apprendre. Récupérer tout le fil :
+
+```bash
+node outils/taleem.mjs lecon <lecon_id> travail/<demande_id>
+```
+
+Cela télécharge les photos de la leçon (`lecon_1.jpg`…), le LaTeX des contrôles et mémos
+déjà faits sur cette leçon, et les photos des réponses de l'élève (`reponses_….jpg`).
+Lire toutes les photos de la leçon (outil Read) avant d'écrire quoi que ce soit.
+
+**La leçon est la seule source.** On contrôle ce qui est écrit dans la leçon, avec ses
+mots, ses définitions, ses exemples et ses notations, rien de plus. Si une photo est
+illisible ou coupée, le dire dans le résumé et ne poser que des questions sur ce qui se
+lit. Si la leçon est entièrement illisible : `echec` avec une phrase simple (« La photo
+est floue : reprends-la de plus près, à plat »).
+
+**Contrôle de leçon** (`controle`) : une interrogation de 10 à 15 minutes, une page, sur
+10 points, comme en classe :
+- d'abord la restitution (définitions, règle, formule, dates, vocabulaire : « Que dit la
+  leçon sur… ? », un texte à trous, relier, vrai/faux) ;
+- puis 1 ou 2 applications directes, comme les exemples de la leçon ;
+- barème indiqué à chaque question. Assez de place pour répondre.
+- Un 2e contrôle sur la même leçon reprend surtout ce qui a été raté au 1er (voir les
+  analyses de ses réponses), avec d'autres formulations, et vérifie le reste en bref.
+Corrigé : les réponses attendues avec le barème, ce que chaque question vérifie, et
+comment noter une réponse à moitié juste.
+
+**Mémo** (`memo`) : une page à garder dans le cahier pour réviser.
+- S'il y a des réponses pas encore corrigées (`deja_corrigee: false`) : d'abord les
+  corriger. Lire le LaTeX du contrôle et la photo des réponses, puis écrire l'analyse
+  pour le bénévole : la note sur 10, ce qu'il sait, ce qu'il n'a pas su, le type
+  d'erreur, une phrase sur quoi reprendre ; l'enregistrer avec
+  `node outils/taleem.mjs analyse <copie_id> <fichier.txt> --fiche <fiche_id>` (sur chaque
+  copie de réponses), et mettre à jour ses notions (`notions`, voir `taleem-copies`).
+- Puis le mémo, centré sur ce qu'il n'a pas su (sinon sur toute la leçon) : l'essentiel
+  en quelques encadrés, une méthode en étapes numérotées, un exemple résolu, le piège à
+  éviter, et des **moyens mnémotechniques** (phrase, image, rime, acronyme ; seulement
+  des astuces justes et courantes, aucune invention fausse). En bas, « Vérifie-toi » : 3
+  questions courtes, les réponses dans le corrigé.
+- Ton simple et encourageant, du niveau de sa classe, une page.
 
 ## 2. Rester dans le programme de sa classe
 
@@ -89,6 +132,8 @@ Selon le type :
   encore vu), avec des faits exacts. Ton de défi (« Défi 1 », des points ou des étoiles à
   gagner). Reprendre en douceur une notion fragile au milieu des autres. Corrigé complet.
 
+- **controle**, **memo** : voir « 1 bis » plus haut.
+
 **Le corrigé**, document à part avec l'option `corrige`, est pour le bénévole :
 les réponses avec les étapes, les erreurs probables à surveiller, et pour chaque
 exercice un « coup de pouce » à donner sans donner la réponse. Pour une évaluation, ce
@@ -105,6 +150,9 @@ vide, les cases et les lignes sont à leur place, les réponses du corrigé sont
 Corriger et recompiler tant que ce n'est pas propre.
 
 ## 5. Publier
+
+La barre de progression du site suit ce que tu fais (lire le dossier, la leçon, écrire
+le .tex, compiler, relire le PDF, publier) : garder cet ordre, sans détour.
 
 ```bash
 node outils/taleem.mjs publier --eleve <eleve_id> --type <type> --matiere <matiere> \

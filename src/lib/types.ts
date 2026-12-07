@@ -1,4 +1,4 @@
-import type { Couleur, EtatNotion, Matiere, Origine, Presence, StatutDemande, StatutFiche, TypeFiche } from '../../shared/scolaire'
+import type { Couleur, Etape, EtatNotion, Matiere, Origine, Presence, StatutDemande, StatutFiche, TypeFiche } from '../../shared/scolaire'
 
 export interface Eleve {
   id: string; prenom: string; initiale: string; classe: string; matieres: Matiere[]
@@ -34,11 +34,29 @@ export interface Fiche {
   id: string; eleve_id?: string; prenom?: string; initiale?: string; classe?: string
   type: TypeFiche; matiere: Matiere; notion: string; titre: string; resume: string; statut: StatutFiche
   cree_le: string; imprimee_le: string | null; imprimee_par: string | null; a_corrige: number
+  lecon_id?: string | null
 }
 export interface Demande {
   id: string; eleve_id: string; prenom?: string; initiale?: string; classe?: string
   type: TypeFiche; matiere: Matiere; notion: string; consignes: string; urgent: number; par: string
   statut: StatutDemande; erreur: string | null; fiche_id: string | null; cree_le: string
+  lecon_id?: string | null
+  /** Avancement : l'étape en cours et le pourcentage (0 à 100). */
+  etape?: Etape | null; progres?: number; prise_le?: string | null
+  /** En attente : combien de fiches passent avant celle-ci. */
+  avant?: number | null
+}
+
+/** Une leçon à apprendre, photographiée. */
+export interface Lecon {
+  id: string; eleve_id: string; date: string; matiere: Matiere; titre: string; par: string; cree_le: string
+  photos: string[]
+}
+/** Une leçon avec son fil : contrôles et mémos, demandes, réponses de l'élève. */
+export interface LeconFil extends Lecon {
+  prenom: string; initiale: string; classe: string
+  fiches: Fiche[]; demandes: Demande[]
+  copies: { id: string; fiche_id: string; commentaire: string; analyse: string | null; analysee_le: string | null; par: string; cree_le: string }[]
 }
 
 export interface Dossier {
@@ -50,6 +68,7 @@ export interface Dossier {
   fiches: Fiche[]
   demandes: Demande[]
   travaux: Travail[]
+  lecons: Lecon[]
 }
 
 export const nomEleve = (e: { prenom?: string; initiale?: string }) =>

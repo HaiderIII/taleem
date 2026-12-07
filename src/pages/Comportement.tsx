@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Block, Chargement, Choix, Erreur, Page, PageHeader, Pastille, Select, Tabs, Textarea, Vide, TON_COULEUR, useTabParam } from '../components/ui'
 import DateSeance from '../components/DateSeance'
+import { Avatar, ClasseChip } from '../components/Teintes'
 import NotePassation from '../components/NotePassation'
 import { api } from '../lib/api'
 import { aujourdhui, dateLongue, decaler } from '../lib/dates'
@@ -65,7 +66,7 @@ function FicheEleve({ e, date, majLocale }: { e: LigneSeance; date: string; majL
   }
 
   return (
-    <Block title={<Link to={`/eleves/${e.id}`} className="text-ink no-underline hover:text-accent">{nomEleve(e)} <span className="text-body font-normal text-muted">{e.classe}</span></Link>}
+    <Block title={<Link to={`/eleves/${e.id}`} className="inline-flex items-center gap-3 text-ink no-underline hover:text-accent"><Avatar prenom={e.prenom} classe={e.classe} />{nomEleve(e)} <ClasseChip classe={e.classe} /></Link>}
       aside={etat === 'envoi' ? 'Enregistrement…' : etat === 'ok' ? 'Enregistré' : ''}>
       <div className="space-y-4">
         {e.precedente && <NotePassation n={e.precedente} />}

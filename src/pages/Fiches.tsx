@@ -14,11 +14,11 @@ export default function Fiches() {
   const demandes = useDonnees<Demande[]>('/demandes')
   const enCours = demandes.donnees?.filter(d => d.statut === 'en_attente' || d.statut === 'en_cours' || d.statut === 'erreur') ?? []
 
-  // Tant qu'une demande est en cours, on regarde toutes les 15 s si la fiche est prête.
+  // Tant qu'une demande est en cours, on suit son avancement toutes les 4 s.
   const attente = enCours.some(d => d.statut !== 'erreur')
   useEffect(() => {
     if (!attente) return
-    const t = setInterval(() => { void demandes.recharger(); void fiches.recharger() }, 15_000)
+    const t = setInterval(() => { void demandes.recharger(); void fiches.recharger() }, 4_000)
     return () => clearInterval(t)
   }, [attente, demandes.recharger, fiches.recharger]) // eslint-disable-line react-hooks/exhaustive-deps
 

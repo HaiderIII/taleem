@@ -202,16 +202,17 @@ export function Textarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement
 
 /** Choix en boutons (un seul possible), pour le pouce. */
 export function Choix<T extends string>({
-  options, value, onChange, label, tons,
+  options, value, onChange, label, tons, className,
 }: {
   options: { id: T; label: ReactNode }[]
   value: T | null
   onChange: (v: T | null) => void
   label: string
   tons?: Partial<Record<T, string>>
+  className?: string
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
+    <div role="radiogroup" aria-label={label} className={cx('flex flex-wrap gap-2', className)}>
       {options.map(o => {
         const actif = value === o.id
         return (

@@ -3,6 +3,7 @@ import { ClipboardCheck, FileText, Smile } from 'lucide-react'
 import { Block, Chargement, Erreur, LienBouton, Page, PageHeader, Vide } from '../components/ui'
 import MacStatut from '../components/MacStatut'
 import NotePassation from '../components/NotePassation'
+import { Avatar, ClasseChip } from '../components/Teintes'
 import { aujourdhui, dateLongue } from '../lib/dates'
 import { useSession } from '../lib/session'
 import { useDonnees } from '../lib/useDonnees'
@@ -36,7 +37,7 @@ export default function Jour() {
               <ul className="space-y-5">
                 {aLire.map(e => (
                   <li key={e.id} className="apparait">
-                    <Link to={`/eleves/${e.id}`} className="mb-2 inline-block text-body font-semibold text-ink no-underline hover:text-accent">{nomEleve(e)} <span className="font-normal text-muted">{e.classe}</span></Link>
+                    <Link to={`/eleves/${e.id}`} className="mb-2 inline-flex items-center gap-3 text-body font-semibold text-ink no-underline hover:text-accent"><Avatar prenom={e.prenom} classe={e.classe} />{nomEleve(e)} <ClasseChip classe={e.classe} /></Link>
                     <NotePassation n={e.precedente!} />
                   </li>
                 ))}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Sparkles } from 'lucide-react'
 import { Button } from './ui'
+import Progression from './Progression'
 import { api } from '../lib/api'
 import type { Dossier } from '../lib/types'
 
@@ -11,7 +12,7 @@ import type { Dossier } from '../lib/types'
 export default function IlAFini({ d, recharger }: { d: Dossier; recharger: () => void }) {
   const [etat, setEtat] = useState<'' | 'envoi' | string>('')
   const prete = d.fiches.find(f => f.type === 'melange' && f.statut === 'reserve')
-  const enCours = d.demandes.some(x => x.type === 'melange' && (x.statut === 'en_attente' || x.statut === 'en_cours'))
+  const enCours = d.demandes.find(x => x.type === 'melange' && (x.statut === 'en_attente' || x.statut === 'en_cours'))
 
   if (prete) {
     return (
@@ -22,7 +23,7 @@ export default function IlAFini({ d, recharger }: { d: Dossier; recharger: () =>
       </a>
     )
   }
-  if (enCours) return <span className="text-body-sm text-muted" role="status">Fiche mélange en préparation…</span>
+  if (enCours) return <div className="w-full min-w-[14rem] sm:w-64"><p className="mb-1 text-micro font-semibold text-muted">Fiche mélange</p><Progression d={enCours} compact /></div>
   return (
     <span className="flex flex-col items-end gap-1">
       <Button disabled={etat === 'envoi'} onClick={async () => {

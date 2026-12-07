@@ -58,8 +58,28 @@ export const TYPES_FICHE = {
   quiz:       { label: 'Quiz',       aide: 'Des questions rapides pour vérifier ce qui est retenu.' },
   evaluation: { label: 'Évaluation', aide: 'Un petit bilan pour savoir où il en est sur une notion.' },
   melange:    { label: 'Mélange',    aide: 'Quand il a fini : un peu de tout à son niveau (calcul, français, histoire, sciences, énigmes), pour le plaisir.' },
+  // Ces deux-là partent d'une leçon photographiée (page Leçon), pas du formulaire.
+  controle:   { label: 'Contrôle de leçon', aide: 'Une interrogation sur la leçon qu’il devait apprendre, d’après la photo de la leçon.', lecon: true },
+  memo:       { label: 'Mémo',       aide: 'L’essentiel de la leçon sur une page, avec des astuces pour retenir et ce qu’il a raté.', lecon: true },
 } as const
 export type TypeFiche = keyof typeof TYPES_FICHE
+/** Les types qu'on demande avec le formulaire (les autres passent par une leçon). */
+export const TYPES_FORMULAIRE = (Object.keys(TYPES_FICHE) as TypeFiche[]).filter(t => !('lecon' in TYPES_FICHE[t]))
+
+/**
+ * Les étapes d'une fiche en fabrication, dans l'ordre, avec leur part de la barre.
+ * Le veilleur les déduit de ce que fait Claude (voir outils/veilleur.mjs).
+ */
+export const ETAPES = {
+  dossier:  { label: 'Claude lit le dossier de l’élève', progres: 10 },
+  lecon:    { label: 'Claude lit la leçon',              progres: 22 },
+  copie:    { label: 'Claude corrige ses réponses',      progres: 30 },
+  ecriture: { label: 'Claude écrit la fiche',            progres: 45 },
+  pdf:      { label: 'Mise en page du PDF',              progres: 70 },
+  relecture:{ label: 'Claude relit la fiche',            progres: 82 },
+  depot:    { label: 'Dépôt sur le site',                progres: 95 },
+} as const
+export type Etape = keyof typeof ETAPES
 
 /** D'où vient un travail photographié. */
 export const ORIGINES = {

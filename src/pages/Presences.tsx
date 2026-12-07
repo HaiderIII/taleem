@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Block, Button, Chargement, Choix, Erreur, Page, PageHeader, Tabs, Vide, cx, useTabParam } from '../components/ui'
 import DateSeance from '../components/DateSeance'
+import { Avatar, ClasseChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { aujourdhui, dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
@@ -62,11 +63,12 @@ function Appel() {
           <ul className="divide-y divide-line/10">
             {donnees.map(e => (
               <li key={e.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:gap-4">
-                <Link to={`/eleves/${e.id}`} className="min-w-0 flex-1 no-underline">
+                <Link to={`/eleves/${e.id}`} className="flex min-w-0 flex-1 items-center gap-3 no-underline">
+                  <Avatar prenom={e.prenom} classe={e.classe} />
                   <span className="text-body font-semibold text-ink">{nomEleve(e)}</span>
-                  <span className="ml-2 text-body-sm text-muted">{e.classe}</span>
+                  <ClasseChip classe={e.classe} />
                 </Link>
-                <Choix label={`Présence de ${e.prenom}`} options={OPTIONS} value={e.presence} onChange={v => void pointer(e.id, v)} tons={TONS} />
+                <Choix label={`Présence de ${e.prenom}`} options={OPTIONS} value={e.presence} onChange={v => void pointer(e.id, v)} tons={TONS} className="grid grid-cols-2 sm:flex" />
               </li>
             ))}
           </ul>

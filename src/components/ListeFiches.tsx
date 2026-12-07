@@ -1,10 +1,11 @@
 import { FileText, Printer, Check, Archive } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button, Chip, Vide } from './ui'
+import { ClasseChip, MatiereChip } from './Teintes'
 import { api } from '../lib/api'
 import { quand } from '../lib/dates'
 import { nomEleve, type Fiche } from '../lib/types'
-import { MATIERES, STATUTS_FICHE, TYPES_FICHE, type StatutFiche } from '../../shared/scolaire'
+import { STATUTS_FICHE, TYPES_FICHE, type StatutFiche } from '../../shared/scolaire'
 
 /** Les fiches PDF : ouvrir l'énoncé pour l'imprimer, le corrigé pour le bénévole, et les marquer. */
 export default function ListeFiches({ fiches, avecEleve = false, onChange, vide }: {
@@ -20,16 +21,17 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide 
       {fiches.map(f => (
         <li key={f.id} className="apparait py-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' ? 'now' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
-            <Chip>{MATIERES[f.matiere]}</Chip>
+            <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' ? 'now' : f.type === 'memo' ? 'succes' : f.type === 'controle' ? 'attention' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
+            <MatiereChip matiere={f.matiere} />
             {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{STATUTS_FICHE[f.statut]}</Chip>}
             <span className="text-micro text-muted">{quand(f.cree_le)}</span>
           </div>
           <p className="mt-1.5 text-body font-semibold text-ink">
-            {avecEleve && f.eleve_id && <><Link to={`/eleves/${f.eleve_id}`} className="text-accent no-underline">{nomEleve(f)}</Link><span className="text-muted"> ({f.classe}) · </span></>}
+            {avecEleve && f.eleve_id && <><Link to={`/eleves/${f.eleve_id}`} className="text-accent no-underline">{nomEleve(f)}</Link><ClasseChip classe={f.classe} className="mx-1.5 align-middle" /><span className="text-muted">· </span></>}
             {f.titre}
           </p>
           {f.resume && <p className="mt-0.5 text-body-sm text-muted">{f.resume}</p>}
+          {f.lecon_id && <Link to={`/lecons/${f.lecon_id}`} className="mt-1 inline-block text-body-sm font-semibold text-accent">Voir la leçon et ses réponses</Link>}
           {f.imprimee_le && <p className="mt-0.5 text-micro text-muted">Imprimée {quand(f.imprimee_le)}{f.imprimee_par && ` par ${f.imprimee_par}`}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             <a href={`/api/fiches/${f.id}/enonce`} target="_blank" rel="noreferrer"

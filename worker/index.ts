@@ -11,8 +11,8 @@ import {
   COOKIE, DUREE_S, creerJeton, egal, lireJeton, nettoyerPrenom,
 } from '../shared/session'
 import {
-  CLASSES, COULEURS, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
-  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, estDate, estMatiere,
+  CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
+  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, aujourdhui, estDate, estMatiere,
 } from '../shared/scolaire'
 
 export interface Env {
@@ -104,12 +104,14 @@ async function ecrireEtat(db: D1Database, cle: string, valeur: unknown) {
 }
 
 app.get('/etat', async c => {
-  const pouls = await lireEtat<{ vu_le: string; travail?: string }>(c.env.DB, 'pouls')
+  const pouls = await lireEtat<{ vu_le: string; travail?: string; pause?: string | null }>(c.env.DB, 'pouls')
   const enLigne = !!pouls && Date.now() - Date.parse(pouls.vu_le) < POULS_MAX_MS
+  // Quota Claude atteint : le Mac est allumé mais ne fabrique plus jusqu'à `pause`.
+  const pause = enLigne && pouls?.pause && Date.parse(pouls.pause) > Date.now() ? pouls.pause : null
   const file = await c.env.DB.prepare(
     "SELECT COUNT(*) AS n FROM demandes WHERE statut IN ('en_attente', 'en_cours')",
   ).first<{ n: number }>()
-  return c.json({ mac: { en_ligne: enLigne, vu_le: pouls?.vu_le ?? null, travail: enLigne ? pouls?.travail ?? null : null }, file: file?.n ?? 0 })
+  return c.json({ mac: { en_ligne: enLigne, vu_le: pouls?.vu_le ?? null, travail: enLigne && !pause ? pouls?.travail ?? null : null, pause }, file: file?.n ?? 0 })
 })
 
 // ── Élèves ───────────────────────────────────────────────────────────────────
@@ -177,8 +179,9 @@ app.delete('/eleves/:id', async c => {
   const { results: travaux } = await c.env.DB.prepare('SELECT DISTINCT travail_id AS t FROM copies WHERE eleve_id = ? AND travail_id IS NOT NULL')
     .bind(id).all<{ t: string }>()
   await c.env.DB.batch(
-    ['presences', 'comportements', 'notions', 'copies', 'fiches', 'demandes']
-      .map(t => c.env.DB.prepare(`DELETE FROM ${t} WHERE eleve_id = ?`).bind(id))
+    [c.env.DB.prepare('DELETE FROM lecon_photos WHERE lecon_id IN (SELECT id FROM lecons WHERE eleve_id = ?)').bind(id)].concat(
+    ['presences', 'comportements', 'notions', 'copies', 'fiches', 'demandes', 'lecons']
+      .map(t => c.env.DB.prepare(`DELETE FROM ${t} WHERE eleve_id = ?`).bind(id)))
       .concat(c.env.DB.prepare('DELETE FROM eleves WHERE id = ?').bind(id)),
   )
   // Un travail dont il ne reste plus aucune copie (l'élève était seul à l'avoir fait) part aussi.
@@ -192,28 +195,47 @@ app.delete('/eleves/:id', async c => {
   return c.json({ ok: true })
 })
 
+/** Les identifiants des photos d'une leçon, dans l'ordre (JSON). */
+const PHOTOS_LECON_JSON = `(SELECT json_group_array(id) FROM (SELECT id FROM lecon_photos WHERE lecon_id = l.id ORDER BY cree_le))`
+const avecPhotos = (l: Record<string, unknown>) => ({ ...l, photos: JSON.parse(String(l.photos ?? '[]')) as string[] })
+
 /** Les identifiants des photos d'énoncé d'un travail, dans l'ordre d'envoi (JSON). */
 const ENONCES_JSON = `(SELECT json_group_array(id) FROM (SELECT id FROM enonces WHERE travail_id = t.id ORDER BY cree_le))`
 const avecEnonces = (t: Record<string, unknown>) => ({ ...t, enonces: JSON.parse(String(t.enonces ?? '[]')) as string[] })
 
+/**
+ * Les colonnes d'une demande pour le site, avec sa place dans la file (`avant` : combien
+ * passent avant elle, celle que le Mac fabrique comprise) pour la barre de progression.
+ */
+const DEMANDE_COLS = `d.id, d.eleve_id, d.type, d.matiere, d.notion, d.consignes, d.urgent, d.par, d.statut, d.erreur,
+  d.fiche_id, d.lecon_id, d.etape, d.progres, d.cree_le, d.prise_le, d.faite_le,
+  CASE WHEN d.statut = 'en_attente' THEN
+    (SELECT COUNT(*) FROM demandes x WHERE x.statut = 'en_cours'
+       OR (x.statut = 'en_attente' AND (x.urgent > d.urgent OR (x.urgent = d.urgent AND x.cree_le < d.cree_le))))
+  END AS avant`
+const FICHE_COLS = `f.id, f.eleve_id, f.type, f.matiere, f.notion, f.titre, f.resume, f.statut, f.demande_id, f.lecon_id,
+  f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige`
+
 async function dossier(db: D1Database, id: string) {
   const e = await db.prepare('SELECT * FROM eleves WHERE id = ?').bind(id).first<EleveLigne>()
   if (!e) return null
-  const [notions, comportements, presences, copies, fiches, demandes, travaux] = await db.batch([
+  const [notions, comportements, presences, copies, fiches, demandes, travaux, lecons] = await db.batch([
     db.prepare('SELECT matiere, notion, etat, commentaire, maj_le FROM notions WHERE eleve_id = ? ORDER BY matiere, notion').bind(id),
     db.prepare('SELECT date, couleur, note, par FROM comportements WHERE eleve_id = ? ORDER BY date DESC LIMIT 40').bind(id),
     db.prepare('SELECT date, statut FROM presences WHERE eleve_id = ? ORDER BY date DESC LIMIT 80').bind(id),
     db.prepare('SELECT id, date, matiere, legende, fiche_id, travail_id, note_ecole, commentaire, par, taille, analyse, analysee_le, cree_le FROM copies WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 80').bind(id),
-    db.prepare('SELECT id, type, matiere, notion, titre, resume, statut, demande_id, cree_le, imprimee_le, imprimee_par, corrige IS NOT NULL AS a_corrige FROM fiches WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 60').bind(id),
-    db.prepare('SELECT id, type, matiere, notion, consignes, urgent, par, statut, erreur, fiche_id, cree_le FROM demandes WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 20').bind(id),
+    db.prepare(`SELECT ${FICHE_COLS} FROM fiches f WHERE f.eleve_id = ? ORDER BY f.cree_le DESC LIMIT 60`).bind(id),
+    db.prepare(`SELECT ${DEMANDE_COLS} FROM demandes d WHERE d.eleve_id = ? ORDER BY d.cree_le DESC LIMIT 20`).bind(id),
     db.prepare(`SELECT t.*, ${ENONCES_JSON} AS enonces FROM travaux t
       WHERE t.id IN (SELECT travail_id FROM copies WHERE eleve_id = ?) ORDER BY t.date DESC, t.cree_le DESC LIMIT 40`).bind(id),
+    db.prepare(`SELECT l.*, ${PHOTOS_LECON_JSON} AS photos FROM lecons l WHERE l.eleve_id = ? ORDER BY l.date DESC, l.cree_le DESC LIMIT 40`).bind(id),
   ])
   return {
     eleve: eleveJson(e),
     notions: notions.results, comportements: comportements.results, presences: presences.results,
     copies: copies.results, fiches: fiches.results, demandes: demandes.results,
     travaux: (travaux.results as Record<string, unknown>[]).map(avecEnonces),
+    lecons: (lecons.results as Record<string, unknown>[]).map(avecPhotos),
   }
 }
 
@@ -453,7 +475,7 @@ app.get('/fiches', async c => {
   if (eleve) { conds.push('f.eleve_id = ?'); vals.push(eleve) }
   const { results } = await c.env.DB.prepare(`
     SELECT f.id, f.eleve_id, e.prenom, e.initiale, e.classe, f.type, f.matiere, f.notion, f.titre, f.resume,
-      f.statut, f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige
+      f.statut, f.lecon_id, f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige
     FROM fiches f JOIN eleves e ON e.id = f.eleve_id
     ${conds.length ? 'WHERE ' + conds.join(' AND ') : ''}
     ORDER BY f.cree_le DESC LIMIT 200`).bind(...vals).all()
@@ -491,7 +513,7 @@ app.patch('/fiches/:id', async c => {
 
 app.get('/demandes', async c => {
   const { results } = await c.env.DB.prepare(`
-    SELECT d.*, e.prenom, e.initiale, e.classe FROM demandes d JOIN eleves e ON e.id = d.eleve_id
+    SELECT ${DEMANDE_COLS}, e.prenom, e.initiale, e.classe FROM demandes d JOIN eleves e ON e.id = d.eleve_id
     WHERE d.statut IN ('en_attente', 'en_cours', 'erreur') OR d.cree_le >= ?
     ORDER BY d.cree_le DESC LIMIT 100`).bind(new Date(Date.now() - 7 * 864e5).toISOString()).all()
   return c.json(results)
@@ -501,6 +523,7 @@ app.post('/demandes', async c => {
   const b = await corpsJson(c)
   if (typeof b.eleve_id !== 'string') return refus(c, 400, 'Choisis un élève.')
   if (!(typeof b.type === 'string' && b.type in TYPES_FICHE)) return refus(c, 400, 'Choisis le type de fiche.')
+  if ('lecon' in TYPES_FICHE[b.type as keyof typeof TYPES_FICHE]) return refus(c, 400, 'Ce type de fiche part d’une leçon photographiée.')
   if (!estMatiere(b.matiere)) return refus(c, 400, 'Choisis la matière.')
   const e = await c.env.DB.prepare('SELECT id FROM eleves WHERE id = ?').bind(b.eleve_id).first()
   if (!e) return refus(c, 404, 'Élève introuvable.')
@@ -519,18 +542,110 @@ app.post('/demandes/:id/annuler', async c => {
 })
 
 app.post('/demandes/:id/relancer', async c => {
-  await c.env.DB.prepare("UPDATE demandes SET statut = 'en_attente', erreur = NULL, prise_le = NULL WHERE id = ? AND statut IN ('erreur', 'annulee')")
+  await c.env.DB.prepare("UPDATE demandes SET statut = 'en_attente', erreur = NULL, prise_le = NULL, etape = NULL, progres = 0 WHERE id = ? AND statut IN ('erreur', 'annulee')")
     .bind(c.req.param('id')).run()
   return c.json({ ok: true })
+})
+
+// ── Leçons : la leçon à apprendre en photo, puis contrôle, réponses, mémo ────
+
+app.post('/lecons', async c => {
+  const b = await corpsJson(c)
+  if (typeof b.eleve_id !== 'string') return refus(c, 400, 'Choisis un élève.')
+  if (!estMatiere(b.matiere)) return refus(c, 400, 'Choisis la matière.')
+  const e = await c.env.DB.prepare('SELECT id FROM eleves WHERE id = ?').bind(b.eleve_id).first()
+  if (!e) return refus(c, 404, 'Élève introuvable.')
+  const id = nouvelId()
+  await c.env.DB.prepare('INSERT INTO lecons (id, eleve_id, date, matiere, titre, par, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, b.eleve_id, estDate(b.date) ? b.date : aujourdhui(), b.matiere, texte(b.titre, 200), c.get('qui'), maintenant()).run()
+  return c.json({ id }, 201)
+})
+
+app.post('/lecons/:id/photos', async c => {
+  const f = await c.req.formData().catch(() => null)
+  const photo = f?.get('photo')
+  if (!(photo instanceof File)) return refus(c, 400, 'Photo manquante.')
+  if (!MIMES_PHOTO.includes(photo.type)) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
+  if (photo.size > PHOTO_MAX_OCTETS) return refus(c, 413, 'Photo trop lourde.')
+  const l = await c.env.DB.prepare('SELECT id FROM lecons WHERE id = ?').bind(c.req.param('id')).first()
+  if (!l) return refus(c, 404, 'Leçon introuvable.')
+  const id = nouvelId()
+  await c.env.DB.prepare('INSERT INTO lecon_photos (id, lecon_id, mime, taille, data, cree_le) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(id, c.req.param('id'), photo.type, photo.size, await photo.arrayBuffer(), maintenant()).run()
+  return c.json({ id }, 201)
+})
+
+app.get('/lecon-photos/:id/image', async c => {
+  const r = await c.env.DB.prepare('SELECT mime, data FROM lecon_photos WHERE id = ?').bind(c.req.param('id')).first<{ mime: string; data: unknown }>()
+  if (!r) return refus(c, 404, 'Photo introuvable.')
+  return new Response(octets(r.data), { headers: { 'content-type': r.mime, 'cache-control': 'private, max-age=31536000, immutable' } })
+})
+
+/** Une leçon et tout son fil : photos, contrôles et mémos, demandes en cours, réponses de l'élève. */
+app.get('/lecons/:id', async c => {
+  const db = c.env.DB, id = c.req.param('id')
+  const l = await db.prepare(`SELECT l.*, ${PHOTOS_LECON_JSON} AS photos, e.prenom, e.initiale, e.classe
+    FROM lecons l JOIN eleves e ON e.id = l.eleve_id WHERE l.id = ?`).bind(id).first<Record<string, unknown>>()
+  if (!l) return refus(c, 404, 'Leçon introuvable.')
+  const [fiches, demandes, copies] = await db.batch([
+    db.prepare(`SELECT ${FICHE_COLS} FROM fiches f WHERE f.lecon_id = ? ORDER BY f.cree_le`).bind(id),
+    db.prepare(`SELECT ${DEMANDE_COLS} FROM demandes d WHERE d.lecon_id = ? ORDER BY d.cree_le`).bind(id),
+    db.prepare(`SELECT id, fiche_id, commentaire, analyse, analysee_le, par, cree_le FROM copies
+      WHERE fiche_id IN (SELECT id FROM fiches WHERE lecon_id = ?) ORDER BY cree_le`).bind(id),
+  ])
+  return c.json({ ...avecPhotos(l), fiches: fiches.results, demandes: demandes.results, copies: copies.results })
+})
+
+app.patch('/lecons/:id', async c => {
+  const b = await corpsJson(c)
+  const sets: string[] = [], vals: unknown[] = []
+  if ('titre' in b) { sets.push('titre = ?'); vals.push(texte(b.titre, 200)) }
+  if ('matiere' in b) {
+    if (!estMatiere(b.matiere)) return refus(c, 400, 'Matière inconnue.')
+    sets.push('matiere = ?'); vals.push(b.matiere)
+  }
+  if (sets.length) await c.env.DB.prepare(`UPDATE lecons SET ${sets.join(', ')} WHERE id = ?`).bind(...vals, c.req.param('id')).run()
+  return c.json({ ok: true })
+})
+
+app.delete('/lecons/:id', async c => {
+  const id = c.req.param('id')
+  await c.env.DB.batch([
+    c.env.DB.prepare("UPDATE demandes SET statut = 'annulee' WHERE lecon_id = ? AND statut = 'en_attente'").bind(id),
+    c.env.DB.prepare('DELETE FROM lecon_photos WHERE lecon_id = ?').bind(id),
+    c.env.DB.prepare('DELETE FROM lecons WHERE id = ?').bind(id),
+  ])
+  return c.json({ ok: true })
+})
+
+/** Demander à Claude un contrôle ou un mémo sur cette leçon. */
+app.post('/lecons/:id/demande', async c => {
+  const b = await corpsJson(c)
+  if (b.type !== 'controle' && b.type !== 'memo') return refus(c, 400, 'Contrôle ou mémo.')
+  const l = await c.env.DB.prepare('SELECT eleve_id, matiere, titre FROM lecons WHERE id = ?').bind(c.req.param('id'))
+    .first<{ eleve_id: string; matiere: string; titre: string }>()
+  if (!l) return refus(c, 404, 'Leçon introuvable.')
+  const enCours = await c.env.DB.prepare("SELECT id FROM demandes WHERE lecon_id = ? AND type = ? AND statut IN ('en_attente', 'en_cours')")
+    .bind(c.req.param('id'), b.type).first<{ id: string }>()
+  if (enCours) return c.json({ id: enCours.id })
+  const id = nouvelId()
+  await c.env.DB.prepare(`INSERT INTO demandes (id, eleve_id, type, matiere, notion, consignes, urgent, par, cree_le, lecon_id)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    id, l.eleve_id, b.type, l.matiere, l.titre, texte(b.consignes, 2000), b.urgent ? 1 : 0, c.get('qui'), maintenant(), c.req.param('id'),
+  ).run()
+  return c.json({ id }, 201)
 })
 
 // ── Le Mac (agent) ───────────────────────────────────────────────────────────
 
 app.post('/agent/pouls', async c => {
   const b = await corpsJson(c)
-  await ecrireEtat(c.env.DB, 'pouls', { vu_le: maintenant(), travail: texte(b.travail, 200) || null })
+  await ecrireEtat(c.env.DB, 'pouls', {
+    vu_le: maintenant(), travail: texte(b.travail, 200) || null,
+    pause: typeof b.pause === 'string' && !Number.isNaN(Date.parse(b.pause)) ? b.pause : null,
+  })
   // Une demande prise il y a plus de 20 minutes sans réponse : le Mac a dû s'arrêter en route.
-  await c.env.DB.prepare(`UPDATE demandes SET statut = 'en_attente', prise_le = NULL
+  await c.env.DB.prepare(`UPDATE demandes SET statut = 'en_attente', prise_le = NULL, etape = NULL, progres = 0
     WHERE statut = 'en_cours' AND prise_le < ?`).bind(new Date(Date.now() - 20 * 60e3).toISOString()).run()
   return c.json({ ok: true })
 })
@@ -554,15 +669,32 @@ app.get('/agent/travail', async c => {
 })
 
 app.post('/agent/demandes/:id/prendre', async c => {
-  const res = await c.env.DB.prepare("UPDATE demandes SET statut = 'en_cours', prise_le = ? WHERE id = ? AND statut = 'en_attente'")
+  const res = await c.env.DB.prepare("UPDATE demandes SET statut = 'en_cours', prise_le = ?, etape = NULL, progres = 3 WHERE id = ? AND statut = 'en_attente'")
     .bind(maintenant(), c.req.param('id')).run()
   return res.meta.changes ? c.json({ ok: true }) : refus(c, 409, 'Déjà prise ou annulée.')
+})
+
+/** Rendre une demande à la file sans la compter en échec (quota Claude atteint). */
+app.post('/agent/demandes/:id/rendre', async c => {
+  await c.env.DB.prepare("UPDATE demandes SET statut = 'en_attente', prise_le = NULL, etape = NULL, progres = 0 WHERE id = ? AND statut = 'en_cours'")
+    .bind(c.req.param('id')).run()
+  return c.json({ ok: true })
 })
 
 app.post('/agent/demandes/:id/echec', async c => {
   const b = await corpsJson(c)
   await c.env.DB.prepare("UPDATE demandes SET statut = 'erreur', erreur = ? WHERE id = ?")
     .bind(texte(b.erreur, 500) || 'Échec sans détail.', c.req.param('id')).run()
+  return c.json({ ok: true })
+})
+
+/** L'étape où en est la fabrication (barre de progression du site). */
+app.post('/agent/demandes/:id/progres', async c => {
+  const b = await corpsJson(c)
+  if (!(typeof b.etape === 'string' && b.etape in ETAPES)) return refus(c, 400, 'Étape inconnue.')
+  const p = ETAPES[b.etape as keyof typeof ETAPES].progres
+  await c.env.DB.prepare("UPDATE demandes SET etape = ?, progres = MAX(progres, ?) WHERE id = ? AND statut = 'en_cours'")
+    .bind(b.etape, p, c.req.param('id')).run()
   return c.json({ ok: true })
 })
 
@@ -610,14 +742,17 @@ app.post('/agent/fiches', async c => {
   if (!(enonce instanceof File) || enonce.size > PDF_MAX_OCTETS) return refus(c, 400, 'PDF de l’énoncé manquant ou trop lourd.')
   if (corrige instanceof File && corrige.size > PDF_MAX_OCTETS) return refus(c, 413, 'PDF du corrigé trop lourd.')
   const id = nouvelId(), demandeId = champ('demande_id') || null
-  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, cree_le)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+  const lecon = champ('lecon_id') || (demandeId
+    ? (await c.env.DB.prepare('SELECT lecon_id FROM demandes WHERE id = ?').bind(demandeId).first<{ lecon_id: string | null }>())?.lecon_id ?? null
+    : null)
+  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, cree_le)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
     id, eleveId, type, matiere, champ('notion', 200), champ('titre', 200), champ('resume', 1000),
     await enonce.arrayBuffer(), corrige instanceof File ? await corrige.arrayBuffer() : null,
-    texte(f.get('tex'), 200_000), demandeId, maintenant(),
+    texte(f.get('tex'), 200_000), demandeId, lecon || null, maintenant(),
   )]
   if (demandeId) {
-    stmts.push(c.env.DB.prepare("UPDATE demandes SET statut = 'faite', faite_le = ?, fiche_id = ?, erreur = NULL WHERE id = ?")
+    stmts.push(c.env.DB.prepare("UPDATE demandes SET statut = 'faite', faite_le = ?, fiche_id = ?, erreur = NULL, etape = NULL, progres = 100 WHERE id = ?")
       .bind(maintenant(), id, demandeId))
   }
   await c.env.DB.batch(stmts)

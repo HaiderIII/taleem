@@ -10,7 +10,11 @@
  * Claude Code tourne sans fenêtre (`claude -p`), avec l'abonnement de Faiz, dans ce dépôt.
  *
  * Réglages (.env.agent ou environnement) : TALEEM_URL, TALEEM_AGENT_TOKEN,
- * TALEEM_RESERVE_MIN (2), TALEEM_RESERVE_PAR_JOUR (6), TALEEM_MODELE (facultatif).
+ * TALEEM_RESERVE_MIN (2), TALEEM_RESERVE_PAR_JOUR (6), TALEEM_MODELE (facultatif),
+ * CLAUDE_CODE_OAUTH_TOKEN (facultatif : jeton de `claude setup-token`, pour que la
+ * connexion du veilleur n'expire pas).
+ * Quota Claude atteint : le veilleur se met en pause jusqu'à l'heure de reprise et le
+ * site l'affiche ; une demande en cours retourne dans la file.
  */
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -24,6 +28,9 @@ const env = (k, d) => process.env[k] ?? lireEnvAgent()[k] ?? d
 const RESERVE_MIN = Number(env('TALEEM_RESERVE_MIN', 2))
 const RESERVE_PAR_JOUR = Number(env('TALEEM_RESERVE_PAR_JOUR', 6))
 const MODELE = env('TALEEM_MODELE', '')
+// Jeton longue durée (`claude setup-token`) : seulement pour les Claude lancés par le
+// veilleur, pas dans le shell (Remote Control le refuse). Facultatif.
+const JETON_CLAUDE = env('CLAUDE_CODE_OAUTH_TOKEN', '')
 const ATTENTE_COPIES_MS = 10 * 60e3
 const DUREE_MAX_MS = 15 * 60e3
 const fichierEtat = join(homedir(), '.taleem-veilleur.json')
@@ -49,13 +56,61 @@ function noterReserve() {
 const reserveDuJour = () => { const e = etat(); return e.jour === jour() ? e.reserve ?? 0 : 0 }
 
 let travailEnCours = ''
+/** Quota Claude atteint : plus rien n'est lancé avant cette date (ms). */
+let pauseJusqua = 0
 async function pouls() {
-  try { await appel('/agent/pouls', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ travail: travailEnCours }) }) }
+  const pause = pauseJusqua > Date.now() ? new Date(pauseJusqua).toISOString() : null
+  try { await appel('/agent/pouls', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ travail: travailEnCours, pause }) }) }
   catch (e) { journal('pouls :', e.message) }
 }
 
-/** Lance Claude Code sans fenêtre dans le dépôt, avec seulement les outils utiles. */
-function claude(consigne, etiquette) {
+/**
+ * « You've hit your 5-hour limit · resets 5:10pm » : l'heure de reprise (ms), ou dans
+ * 30 minutes si on ne la lit pas. `null` si la sortie ne parle pas de quota.
+ */
+export function finDeQuota(sortie, maintenant = new Date()) {
+  if (!/hit your .*limit|usage limit|rate limit/i.test(sortie)) return null
+  const m = sortie.match(/resets\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i)
+  if (!m) return maintenant.getTime() + 30 * 60e3
+  let h = Number(m[1]) % 12
+  if ((m[3] ?? '').toLowerCase() === 'pm') h += 12
+  if (!m[3] && Number(m[1]) === 12) h = 12
+  const t = new Date(maintenant)
+  t.setHours(h, Number(m[2] ?? 0) + 2, 0, 0)
+  if (t.getTime() <= maintenant.getTime()) t.setDate(t.getDate() + 1)
+  return t.getTime()
+}
+
+/**
+ * L'étape de fabrication que trahit un outil utilisé par Claude (barre de progression du
+ * site, voir ETAPES dans shared/scolaire.ts). `null` : rien de nouveau.
+ */
+export function etapeDe(outil, entree = {}) {
+  const cmd = String(entree.command ?? ''), fichier = String(entree.file_path ?? '')
+  if (outil === 'Bash') {
+    if (cmd.includes('taleem.mjs publier')) return 'depot'
+    if (cmd.includes('tectonic')) return 'pdf'
+    if (cmd.includes('taleem.mjs analyse') || cmd.includes('taleem.mjs copies')) return 'copie'
+    if (/taleem\.mjs (contexte|lecon)/.test(cmd)) return 'dossier'
+    return null
+  }
+  if (outil === 'Read') {
+    if (/\.pdf$/i.test(fichier)) return 'relecture'
+    if (/\.(jpe?g|png|webp)$/i.test(fichier)) return /reponses_|copie_/.test(fichier) ? 'copie' : 'lecon'
+    return null
+  }
+  if ((outil === 'Write' || outil === 'Edit') && /\.tex$/i.test(fichier)) return 'ecriture'
+  return null
+}
+
+/** L'ordre des étapes (le même que ETAPES dans shared/scolaire.ts) : la barre ne recule pas. */
+const ORDRE = ['dossier', 'lecon', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']
+
+/**
+ * Lance Claude Code sans fenêtre dans le dépôt, avec seulement les outils utiles.
+ * `surEtape` reçoit chaque étape plus avancée que la précédente (voir etapeDe).
+ */
+function claude(consigne, etiquette, surEtape = () => {}) {
   return new Promise(resolve => {
     const dossier = join(racine, 'travail')
     mkdirSync(dossier, { recursive: true })
@@ -65,19 +120,42 @@ function claude(consigne, etiquette) {
       '--allowedTools',
       'Bash(node outils/taleem.mjs:*)', 'Bash(tectonic:*)', 'Bash(mkdir:*)', 'Bash(cd:*)', 'Bash(ls:*)',
       'Read', 'Write', 'Edit', 'Glob', 'Grep',
-      '--output-format', 'text',
+      '--output-format', 'stream-json', '--verbose',
     ]
     if (MODELE) args.push('--model', MODELE)
     journal(`→ Claude : ${etiquette}`)
-    const p = spawn('claude', args, { cwd: racine, env: process.env, stdio: ['ignore', 'pipe', 'pipe'] })
-    let sortie = ''
-    p.stdout.on('data', d => { sortie += d })
+    const p = spawn('claude', args, {
+      cwd: racine, stdio: ['ignore', 'pipe', 'pipe'],
+      env: JETON_CLAUDE ? { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: JETON_CLAUDE } : process.env,
+    })
+    let sortie = '', reste = '', rang = -1
+    // Une ligne JSON par événement : on y repère les outils utilisés et le texte final.
+    p.stdout.on('data', d => {
+      const lignes = (reste + d).split('\n')
+      reste = lignes.pop()
+      for (const l of lignes) {
+        let ev
+        try { ev = JSON.parse(l) } catch { continue }
+        if (ev.type === 'result') sortie += String(ev.result ?? '')
+        if (ev.type !== 'assistant') continue
+        for (const b of ev.message?.content ?? []) {
+          if (b.type !== 'tool_use') continue
+          const e = etapeDe(b.name, b.input)
+          if (e && ORDRE.indexOf(e) > rang) { rang = ORDRE.indexOf(e); surEtape(e) }
+        }
+      }
+    })
     p.stderr.on('data', d => { sortie += d })
     const minuterie = setTimeout(() => { journal('trop long, arrêt'); p.kill('SIGTERM') }, DUREE_MAX_MS)
     p.on('close', code => {
       clearTimeout(minuterie)
       journal(`← Claude (${code}) : ${sortie.trim().split('\n').slice(-3).join(' | ').slice(0, 400)}`)
-      resolve({ ok: code === 0, sortie })
+      const quota = code !== 0 ? finDeQuota(sortie) : null
+      if (quota) {
+        pauseJusqua = quota
+        journal(`quota Claude atteint : pause jusqu’à ${new Date(quota).toLocaleTimeString('fr-FR')}`)
+      }
+      resolve({ ok: code === 0, sortie, quota: !!quota })
     })
     p.on('error', e => { clearTimeout(minuterie); resolve({ ok: false, sortie: e.message }) })
   })
@@ -87,16 +165,29 @@ async function traiterDemande(d) {
   try { await appel(`/agent/demandes/${d.id}/prendre`, { method: 'POST' }) } catch { return }
   travailEnCours = `fiche pour ${d.prenom}`
   await pouls()
-  const { sortie } = await claude(
+  const progres = etape => appel(`/agent/demandes/${d.id}/progres`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ etape }),
+  }).catch(e => journal('progrès :', e.message))
+  const lecon = d.lecon_id
+    ? `Cette fiche part d'une leçon photographiée : commence par node outils/taleem.mjs lecon ${d.lecon_id} travail/${d.id} ` +
+      `et suis la partie « Leçon » du skill (${d.type === 'memo' ? 'mémo : corrige d’abord ses réponses s’il y en a de nouvelles' : 'contrôle de leçon'}). `
+    : ''
+  const { sortie, quota } = await claude(
     `Traite la demande Taleem ${d.id} en suivant .claude/skills/taleem-fiche/SKILL.md. ` +
     `Élève ${d.eleve_id} (${d.prenom}, ${d.classe}). Type : ${d.type}. Matière : ${d.matiere}. ` +
-    `Notion : ${d.notion || 'à choisir d’après son suivi'}. Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` +
+    `${d.lecon_id ? 'Leçon' : 'Notion'} : ${d.notion || (d.lecon_id ? 'voir les photos' : 'à choisir d’après son suivi')}. ` +
+    `Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` + lecon +
+    `L'élève attend peut-être : va droit au but. ` +
     `Travaille dans travail/${d.id}/. Publie avec --demande ${d.id}. Termine par une ligne de résumé.`,
     `demande ${d.id}`,
+    progres,
   )
-  // Si Claude n'a pas publié, la demande est encore « en cours » : on la passe en échec.
+  // Si Claude n'a pas publié, la demande est encore « en cours » : on la rend à la file si
+  // c'est le quota (elle repartira à la reprise), sinon on la passe en échec.
   const apres = await appel(`/agent/eleves/${d.eleve_id}/contexte`).then(c => c.demandes.find(x => x.id === d.id))
-  if (apres?.statut === 'en_cours') {
+  if (apres?.statut === 'en_cours' && quota) {
+    await appel(`/agent/demandes/${d.id}/rendre`, { method: 'POST' })
+  } else if (apres?.statut === 'en_cours') {
     await appel(`/agent/demandes/${d.id}/echec`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ erreur: `La fabrication n’a pas abouti. ${sortie.trim().split('\n').pop()?.slice(0, 300) ?? ''}` }),
@@ -133,6 +224,7 @@ async function remplirReserve(r) {
 }
 
 async function tour() {
+  if (pauseJusqua > Date.now()) return
   const t = await appel('/agent/travail')
   if (t.demandes.length) return traiterDemande(t.demandes[0])
   const copie = t.copies.find(c => Date.now() - Date.parse(c.derniere) > ATTENTE_COPIES_MS)
@@ -154,4 +246,4 @@ async function boucle() {
   }
 }
 
-void boucle()
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) void boucle()

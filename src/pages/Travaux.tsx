@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
+import { MatiereChip } from '../components/Teintes'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Plus } from 'lucide-react'
 import { Block, Button, Champ, Chargement, Chip, Choix, Erreur, Input, Page, PageHeader, Select, Vide } from '../components/ui'
@@ -49,7 +50,7 @@ function LigneTravail({ t }: { t: Travail }) {
       <Link to={`/travaux/${t.id}`} className="group -mx-3 block rounded-lg px-3 py-2 no-underline transition-colors duration-court hover:bg-sunken">
         <div className="flex flex-wrap items-center gap-2">
           <Chip tone={t.origine === 'controle' ? 'attention' : t.origine === 'fiche' ? 'accent' : 'neutre'}>{ORIGINES[t.origine]}</Chip>
-          {t.matiere && <Chip>{MATIERES[t.matiere]}</Chip>}
+          <MatiereChip matiere={t.matiere} />
           <span className="text-body font-semibold text-ink group-hover:text-accent">{t.titre || 'Sans titre'}</span>
         </div>
         <p className="mt-1 text-body-sm text-muted">

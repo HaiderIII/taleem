@@ -4,9 +4,9 @@ import MacStatut from './MacStatut'
 import { api } from '../lib/api'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe } from '../lib/types'
-import { MATIERES, TYPES_FICHE, type Matiere, type TypeFiche } from '../../shared/scolaire'
+import { MATIERES, TYPES_FICHE, TYPES_FORMULAIRE, type Matiere, type TypeFiche } from '../../shared/scolaire'
 
-const TYPES = (Object.keys(TYPES_FICHE) as TypeFiche[]).map(id => ({ id, label: TYPES_FICHE[id].label }))
+const TYPES = TYPES_FORMULAIRE.map(id => ({ id, label: TYPES_FICHE[id].label }))
 
 /** Demander une fiche à Claude : le Mac la fabrique (LaTeX → PDF) et la dépose sur le site. */
 export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; onEnvoyee?: () => void }) {
@@ -77,7 +77,7 @@ export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; 
         <span className="text-body">J’en ai besoin tout de suite (passe en tête de file)</span>
       </label>
       {erreur && <Erreur>{erreur}</Erreur>}
-      {ok && <p className="text-body-sm font-semibold text-success" role="status">Demande envoyée. La fiche apparaîtra dans « File » puis « À imprimer ».</p>}
+      {ok && <p className="text-body-sm font-semibold text-success" role="status">Demande envoyée. Tu peux suivre où elle en est juste en dessous ; elle arrivera ensuite dans « À imprimer ».</p>}
       <Button variant="primary" type="submit" disabled={envoi || !(eleveId || eleve) || (type !== 'melange' && !matiere)}>{envoi ? 'Envoi…' : 'Demander la fiche'}</Button>
     </form>
   )

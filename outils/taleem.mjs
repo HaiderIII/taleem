@@ -8,9 +8,11 @@
  *   node outils/taleem.mjs copies <eleve> <dossier> [--toutes]
  *                                                          télécharge ses copies pas encore lues (ou toutes)
  *                                                          et l'énoncé des travaux auxquels elles se rattachent
+ *   node outils/taleem.mjs lecon <lecon> <dossier>         télécharge une leçon : ses photos, les contrôles
+ *                                                          déjà faits (LaTeX) et les réponses de l'élève
  *   node outils/taleem.mjs prendre <demande>               marque la demande « en cours »
  *   node outils/taleem.mjs echec <demande> "<raison>"      marque la demande en échec
- *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|melange --matiere <m>
+ *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|melange|controle|memo --matiere <m>
  *        --titre "<titre>" [--notion "<n>"] [--resume "<r>"] --enonce <pdf> [--corrige <pdf>]
  *        [--tex <fichier.tex>] [--demande <id>]            dépose la fiche sur le site
  *   node outils/taleem.mjs profil <eleve> <fichier.md>     remplace le « point de Claude »
@@ -107,6 +109,34 @@ const commandes = {
         commentaire_benevole: c.commentaire, fiche_id: c.fiche_id, par: c.par, travail })
     }
     afficher(sortie)
+  },
+
+  async lecon(o) {
+    const [id, dossier] = o._
+    if (!id || !dossier) throw new Error('usage : lecon <lecon> <dossier>')
+    const l = await appel(`/lecons/${id}`)
+    mkdirSync(dossier, { recursive: true })
+    const photos = []
+    for (const [i, p] of l.photos.entries()) {
+      const f = join(dossier, `lecon_${i + 1}.jpg`)
+      writeFileSync(f, await appel(`/lecon-photos/${p}/image`))
+      photos.push(f)
+    }
+    // Chaque fiche déjà faite sur cette leçon, avec son LaTeX et les réponses de l'élève.
+    const fiches = []
+    for (const f of l.fiches) {
+      const tex = join(dossier, `fiche_${f.type}_${f.id.slice(0, 8)}.tex`)
+      writeFileSync(tex, await appel(`/fiches/${f.id}/tex`).then(t => t.toString()).catch(() => ''))
+      const reponses = []
+      for (const c of l.copies.filter(c => c.fiche_id === f.id)) {
+        const img = join(dossier, `reponses_${f.id.slice(0, 8)}_${c.id.slice(0, 8)}.jpg`)
+        writeFileSync(img, await appel(`/copies/${c.id}/image`))
+        reponses.push({ copie_id: c.id, fichier: img, deja_corrigee: !!c.analyse, analyse: c.analyse, remarque_benevole: c.commentaire })
+      }
+      fiches.push({ id: f.id, type: f.type, titre: f.titre, statut: f.statut, cree_le: f.cree_le, tex, reponses })
+    }
+    afficher({ id: l.id, eleve_id: l.eleve_id, prenom: l.prenom, classe: l.classe, matiere: l.matiere,
+      titre: l.titre, date: l.date, photos, fiches })
   },
 
   async prendre(o) { afficher(await appel(`/agent/demandes/${o._[0]}/prendre`, { method: 'POST' })) },

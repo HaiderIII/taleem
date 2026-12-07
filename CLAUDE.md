@@ -15,9 +15,9 @@ ouvertes. Toujours des services gratuits.
 
 Comme Rozaana : React 18, Vite, Tailwind 3, React Router, Lucide. Un Worker Cloudflare
 (`worker/index.ts`, Hono) sert l'API sous `/api` et le site (`dist/`). Base D1 `taleem`
-(`migrations/`) : élèves, présences, comportements, notions, copies (photos en BLOB,
-réduites sur le téléphone), fiches (PDF en BLOB), demandes, état. Vocabulaire commun
-(classes, matières, états) : `shared/scolaire.ts`. Sessions : code commun + prénom,
+(`migrations/`) : élèves, présences, comportements, notions, travaux et copies (photos
+en BLOB, réduites sur le téléphone), leçons, fiches (PDF en BLOB), demandes, état.
+Vocabulaire commun (classes, matières, états) : `shared/scolaire.ts`. Sessions : code commun + prénom,
 cookie signé (`shared/session.ts`).
 
 ## Claude et le Mac
@@ -35,6 +35,12 @@ cookie signé (`shared/session.ts`).
 - Sources pédagogiques : `ressources/sources.md`, `ressources/pdf/` (catalogue
   `index.md`). La page Ressources du site lit `src/data/ressources.ts` : seulement des
   adresses vérifiées, avec leur origine.
+- Leçons (`lecons`, `lecon_photos`) : un bénévole photographie la leçon à apprendre,
+  Claude fait un contrôle (`controle`), puis corrige les réponses photographiées et fait
+  un mémo (`memo`). Les demandes portent `lecon_id`, et les fiches aussi.
+- Barre de progression : le veilleur lit la sortie `stream-json` de `claude -p`, en
+  déduit l'étape (`etapeDe`, liste `ETAPES` dans `shared/scolaire.ts`) et l'envoie au
+  site (`/agent/demandes/:id/progres`). Le site recharge toutes les 4 s pendant ce temps.
 
 Quand Faiz demande une fiche ou envoie des photos dans la conversation, suivre les
 mêmes skills et publier sur le site.
