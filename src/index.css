@@ -95,6 +95,9 @@
   }
 }
 
+@keyframes fondu { from { opacity: 0 } to { opacity: 1 } }
+@keyframes monte { from { transform: translateY(100%) } to { transform: none } }
+
 @layer utilities {
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }

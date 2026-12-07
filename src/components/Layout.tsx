@@ -1,29 +1,35 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { LogOut } from 'lucide-react'
+import { LayoutGrid, LogOut, X } from 'lucide-react'
 import { SECTIONS, sectionPour } from '../lib/sections'
 import { useSession } from '../lib/session'
 import { useApparition } from '../lib/apparition'
 import Connexion from './Connexion'
 import { cx } from './ui'
 
+/*
+ * La navigation :
+ *   - téléphone : une barre fixe en bas, à portée du pouce (4 sections + « Plus »),
+ *     et « Plus » ouvre un panneau avec toutes les sections, en grand ;
+ *   - ordinateur : les sections en haut, toutes visibles.
+ */
 export default function Layout() {
   const { prenom, pret, deconnecter } = useSession()
   const location = useLocation()
+  const [plus, setPlus] = useState(false)
 
   useEffect(() => {
     const s = sectionPour(location.pathname)
     document.title = s && s.id !== 'jour' ? `${s.label} · Taleem` : 'Taleem'
     window.scrollTo(0, 0)
+    setPlus(false)
   }, [location.pathname])
   useApparition()
-  // L'onglet de la section ouverte reste visible dans la barre qui défile.
-  useEffect(() => {
-    document.querySelector('nav[aria-label="Sections"] a[aria-current="page"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' })
-  }, [location.pathname, prenom])
 
   if (!pret) return null
   if (!prenom) return <Connexion />
+  const actuelle = sectionPour(location.pathname)
+  const dansPlus = !!actuelle && !actuelle.bas
 
   return (
     <div className="min-h-screen">
@@ -38,18 +44,14 @@ export default function Layout() {
             <LogOut size={18} aria-hidden />
           </button>
         </div>
-        <nav aria-label="Sections" className="colonne">
-          <div className="-mx-1 flex gap-1 overflow-x-auto scrollbar-none px-1 pb-2">
+        <nav aria-label="Sections" className="colonne hidden md:block">
+          <div className="flex flex-wrap gap-1 pb-2">
             {SECTIONS.map(s => (
-              <NavLink
-                key={s.id}
-                to={s.to}
-                end={s.to === '/'}
+              <NavLink key={s.id} to={s.to} end={s.to === '/'}
                 className={({ isActive }) => cx(
-                  'flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-label font-semibold no-underline transition-colors duration-court ease-doux',
+                  'flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-lg px-3 text-label font-semibold no-underline transition-colors duration-court ease-doux',
                   isActive ? 'bg-ink text-white' : 'text-muted hover:bg-sunken hover:text-ink',
-                )}
-              >
+                )}>
                 <s.icon size={16} strokeWidth={2} aria-hidden />
                 {s.label}
               </NavLink>
@@ -57,9 +59,82 @@ export default function Layout() {
           </div>
         </nav>
       </header>
+
       <main>
         <Outlet />
       </main>
+
+      {/* Téléphone : la barre du bas. */}
+      <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-40 border-t border-line/10 bg-bg/95 backdrop-blur-sm md:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <div className="mx-auto grid max-w-lg grid-cols-5">
+          {SECTIONS.filter(s => s.bas).map(s => (
+            <NavLink key={s.id} to={s.to} end={s.to === '/'}
+              className={({ isActive }) => cx('flex min-h-[60px] flex-col items-center justify-center gap-1 no-underline', isActive ? 'text-accent' : 'text-muted')}>
+              {({ isActive }) => (
+                <>
+                  <span className={cx('flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-court', isActive && 'bg-accent/10')}>
+                    <s.icon size={20} strokeWidth={isActive ? 2.3 : 1.9} aria-hidden />
+                  </span>
+                  <span className={cx('text-micro', isActive ? 'font-semibold' : 'font-medium')}>{s.court}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
+          <button onClick={() => setPlus(true)} aria-haspopup="dialog" aria-expanded={plus}
+            className={cx('flex min-h-[60px] flex-col items-center justify-center gap-1', dansPlus ? 'text-accent' : 'text-muted')}>
+            <span className={cx('flex h-7 w-12 items-center justify-center rounded-full', dansPlus && 'bg-accent/10')}>
+              <LayoutGrid size={20} strokeWidth={dansPlus ? 2.3 : 1.9} aria-hidden />
+            </span>
+            <span className={cx('text-micro', dansPlus ? 'font-semibold' : 'font-medium')}>Plus</span>
+          </button>
+        </div>
+      </nav>
+      {plus && <PanneauPlus onFermer={() => setPlus(false)} onDeconnecter={() => void deconnecter()} />}
+    </div>
+  )
+}
+
+/** Toutes les sections en grand, depuis le bas de l'écran (téléphone). */
+function PanneauPlus({ onFermer, onDeconnecter }: { onFermer: () => void; onDeconnecter: () => void }) {
+  useEffect(() => {
+    const echap = (e: KeyboardEvent) => e.key === 'Escape' && onFermer()
+    window.addEventListener('keydown', echap)
+    document.body.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', echap); document.body.style.overflow = '' }
+  }, [onFermer])
+
+  return (
+    <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Toutes les sections">
+      <button aria-label="Fermer" onClick={onFermer} className="absolute inset-0 bg-ink/30 motion-safe:animate-[fondu_160ms_ease-out]" />
+      <div className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-bg px-5 pt-3 shadow-xl motion-safe:animate-[monte_280ms_cubic-bezier(.2,.7,.2,1)]"
+        style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}>
+        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line/20" aria-hidden />
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-title font-semibold text-ink">Toutes les sections</h2>
+          <button onClick={onFermer} aria-label="Fermer" className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-sunken">
+            <X size={20} aria-hidden />
+          </button>
+        </div>
+        <ul className="grid grid-cols-2 gap-2">
+          {SECTIONS.map(s => (
+            <li key={s.id}>
+              <NavLink to={s.to} end={s.to === '/'} onClick={onFermer}
+                className={({ isActive }) => cx(
+                  'flex h-full min-h-[88px] flex-col gap-1.5 rounded-xl border p-3 no-underline transition-colors duration-court',
+                  isActive ? 'border-accent bg-accent/5' : 'border-line/15 bg-card',
+                )}>
+                <s.icon size={22} strokeWidth={1.9} className="text-accent" aria-hidden />
+                <span className="text-body font-semibold text-ink">{s.label}</span>
+                <span className="text-micro leading-snug text-muted">{s.aide}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <button onClick={onDeconnecter} className="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl text-body-sm font-semibold text-muted hover:bg-sunken">
+          <LogOut size={18} aria-hidden /> Se déconnecter
+        </button>
+      </div>
     </div>
   )
 }

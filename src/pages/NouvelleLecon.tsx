@@ -80,7 +80,7 @@ export default function NouvelleLecon() {
         <MacStatut compact />
       </Etape>
 
-      <div className="sticky bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-20 mt-2 space-y-2 rounded-xl border border-line/15 bg-card/95 p-3 shadow-sm backdrop-blur-sm">
+      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-3 z-20 mt-2 space-y-2 rounded-xl border border-line/15 bg-card/95 p-3 shadow-sm backdrop-blur-sm">
         {erreur && <Erreur>{erreur}</Erreur>}
         <Button variant="primary" className="w-full" disabled={!!manque || !!envoi} onClick={() => void envoyer()}>
           {envoi ?? 'Préparer le contrôle'}

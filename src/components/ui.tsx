@@ -47,8 +47,9 @@ export function Tabs<T extends string>({
   tabs, value, onChange, className,
 }: { tabs: TabDef<T>[]; value: T; onChange: (id: T) => void; className?: string }) {
   return (
-    <div className={cx('sticky top-[var(--nav-h,7rem)] z-30 -mx-marge mb-6 border-b border-line/10 bg-bg/95 px-marge py-2.5 backdrop-blur-sm', className)}>
-      <div role="tablist" className="-mx-1 flex gap-2 overflow-x-auto scrollbar-none px-1 py-0.5">
+    <div className={cx('onglets -mx-marge mb-6 border-b border-line/10 bg-bg/95 px-marge py-2.5 md:sticky md:top-[calc(7rem+env(safe-area-inset-top))] md:z-30 md:backdrop-blur-sm', className)}>
+      {/* Téléphone : tous les onglets visibles en grille, rien à faire glisser. */}
+      <div role="tablist" className={cx('grid gap-2 md:flex md:flex-wrap', tabs.length === 2 ? 'grid-cols-2' : tabs.length === 4 ? 'grid-cols-2' : 'grid-cols-3')}>
         {tabs.map(t => (
           <button
             key={t.id}
@@ -56,7 +57,7 @@ export function Tabs<T extends string>({
             aria-selected={value === t.id}
             onClick={() => onChange(t.id)}
             className={cx(
-              'min-h-[40px] shrink-0 whitespace-nowrap rounded-lg border px-4 text-label font-semibold transition-colors duration-court ease-doux',
+              'min-h-[44px] whitespace-nowrap rounded-lg border px-3 text-label font-semibold transition-colors duration-court ease-doux md:px-4',
               value === t.id ? 'border-accent bg-accent text-on-accent' : 'border-line/15 bg-card text-muted hover:border-line/40 hover:text-ink',
             )}
           >
@@ -89,7 +90,7 @@ export function Block({
   title, aside, children, className,
 }: { title?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cx('apparait border-t border-line/10 py-6 first:border-t-0 first:pt-0 [.sticky+&]:border-t-0 [.sticky+&]:pt-0', className)}>
+    <section className={cx('apparait border-t border-line/10 py-6 first:border-t-0 first:pt-0 [.onglets+&]:border-t-0 [.onglets+&]:pt-0', className)}>
       {(title || aside) && (
         <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           {title && <h2 className="text-title font-semibold text-ink">{title}</h2>}
