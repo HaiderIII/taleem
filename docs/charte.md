@@ -1,0 +1,48 @@
+# Charte de Taleem
+
+Les règles viennent du site de l'association Fineec (`~/Projects/association/site`,
+`SUIVI.md` et `tmp/brief.md`). Seules les couleurs changent, pour coller à l'école.
+
+## Couleurs : la trousse
+
+| Rôle | Couleur | Jeton | Sert à |
+|---|---|---|---|
+| Encre | bleu nuit `#141E38` | `ink` | le texte |
+| Stylo bleu | `#2348B8` | `accent` | agir : boutons, liens, onglet choisi |
+| Tableau vert | `#1A6E4E` | `success` | acquis, fait, présent |
+| Surligneur | `#FFD43B` | `now` | aujourd'hui, la note à lire en arrivant |
+| Correcteur rouge | `#C42438` | `attention` | absent, erreur, notion difficile |
+| Lignes Seyès | `#6E54BA` | `jeu` | les mini-jeux |
+
+Comportement : `vert` `#1F8754`, `orange` `#D67400`, `rouge` `#CC2D2D`. La couleur n'est
+jamais seule : toujours le rond et le mot.
+
+Les couleurs vivent dans `src/index.css` (variables) et `tailwind.config.js` (jetons).
+Pas de code couleur en dur dans les pages.
+
+## Règles reprises de Fineec
+
+- Thème clair seulement.
+- Texte : rien sous 14 px, 16 px pour le texte courant. Champs à 16 px (pas de zoom iOS).
+- Marges : 32 px sur téléphone, 80 px sur ordinateur, colonne de 80rem centrée
+  (classe `colonne`).
+- Paragraphes justifiés avec coupure à partir de 768 px (classes `texte`,
+  `prose-taleem`), alignés à gauche sur téléphone.
+- Rien n'est coupé : boutons et liens courts sur une ligne (`whitespace-nowrap`),
+  titres ni justifiés ni coupés.
+- Geist servie par le site (`public/fonts/`, licence OFL). Aucun contenu externe chargé,
+  aucun outil de suivi.
+- Mouvement : durées 160, 280, 560 ms, courbe `cubic-bezier(.2,.7,.2,1)`, apparition au
+  défilement (`.apparait`), respect de « réduire les animations ».
+- Écriture : pas de surtitre, pas de formules creuses, pas de gras en série, pas de
+  tiret long, pas d'introduction qui explique la page. Aucun texte inventé présenté
+  comme vrai.
+- Ressources : une seule page, recherche instantanée, filtres avec leur nombre,
+  nombre de résultats, adresse qui garde la sélection (`?type=…&niveau=…&q=…`).
+  Une ressource s'ouvre directement, avec son format.
+
+## Composants
+
+`src/components/ui.tsx` : `Page` → `PageHeader` → `Tabs` → `Block`. Listes plutôt que
+tableaux sur téléphone (sauf la grille des présences, qui défile). Boutons de 44 px de
+haut au moins, pour le pouce.

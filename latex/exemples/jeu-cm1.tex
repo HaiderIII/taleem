@@ -1,0 +1,30 @@
+\documentclass[primaire]{../taleem}
+\begin{document}
+\fiche{Sami}{CM1}{Le labyrinthe des multiplications}{Maths}
+
+\begin{jeu}{Trouve la sortie}{Pars de la case DÉPART. Tu ne peux avancer que vers une case voisine dont le résultat est dans la table de 7. Colorie ton chemin.}
+\begin{center}
+\begin{tikzpicture}[scale=2.3]
+  \foreach \t [count=\n from 0] in {DÉPART, 3×7, 4×6, 2×9, 5×5, 6×7, 7×7, 3×8, 8×3, 9×6, 1×7, 7×4, 6×6, 4×9, 5×8, SORTIE}{
+    \pgfmathtruncatemacro{\c}{mod(\n,4)}\pgfmathtruncatemacro{\l}{div(\n,4)}
+    \draw[encre, line width=0.6pt, rounded corners=2pt] (\c,-\l) rectangle ++(0.95,-0.95);
+    \node[font=\bfseries] at (\c+0.475,-\l-0.475) {\t};}
+\end{tikzpicture}
+\end{center}
+\end{jeu}
+
+\begin{jeu}{Le code secret}{Calcule. Chaque résultat donne une lettre. Quel est le mot ?}
+\begin{center}\large
+\begin{tabular}{*{5}{c}}
+$7\times 3$ & $7\times 5$ & $7\times 2$ & $7\times 9$ & $7\times 4$\\[4pt]
+\case & \case & \case & \case & \case\\[10pt]
+\end{tabular}
+
+\begin{tabular}{|*{6}{c|}}\hline
+14 = A & 21 = B & 28 = O & 35 = R & 63 = V & 42 = T\\\hline
+\end{tabular}
+\end{center}
+\end{jeu}
+
+\bilan
+\end{document}

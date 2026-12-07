@@ -1,0 +1,61 @@
+# Taleem
+
+Le site de suivi de l'aide aux devoirs d'une association (تعلیم, « éducation »). Des
+bénévoles, souvent sur leur téléphone pendant la séance : appel, comportement et note
+de passation, photos des copies, fiches PDF à imprimer (on limite les écrans). Claude
+fabrique les fiches et tient le suivi de chaque élève.
+
+## Personne
+
+Répondre en français, tutoyer. Faiz gère le projet ; les autres bénévoles n'ont pas
+Claude et passent par le site. Proposer des choix à comparer plutôt que des questions
+ouvertes. Toujours des services gratuits.
+
+## Pile
+
+Comme Rozaana : React 18, Vite, Tailwind 3, React Router, Lucide. Un Worker Cloudflare
+(`worker/index.ts`, Hono) sert l'API sous `/api` et le site (`dist/`). Base D1 `taleem`
+(`migrations/`) : élèves, présences, comportements, notions, copies (photos en BLOB,
+réduites sur le téléphone), fiches (PDF en BLOB), demandes, état. Vocabulaire commun
+(classes, matières, états) : `shared/scolaire.ts`. Sessions : code commun + prénom,
+cookie signé (`shared/session.ts`).
+
+## Claude et le Mac
+
+- `outils/taleem.mjs` : l'outil de Claude pour parler au site (jeton `TALEEM_AGENT_TOKEN`,
+  fichier `.env.agent`). `node outils/taleem.mjs` sans argument affiche l'aide.
+- `outils/veilleur.mjs` : tourne en fond sur le Mac (launchd, `outils/installer-veilleur.sh`),
+  traite la file de demandes, lit les copies, garde 2 fiches d'avance par élève, en
+  lançant `claude -p` dans ce dépôt. Journal : `~/Library/Logs/taleem-veilleur.log`.
+- Skills : `.claude/skills/taleem-fiche/` (fabriquer une fiche) et
+  `.claude/skills/taleem-copies/` (lire les copies, notions, profil).
+- LaTeX : `latex/taleem.cls`, exemples dans `latex/exemples/`, idées de jeux dans
+  `latex/jeux.md`. Compiler avec `tectonic -X compile`. Brouillons dans `travail/`
+  (ignoré par git).
+- Sources pédagogiques : `ressources/sources.md`, `ressources/pdf/` (catalogue
+  `index.md`). La page Ressources du site lit `src/data/ressources.ts` : seulement des
+  adresses vérifiées, avec leur origine.
+
+Quand Faiz demande une fiche ou envoie des photos dans la conversation, suivre les
+mêmes skills et publier sur le site.
+
+## Charte
+
+`docs/charte.md` : règles du site Fineec (`~/Projects/association/site`), couleurs « la
+trousse ». Thème clair, rien sous 14 px, marges 32/80 px, texte justifié dès 768 px,
+rien de coupé, Geist servie par le site, pas de surtitre ni de tic d'écriture d'IA,
+aucun texte inventé présenté comme vrai.
+
+## Données des élèves
+
+Des mineurs : prénom et initiale seulement, rien de médical ni de familial, accès par
+code, effacement complet possible (onglet Modifier de l'élève). Ne jamais mettre de
+données d'élève dans git, dans un message de commit ou hors du site.
+
+## Travail
+
+- Vérifier : `npm run verify` (types, tests, build).
+- Local : `npm run db:local` une fois, puis `npm run dev` (Worker sur 8787, Vite sur
+  5173 ; code `local` dans `.dev.vars`).
+- Publier : `npm run deploy` ; migrations en ligne : `npm run db:prod`.
+- Commits en français, `type(section): ce qui change`, sur une branche.

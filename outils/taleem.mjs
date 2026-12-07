@@ -1,0 +1,135 @@
+#!/usr/bin/env node
+/**
+ * taleem : l'outil de Claude pour parler au site (API /api/agent).
+ * Configuration : .env.agent à la racine du dépôt (TALEEM_URL, TALEEM_AGENT_TOKEN).
+ *
+ *   node outils/taleem.mjs travail                         ce qui attend (demandes, copies, réserve)
+ *   node outils/taleem.mjs contexte <eleve>                tout le dossier d'un élève (JSON)
+ *   node outils/taleem.mjs copies <eleve> <dossier> [--toutes]
+ *                                                          télécharge ses photos pas encore lues (ou toutes)
+ *   node outils/taleem.mjs prendre <demande>               marque la demande « en cours »
+ *   node outils/taleem.mjs echec <demande> "<raison>"      marque la demande en échec
+ *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation --matiere <m>
+ *        --titre "<titre>" [--notion "<n>"] [--resume "<r>"] --enonce <pdf> [--corrige <pdf>]
+ *        [--tex <fichier.tex>] [--demande <id>]            dépose la fiche sur le site
+ *   node outils/taleem.mjs profil <eleve> <fichier.md>     remplace le « point de Claude »
+ *   node outils/taleem.mjs notions <eleve> <fichier.json>  met à jour la carte des notions
+ *   node outils/taleem.mjs analyse <copie> <fichier.txt> [--fiche <id>]
+ *                                                          enregistre ce que Claude a lu sur une copie
+ *   node outils/taleem.mjs fiche-statut <fiche> faite|archivee
+ *   node outils/taleem.mjs pouls ["ce que fait le Mac"]
+ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync, openAsBlob } from 'node:fs'
+import { join, dirname, basename } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
+
+function config() {
+  const env = { ...process.env }
+  const f = join(racine, '.env.agent')
+  if (existsSync(f)) {
+    for (const ligne of readFileSync(f, 'utf8').split('\n')) {
+      const m = ligne.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/)
+      if (m && !env[m[1]]) env[m[1]] = m[2].replace(/^["']|["']$/g, '')
+    }
+  }
+  if (!env.TALEEM_URL || !env.TALEEM_AGENT_TOKEN) {
+    console.error('Il manque TALEEM_URL et TALEEM_AGENT_TOKEN (fichier .env.agent à la racine du dépôt).')
+    process.exit(2)
+  }
+  return { url: env.TALEEM_URL.replace(/\/$/, ''), jeton: env.TALEEM_AGENT_TOKEN }
+}
+
+export async function appel(chemin, init = {}) {
+  const { url, jeton } = config()
+  const res = await fetch(`${url}/api${chemin}`, {
+    ...init,
+    headers: { authorization: `Bearer ${jeton}`, ...(init.headers ?? {}) },
+  })
+  const type = res.headers.get('content-type') ?? ''
+  const corps = type.includes('json') ? await res.json() : Buffer.from(await res.arrayBuffer())
+  if (!res.ok) throw new Error(`${res.status} ${chemin} : ${corps?.error ?? ''}`)
+  return corps
+}
+
+const json = (method, corps) => ({ method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(corps) })
+
+function options(args) {
+  const o = { _: [] }
+  for (let i = 0; i < args.length; i++) {
+    if (args[i].startsWith('--')) {
+      const k = args[i].slice(2)
+      const v = args[i + 1] && !args[i + 1].startsWith('--') ? args[++i] : true
+      o[k] = v
+    } else o._.push(args[i])
+  }
+  return o
+}
+
+const afficher = v => console.log(JSON.stringify(v, null, 2))
+const lire = f => readFileSync(f, 'utf8')
+
+const commandes = {
+  async travail() { afficher(await appel('/agent/travail')) },
+
+  async contexte(o) { afficher(await appel(`/agent/eleves/${o._[0]}/contexte`)) },
+
+  async copies(o) {
+    const [eleve, dossier] = o._
+    if (!eleve || !dossier) throw new Error('usage : copies <eleve> <dossier> [--toutes]')
+    const d = await appel(`/agent/eleves/${eleve}/contexte`)
+    const liste = d.copies.filter(c => o.toutes || !c.analyse)
+    mkdirSync(dossier, { recursive: true })
+    const sortie = []
+    for (const c of liste) {
+      const fichier = join(dossier, `${c.date}_${c.id.slice(0, 8)}.jpg`)
+      writeFileSync(fichier, await appel(`/copies/${c.id}/image`))
+      sortie.push({ id: c.id, fichier, date: c.date, matiere: c.matiere, legende: c.legende, fiche_id: c.fiche_id, par: c.par })
+    }
+    afficher(sortie)
+  },
+
+  async prendre(o) { afficher(await appel(`/agent/demandes/${o._[0]}/prendre`, { method: 'POST' })) },
+
+  async echec(o) { afficher(await appel(`/agent/demandes/${o._[0]}/echec`, json('POST', { erreur: o._.slice(1).join(' ') }))) },
+
+  async publier(o) {
+    for (const k of ['eleve', 'type', 'matiere', 'titre', 'enonce']) if (!o[k]) throw new Error(`--${k} manquant`)
+    const fd = new FormData()
+    fd.set('eleve_id', o.eleve); fd.set('type', o.type); fd.set('matiere', o.matiere); fd.set('titre', o.titre)
+    if (o.notion) fd.set('notion', o.notion)
+    if (o.resume) fd.set('resume', o.resume)
+    if (o.demande) fd.set('demande_id', o.demande)
+    fd.set('enonce', new File([await openAsBlob(o.enonce)], basename(o.enonce), { type: 'application/pdf' }))
+    if (o.corrige) fd.set('corrige', new File([await openAsBlob(o.corrige)], basename(o.corrige), { type: 'application/pdf' }))
+    if (o.tex) fd.set('tex', lire(o.tex))
+    afficher(await appel('/agent/fiches', { method: 'POST', body: fd }))
+  },
+
+  async profil(o) { afficher(await appel(`/agent/eleves/${o._[0]}/profil`, json('PUT', { profil: lire(o._[1]) }))) },
+
+  async notions(o) {
+    const notions = JSON.parse(lire(o._[1]))
+    afficher(await appel('/agent/notions', json('PUT', { eleve_id: o._[0], notions })))
+  },
+
+  async analyse(o) {
+    const [copie, fichier] = o._
+    afficher(await appel(`/agent/copies/${copie}/analyse`, json('PUT', { analyse: lire(fichier), fiche_id: o.fiche })))
+  },
+
+  async 'fiche-statut'(o) { afficher(await appel(`/fiches/${o._[0]}`, json('PATCH', { statut: o._[1] }))) },
+
+  async pouls(o) { afficher(await appel('/agent/pouls', json('POST', { travail: o._.join(' ') }))) },
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const [cmd, ...reste] = process.argv.slice(2)
+  const f = commandes[cmd]
+  if (!f) {
+    console.error(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0])
+    process.exit(cmd ? 1 : 0)
+  }
+  f(options(reste)).catch(e => { console.error(e.message); process.exit(1) })
+}
