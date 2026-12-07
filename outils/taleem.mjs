@@ -14,7 +14,9 @@
  *   node outils/taleem.mjs echec <demande> "<raison>"      marque la demande en échec
  *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|melange|controle|memo --matiere <m>
  *        --titre "<titre>" [--notion "<n>"] [--resume "<r>"] --enonce <pdf> [--corrige <pdf>]
- *        [--tex <fichier.tex>] [--demande <id>]            dépose la fiche sur le site
+ *        [--tex <fichier.tex>] [--demande <id>] [--sources <sources.json>]
+ *                                                          dépose la fiche sur le site ; sources.json :
+ *                                                          [{ "id": "<id bibliothèque>", "pages": "12-13", "exercices": "ex. 4 et 7" }]
  *   node outils/taleem.mjs profil <eleve> <fichier.md>     remplace le « point de Claude »
  *   node outils/taleem.mjs notions <eleve> <fichier.json>  met à jour la carte des notions
  *   node outils/taleem.mjs analyse <copie> <fichier.txt> [--fiche <id>]
@@ -25,6 +27,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, openAsBlob } from 'node:fs'
 import { join, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { lireCatalogue } from './ressources.mjs'
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -72,6 +75,18 @@ function options(args) {
 
 const afficher = v => console.log(JSON.stringify(v, null, 2))
 const lire = f => readFileSync(f, 'utf8')
+
+/** Les ressources citées, avec le titre et l'adresse tirés du catalogue de la bibliothèque. */
+function sourcesDe(fichier) {
+  const cat = lireCatalogue().ressources
+  const liste = JSON.parse(lire(fichier))
+  if (!Array.isArray(liste)) throw new Error('sources : une liste [{ id, pages, exercices }] attendue')
+  return liste.map(s => {
+    const r = cat.find(x => x.id === s.id)
+    if (!r) throw new Error(`sources : « ${s.id} » n’est pas dans la bibliothèque (node outils/ressources.mjs liste)`)
+    return { id: r.id, titre: r.titre, url: r.url, pages: String(s.pages ?? ''), exercices: String(s.exercices ?? '') }
+  })
+}
 
 const commandes = {
   async travail() { afficher(await appel('/agent/travail')) },
@@ -153,6 +168,7 @@ const commandes = {
     fd.set('enonce', new File([await openAsBlob(o.enonce)], basename(o.enonce), { type: 'application/pdf' }))
     if (o.corrige) fd.set('corrige', new File([await openAsBlob(o.corrige)], basename(o.corrige), { type: 'application/pdf' }))
     if (o.tex) fd.set('tex', lire(o.tex))
+    if (o.sources) fd.set('sources', JSON.stringify(sourcesDe(o.sources)))
     afficher(await appel('/agent/fiches', { method: 'POST', body: fd }))
   },
 

@@ -56,7 +56,7 @@ export default function NouvelleLecon() {
   return (
     <Page>
       <PageHeader section="eleves" title="Contrôler une leçon"
-        subtitle={<>Pour <Link to={`/eleves/${e.id}`} className="font-semibold text-accent">{nomEleve(e)}</Link> <ClasseChip classe={e.classe} />. Claude lit la leçon et prépare une petite interrogation à imprimer, avec le corrigé pour toi.</>} />
+        subtitle={<>Pour <Link to={`/eleves/${e.id}`} className="font-semibold text-accent">{nomEleve(e)}</Link> <ClasseChip classe={e.classe} filiere={e.filiere} />. Claude lit la leçon et prépare une petite interrogation à imprimer, avec le corrigé pour toi.</>} />
 
       <Etape n={1} titre="Prends la leçon en photo" etat={photos.length ? 'fait' : 'actuel'}
         aide="Toute la leçon à apprendre, une page par photo, à plat et bien lisible.">

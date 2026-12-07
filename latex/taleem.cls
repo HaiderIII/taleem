@@ -3,6 +3,12 @@
 %
 % Options : primaire | college | lycee  (taille du texte et place pour écrire)
 %           corrige                     (en-tête « Corrigé, pour le bénévole »)
+%           aeree                       (gros caractères, plus d'espace : élève qui en a besoin)
+%           maths | francais | histoire | sciences | langues | gestion
+%                                       (la couleur de la fiche ; sinon indigo)
+%
+% Couleurs douces, choisies pour rester lisibles imprimées en noir et blanc : les aplats
+% sont clairs (gris pâle en N&B) et le texte reste foncé.
 %
 % En-tête :     \fiche{Prénom}{Classe}{Titre}{Matière}
 % Exercices :   \begin{exo}[Titre court]{2} … \end{exo}   (le 2 = difficulté de 1 à 3 étoiles)
@@ -12,11 +18,20 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{taleem}[2026/12/07 Fiches Taleem]
 
-\newif\if@primaire \newif\if@lycee \newif\if@corrige
+\newif\if@primaire \newif\if@lycee \newif\if@corrige \newif\if@aeree
 \DeclareOption{primaire}{\@primairetrue}
 \DeclareOption{college}{}
 \DeclareOption{lycee}{\@lyceetrue}
 \DeclareOption{corrige}{\@corrigetrue}
+\DeclareOption{aeree}{\@aereetrue}
+% Couleur de la matière : teinte forte (titres) et teinte pâle (aplats).
+\def\taleem@fort{67,56,202}\def\taleem@pale{232,234,253}
+\DeclareOption{maths}{\def\taleem@fort{29,78,216}\def\taleem@pale{224,236,253}}
+\DeclareOption{francais}{\def\taleem@fort{190,24,93}\def\taleem@pale{252,233,243}}
+\DeclareOption{histoire}{\def\taleem@fort{168,82,10}\def\taleem@pale{253,240,214}}
+\DeclareOption{sciences}{\def\taleem@fort{21,128,61}\def\taleem@pale{223,247,231}}
+\DeclareOption{langues}{\def\taleem@fort{109,40,217}\def\taleem@pale{238,233,253}}
+\DeclareOption{gestion}{\def\taleem@fort{15,118,110}\def\taleem@pale{216,245,240}}
 \ProcessOptions\relax
 
 \if@primaire
@@ -49,15 +64,34 @@
   \renewcommand{\normalsize}{\fontsize{14}{20}\selectfont}
   \normalsize
 \fi
+% Fiche aérée : un cran plus gros, plus d'interligne, plus de place pour écrire.
+\newcommand{\taleem@pas}{0.9}
+\newcommand{\taleem@titre}{\large}
+\if@aeree
+  \if@primaire
+    \renewcommand{\normalsize}{\fontsize{16}{24}\selectfont}
+  \else
+    \renewcommand{\normalsize}{\fontsize{13.5}{20}\selectfont}
+  \fi
+  \normalsize
+  \renewcommand{\taleem@pas}{1.15}
+  \renewcommand{\taleem@titre}{\Large}
+\fi
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 
-% Couleurs : imprimées en noir et blanc le plus souvent, donc des gris sûrs.
+% Couleurs : l'encre et les traits restent foncés ; la matière colore titres et aplats.
 \definecolor{encre}{RGB}{20,30,56}
 \definecolor{stylo}{RGB}{35,72,184}
 \definecolor{trait}{gray}{0.55}
 \definecolor{fond}{gray}{0.93}
 \definecolor{seyes}{RGB}{150,140,200}
+\definecolor{fort}{RGB}{\taleem@fort}
+\definecolor{pale}{RGB}{\taleem@pale}
+\definecolor{etoile}{RGB}{245,166,35}
+\definecolor{vertdoux}{RGB}{187,232,200}
+\definecolor{orangedoux}{RGB}{253,215,170}
+\definecolor{rougedoux}{RGB}{250,200,200}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -68,31 +102,32 @@
 % ── En-tête ─────────────────────────────────────────────────────────────────
 \newcommand{\fiche}[4]{%
   \thispagestyle{fancy}%
-  \begin{tikzpicture}
-    \node[anchor=north west, inner sep=0] at (0,0) {%
-      \begin{minipage}{\linewidth}
-        {\small\color{trait}#4 · #2\hfill Date : \rule{30mm}{0.4pt}}\\[3pt]
-        {\Large\bfseries\color{encre}#3}\\[2pt]
+  \noindent\begin{tikzpicture}
+    \node[anchor=north west, fill=pale, rounded corners=6pt, inner xsep=10pt, inner ysep=8pt,
+          text width=\linewidth-20pt] (t) at (0,0) {%
+        {\small\bfseries\color{fort}#4 · #2\hfill\mdseries\color{encre}Date : \rule{30mm}{0.4pt}}\\[4pt]
+        {\Large\bfseries\color{encre}#3}\\[3pt]
         \if@corrige
-          {\large\bfseries Corrigé, pour le bénévole}\quad{\small #1}
+          {\large\bfseries\color{fort}Corrigé, pour le bénévole}\quad{\small #1}
         \else
           {\large Prénom : \textbf{#1}}
-        \fi
-      \end{minipage}};
-  \end{tikzpicture}\par
-  \vspace{2pt}{\color{trait}\rule{\linewidth}{0.6pt}}\par\vspace{6pt}%
+        \fi};
+    \fill[fort] ([yshift=-4pt]t.north west) rectangle ([xshift=4pt, yshift=4pt]t.south west);
+  \end{tikzpicture}\par\vspace{8pt}%
 }
 
 % ── Exercices ───────────────────────────────────────────────────────────────
 \newcounter{exo}
 \newcommand{\etoiles}[1]{%
   \foreach \i in {1,...,3}{%
-    \ifnum\i>#1\relax\tikz[baseline=-0.6ex]\node[star, star points=5, draw=trait, inner sep=1.6pt]{};%
-    \else\tikz[baseline=-0.6ex]\node[star, star points=5, draw=encre, fill=encre, inner sep=1.6pt]{};\fi}}
+    \ifnum\i>#1\relax\tikz[baseline=-0.6ex]\node[star, star points=5, draw=trait, inner sep=2.1pt]{};%
+    \else\tikz[baseline=-0.6ex]\node[star, star points=5, draw=encre!80!etoile, fill=etoile, inner sep=2.1pt]{};\fi}}
+% Le numéro dans une pastille de couleur, le titre à côté, les étoiles à droite.
+\newcommand{\pastille}[1]{\tikz[baseline=(p.base)]\node[fill=fort, text=white, rounded corners=3pt, inner xsep=5pt, inner ysep=2.5pt, font=\bfseries\taleem@titre] (p) {#1};}
 \NewDocumentEnvironment{exo}{o m}{%
   \needspace{6\baselineskip}%
   \stepcounter{exo}\par\medskip
-  {\bfseries\large Exercice \theexo\IfValueT{#1}{ : #1}}\hfill\etoiles{#2}\par\smallskip
+  \pastille{Exercice \theexo}\IfValueT{#1}{\enspace{\bfseries\taleem@titre\color{fort}#1}}\hfill\etoiles{#2}\par\smallskip
 }{\par\medskip}
 
 % Listes de questions : a), b), c)
@@ -101,7 +136,7 @@
 % ── Place pour écrire ───────────────────────────────────────────────────────
 \newcommand{\lignes}[1]{%
   \par\begin{tikzpicture}
-    \foreach \i in {1,...,#1}{\draw[trait, line width=0.3pt] (0,-\i*0.9) -- (\linewidth-1pt,-\i*0.9);}
+    \foreach \i in {1,...,#1}{\draw[trait, line width=0.3pt] (0,-\i*\taleem@pas) -- (\linewidth-1pt,-\i*\taleem@pas);}
   \end{tikzpicture}\par}
 
 % Lignes Seyès simplifiées (primaire) : une ligne forte et trois fines par interligne.
@@ -125,19 +160,33 @@
 % Un encadré « Rappel » (court : la fiche n'est pas un cours).
 \newcommand{\rappel}[1]{%
   \par\noindent\begin{tikzpicture}
-    \node[fill=fond, rounded corners=3pt, inner sep=7pt, text width=\linewidth-14pt, anchor=north west] at (0,0)
-      {\textbf{Rappel.} #1};
+    \node[fill=pale, rounded corners=4pt, inner xsep=10pt, inner ysep=7pt, text width=\linewidth-20pt, anchor=north west] (r) at (0,0)
+      {{\bfseries\color{fort}Rappel.} #1};
+    \fill[fort] ([yshift=-3pt]r.north west) rectangle ([xshift=3pt, yshift=3pt]r.south west);
+  \end{tikzpicture}\par\medskip}
+
+% Un encadré « À retenir » (mémo) et un « Astuce » (moyen de retenir), mêmes couleurs.
+\newcommand{\retenir}[1]{%
+  \par\noindent\begin{tikzpicture}
+    \node[draw=fort, line width=0.8pt, fill=pale!50, rounded corners=4pt, inner sep=8pt, text width=\linewidth-18pt, anchor=north west] at (0,0)
+      {{\bfseries\color{fort}À retenir.} #1};
+  \end{tikzpicture}\par\medskip}
+\newcommand{\astuce}[1]{%
+  \par\noindent\begin{tikzpicture}
+    \node[fill=etoile!18, rounded corners=4pt, inner sep=8pt, text width=\linewidth-16pt, anchor=north west] at (0,0)
+      {{\bfseries\color{encre}Astuce.} #1};
   \end{tikzpicture}\par\medskip}
 
 % ── Jeux ────────────────────────────────────────────────────────────────────
 \NewDocumentEnvironment{jeu}{m m}{%
-  \par\medskip{\bfseries\Large #1}\par\smallskip{\itshape #2}\par\medskip
+  \par\medskip\noindent\tikz\node[fill=pale, rounded corners=4pt, inner xsep=8pt, inner ysep=5pt, font=\bfseries\Large, text=fort]{#1};
+  \par\smallskip{\itshape #2}\par\medskip
 }{\par\medskip}
 
 % ── Bilan ───────────────────────────────────────────────────────────────────
 \newcommand{\visage}[1]{% 1 content, 2 moyen, 3 pas content
   \tikz[baseline=-0.6ex, scale=0.32]{
-    \draw[encre, line width=0.6pt] (0,0) circle (1);
+    \draw[encre, line width=0.6pt, fill=\ifcase#1\or vertdoux\or orangedoux\or rougedoux\fi] (0,0) circle (1);
     \fill[encre] (-0.35,0.3) circle (0.1) (0.35,0.3) circle (0.1);
     \ifcase#1\or \draw[encre, line width=0.6pt] (-0.45,-0.25) .. controls (0,-0.7) .. (0.45,-0.25);
     \or \draw[encre, line width=0.6pt] (-0.4,-0.4) -- (0.4,-0.4);

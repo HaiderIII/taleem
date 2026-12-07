@@ -38,7 +38,7 @@ export default function Eleve() {
   return (
     <Page>
       <PageHeader section="eleves" title={nomEleve(e)}
-        subtitle={<span className="flex flex-wrap items-center gap-2"><ClasseChip classe={e.classe} />{e.matieres.length ? e.matieres.map(m => <MatiereChip key={m} matiere={m} />) : 'matières à préciser'}{!e.actif && ' · ne vient plus'}</span>}
+        subtitle={<span className="flex flex-wrap items-center gap-2"><ClasseChip classe={e.classe} filiere={e.filiere} />{e.matieres.length ? e.matieres.map(m => <MatiereChip key={m} matiere={m} />) : 'matières à préciser'}{!e.actif && ' · ne vient plus'}</span>}
         actions={e.actif && <>
           <LienBouton variant="primary" to={`/eleves/${e.id}/lecon`}><BookOpenCheck size={18} aria-hidden /> Contrôler une leçon</LienBouton>
           <IlAFini d={d} recharger={recharger} />

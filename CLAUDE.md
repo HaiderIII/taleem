@@ -32,9 +32,18 @@ cookie signé (`shared/session.ts`).
 - LaTeX : `latex/taleem.cls`, exemples dans `latex/exemples/`, idées de jeux dans
   `latex/jeux.md`. Compiler avec `tectonic -X compile`. Brouillons dans `travail/`
   (ignoré par git).
-- Sources pédagogiques : `ressources/sources.md`, `ressources/pdf/` (catalogue
-  `index.md`). La page Ressources du site lit `src/data/ressources.ts` : seulement des
-  adresses vérifiées, avec leur origine.
+- Bibliothèque : les exercices des fiches viennent **uniquement** des PDF de
+  `ressources/bibliotheque.json` (catalogue versionné ; PDF et texte sur le Mac, hors git).
+  Outil : `node outils/ressources.mjs` (telecharger, liste, chercher, page, ajouter,
+  bilan). Chaque fiche publiée porte ses sources (`--sources`), visibles sur le site.
+  La nuit (1 h à 6 h), le veilleur fait indexer les chapitres de chaque PDF
+  (`ressources/index/`, modèle Haiku).
+- Modèles du veilleur : Sonnet pour les fiches, Opus pour lire les copies et corriger
+  (mémo), Haiku pour l'index ; à changer dans `.env.agent` (`TALEEM_MODELE_*`).
+- Élève : `filiere` au lycée (STMG, STI2D, bac pro, CAP…), `niveau` (en difficulté, au
+  niveau, à l'aise) et `fiches_aerees` guident le choix des ressources et la mise en page.
+- Sources pédagogiques : `ressources/sources.md`. La page Ressources du site lit
+  `src/data/ressources.ts` : seulement des adresses vérifiées, avec leur origine.
 - Leçons (`lecons`, `lecon_photos`) : un bénévole photographie la leçon à apprendre,
   Claude fait un contrôle (`controle`), puis corrige les réponses photographiées et fait
   un mémo (`memo`). Les demandes portent `lecon_id`, et les fiches aussi.

@@ -12,7 +12,7 @@ import {
 } from '../shared/session'
 import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
-  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, aujourdhui, estDate, estMatiere,
+  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, aujourdhui, cycle, estDate, estFiliere, estMatiere,
 } from '../shared/scolaire'
 
 export interface Env {
@@ -119,8 +119,9 @@ app.get('/etat', async c => {
 interface EleveLigne {
   id: string; prenom: string; initiale: string; classe: string; matieres: string
   infos: string; profil: string; actif: number; cree_le: string
+  filiere: string | null; niveau: string; fiches_aerees: number
 }
-const eleveJson = (e: EleveLigne) => ({ ...e, matieres: JSON.parse(e.matieres || '[]') as string[], actif: !!e.actif })
+const eleveJson = (e: EleveLigne) => ({ ...e, matieres: JSON.parse(e.matieres || '[]') as string[], actif: !!e.actif, fiches_aerees: !!e.fiches_aerees })
 
 function lireEleve(b: Record<string, unknown>, partiel: boolean) {
   const out: Record<string, unknown> = {}
@@ -140,6 +141,14 @@ function lireEleve(b: Record<string, unknown>, partiel: boolean) {
   }
   if ('infos' in b) out.infos = texte(b.infos, 4000)
   if ('actif' in b) out.actif = b.actif ? 1 : 0
+  // La filière n'a de sens qu'au lycée ; « générale » ou rien : pas de filière.
+  if ('filiere' in b) out.filiere = estFiliere(b.filiere) && b.filiere !== 'generale' ? b.filiere : null
+  if (out.classe && cycle(String(out.classe)) !== 'lycee') out.filiere = null
+  if ('niveau' in b) {
+    if (!(typeof b.niveau === 'string' && b.niveau in NIVEAUX_ELEVE)) return { erreur: 'Niveau inconnu.' }
+    out.niveau = b.niveau
+  }
+  if ('fiches_aerees' in b) out.fiches_aerees = b.fiches_aerees ? 1 : 0
   return { valeurs: out }
 }
 
@@ -158,8 +167,8 @@ app.post('/eleves', async c => {
   const v = r.valeurs
   const id = nouvelId()
   await c.env.DB.prepare(
-    'INSERT INTO eleves (id, prenom, initiale, classe, matieres, infos, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)',
-  ).bind(id, v.prenom, v.initiale ?? '', v.classe, v.matieres ?? '[]', v.infos ?? '', maintenant()).run()
+    'INSERT INTO eleves (id, prenom, initiale, classe, matieres, infos, filiere, niveau, fiches_aerees, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+  ).bind(id, v.prenom, v.initiale ?? '', v.classe, v.matieres ?? '[]', v.infos ?? '', v.filiere ?? null, v.niveau ?? 'classe', v.fiches_aerees ?? 0, maintenant()).run()
   return c.json({ id }, 201)
 })
 
@@ -213,7 +222,7 @@ const DEMANDE_COLS = `d.id, d.eleve_id, d.type, d.matiere, d.notion, d.consignes
     (SELECT COUNT(*) FROM demandes x WHERE x.statut = 'en_cours'
        OR (x.statut = 'en_attente' AND (x.urgent > d.urgent OR (x.urgent = d.urgent AND x.cree_le < d.cree_le))))
   END AS avant`
-const FICHE_COLS = `f.id, f.eleve_id, f.type, f.matiere, f.notion, f.titre, f.resume, f.statut, f.demande_id, f.lecon_id,
+const FICHE_COLS = `f.id, f.eleve_id, f.type, f.matiere, f.notion, f.titre, f.resume, f.statut, f.demande_id, f.lecon_id, f.sources,
   f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige`
 
 async function dossier(db: D1Database, id: string) {
@@ -250,7 +259,7 @@ app.get('/seance', async c => {
   const date = c.req.query('date')
   if (!estDate(date)) return refus(c, 400, 'Date invalide.')
   const { results } = await c.env.DB.prepare(`
-    SELECT e.id, e.prenom, e.initiale, e.classe, e.matieres,
+    SELECT e.id, e.prenom, e.initiale, e.classe, e.filiere, e.matieres,
       p.statut AS presence, k.couleur, k.note, k.par AS note_par,
       (SELECT json_object('date', date, 'couleur', couleur, 'note', note, 'par', par)
          FROM comportements WHERE eleve_id = e.id AND date < ?1 ORDER BY date DESC LIMIT 1) AS precedente,
@@ -474,8 +483,8 @@ app.get('/fiches', async c => {
   if (statut && statut in STATUTS_FICHE) { conds.push('f.statut = ?'); vals.push(statut) }
   if (eleve) { conds.push('f.eleve_id = ?'); vals.push(eleve) }
   const { results } = await c.env.DB.prepare(`
-    SELECT f.id, f.eleve_id, e.prenom, e.initiale, e.classe, f.type, f.matiere, f.notion, f.titre, f.resume,
-      f.statut, f.lecon_id, f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige
+    SELECT f.id, f.eleve_id, e.prenom, e.initiale, e.classe, e.filiere, f.type, f.matiere, f.notion, f.titre, f.resume,
+      f.statut, f.lecon_id, f.sources, f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige
     FROM fiches f JOIN eleves e ON e.id = f.eleve_id
     ${conds.length ? 'WHERE ' + conds.join(' AND ') : ''}
     ORDER BY f.cree_le DESC LIMIT 200`).bind(...vals).all()
@@ -513,7 +522,7 @@ app.patch('/fiches/:id', async c => {
 
 app.get('/demandes', async c => {
   const { results } = await c.env.DB.prepare(`
-    SELECT ${DEMANDE_COLS}, e.prenom, e.initiale, e.classe FROM demandes d JOIN eleves e ON e.id = d.eleve_id
+    SELECT ${DEMANDE_COLS}, e.prenom, e.initiale, e.classe, e.filiere FROM demandes d JOIN eleves e ON e.id = d.eleve_id
     WHERE d.statut IN ('en_attente', 'en_cours', 'erreur') OR d.cree_le >= ?
     ORDER BY d.cree_le DESC LIMIT 100`).bind(new Date(Date.now() - 7 * 864e5).toISOString()).all()
   return c.json(results)
@@ -653,11 +662,11 @@ app.post('/agent/pouls', async c => {
 app.get('/agent/travail', async c => {
   const db = c.env.DB
   const [demandes, copies, reserve] = await db.batch([
-    db.prepare(`SELECT d.*, e.prenom, e.classe FROM demandes d JOIN eleves e ON e.id = d.eleve_id
+    db.prepare(`SELECT d.*, e.prenom, e.classe, e.filiere, e.niveau FROM demandes d JOIN eleves e ON e.id = d.eleve_id
       WHERE d.statut = 'en_attente' ORDER BY d.urgent DESC, d.cree_le`),
     db.prepare(`SELECT c.eleve_id, e.prenom, COUNT(*) AS n, MAX(c.cree_le) AS derniere
       FROM copies c JOIN eleves e ON e.id = c.eleve_id WHERE c.analyse IS NULL GROUP BY c.eleve_id`),
-    db.prepare(`SELECT e.id AS eleve_id, e.prenom, e.classe,
+    db.prepare(`SELECT e.id AS eleve_id, e.prenom, e.classe, e.filiere, e.niveau,
         (SELECT COUNT(*) FROM fiches f WHERE f.eleve_id = e.id AND f.statut = 'reserve') AS n,
         (SELECT json_group_array(type) FROM fiches f WHERE f.eleve_id = e.id AND f.statut = 'reserve') AS types
       FROM eleves e WHERE e.actif = 1`),
@@ -732,6 +741,23 @@ app.put('/agent/copies/:id/analyse', async c => {
   return c.json({ ok: true })
 })
 
+/** Les ressources d'où viennent les exercices, nettoyées (JSON), null si aucune, false si illisible. */
+function lireSources(v: unknown): string | null | false {
+  if (v == null || v === '') return null
+  let l: unknown
+  try { l = JSON.parse(String(v)) } catch { return false }
+  if (!Array.isArray(l)) return false
+  const propres = l.slice(0, 12).map(s => {
+    const o = (s ?? {}) as Record<string, unknown>
+    const url = texte(o.url, 500)
+    return {
+      titre: texte(o.titre, 200), url: /^https?:\/\//.test(url) ? url : '',
+      pages: texte(o.pages, 60), exercices: texte(o.exercices, 300),
+    }
+  }).filter(s => s.titre)
+  return propres.length ? JSON.stringify(propres) : null
+}
+
 app.post('/agent/fiches', async c => {
   const f = await c.req.formData().catch(() => null)
   if (!f) return refus(c, 400, 'Formulaire attendu.')
@@ -745,11 +771,13 @@ app.post('/agent/fiches', async c => {
   const lecon = champ('lecon_id') || (demandeId
     ? (await c.env.DB.prepare('SELECT lecon_id FROM demandes WHERE id = ?').bind(demandeId).first<{ lecon_id: string | null }>())?.lecon_id ?? null
     : null)
-  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, cree_le)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+  const sources = lireSources(f.get('sources'))
+  if (sources === false) return refus(c, 400, 'sources : JSON attendu, [{ "titre", "url", "pages", "exercices" }].')
+  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, sources, cree_le)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
     id, eleveId, type, matiere, champ('notion', 200), champ('titre', 200), champ('resume', 1000),
     await enonce.arrayBuffer(), corrige instanceof File ? await corrige.arrayBuffer() : null,
-    texte(f.get('tex'), 200_000), demandeId, lecon || null, maintenant(),
+    texte(f.get('tex'), 200_000), demandeId, lecon || null, sources, maintenant(),
   )]
   if (demandeId) {
     stmts.push(c.env.DB.prepare("UPDATE demandes SET statut = 'faite', faite_le = ?, fiche_id = ?, erreur = NULL, etape = NULL, progres = 100 WHERE id = ?")

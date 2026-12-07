@@ -6,11 +6,14 @@
  *   2. des copies photographiées depuis plus de 10 minutes → Claude les lit ;
  *   3. sinon, un élève qui a moins de RESERVE_MIN fiches d'avance → Claude en prépare une
  *      (d'abord une fiche mélange s'il n'en a pas, pour « il a fini »)
- *      (au plus RESERVE_PAR_JOUR par jour, pour ménager l'abonnement).
+ *      (au plus RESERVE_PAR_JOUR par jour, pour ménager l'abonnement) ;
+ *   4. la nuit (1 h à 6 h), Claude indexe la bibliothèque (ressources/bibliotheque.json) :
+ *      les chapitres et notions de chaque PDF, page par page (TALEEM_INDEX_PAR_NUIT, 8).
  * Claude Code tourne sans fenêtre (`claude -p`), avec l'abonnement de Faiz, dans ce dépôt.
  *
  * Réglages (.env.agent ou environnement) : TALEEM_URL, TALEEM_AGENT_TOKEN,
- * TALEEM_RESERVE_MIN (2), TALEEM_RESERVE_PAR_JOUR (6), TALEEM_MODELE (facultatif),
+ * TALEEM_RESERVE_MIN (2), TALEEM_RESERVE_PAR_JOUR (6), TALEEM_MODELE_FICHES (sonnet),
+ * TALEEM_MODELE_COPIES (opus), TALEEM_MODELE_INDEX (haiku), TALEEM_MODELE (tout, facultatif),
  * CLAUDE_CODE_OAUTH_TOKEN (facultatif : jeton de `claude setup-token`, pour que la
  * connexion du veilleur n'expire pas).
  * Quota Claude atteint : le veilleur se met en pause jusqu'à l'heure de reprise et le
@@ -27,11 +30,21 @@ const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
 const env = (k, d) => process.env[k] ?? lireEnvAgent()[k] ?? d
 const RESERVE_MIN = Number(env('TALEEM_RESERVE_MIN', 2))
 const RESERVE_PAR_JOUR = Number(env('TALEEM_RESERVE_PAR_JOUR', 6))
-const MODELE = env('TALEEM_MODELE', '')
+// Un modèle par tâche, pour ménager l'abonnement (Opus consomme environ deux fois plus
+// que Sonnet, Haiku bien moins). TALEEM_MODELE, s'il est posé, vaut pour tout.
+const MODELES = {
+  fiche:  env('TALEEM_MODELE', '') || env('TALEEM_MODELE_FICHES', 'sonnet'),  // fiches, réserve, contrôles, mémos
+  copies: env('TALEEM_MODELE', '') || env('TALEEM_MODELE_COPIES', 'opus'),    // lire l'écriture des élèves, juger leur niveau
+  index:  env('TALEEM_MODELE', '') || env('TALEEM_MODELE_INDEX', 'haiku'),    // ranger la bibliothèque, la nuit
+}
 // Jeton longue durée (`claude setup-token`) : seulement pour les Claude lancés par le
 // veilleur, pas dans le shell (Remote Control le refuse). Facultatif.
 const JETON_CLAUDE = env('CLAUDE_CODE_OAUTH_TOKEN', '')
 const ATTENTE_COPIES_MS = 10 * 60e3
+// La nuit (heures du Mac), quand rien n'attend, Claude indexe la bibliothèque : un PDF à la
+// fois, au plus TALEEM_INDEX_PAR_NUIT par nuit, pour ne pas entamer le quota de la semaine.
+const NUIT = [Number(env('TALEEM_NUIT_DEBUT', 1)), Number(env('TALEEM_NUIT_FIN', 6))]
+const INDEX_PAR_NUIT = Number(env('TALEEM_INDEX_PAR_NUIT', 8))
 const DUREE_MAX_MS = 15 * 60e3
 const fichierEtat = join(homedir(), '.taleem-veilleur.json')
 
@@ -51,8 +64,17 @@ function etat() {
 function noterReserve() {
   const e = etat()
   const n = e.jour === jour() ? (e.reserve ?? 0) + 1 : 1
-  writeFileSync(fichierEtat, JSON.stringify({ jour: jour(), reserve: n }))
+  writeFileSync(fichierEtat, JSON.stringify({ ...e, jour: jour(), reserve: n }))
 }
+/** La nuit en cours est comptée à la date du soir où elle a commencé. */
+const nuitDe = (d = new Date()) => { const x = new Date(d); if (x.getHours() < 12) x.setDate(x.getDate() - 1); return x.toISOString().slice(0, 10) }
+export const estLaNuit = (d = new Date(), [debut, fin] = NUIT) => d.getHours() >= debut && d.getHours() < fin
+function noterIndex() {
+  const e = etat()
+  const n = e.nuit === nuitDe() ? (e.index ?? 0) + 1 : 1
+  writeFileSync(fichierEtat, JSON.stringify({ ...e, nuit: nuitDe(), index: n }))
+}
+const indexDeLaNuit = () => { const e = etat(); return e.nuit === nuitDe() ? e.index ?? 0 : 0 }
 const reserveDuJour = () => { const e = etat(); return e.jour === jour() ? e.reserve ?? 0 : 0 }
 
 let travailEnCours = ''
@@ -87,6 +109,8 @@ export function finDeQuota(sortie, maintenant = new Date()) {
  */
 export function etapeDe(outil, entree = {}) {
   const cmd = String(entree.command ?? ''), fichier = String(entree.file_path ?? '')
+  // La bibliothèque (outils/ressources.mjs, ressources/…) : Claude choisit ses exercices.
+  if (cmd.includes('ressources.mjs') || /(^|\/)ressources\/(pdf|texte|index)\//.test(fichier) || /\/biblio\//.test(fichier)) return 'sources'
   if (outil === 'Bash') {
     if (cmd.includes('taleem.mjs publier')) return 'depot'
     if (cmd.includes('tectonic')) return 'pdf'
@@ -104,13 +128,13 @@ export function etapeDe(outil, entree = {}) {
 }
 
 /** L'ordre des étapes (le même que ETAPES dans shared/scolaire.ts) : la barre ne recule pas. */
-const ORDRE = ['dossier', 'lecon', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']
+const ORDRE = ['dossier', 'lecon', 'sources', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']
 
 /**
  * Lance Claude Code sans fenêtre dans le dépôt, avec seulement les outils utiles.
  * `surEtape` reçoit chaque étape plus avancée que la précédente (voir etapeDe).
  */
-function claude(consigne, etiquette, surEtape = () => {}) {
+function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche) {
   return new Promise(resolve => {
     const dossier = join(racine, 'travail')
     mkdirSync(dossier, { recursive: true })
@@ -118,12 +142,12 @@ function claude(consigne, etiquette, surEtape = () => {}) {
       '-p', consigne,
       '--permission-mode', 'acceptEdits',
       '--allowedTools',
-      'Bash(node outils/taleem.mjs:*)', 'Bash(tectonic:*)', 'Bash(mkdir:*)', 'Bash(cd:*)', 'Bash(ls:*)',
-      'Read', 'Write', 'Edit', 'Glob', 'Grep',
+      'Bash(node outils/taleem.mjs:*)', 'Bash(node outils/ressources.mjs:*)', 'Bash(tectonic:*)', 'Bash(mkdir:*)', 'Bash(cd:*)', 'Bash(ls:*)',
+      'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch',
       '--output-format', 'stream-json', '--verbose',
     ]
-    if (MODELE) args.push('--model', MODELE)
-    journal(`→ Claude : ${etiquette}`)
+    if (modele) args.push('--model', modele)
+    journal(`→ Claude (${modele || 'défaut'}) : ${etiquette}`)
     const p = spawn('claude', args, {
       cwd: racine, stdio: ['ignore', 'pipe', 'pipe'],
       env: JETON_CLAUDE ? { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: JETON_CLAUDE } : process.env,
@@ -161,7 +185,7 @@ function claude(consigne, etiquette, surEtape = () => {}) {
   })
 }
 
-async function traiterDemande(d) {
+export async function traiterDemande(d) {
   try { await appel(`/agent/demandes/${d.id}/prendre`, { method: 'POST' }) } catch { return }
   travailEnCours = `fiche pour ${d.prenom}`
   await pouls()
@@ -174,13 +198,16 @@ async function traiterDemande(d) {
     : ''
   const { sortie, quota } = await claude(
     `Traite la demande Taleem ${d.id} en suivant .claude/skills/taleem-fiche/SKILL.md. ` +
-    `Élève ${d.eleve_id} (${d.prenom}, ${d.classe}). Type : ${d.type}. Matière : ${d.matiere}. ` +
+    `Élève ${d.eleve_id} (${d.prenom}, ${d.classe}${d.filiere ? ` ${d.filiere}` : ''}${d.niveau === 'difficulte' ? ', en difficulté : ressources de soutien' : d.niveau === 'avance' ? ', à l’aise : approfondissement' : ''}). ` +
+    `Type : ${d.type}. Matière : ${d.matiere}. ` +
     `${d.lecon_id ? 'Leçon' : 'Notion'} : ${d.notion || (d.lecon_id ? 'voir les photos' : 'à choisir d’après son suivi')}. ` +
     `Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` + lecon +
     `L'élève attend peut-être : va droit au but. ` +
     `Travaille dans travail/${d.id}/. Publie avec --demande ${d.id}. Termine par une ligne de résumé.`,
     `demande ${d.id}`,
     progres,
+    // Le mémo commence par corriger ses réponses manuscrites : le modèle des copies.
+    d.type === 'memo' ? MODELES.copies : MODELES.fiche,
   )
   // Si Claude n'a pas publié, la demande est encore « en cours » : on la rend à la file si
   // c'est le quota (elle repartira à la reprise), sinon on la passe en échec.
@@ -202,6 +229,8 @@ async function lireCopies(c) {
     `Lis les copies Taleem non lues de l'élève ${c.eleve_id} (${c.prenom}) en suivant .claude/skills/taleem-copies/SKILL.md. ` +
     `Travaille dans travail/copies-${c.eleve_id}/. Termine par une ligne de résumé.`,
     `copies de ${c.prenom}`,
+    undefined,
+    MODELES.copies,
   )
 }
 
@@ -211,7 +240,7 @@ async function remplirReserve(r) {
   // Toujours une fiche mélange d'avance (pour « il a fini »), puis exercices et jeux.
   const type = !r.types.includes('melange') ? 'melange' : 'au choix'
   const { ok } = await claude(
-    `Prépare une fiche d'avance (réserve) pour l'élève Taleem ${r.eleve_id} (${r.prenom}, ${r.classe}) en suivant ` +
+    `Prépare une fiche d'avance (réserve) pour l'élève Taleem ${r.eleve_id} (${r.prenom}, ${r.classe}${r.filiere ? ` ${r.filiere}` : ''}) en suivant ` +
     `.claude/skills/taleem-fiche/SKILL.md, sans demande. ` +
     (type === 'melange'
       ? `Type : melange (matière plusieurs). `
@@ -223,6 +252,34 @@ async function remplirReserve(r) {
   if (ok) noterReserve()
 }
 
+/** Le prochain PDF de la bibliothèque sans index des chapitres (null : tout est indexé). */
+function aIndexer() {
+  return new Promise(resolve => {
+    const p = spawn('node', [join(racine, 'outils', 'ressources.mjs'), 'a-indexer'], { cwd: racine })
+    let s = ''
+    p.stdout.on('data', d => { s += d })
+    p.on('close', () => { try { resolve(JSON.parse(s)) } catch { resolve(null) } })
+    p.on('error', () => resolve(null))
+  })
+}
+
+async function indexer(r) {
+  travailEnCours = 'rangement de la bibliothèque'
+  await pouls()
+  const { ok } = await claude(
+    `Indexe le PDF « ${r.titre} » de la bibliothèque Taleem (id ${r.id}, ${r.pages} pages, ${r.matiere}, ${r.classes.join(', ')}). ` +
+    `Lis son texte page par page (${r.texte} ; les pages sont séparées par un saut de page, ou node outils/ressources.mjs page ${r.id} <n>). ` +
+    `Écris travail/index-${r.id}.json : { "chapitres": [{ "titre": "<chapitre ou thème>", "debut": <page>, "fin": <page>, ` +
+    `"notions": ["<notions du programme travaillées, avec les mots de l'école>"], "niveau": "soutien|classe|approfondi", ` +
+    `"classes": ["<classes concernées>"], "corrige_page": <page du corrigé ou null> }], "remarques": "<qualité, ce qui manque>" }. ` +
+    `Un chapitre par thème, pages exactes. Puis node outils/ressources.mjs index ${r.id} travail/index-${r.id}.json. Ne modifie rien d'autre.`,
+    `index de ${r.id}`,
+    undefined,
+    MODELES.index,
+  )
+  if (ok) noterIndex()
+}
+
 async function tour() {
   if (pauseJusqua > Date.now()) return
   const t = await appel('/agent/travail')
@@ -232,6 +289,10 @@ async function tour() {
   if (reserveDuJour() < RESERVE_PAR_JOUR) {
     const r = t.reserve.filter(x => x.n < RESERVE_MIN).sort((a, b) => a.n - b.n)[0]
     if (r) return remplirReserve(r)
+  }
+  if (estLaNuit() && indexDeLaNuit() < INDEX_PAR_NUIT) {
+    const r = await aIndexer()
+    if (r) return indexer(r)
   }
 }
 

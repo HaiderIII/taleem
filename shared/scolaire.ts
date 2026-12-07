@@ -15,13 +15,50 @@ export function cycle(classe: string): 'primaire' | 'college' | 'lycee' {
   return i < 5 ? 'primaire' : i < 9 ? 'college' : 'lycee'
 }
 
+/**
+ * Les voies du lycée. Sans filière : voie générale (ou collège, primaire).
+ * La 2de générale et technologique est commune : la filière techno compte dès la 1re.
+ */
+export const FILIERES = {
+  generale: { label: 'Générale',  court: '' },
+  STMG:     { label: 'STMG (management, gestion)',            court: 'STMG' },
+  STI2D:    { label: 'STI2D (industrie, développement durable)', court: 'STI2D' },
+  STL:      { label: 'STL (laboratoire)',                     court: 'STL' },
+  ST2S:     { label: 'ST2S (santé, social)',                  court: 'ST2S' },
+  STD2A:    { label: 'STD2A (design, arts appliqués)',        court: 'STD2A' },
+  STHR:     { label: 'STHR (hôtellerie, restauration)',       court: 'STHR' },
+  S2TMD:    { label: 'S2TMD (musique, danse, théâtre)',       court: 'S2TMD' },
+  pro:      { label: 'Bac pro',                               court: 'pro' },
+  CAP:      { label: 'CAP',                                   court: 'CAP' },
+} as const
+export type Filiere = keyof typeof FILIERES
+export const estFiliere = (f: unknown): f is Filiere => typeof f === 'string' && f in FILIERES
+/** « 1re STMG », « 2de pro », « 5e ». */
+export const classeComplete = (classe: string, filiere?: string | null) =>
+  filiere && estFiliere(filiere) && FILIERES[filiere].court ? `${classe} ${FILIERES[filiere].court}` : classe
+
+/** Où en est l'élève par rapport à sa classe : Claude choisit les ressources en fonction. */
+export const NIVEAUX_ELEVE = {
+  difficulte: { label: 'En difficulté', aide: 'Reprendre les bases, des marches plus basses, des ressources de soutien.' },
+  classe:     { label: 'Au niveau',     aide: 'Le programme de sa classe.' },
+  avance:     { label: 'À l’aise',      aide: 'Le pousser plus loin, des exercices d’approfondissement.' },
+} as const
+export type NiveauEleve = keyof typeof NIVEAUX_ELEVE
+
 export const MATIERES = {
   maths:      'Maths',
   francais:   'Français',
   anglais:    'Anglais',
+  espagnol:   'Espagnol',
+  allemand:   'Allemand',
   physique:   'Physique-chimie',
   svt:        'SVT',
   histoire:   'Histoire-géo',
+  ses:        'SES',
+  gestion:    'Gestion, management, droit-éco',
+  techno:     'Technologie, ingénierie',
+  sante:      'Santé, social',
+  philo:      'Philosophie',
   methode:    'Méthode',
   plusieurs:  'Plusieurs matières',
   autre:      'Autre',
@@ -73,6 +110,7 @@ export const TYPES_FORMULAIRE = (Object.keys(TYPES_FICHE) as TypeFiche[]).filter
 export const ETAPES = {
   dossier:  { label: 'Claude lit le dossier de l’élève', progres: 10 },
   lecon:    { label: 'Claude lit la leçon',              progres: 22 },
+  sources:  { label: 'Claude choisit les exercices dans la bibliothèque', progres: 26 },
   copie:    { label: 'Claude corrige ses réponses',      progres: 30 },
   ecriture: { label: 'Claude écrit la fiche',            progres: 45 },
   pdf:      { label: 'Mise en page du PDF',              progres: 70 },

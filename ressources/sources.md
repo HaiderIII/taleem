@@ -1,11 +1,10 @@
 # Sources validées
 
-Priorité n° 1 : les PDF de Faiz dans `ressources/pdf/` (catalogue :
-`ressources/pdf/index.md`). Ensuite, les sites ci-dessous, tous vérifiés le
-7 décembre 2026.
-
-Ces sources servent à **s'inspirer** : niveau attendu, formulations, progressions,
-idées de jeux. On ne recopie jamais une fiche entière, on écrit la sienne pour l'élève.
+**Les exercices des fiches viennent de la bibliothèque** (`ressources/bibliotheque.json`,
+outil `node outils/ressources.mjs`) : des PDF téléchargés sur le Mac, cherchables page par
+page. Les sites ci-dessous (vérifiés le 7 décembre 2026) servent à trouver de nouveaux PDF
+à y ajouter (`ressources.mjs ajouter`) et à vérifier un fait. Un PDF déposé par Faiz dans
+`ressources/pdf/` s'ajoute aussi au catalogue.
 
 ★ = à consulter en premier. Quand Claude trouve un bon lien (DS, livret, sujet), il
 l'ajoute dans « Liens trouvés » de la matière, avec le chapitre et la classe.

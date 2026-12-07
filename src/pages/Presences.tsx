@@ -66,7 +66,7 @@ function Appel() {
                 <Link to={`/eleves/${e.id}`} className="flex min-w-0 flex-1 items-center gap-3 no-underline">
                   <Avatar prenom={e.prenom} classe={e.classe} />
                   <span className="text-body font-semibold text-ink">{nomEleve(e)}</span>
-                  <ClasseChip classe={e.classe} />
+                  <ClasseChip classe={e.classe} filiere={e.filiere} />
                 </Link>
                 <Choix label={`Présence de ${e.prenom}`} options={OPTIONS} value={e.presence} onChange={v => void pointer(e.id, v)} tons={TONS} className="grid grid-cols-2 sm:flex" />
               </li>

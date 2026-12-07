@@ -1,10 +1,10 @@
-import { FileText, Printer, Check, Archive } from 'lucide-react'
+import { FileText, Printer, Check, Archive, BookOpen } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button, Chip, Vide } from './ui'
 import { ClasseChip, MatiereChip } from './Teintes'
 import { api } from '../lib/api'
 import { quand } from '../lib/dates'
-import { nomEleve, type Fiche } from '../lib/types'
+import { nomEleve, sourcesDe, type Fiche } from '../lib/types'
 import { STATUTS_FICHE, TYPES_FICHE, type StatutFiche } from '../../shared/scolaire'
 
 /** Les fiches PDF : ouvrir l'énoncé pour l'imprimer, le corrigé pour le bénévole, et les marquer. */
@@ -27,10 +27,11 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide 
             <span className="text-micro text-muted">{quand(f.cree_le)}</span>
           </div>
           <p className="mt-1.5 text-body font-semibold text-ink">
-            {avecEleve && f.eleve_id && <><Link to={`/eleves/${f.eleve_id}`} className="text-accent no-underline">{nomEleve(f)}</Link><ClasseChip classe={f.classe} className="mx-1.5 align-middle" /><span className="text-muted">· </span></>}
+            {avecEleve && f.eleve_id && <><Link to={`/eleves/${f.eleve_id}`} className="text-accent no-underline">{nomEleve(f)}</Link><ClasseChip classe={f.classe} filiere={f.filiere} className="mx-1.5 align-middle" /><span className="text-muted">· </span></>}
             {f.titre}
           </p>
           {f.resume && <p className="mt-0.5 text-body-sm text-muted">{f.resume}</p>}
+          <Sources f={f} />
           {f.lecon_id && <Link to={`/lecons/${f.lecon_id}`} className="mt-1 inline-block text-body-sm font-semibold text-accent">Voir la leçon et ses réponses</Link>}
           {f.imprimee_le && <p className="mt-0.5 text-micro text-muted">Imprimée {quand(f.imprimee_le)}{f.imprimee_par && ` par ${f.imprimee_par}`}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
@@ -51,5 +52,27 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide 
         </li>
       ))}
     </ul>
+  )
+}
+
+/** D'où viennent les exercices : repliable, pour ne pas charger la liste. */
+function Sources({ f }: { f: Fiche }) {
+  const sources = sourcesDe(f)
+  if (!sources.length) return null
+  return (
+    <details className="group mt-1.5">
+      <summary className="inline-flex min-h-[36px] cursor-pointer list-none items-center gap-1.5 text-body-sm font-semibold text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+        <BookOpen size={15} aria-hidden />
+        D’où viennent les exercices ({sources.length} source{sources.length > 1 ? 's' : ''})
+      </summary>
+      <ul className="mt-1 space-y-1.5 border-l-2 border-line/15 pl-3">
+        {sources.map((s, i) => (
+          <li key={i} className="text-body-sm">
+            {s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="font-medium text-accent">{s.titre}</a> : <span className="font-medium text-ink">{s.titre}</span>}
+            {(s.pages || s.exercices) && <span className="text-muted">{s.pages && ` · p. ${s.pages}`}{s.exercices && ` · ${s.exercices}`}</span>}
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }

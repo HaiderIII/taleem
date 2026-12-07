@@ -14,7 +14,9 @@ Une fiche est imprimée et faite sur papier (l'association limite les écrans). 
 node outils/taleem.mjs contexte <eleve_id> > travail/<id>/contexte.json
 ```
 
-Lire en entier : `eleve.classe`, `eleve.profil` (ton propre suivi), `eleve.infos` (ce que
+Lire en entier : `eleve.classe` et `eleve.filiere` (au lycée : STMG, STI2D, STL, ST2S,
+bac pro, CAP… ; rien = voie générale), `eleve.niveau` (`difficulte`, `classe`, `avance`),
+`eleve.fiches_aerees` (gros caractères et plus d'espace), `eleve.profil` (ton propre suivi), `eleve.infos` (ce que
 les bénévoles ont noté : goûts, besoins), `notions` (acquis / en cours / difficile),
 `comportements` (les notes de passation récentes disent ce qui s'est passé à la séance),
 `travaux` et `copies[].analyse` (ce qu'il a fait en classe, en devoirs, en contrôle, avec
@@ -73,17 +75,47 @@ comment noter une réponse à moitié juste.
   questions courtes, les réponses dans le corrigé.
 - Ton simple et encourageant, du niveau de sa classe, une page.
 
-## 2. Rester dans le programme de sa classe
+## 2. Prendre les exercices dans la bibliothèque
 
-- Le niveau vient de `classe`, ajusté par le profil. Un élève en difficulté travaille
-  la notion de sa classe par des marches plus basses, pas un programme d'une autre classe
-  sans le dire.
-- Repères : `ressources/sources.md`, les PDF de `ressources/pdf/` (catalogue
-  `ressources/pdf/index.md`), et les « Repères annuels de progression » d'Éduscol pour
-  le CP à la 3e. Vocabulaire et notations de l'école française (virgule décimale,
-  « numérateur », « COD », etc.).
-- Aucune donnée inventée présentée comme vraie : un problème peut être fictif, mais pas
-  une date historique, une loi physique ou une règle de grammaire approximative.
+**Règle de Faiz : les exercices viennent uniquement de la bibliothèque**
+(`ressources/bibliotheque.json`, des PDF de l'Éducation nationale, d'académies, d'IREM,
+de l'APMEP, de lycées publics). Tu n'inventes pas d'exercice : tu en prends dans les
+ressources, tels quels ou adaptés (nombres changés, contexte tiré de ses goûts, question
+découpée en étapes pour un élève en difficulté, consigne simplifiée), et tu notes d'où
+vient chacun.
+
+```bash
+node outils/ressources.mjs liste --classe 5e --matiere maths            # ce qui existe pour lui
+node outils/ressources.mjs chercher "fractions égales" --classe 5e --matiere maths
+node outils/ressources.mjs page <id> <n>                                # le texte d'une page
+node outils/ressources.mjs page <id> <n> --image travail/<id>/biblio    # son image (figures, schémas)
+```
+
+- `--filiere STMG` (ou STI2D, STL, ST2S, pro, CAP) pour un élève de ces voies : ses maths
+  ne sont pas celles de la spécialité (pas de second degré en STMG, par exemple). Les
+  annales techno et l'épreuve anticipée technologique donnent le bon niveau.
+- **Élève en difficulté** (`niveau: difficulte`, ou un profil qui le dit) : chercher
+  d'abord `--public soutien`, puis aussi dans la classe d'avant ; commencer par des marches
+  très basses, une seule notion, des consignes courtes ; dire dans le résumé ce qui vient
+  d'un niveau inférieur. **À l'aise** (`avance`) : `--public approfondi`.
+- `fiches_aerees` : option `aeree` de la classe LaTeX, moins d'exercices, plus de place.
+- Les mots de la recherche : ceux du programme (« proportionnalité », « accord du
+  participe passé »). Rien ne sort : essayer un synonyme, la classe voisine, sans filtre.
+- **Rien dans la bibliothèque** sur cette notion à ce niveau : chercher sur le web
+  (WebSearch) un PDF d'une source acceptée (ministère, académie, IREM, APMEP, lycée
+  public), l'ajouter (`node outils/ressources.mjs ajouter <url> --id … --titre … --matiere …
+  --classes …`), puis s'en servir. Si vraiment rien : pour une demande,
+  `echec <demande> "La bibliothèque n'a rien sur … pour la …"` ; pour la réserve, une
+  autre notion.
+- Garder une trace pour la publication : `travail/<id>/sources.json`,
+  `[{ "id": "<id bibliothèque>", "pages": "12-13", "exercices": "ex. 1 et 3, nombres changés" }]`.
+- Le rappel, le corrigé et les coups de pouce, tu les écris, mais d'après le cours de la
+  ressource et les attendus de sa classe. Vocabulaire et notations de l'école française.
+- Aucune donnée inventée présentée comme vraie : pas de date historique, de loi physique
+  ni de règle de grammaire approximative.
+- Exceptions : le contrôle de leçon et le mémo partent de la leçon photographiée (sa seule
+  source) ; un mini-jeu prend sa forme dans `latex/jeux.md` mais ses questions dans la
+  bibliothèque.
 
 ## 3. Écrire le LaTeX
 
@@ -91,7 +123,7 @@ Dossier de travail : `travail/<demande_id ou reserve-eleve-date>/` (ignoré par 
 Partir de la classe `latex/taleem.cls` et des exemples `latex/exemples/` :
 
 ```latex
-\documentclass[college]{../../latex/taleem}   % primaire | college | lycee, + corrige
+\documentclass[college,maths]{../../latex/taleem}   % primaire | college | lycee, + corrige, + aeree
 \begin{document}
 \fiche{Prénom}{Classe}{Titre}{Matière}
 ...
@@ -99,12 +131,17 @@ Partir de la classe `latex/taleem.cls` et des exemples `latex/exemples/` :
 \end{document}
 ```
 
-Commandes : `\rappel{…}`, `exo` avec titre et étoiles (1 à 3), `\lignes{n}`,
-`\seyes{n}` (primaire), `\carreaux{5cm}`, `\cadre{3cm}`, `\case[1cm]`, `jeu`,
-`\bilan`. Le reste en LaTeX ordinaire et TikZ.
+Couleur de la matière, en option : `maths`, `francais`, `histoire`, `sciences` (SVT,
+physique, techno), `langues`, `gestion` (STMG, SES) ; sans option, indigo. La fiche est en
+couleurs douces et doit rester lisible imprimée en noir et blanc : aucune information
+portée seulement par la couleur.
 
-Pour s'inspirer d'exercices de professeurs (niveau, formulations, progressions), voir
-`ressources/sources.md` : y piocher des idées, ne pas recopier de fiche entière.
+Commandes : `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `exo` avec titre et
+étoiles (1 à 3), `\lignes{n}`, `\seyes{n}` (primaire), `\carreaux{5cm}`, `\cadre{3cm}`,
+`\case[1cm]`, `jeu`, `\bilan`. Le reste en LaTeX ordinaire et TikZ.
+
+**Un seul fichier `.tex`** pour l'énoncé (et un pour le corrigé) : pas de `\input` ni
+d'`\include` d'un autre fichier, pour que le `.tex` déposé sur le site se recompile seul.
 
 Règles de toutes les fiches :
 - Une à deux pages pour l'énoncé. 20 à 30 minutes de travail (10 à 20 pour un jeu).
@@ -113,7 +150,7 @@ Règles de toutes les fiches :
   consignes d'une phrase, `\seyes`.
 - Tutoiement, phrases courtes, pas d'emoji, pas de tiret long, pas de surtitre.
   Les contextes des problèmes reprennent ses goûts quand on les connaît.
-- Seulement le prénom de l'élève. Imprimable en noir et blanc.
+- Seulement le prénom de l'élève.
 
 Selon le type :
 - **exercices** : 3 à 5 exercices, un rappel court si utile (la fiche n'est pas un cours).
@@ -137,7 +174,8 @@ Selon le type :
 **Le corrigé**, document à part avec l'option `corrige`, est pour le bénévole :
 les réponses avec les étapes, les erreurs probables à surveiller, et pour chaque
 exercice un « coup de pouce » à donner sans donner la réponse. Pour une évaluation, ce
-que chaque item dit de la notion (acquis / en cours / difficile).
+que chaque item dit de la notion (acquis / en cours / difficile). En bas du corrigé, une
+section « Sources » : pour chaque exercice, le titre de la ressource et la page.
 
 ## 4. Compiler et relire
 
@@ -151,16 +189,20 @@ Corriger et recompiler tant que ce n'est pas propre.
 
 ## 5. Publier
 
-La barre de progression du site suit ce que tu fais (lire le dossier, la leçon, écrire
-le .tex, compiler, relire le PDF, publier) : garder cet ordre, sans détour.
+La barre de progression du site suit ce que tu fais (lire le dossier, la leçon, chercher
+dans la bibliothèque, écrire le .tex, compiler, relire le PDF, publier) : garder cet
+ordre, sans détour.
 
 ```bash
 node outils/taleem.mjs publier --eleve <eleve_id> --type <type> --matiere <matiere> \
   --notion "<notion>" --titre "<titre court>" \
   --resume "<pour le bénévole : ce que ça travaille, durée>" \
   --enonce travail/<id>/enonce.pdf --corrige travail/<id>/corrige.pdf \
-  --tex travail/<id>/enonce.tex [--demande <demande_id>]
+  --tex travail/<id>/enonce.tex --sources travail/<id>/sources.json [--demande <demande_id>]
 ```
+
+`--sources` est obligatoire sauf pour un contrôle de leçon : le site montre au bénévole
+d'où viennent les exercices.
 
 `--demande` passe la demande à « Prête ». Si la notion n'est pas encore dans sa carte,
 l'y ajouter en `en_cours` (`notions`, voir `taleem-copies`).

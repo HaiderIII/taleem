@@ -13,3 +13,8 @@ dist/
 .env.agent
 travail/
 *.log
+
+# Bibliothèque : les PDF et leur texte restent sur le Mac (outils/ressources.mjs telecharger)
+ressources/pdf/**/*.pdf
+ressources/pdf/*.pdf
+ressources/texte/

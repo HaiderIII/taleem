@@ -23,7 +23,7 @@ describe('etapeDe (barre de progression)', () => {
   })
 
   it('ne renvoie que des étapes connues du site', () => {
-    for (const e of ['dossier', 'lecon', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']) expect(e in ETAPES).toBe(true)
+    for (const e of ['dossier', 'lecon', 'sources', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']) expect(e in ETAPES).toBe(true)
   })
 })
 
@@ -42,5 +42,14 @@ describe('finDeQuota', () => {
   })
   it('ignore une sortie sans quota', () => {
     expect(finDeQuota('Erreur de compilation', midi)).toBeNull()
+  })
+})
+
+describe('etapeDe : la bibliothèque', () => {
+  it('reconnaît la recherche d’exercices', () => {
+    expect(etapeDe('Bash', { command: 'node outils/ressources.mjs chercher "fractions" --classe 5e' })).toBe('sources')
+    expect(etapeDe('Read', { file_path: '/Users/x/taleem/ressources/pdf/maths/buffon-1re.pdf' })).toBe('sources')
+    expect(etapeDe('Read', { file_path: 'travail/d/biblio/buffon-1re_p12.png' })).toBe('sources')
+    expect(etapeDe('Read', { file_path: 'travail/d/enonce.pdf' })).toBe('relecture')
   })
 })

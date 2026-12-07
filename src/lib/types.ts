@@ -1,13 +1,14 @@
-import type { Couleur, Etape, EtatNotion, Matiere, Origine, Presence, StatutDemande, StatutFiche, TypeFiche } from '../../shared/scolaire'
+import type { Couleur, Etape, EtatNotion, Filiere, Matiere, NiveauEleve, Origine, Presence, StatutDemande, StatutFiche, TypeFiche } from '../../shared/scolaire'
 
 export interface Eleve {
   id: string; prenom: string; initiale: string; classe: string; matieres: Matiere[]
   infos: string; profil: string; actif: boolean; cree_le: string
+  filiere: Filiere | null; niveau: NiveauEleve; fiches_aerees: boolean
 }
 export interface EleveListe extends Eleve { reserve: number; derniere_venue: string | null }
 
 export interface LigneSeance {
-  id: string; prenom: string; initiale: string; classe: string; matieres: Matiere[]
+  id: string; prenom: string; initiale: string; classe: string; filiere?: string | null; matieres: Matiere[]
   presence: Presence | null; couleur: Couleur | null; note: string | null; note_par: string | null
   precedente: { date: string; couleur: Couleur | null; note: string; par: string } | null
   reserve: number
@@ -30,14 +31,21 @@ export interface Travail {
     note_ecole: string | null; commentaire: string; analyse: string | null; par: string; cree_le: string
   }[]
 }
+/** D'où viennent les exercices d'une fiche (la bibliothèque de Claude). */
+export interface SourceFiche { id?: string; titre: string; url: string; pages: string; exercices: string }
+export const sourcesDe = (f: { sources?: string | null }): SourceFiche[] => {
+  try { return f.sources ? JSON.parse(f.sources) as SourceFiche[] : [] } catch { return [] }
+}
+
 export interface Fiche {
-  id: string; eleve_id?: string; prenom?: string; initiale?: string; classe?: string
+  id: string; eleve_id?: string; prenom?: string; initiale?: string; classe?: string; filiere?: string | null
+  sources?: string | null
   type: TypeFiche; matiere: Matiere; notion: string; titre: string; resume: string; statut: StatutFiche
   cree_le: string; imprimee_le: string | null; imprimee_par: string | null; a_corrige: number
   lecon_id?: string | null
 }
 export interface Demande {
-  id: string; eleve_id: string; prenom?: string; initiale?: string; classe?: string
+  id: string; eleve_id: string; prenom?: string; initiale?: string; classe?: string; filiere?: string | null
   type: TypeFiche; matiere: Matiere; notion: string; consignes: string; urgent: number; par: string
   statut: StatutDemande; erreur: string | null; fiche_id: string | null; cree_le: string
   lecon_id?: string | null

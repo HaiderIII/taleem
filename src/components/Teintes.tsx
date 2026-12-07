@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { MATIERES, type Matiere } from '../../shared/scolaire'
+import { MATIERES, classeComplete, type Matiere } from '../../shared/scolaire'
 import { cx } from './ui'
 
 /*
@@ -16,7 +16,8 @@ const TEINTE_CLASSE: Record<string, number> = {
 }
 
 const TEINTE_MATIERE: Record<Matiere, number | null> = {
-  maths: 220, francais: 352, anglais: 268, physique: 188, svt: 128, histoire: 32,
+  maths: 220, francais: 352, anglais: 268, espagnol: 12, allemand: 285, physique: 188, svt: 128, histoire: 32,
+  ses: 165, gestion: 175, techno: 200, sante: 330, philo: 255,
   methode: null, plusieurs: 48, autre: null,
 }
 
@@ -34,10 +35,10 @@ export const teinteClasse = (classe: string | undefined) => TEINTE_CLASSE[classe
 
 const PASTILLE = 'inline-flex items-center whitespace-nowrap rounded-md border border-transparent px-2 py-0.5 text-micro font-semibold'
 
-/** La classe d'un élève, dans sa couleur. */
-export function ClasseChip({ classe, className }: { classe: string | undefined; className?: string }) {
+/** La classe d'un élève, dans sa couleur (avec sa filière au lycée : « 1re STMG »). */
+export function ClasseChip({ classe, filiere, className }: { classe: string | undefined; filiere?: string | null; className?: string }) {
   if (!classe) return null
-  return <span className={cx(PASTILLE, className)} style={teinte(teinteClasse(classe))}>{classe}</span>
+  return <span className={cx(PASTILLE, className)} style={teinte(teinteClasse(classe))}>{classeComplete(classe, filiere)}</span>
 }
 
 /** Une matière, dans sa couleur. */

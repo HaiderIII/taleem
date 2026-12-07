@@ -1,0 +1,1242 @@
+{
+  "_lisez_moi": "La bibliothèque de Claude : les PDF où il prend les exercices des fiches. `node outils/ressources.mjs` télécharge, extrait le texte, cherche. public : soutien (élève en difficulté, marches plus basses), classe, approfondi. classes : celles pour qui le document est fait (un cahier « pour bien préparer la 5e » sert à la fin de 6e et au début de 5e). filieres : absent = voie générale ou collège ; sinon STMG, STI2D, STL, ST2S, pro (bac pro, 3e prépa-métiers), CAP. corrige : inclus, ou l'id du corrigé, ou non.",
+  "ressources": [
+    {
+      "id": "eduscol-cm1-ecrire-nombres",
+      "titre": "Fiche d'intervention CM1 : écrire les nombres entiers (Éduscol, 2026)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/2026evaluationdebutcm1mathematiquesficheinterventionecrirenombresentiers-129505.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-cm1-ligne-graduee",
+      "titre": "Fiche d'intervention CM1 : placer un nombre sur une ligne graduée (Éduscol, 2026)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/2026evaluationdebutcm1mathematiquesficheinterventionplacernombrelignegraduee-129511.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-cm1-calcul-pose",
+      "titre": "Fiche d'intervention CM1 : poser et calculer additions, soustractions, multiplications (Éduscol, 2026)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/2026evaluationdebutcm1mathematiquesficheinterventionposercalculeradditionssoustractionsmultiplications-129514.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-cm1-problemes",
+      "titre": "Fiche d'intervention CM1 : résoudre des problèmes (Éduscol, 2026)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/2026evaluationdebutcm1mathematiquesficheinterventionresoudreproblemes-129517.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-cm2-faits-numeriques",
+      "titre": "Fiche d'intervention : mémoriser des faits numériques (Éduscol, 2025)",
+      "url": "https://eduscol.education.fr/document/52401/download",
+      "matiere": "maths",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-cm2-conjugaison",
+      "titre": "Fiche d'intervention CM2 : orthographe grammaticale et temps de conjugaison (Éduscol)",
+      "url": "https://eduscol.education.fr/document/61918/download",
+      "matiere": "francais",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-cm2-accord-sujet-verbe",
+      "titre": "Fiche d'intervention CM2 : l'accord du verbe avec son sujet (Éduscol)",
+      "url": "https://eduscol.education.fr/document/64927/download",
+      "matiere": "francais",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-6e-faits-numeriques",
+      "titre": "Heure hebdomadaire en 6e, soutien : mémoriser les faits numériques (Éduscol)",
+      "url": "https://eduscol.education.fr/document/50186/download",
+      "matiere": "maths",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-6e-tables-prof",
+      "titre": "Heure hebdomadaire en 6e, soutien : tables de multiplication, fiche professeur (Éduscol)",
+      "url": "https://eduscol.education.fr/document/48566/download",
+      "matiere": "maths",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-6e-accord-sujet-verbe",
+      "titre": "Heure hebdomadaire en 6e, soutien : l'accord sujet-verbe (Éduscol)",
+      "url": "https://eduscol.education.fr/document/49772/download",
+      "matiere": "francais",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-6e-accord-approfondi",
+      "titre": "Heure hebdomadaire en 6e, approfondissement : l'accord sujet-verbe (Éduscol)",
+      "url": "https://eduscol.education.fr/document/49769/download",
+      "matiere": "francais",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "public": "approfondi",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "eduscol-6e-fluence",
+      "titre": "Heure hebdomadaire en 6e, soutien : la fluence de lecture (Éduscol)",
+      "url": "https://eduscol.education.fr/document/51320/download",
+      "matiere": "francais",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "bordeaux-soutien-6e",
+      "titre": "Séances de soutien en 6e : nombres entiers, fractions, décimaux, fiches élève (académie de Bordeaux)",
+      "url": "https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2023/07/Seances_soutien_6eme_fiches_eleve.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "bordeaux-soutien-6e-prof",
+      "origine": "Académie"
+    },
+    {
+      "id": "bordeaux-soutien-6e-prof",
+      "titre": "Séances de soutien en 6e : fichier du professeur (académie de Bordeaux)",
+      "url": "https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2023/07/Seances_soutien_6eme_fichier_prof.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "public": "soutien",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Académie"
+    },
+    {
+      "id": "bordeaux-fractions-decimaux",
+      "titre": "Des fractions aux décimaux, propositions pour le soutien (académie de Bordeaux)",
+      "url": "https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2023/09/GAC-3-propositions-des-fractions-aux-de%CC%81cimaux.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "bordeaux-numeration",
+      "titre": "Numération décimale des entiers, propositions pour le soutien (académie de Bordeaux)",
+      "url": "https://ent2d.ac-bordeaux.fr/disciplines/mathematiques/wp-content/uploads/sites/3/2023/09/GAC-3-propositions-numeration-de%CC%81cimale-entiers.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "irem-calcul-mental-6e",
+      "titre": "Calcul mental en 6e (IREM de Lorraine, 2025)",
+      "url": "https://irem.univ-lorraine.fr/wp-content/uploads/2025/10/02-calcul-mental-en-classe-de-6e.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "public": "classe",
+      "type": "automatismes",
+      "corrige": "inclus",
+      "origine": "IREM (université)"
+    },
+    {
+      "id": "pasteur-vacances-6e",
+      "titre": "Cahier de vacances vers la 6e, maths de CM2 (lycée Pasteur, Neuilly)",
+      "url": "https://web.archive.org/web/20250914173120/https://lyc-pasteur-neuilly.ac-versailles.fr/IMG/pdf/cahier_de_vacances_vers_la_6e_maths.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "pasteur-auto-2de",
+      "titre": "Cahier d'automatismes pour bien préparer la 2de (lycée Pasteur, Neuilly)",
+      "url": "https://web.archive.org/web/20250925215113/https://lyc-pasteur-neuilly.ac-versailles.fr/IMG/pdf/cahier_d_automatismes_pour_bien_preparer_la_2de-pasteur.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "public": "classe",
+      "type": "automatismes",
+      "corrige": "inclus",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "pasteur-revisions-3e",
+      "titre": "Livret de révisions pour préparer l'année de 3e (lycée Pasteur, Neuilly)",
+      "url": "https://web.archive.org/web/20230402051934/http://www.lyc-pasteur-neuilly.ac-versailles.fr/IMG/pdf/livret_de_revisions_pour_preparer_l_annee_de_3eme.pdf",
+      "matiere": "maths",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "pasteur-revisions-3e-corrige",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "pasteur-revisions-3e-corrige",
+      "titre": "Corrigé du livret de révisions pour l'entrée en 3e (lycée Pasteur, Neuilly)",
+      "url": "https://web.archive.org/web/20230402044212/http://www.lyc-pasteur-neuilly.ac-versailles.fr/IMG/pdf/corrige_livret_de_revisions_pour_l_entree_en_3eme.pdf",
+      "matiere": "maths",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "livret-revision-4e",
+      "titre": "Livret de révision de 4e (collège, académie de Nantes)",
+      "url": "https://abretagne.loire-atlantique.e-lyco.fr/wp-content/uploads/2021/07/Livret_4e.pdf",
+      "matiere": "maths",
+      "classes": [
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "apmep-brevet-2025",
+      "titre": "Brevet 2025 de maths : tous les sujets et corrigés de l'année (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Annee_2025_Brevet.pdf",
+      "matiere": "maths",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-brevet-2026-metropole",
+      "titre": "Brevet 2026 de maths, métropole, sujet (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/DNB_generale_Sujet_2026-06-30_Metropole_FK-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "apmep-brevet-2026-metropole-corrige",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-brevet-2026-metropole-corrige",
+      "titre": "Brevet 2026 de maths, métropole, corrigé (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/DNB_generale_Corrige_2026-06-30_Metropole_MD-v4.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-brevet-pro-2026",
+      "titre": "Brevet série professionnelle 2026 de maths, métropole, sujet (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Brevet_pro_Metropole_30_juin_2026_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e"
+      ],
+      "filieres": [
+        "pro"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "apmep-brevet-pro-2026-corrige",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-brevet-pro-2026-corrige",
+      "titre": "Brevet série professionnelle 2026 de maths, métropole, corrigé (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Brevet_pro_Metropole_Corrige_Pro_juin_2026_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e"
+      ],
+      "filieres": [
+        "pro"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "pissarro-3e-2de",
+      "titre": "Préparation à l'entrée en 2de (lycée Pissarro, Pontoise)",
+      "url": "https://lyc-pissarro-pontoise.ac-versailles.fr/IMG/pdf/3e_-_preparation_entree_en_2de.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "public": "classe",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "albret-3e-2de",
+      "titre": "Livret d'exercices de la 3e à la 2de (lycée Jeanne-d'Albret, 2024)",
+      "url": "https://lyc-albret-st-germain-laye.ac-versailles.fr/wp-content/uploads/sites/258/2024/06/Livret-dexercices-maths_3eme_2nde_jda_2024.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "public": "classe",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "henri4-3e-2de",
+      "titre": "Livret 3e vers 2de (lycée Henri-IV, 2023)",
+      "url": "https://lycee-henri4.com/wp-content/uploads/2023/06/Livret-3eme-2nde.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "public": "approfondi",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "llg-3e-2de",
+      "titre": "Livret 3e vers 2de (lycée Louis-le-Grand, 2021)",
+      "url": "https://www.louislegrand.fr/wp-content/uploads/2021/07/Livret-3eme-2nde.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "public": "approfondi",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "buffon-2de",
+      "titre": "Livret d'entrée en 2de (lycée Buffon, 2021)",
+      "url": "https://www.lycee-buffon.fr/images/pdf/travail/mathematiques-livret-seconde-rentree-2021.pdf",
+      "matiere": "maths",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "public": "classe",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "buffon-2de-1re",
+      "titre": "Révisions de 2de vers la 1re (lycée Buffon, 2025)",
+      "url": "https://www.lycee-buffon.fr/images/pdf/travail/20250702_R%C3%A9visions_Seconde___Premi%C3%A8re.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "public": "classe",
+      "type": "livret",
+      "corrige": "buffon-2de-1re-corrige",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "buffon-2de-1re-corrige",
+      "titre": "Révisions de 2de vers la 1re, corrections (lycée Buffon, 2025)",
+      "url": "https://www.lycee-buffon.fr/images/pdf/travail/20250702_R%C3%A9visions_Seconde___Premi%C3%A8re_-_Corrections.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "henri4-2de-1re",
+      "titre": "Livret 2de vers 1re (lycée Henri-IV, 2024)",
+      "url": "https://lycee-henri4.com/wp-content/uploads/2024/07/Livret-2nde-1ere-2024-07.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "public": "approfondi",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "albret-2de-1re",
+      "titre": "Livret d'exercices 2de vers spécialité maths de 1re (lycée Jeanne-d'Albret, 2025)",
+      "url": "https://lyc-albret-st-germain-laye.ac-versailles.fr/wp-content/uploads/sites/258/2025/06/1_Livret-dexercices-maths-specialite_2nde_1ere_jda_version2025.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "public": "classe",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "chateaubriand-1re-spe",
+      "titre": "Se préparer à la spécialité maths de 1re (lycée Chateaubriand, Rennes, 2026)",
+      "url": "https://lycee-chateaubriand.eu/wp-content/uploads/2026/04/Se-preparer-pour-l_entree-en-specialite-mathematiques-premiere.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "public": "classe",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "chateaubriand-1re-tronc-commun",
+      "titre": "Se préparer aux maths de 1re, tronc commun (lycée Chateaubriand, Rennes, 2026)",
+      "url": "https://lycee-chateaubriand.eu/wp-content/uploads/2026/06/Se-preparer-pour-les-mathematiques-premiere-tronc-commun.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "public": "soutien",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "buffon-1re",
+      "titre": "Révisions de l'année de 1re, 36 exercices par chapitre (lycée Buffon)",
+      "url": "https://www.lycee-buffon.fr/images/pdf/travail/mathematiques-revisions-de-votre-annee-de-premiere.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "livret",
+      "corrige": "buffon-1re-corrige",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "buffon-1re-corrige",
+      "titre": "Révisions de l'année de 1re, corrigé (lycée Buffon)",
+      "url": "https://www.lycee-buffon.fr/images/pdf/travail/mathematiques-revisions-de-votre-annee-de-premiere-cor-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "henri4-1re-tle",
+      "titre": "Livret 1re vers terminale spécialité (lycée Henri-IV, 2024)",
+      "url": "https://lycee-henri4.com/wp-content/uploads/2024/07/Livret-1ere-Term-2024-07-.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "public": "approfondi",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "monge-1re-tle",
+      "titre": "Livret de travail 1re vers terminale spécialité (lycée Monge, Savigny)",
+      "url": "https://lyc-monge-savigny.ac-versailles.fr/IMG/pdf/exos_transition_1ere_term.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "livret",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "llg-tle",
+      "titre": "Exercices de terminale vers la prépa (lycée Louis-le-Grand)",
+      "url": "https://www.louislegrand.fr/wp-content/uploads/2022/01/EXOS-TERMINALE3-3-AVECDESSIN.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "approfondi",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "apmep-bac-spe-2025",
+      "titre": "Bac spécialité maths 2025 : tous les sujets et corrigés de l'année (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Annee_spe_2025_DV_4.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-eam-techno-2026",
+      "titre": "Épreuve anticipée de maths 2026, voie technologique (STMG, STI2D, ST2S…), métropole, sujet (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/EAM_technologique_Sujet_2026-06-12_metropole_SG-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STMG",
+        "STI2D",
+        "STL",
+        "ST2S"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "apmep-eam-techno-2026-corrige",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-eam-techno-2026-corrige",
+      "titre": "Épreuve anticipée de maths 2026, voie technologique, métropole, corrigé (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/EAM_technologique_Corrige_2026-06-12_metropole_SG-v1.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STMG",
+        "STI2D",
+        "STL",
+        "ST2S"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-eam-techno-2026-antilles",
+      "titre": "Épreuve anticipée de maths 2026, voie technologique, Antilles-Guyane, sujet (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/EAM_technologique_Sujet_2026-06-12_Antilles-Guyane_FK-v4.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STMG",
+        "STI2D",
+        "STL",
+        "ST2S"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "apmep-eam-techno-2026-antilles-corrige",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-eam-techno-2026-antilles-corrige",
+      "titre": "Épreuve anticipée de maths 2026, voie technologique, Antilles-Guyane, corrigé (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/EAM_technologique_corrige_2026-06-12_Antilles-Guyane_HP_-_v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "STMG",
+        "STI2D",
+        "STL",
+        "ST2S"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-eam-specifique-2026",
+      "titre": "Épreuve anticipée de maths 2026, 1re générale sans spécialité maths, métropole, sujet (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/EAM_general_specifique_sujet_2026-06-12_metropole_FK_v3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "public": "soutien",
+      "type": "annale",
+      "corrige": "apmep-eam-specifique-2026-corrige",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-eam-specifique-2026-corrige",
+      "titre": "Épreuve anticipée de maths 2026, 1re générale sans spécialité, métropole, corrigé (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/EAM_generale_specifique_Corrige__Metropole_LB-v1.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "public": "soutien",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-eam-spe-2026",
+      "titre": "Épreuve anticipée de maths 2026, 1re spécialité maths, métropole, sujet (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/EAM_general_specialite_sujet_2026-06-12_metropole_AP_v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "apmep-eam-spe-2026-corrige",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-eam-spe-2026-corrige",
+      "titre": "Épreuve anticipée de maths 2026, 1re spécialité maths, métropole, corrigé (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/EAM_general_specialite_corrige_2026-06-12_metropole_HP-v1.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-stmg-1998-2020",
+      "titre": "Bac STMG (et STG) de maths : tous les sujets de 1998 à 2020 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/stmg-1998-2020.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-st2s-1995-2020",
+      "titre": "Bac ST2S (et SMS) de maths : tous les sujets de 1995 à 2020 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/st2s-1995-2020.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "filieres": [
+        "ST2S"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-sti2d-2025",
+      "titre": "Bac STI2D 2025, physique-chimie et maths, partie maths, métropole, sujet (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/2025_sti2d_metropole_juin_sg-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STI2D"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "apmep-sti2d-2025-corrige",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-sti2d-2025-corrige",
+      "titre": "Bac STI2D 2025, partie maths, métropole, corrigé (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige2025_sti2d_metropole_juin_sg-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STI2D"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-stl-2025",
+      "titre": "Bac STL 2025, partie maths, métropole, sujet (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/STL_Metropole_17_juin_2025_JCS.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STL"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "apmep-stl-2025-corrige",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "apmep-stl-2025-corrige",
+      "titre": "Bac STL 2025, partie maths, métropole, corrigé (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/corrige_2025_stl_metropole_juin__sg_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STL"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "bac-sti2d-pcm-2025",
+      "titre": "Bac STI2D 2025, physique-chimie et mathématiques, sujet officiel",
+      "url": "https://eduscol.education.fr/document/66885/download",
+      "matiere": "physique",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STI2D"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "bac-stl-pcm-2025",
+      "titre": "Bac STL 2025, physique-chimie et mathématiques, sujet officiel",
+      "url": "https://eduscol.education.fr/document/66307/download",
+      "matiere": "physique",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STL"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "bac-stmg-msgn-2025",
+      "titre": "Bac STMG 2025, management, sciences de gestion et numérique, sujet officiel",
+      "url": "https://www.education.gouv.fr/sites/default/files/2025-06/baccalaur-at-technologique-2025-sciences-et-technologies-du-management-et-de-la-gestion---management-sciences-de-gestion-et-num-rique-440787.pdf",
+      "matiere": "gestion",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "bac-stmg-droit-eco-2025",
+      "titre": "Bac STMG 2025, droit et économie, Polynésie, sujet officiel",
+      "url": "https://www.sujetdebac.fr/annales-pdf/2025/stmg-spe-droit-economie-2025-polynesie-remplacement-sujet-officiel.pdf",
+      "matiere": "gestion",
+      "classes": [
+        "Tle"
+      ],
+      "filieres": [
+        "STMG"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Autre"
+    },
+    {
+      "id": "eduscol-2de-pro-positionnement",
+      "titre": "Test de positionnement de 2de professionnelle, maths (Éduscol, 2026)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26eva2prodocpromathematiques-129142.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de"
+      ],
+      "filieres": [
+        "pro",
+        "CAP"
+      ],
+      "public": "soutien",
+      "type": "evaluation",
+      "corrige": "inclus",
+      "origine": "Ministère"
+    },
+    {
+      "id": "reunion-2de-bac-pro",
+      "titre": "Livret de synthèse du test de positionnement 2de bac pro, maths (académie de La Réunion, 2025)",
+      "url": "https://www.ac-reunion.fr/sites/ac_reunion/files/2025-09/mslp-tp2025-livret2bp-46919.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de"
+      ],
+      "filieres": [
+        "pro",
+        "CAP"
+      ],
+      "public": "soutien",
+      "type": "remediation",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "reunion-diag-2de-bac-pro",
+      "titre": "Évaluation diagnostique de 2de bac pro, maths (académie de La Réunion)",
+      "url": "https://www.ac-reunion.fr/sites/ac_reunion/files/2024-12/mslp-evaldiag2bacpro2o24-40069.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de"
+      ],
+      "filieres": [
+        "pro",
+        "CAP"
+      ],
+      "public": "soutien",
+      "type": "evaluation",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "reunion-diag-1re-bac-pro",
+      "titre": "Évaluation diagnostique de 1re bac pro, maths (académie de La Réunion)",
+      "url": "https://www.ac-reunion.fr/sites/ac_reunion/files/2024-12/mslp-evaldiag1bacpro2o24-40071.pdf",
+      "matiere": "maths",
+      "classes": [
+        "1re"
+      ],
+      "filieres": [
+        "pro"
+      ],
+      "public": "classe",
+      "type": "evaluation",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "bordeaux-vademecum-pro",
+      "titre": "Vademecum maths et physique-chimie en lycée professionnel (académie de Bordeaux, 2026)",
+      "url": "https://ent2d.ac-bordeaux.fr/disciplines/maths-sciences/wp-content/uploads/sites/13/2026/09/Vademecum-math-physique-chimie_2026-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "2de",
+        "1re",
+        "Tle"
+      ],
+      "filieres": [
+        "pro",
+        "CAP"
+      ],
+      "public": "classe",
+      "type": "memo",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "memo-francais-ce2-cm2",
+      "titre": "Fichier mémo de français CE2-CM2 (école, académie de Lille, 2023)",
+      "url": "https://warlencourt-eaucourt.etab.ac-lille.fr/files/2016/11/fichier-memo-Francais-CE2-CM1-CM2-2023.pdf",
+      "matiere": "francais",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "public": "classe",
+      "type": "memo",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "mallory-francais-cm1",
+      "titre": "Exercices de français CM1 (La classe de Mallory)",
+      "url": "https://laclassedemallory.net/wp-content/uploads/2025/07/exercices-francais-cm1.pdf",
+      "matiere": "francais",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "pasteur-francais-vacances",
+      "titre": "Exercices de français pour les vacances, tous niveaux du collège (lycée Pasteur, Neuilly)",
+      "url": "https://web.archive.org/web/20230402044332/http://www.lyc-pasteur-neuilly.ac-versailles.fr/IMG/pdf/francais_exercices_grandes_vacances_tous_niveaux_.pdf",
+      "matiere": "francais",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "dnb-2025-dictee",
+      "titre": "Brevet 2025, français, dictée, série générale (sujet officiel)",
+      "url": "https://eduscol.education.fr/document/68380/download",
+      "matiere": "francais",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "inclus",
+      "origine": "Ministère"
+    },
+    {
+      "id": "dnb-2025-grammaire",
+      "titre": "Brevet 2025, français, grammaire et compréhension, série générale (sujet officiel, grands caractères)",
+      "url": "https://eduscol.education.fr/document/69931/download",
+      "matiere": "francais",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "dnb-pro-2025-dictee",
+      "titre": "Brevet 2025, français, dictée, série professionnelle (sujet officiel)",
+      "url": "https://eduscol.education.fr/document/68368/download",
+      "matiere": "francais",
+      "classes": [
+        "3e"
+      ],
+      "filieres": [
+        "pro"
+      ],
+      "public": "soutien",
+      "type": "annale",
+      "corrige": "inclus",
+      "origine": "Ministère"
+    },
+    {
+      "id": "dnb-pro-2025-grammaire",
+      "titre": "Brevet 2025, français, grammaire et compréhension, série professionnelle (sujet officiel)",
+      "url": "https://eduscol.education.fr/document/70053/download",
+      "matiere": "francais",
+      "classes": [
+        "3e"
+      ],
+      "filieres": [
+        "pro"
+      ],
+      "public": "soutien",
+      "type": "annale",
+      "corrige": "non",
+      "origine": "Ministère"
+    },
+    {
+      "id": "reperes-dnb-hg",
+      "titre": "Liste des repères d'histoire-géographie du brevet (collège, académie de Versailles)",
+      "url": "https://clg-segonzac-boussy.ac-versailles.fr/IMG/pdf/liste_des_reperes_DNB_Hitoire-geo.pdf",
+      "matiere": "histoire",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "memo",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "martinique-hgemc-4e-3e",
+      "titre": "Livret de révisions d'histoire-géo-EMC de la 4e vers la 3e (collège, académie de Martinique, 2025)",
+      "url": "https://site.ac-martinique.fr/wp-content/uploads/sites/53/2025/07/Livret-de-revisions-HGEMC-4e-vers-la-3e-2025-nv.pdf",
+      "matiere": "histoire",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Académie"
+    },
+    {
+      "id": "yourcenar-pc-college",
+      "titre": "Fiche de révision de physique-chimie du collège (lycée Yourcenar, 2025)",
+      "url": "https://lyc-yourcenar-morangis.ac-versailles.fr/wp-content/uploads/sites/110/2025/06/revision-college-.pdf",
+      "matiere": "physique",
+      "classes": [
+        "4e",
+        "3e",
+        "2de"
+      ],
+      "public": "classe",
+      "type": "memo",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "yourcenar-physique-2de-1re",
+      "titre": "Fiche de révision de physique, 2de vers 1re (lycée Yourcenar)",
+      "url": "https://lyc-yourcenar-morangis.ac-versailles.fr/wp-content/uploads/sites/110/2021/06/Fiche-de-revision-2de-1ere-PHYSIQUE.pdf",
+      "matiere": "physique",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "public": "classe",
+      "type": "memo",
+      "corrige": "non",
+      "origine": "Lycée public"
+    },
+    {
+      "id": "coloriages-magiques",
+      "titre": "Coloriages magiques (Maths et tiques)",
+      "url": "https://maths-et-tiques.fr/telech/coloriages.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "jeux",
+      "corrige": "non",
+      "origine": "Profs, en accès libre"
+    },
+    {
+      "id": "irem-lille-defis",
+      "titre": "Défis mathémagiques, 5e-4e (IREM de Lille)",
+      "url": "https://irem.univ-lille.fr/panoramath/panoramath6/Defis_Mathemagiques.pdf",
+      "matiere": "maths",
+      "classes": [
+        "6e",
+        "5e",
+        "4e"
+      ],
+      "public": "classe",
+      "type": "jeux",
+      "corrige": "inclus",
+      "origine": "IREM (université)"
+    },
+    {
+      "id": "irem-lille-ludimaths",
+      "titre": "Ludimaths, 10 énigmes (IREM de Lille)",
+      "url": "https://irem.univ-lille.fr/panoramath/panoramath5/Ludimaths.pdf",
+      "matiere": "maths",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "public": "classe",
+      "type": "jeux",
+      "corrige": "inclus",
+      "origine": "IREM (université)"
+    },
+    {
+      "id": "irem-dijon-rallye-ecoles",
+      "titre": "Rallye des écoles, avec corrigés (IREM de Dijon)",
+      "url": "https://irem.ube.fr/wp-content/uploads/2013/07/2012-brochurerallyeecole.pdf",
+      "matiere": "maths",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "public": "classe",
+      "type": "jeux",
+      "corrige": "inclus",
+      "origine": "IREM (université)"
+    }
+  ]
+}
