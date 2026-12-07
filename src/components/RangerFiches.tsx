@@ -5,6 +5,7 @@ import { Avatar, ClasseChip, MatiereChip } from './Teintes'
 import { Choix, Vide, cx } from './ui'
 import { nomEleve, type Fiche } from '../lib/types'
 import { MATIERES, TYPES_FICHE, type Matiere } from '../../shared/scolaire'
+import { PASTILLE_NOUVELLE, marquerVues, useFichesVues } from '../lib/fichesVues'
 
 type Rangement = 'eleve' | 'matiere' | 'date'
 const RANGEMENTS: { id: Rangement; label: string }[] = [
@@ -34,6 +35,17 @@ export default function RangerFiches({ fiches, onChange, vide }: { fiches: Fiche
   const [recherche, setRecherche] = useState('')
   const [matiere, setMatiere] = useState<Matiere | null>(null)
   const changerRangement = (r: Rangement | null) => { if (!r) return; setRangement(r); localStorage.setItem(CLE, r) }
+  // Nouvelles fiches : une pastille sur le groupe tant qu'on ne l'a pas déplié. Une fois
+  // déplié, elles comptent comme vues, mais gardent l'étiquette « Nouvelle » jusqu'au départ.
+  const { estNouvelle } = useFichesVues()
+  const [aMontrer, setAMontrer] = useState<Set<string>>(() => new Set())
+  function ouvert(g: Groupe, estOuvert: boolean) {
+    if (!estOuvert) return
+    const ids = g.fiches.filter(estNouvelle).map(f => f.id)
+    if (!ids.length) return
+    setAMontrer(s => new Set([...s, ...ids]))
+    marquerVues(ids)
+  }
 
   const matieres = useMemo(() => [...new Set(fiches.map(f => f.matiere))].filter(m => m in MATIERES), [fiches])
   const filtrees = useMemo(() => {
@@ -94,19 +106,27 @@ export default function RangerFiches({ fiches, onChange, vide }: { fiches: Fiche
       </div>
 
       {!groupes.length && <Vide>Aucune fiche ne correspond.</Vide>}
-      {groupes.map(g => (
-        <details key={g.cle} open={groupes.length <= 3 || !!recherche || !!matiere}
+      {groupes.map(g => {
+        const n = g.fiches.filter(estNouvelle).length
+        return (
+        <details key={g.cle} open={!!recherche || !!matiere} onToggle={e => ouvert(g, (e.currentTarget as HTMLDetailsElement).open)}
           className="group rounded-xl border border-line/15 bg-card">
           <summary className="flex min-h-[56px] cursor-pointer list-none items-center gap-3 px-4 py-2 text-body font-semibold text-ink [&::-webkit-details-marker]:hidden">
-            <span className="min-w-0 flex-1">{g.titre}</span>
+            {/* Une fiche vient d'arriver : pastille jaune dans le coin, comme une notification. */}
+            <span className="relative min-w-0 flex-1">
+              {n > 0 && <span aria-hidden className={`absolute -left-1.5 -top-1 z-10 ${PASTILLE_NOUVELLE}`} />}
+              {g.titre}
+              {n > 0 && <span className="sr-only">, {n > 1 ? `${n} nouvelles fiches` : 'une nouvelle fiche'}</span>}
+            </span>
             <span className="shrink-0 rounded-full bg-sunken px-2.5 py-0.5 text-label tabular-nums text-muted">{g.fiches.length}</span>
             <ChevronDown size={18} aria-hidden className="shrink-0 text-muted transition-transform duration-court group-open:rotate-180" />
           </summary>
           <div className="border-t border-line/10 px-4">
-            <ListeFiches fiches={g.fiches} avecEleve={rangement !== 'eleve'} onChange={onChange} vide="" />
+            <ListeFiches fiches={g.fiches} avecEleve={rangement !== 'eleve'} onChange={onChange} vide="" nouvelles={aMontrer} />
           </div>
         </details>
-      ))}
+        )
+      })}
     </div>
   )
 }

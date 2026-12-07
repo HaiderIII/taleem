@@ -8,8 +8,10 @@ import { nomEleve, sourcesDe, type Fiche } from '../lib/types'
 import { STATUTS_FICHE, TYPES_FICHE, dureeLisible, type StatutFiche } from '../../shared/scolaire'
 
 /** Les fiches PDF : ouvrir l'énoncé pour l'imprimer, le corrigé pour le bénévole, et les marquer. */
-export default function ListeFiches({ fiches, avecEleve = false, onChange, vide }: {
+export default function ListeFiches({ fiches, avecEleve = false, onChange, vide, nouvelles }: {
   fiches: Fiche[]; avecEleve?: boolean; onChange: () => void; vide: string
+  /** Les fiches à étiqueter « Nouvelle ». */
+  nouvelles?: Set<string>
 }) {
   async function marquer(id: string, statut: StatutFiche) {
     await api.patch(`/fiches/${id}`, { statut })
@@ -25,6 +27,7 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide 
             <MatiereChip matiere={f.matiere} />
             {!!f.duree_min && <Chip tone="neutre">{dureeLisible(f.duree_min)}</Chip>}
             {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{STATUTS_FICHE[f.statut]}</Chip>}
+            {nouvelles?.has(f.id) && <Chip tone="now">Nouvelle</Chip>}
             <span className="text-micro text-muted">{quand(f.cree_le)}</span>
           </div>
           <p className="mt-1.5 text-body font-semibold text-ink">

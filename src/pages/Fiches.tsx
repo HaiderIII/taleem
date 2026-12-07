@@ -6,6 +6,7 @@ import MacStatut from '../components/MacStatut'
 import ListeDemandes from '../components/ListeDemandes'
 import { useDonnees } from '../lib/useDonnees'
 import type { Demande, Fiche } from '../lib/types'
+import { PASTILLE_NOUVELLE, useFichesVues } from '../lib/fichesVues'
 
 const ONGLETS = ['imprimer', 'demander', 'file', 'faites'] as const
 
@@ -28,13 +29,19 @@ export default function Fiches() {
   const recentes = demandes.donnees?.filter(d => d.statut === 'faite' && d.faite_le && Date.now() - Date.parse(d.faite_le) < 3 * 3600e3) ?? []
   const aImprimer = fiches.donnees?.filter(f => f.statut === 'reserve' || f.statut === 'imprimee') ?? []
   const faites = fiches.donnees?.filter(f => f.statut === 'faite' || f.statut === 'archivee') ?? []
+  const { estNouvelle } = useFichesVues()
+  const nouvelles = aImprimer.filter(estNouvelle).length
+  // Le nom de l'onglet, avec la pastille jaune quand une fiche vient d'arriver.
+  const avecPastille = (texte: string, n: number) => n
+    ? <span className="inline-flex items-center gap-1.5">{texte}<span aria-hidden className={PASTILLE_NOUVELLE} /><span className="sr-only">, {n} nouvelle{n > 1 ? 's' : ''}</span></span>
+    : texte
 
   return (
     <Page>
       <PageHeader section="fiches" subtitle="Préparées par Claude pour chaque élève, à imprimer. Le corrigé est à part, pour le bénévole." />
       {onglet !== 'demander' && <div className="mb-5"><MacStatut /></div>}
       <Tabs value={onglet} onChange={setOnglet} tabs={[
-        { id: 'imprimer', label: `À imprimer${aImprimer.length ? ` (${aImprimer.length})` : ''}` },
+        { id: 'imprimer', label: avecPastille(`À imprimer${aImprimer.length ? ` (${aImprimer.length})` : ''}`, nouvelles) },
         { id: 'demander', label: 'Demander' },
         { id: 'file', label: `File${enCours.length ? ` (${enCours.length})` : ''}` },
         { id: 'faites', label: 'Faites' },
