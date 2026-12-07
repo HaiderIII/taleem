@@ -16,7 +16,11 @@ export default function Layout() {
     document.title = s && s.id !== 'jour' ? `${s.label} · Taleem` : 'Taleem'
     window.scrollTo(0, 0)
   }, [location.pathname])
-  useApparition(location.pathname)
+  useApparition()
+  // L'onglet de la section ouverte reste visible dans la barre qui défile.
+  useEffect(() => {
+    document.querySelector('nav[aria-label="Sections"] a[aria-current="page"]')?.scrollIntoView({ inline: 'nearest', block: 'nearest' })
+  }, [location.pathname, prenom])
 
   if (!pret) return null
   if (!prenom) return <Connexion />

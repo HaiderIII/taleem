@@ -15,7 +15,7 @@ export default function MacStatut({ compact = false }: { compact?: boolean }) {
   if (!donnees) return null
   const { mac, file } = donnees
   const texte = mac.en_ligne
-    ? mac.travail ? `Le Mac travaille : ${mac.travail}` : 'Le Mac est allumé : une demande est traitée en 1 à 3 minutes.'
+    ? mac.travail ? `Le Mac travaille : ${mac.travail}.` : 'Le Mac est allumé : une demande est traitée en 1 à 3 minutes.'
     : `Le Mac est éteint${mac.vu_le ? ` (vu ${quand(mac.vu_le)})` : ''} : les demandes attendent son retour. Pense aux fiches en réserve.`
   return (
     <p className={cx('flex items-start gap-2.5 text-body-sm', compact ? 'text-muted' : 'rounded-lg bg-sunken px-4 py-3 text-ink')} aria-live="polite">

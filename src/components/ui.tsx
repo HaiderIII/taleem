@@ -89,7 +89,7 @@ export function Block({
   title, aside, children, className,
 }: { title?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cx('apparait border-t border-line/10 py-6 first:border-t-0 first:pt-0', className)}>
+    <section className={cx('apparait border-t border-line/10 py-6 first:border-t-0 first:pt-0 [.sticky+&]:border-t-0 [.sticky+&]:pt-0', className)}>
       {(title || aside) && (
         <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           {title && <h2 className="text-title font-semibold text-ink">{title}</h2>}

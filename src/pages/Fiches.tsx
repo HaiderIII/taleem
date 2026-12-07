@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Block, Chargement, Erreur, Page, PageHeader, Tabs, useTabParam } from '../components/ui'
+import { Chargement, Erreur, Page, PageHeader, Tabs, useTabParam } from '../components/ui'
 import FormDemande from '../components/FormDemande'
 import ListeFiches from '../components/ListeFiches'
 import ListeDemandes from '../components/ListeDemandes'
@@ -37,7 +37,7 @@ export default function Fiches() {
       ]} />
       {fiches.erreur && <Erreur>{fiches.erreur}</Erreur>}
       {onglet === 'imprimer' && (fiches.donnees ? <ListeFiches fiches={aImprimer} avecEleve onChange={recharger} vide="Aucune fiche prête pour l’instant." /> : <Chargement />)}
-      {onglet === 'demander' && <Block><FormDemande onEnvoyee={() => { recharger(); setOnglet('file') }} /></Block>}
+      {onglet === 'demander' && <FormDemande onEnvoyee={() => { recharger(); setOnglet('file') }} />}
       {onglet === 'file' && (demandes.donnees ? <ListeDemandes demandes={demandes.donnees} avecEleve onChange={recharger} /> : <Chargement />)}
       {onglet === 'faites' && (fiches.donnees ? <ListeFiches fiches={faites} avecEleve onChange={recharger} vide="Rien pour l’instant." /> : <Chargement />)}
     </Page>
