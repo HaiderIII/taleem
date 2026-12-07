@@ -37,3 +37,22 @@ describe('durée demandée', () => {
     expect(dureeLisible(90)).toBe('1 h 30')
   })
 })
+
+import { derniereSeance, prochaineSeance, seanceVoisine, estJourDeSeance } from '../shared/scolaire'
+
+describe('séances du dimanche', () => {
+  it('le lundi 7 décembre 2026 : dernière le 6, prochaine le 13', () => {
+    expect(derniereSeance('2026-12-07')).toBe('2026-12-06')
+    expect(prochaineSeance('2026-12-07')).toBe('2026-12-13')
+  })
+  it('un dimanche, c’est la séance du jour', () => {
+    expect(estJourDeSeance('2026-12-13')).toBe(true)
+    expect(derniereSeance('2026-12-13')).toBe('2026-12-13')
+    expect(prochaineSeance('2026-12-13')).toBe('2026-12-13')
+  })
+  it('les flèches vont d’un dimanche à l’autre', () => {
+    expect(seanceVoisine('2026-12-06', -1)).toBe('2026-11-29')
+    expect(seanceVoisine('2026-12-06', 1)).toBe('2026-12-13')
+    expect(seanceVoisine('2026-12-09', -1)).toBe('2026-12-06')
+  })
+})

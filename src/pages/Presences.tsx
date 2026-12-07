@@ -8,7 +8,7 @@ import { api } from '../lib/api'
 import { aujourdhui, dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe, type LigneSeance } from '../lib/types'
-import { PRESENCES, type Presence } from '../../shared/scolaire'
+import { PRESENCES, type Presence, derniereSeance } from '../../shared/scolaire'
 
 const OPTIONS = (Object.keys(PRESENCES) as Presence[]).map(id => ({ id, label: PRESENCES[id] }))
 const TONS: Partial<Record<Presence, string>> = {
@@ -31,7 +31,7 @@ export default function Presences() {
 }
 
 function Appel() {
-  const [date, setDate] = useState(aujourdhui)
+  const [date, setDate] = useState(() => derniereSeance())
   const { donnees, erreur, setDonnees } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
   const [echec, setEchec] = useState<string | null>(null)
 

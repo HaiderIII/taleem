@@ -8,7 +8,7 @@ import { api } from '../lib/api'
 import { aujourdhui, dateLongue, decaler } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type LigneSeance } from '../lib/types'
-import { COULEURS, type Couleur } from '../../shared/scolaire'
+import { COULEURS, type Couleur, derniereSeance } from '../../shared/scolaire'
 
 const ROND: Record<Couleur, string> = { vert: 'bg-vert', orange: 'bg-orange', rouge: 'bg-rouge' }
 const OPTIONS = (Object.keys(COULEURS) as Couleur[]).map(id => ({
@@ -28,7 +28,7 @@ export default function Comportement() {
 }
 
 function Seance() {
-  const [date, setDate] = useState(aujourdhui)
+  const [date, setDate] = useState(() => derniereSeance())
   const { donnees, erreur, setDonnees } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
   const presents = donnees?.filter(e => e.presence === 'present' || e.presence === 'retard') ?? []
   const liste = presents.length ? presents : donnees ?? []

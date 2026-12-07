@@ -5,39 +5,52 @@ import MacStatut from '../components/MacStatut'
 import NotePassation from '../components/NotePassation'
 import { Avatar, ClasseChip } from '../components/Teintes'
 import { aujourdhui, dateLongue } from '../lib/dates'
+import { NOM_JOUR_SEANCE, derniereSeance, estJourDeSeance, joursEntre, prochaineSeance } from '../../shared/scolaire'
 import { useSession } from '../lib/session'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type LigneSeance } from '../lib/types'
 
+const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
+
 export default function Jour() {
   const { prenom } = useSession()
-  const date = aujourdhui()
-  const { donnees, erreur } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
+  // L'aide aux devoirs a lieu le dimanche. Le dimanche, tout parle de la séance du jour ;
+  // les autres jours, l'appel est celui du dernier dimanche et les notes à lire préparent le prochain.
+  const auj = aujourdhui()
+  const seance = estJourDeSeance(auj)
+  const derniere = derniereSeance(auj), prochaine = prochaineSeance(auj)
+  const { donnees, erreur } = useDonnees<LigneSeance[]>(`/seance?date=${derniere}`)
+  const avant = useDonnees<LigneSeance[]>(seance ? null : `/seance?date=${prochaine}`)
+  const pourLaSeance = seance ? donnees : avant.donnees
   const pointes = donnees?.filter(e => e.presence).length ?? 0
-  const presents = donnees?.filter(e => e.presence === 'present' || e.presence === 'retard') ?? []
-  const aLire = (presents.length ? presents : donnees ?? []).filter(e => e.precedente?.note || e.precedente?.couleur === 'rouge')
+  const presents = seance ? donnees?.filter(e => e.presence === 'present' || e.presence === 'retard') ?? [] : []
+  const aLire = (presents.length ? presents : pourLaSeance ?? []).filter(e => e.precedente?.note || e.precedente?.couleur === 'rouge')
   const reserve = donnees?.reduce((s, e) => s + e.reserve, 0) ?? 0
+  const dans = joursEntre(auj, prochaine)
+  const sousTitre = seance
+    ? <>{majuscule(dateLongue(auj))} · <span className="font-semibold text-ink">jour de séance</span></>
+    : <>{majuscule(dateLongue(auj))} · prochaine séance {NOM_JOUR_SEANCE}{dans === 1 ? ', demain' : ` ${dateLongue(prochaine).replace(/^\S+ /, '')}, dans ${dans} jours`}</>
 
   return (
     <Page>
-      <PageHeader section="jour" title={`Bonjour ${prenom}`} subtitle={<span className="first-letter:uppercase">{dateLongue(date)}</span>} />
+      <PageHeader section="jour" title={`Bonjour ${prenom}`} subtitle={sousTitre} />
       {erreur && <Erreur>{erreur}</Erreur>}
       {!donnees ? <Chargement /> : (
         <>
           <Block>
             <div className="grid gap-3 sm:grid-cols-3">
-              <Raccourci to="/presences" icone={<ClipboardCheck size={20} />} titre="Faire l’appel"
+              <Raccourci to="/presences" icone={<ClipboardCheck size={20} />} titre={seance ? 'Faire l’appel' : 'Appel de dimanche dernier'}
                 detail={donnees.length ? `${pointes} sur ${donnees.length} pointés` : 'Ajoute d’abord les élèves'} />
-              <Raccourci to="/comportement" icone={<Smile size={20} />} titre="Comportement" detail="Couleur et note de fin de séance" />
+              <Raccourci to="/comportement" icone={<Smile size={20} />} titre="Comportement" detail={seance ? 'Couleur et note de fin de séance' : 'Les notes de dimanche dernier'} />
               <Raccourci to="/fiches" icone={<FileText size={20} />} titre="Fiches" detail={reserve ? `${reserve} prête${reserve > 1 ? 's' : ''} à imprimer` : 'Demander une fiche'} />
             </div>
           </Block>
-          <Block title="À savoir aujourd’hui" aside={presents.length ? 'élèves présents' : 'tous les élèves'}>
-            {aLire.length === 0 ? <Vide>Aucune note laissée à la dernière séance.</Vide> : (
+          <Block title={seance ? 'À savoir aujourd’hui' : `À savoir pour ${NOM_JOUR_SEANCE}`} aside={presents.length ? 'élèves présents' : 'tous les élèves'}>
+            {!pourLaSeance ? <Chargement /> : aLire.length === 0 ? <Vide>Aucune note laissée à la dernière séance.</Vide> : (
               <ul className="space-y-5">
                 {aLire.map(e => (
                   <li key={e.id} className="apparait">
-                    <Link to={`/eleves/${e.id}`} className="mb-2 inline-flex items-center gap-3 text-body font-semibold text-ink no-underline hover:text-accent"><Avatar prenom={e.prenom} classe={e.classe} />{nomEleve(e)} <ClasseChip classe={e.classe} /></Link>
+                    <Link to={`/eleves/${e.id}`} className="mb-2 inline-flex items-center gap-3 text-body font-semibold text-ink no-underline hover:text-accent"><Avatar prenom={e.prenom} classe={e.classe} />{nomEleve(e)} <ClasseChip classe={e.classe} filiere={e.filiere} /></Link>
                     <NotePassation n={e.precedente!} />
                   </li>
                 ))}
