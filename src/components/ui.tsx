@@ -1,4 +1,4 @@
-import { useCallback, type ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { SECTION, type SectionId } from '../lib/sections'
@@ -166,11 +166,12 @@ export function Button({
   )
 }
 
-export function LienBouton({ to, children, variant = 'secondary' }: { to: string; children: ReactNode; variant?: 'primary' | 'secondary' }) {
+export function LienBouton({ to, children, variant = 'secondary', className }: { to: string; children: ReactNode; variant?: 'primary' | 'secondary'; className?: string }) {
   return (
     <Link to={to} className={cx(
       'inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-body-sm font-semibold no-underline transition-colors duration-court',
       variant === 'primary' ? 'bg-accent text-on-accent hover:bg-accent/90' : 'border border-line/20 bg-card text-ink hover:border-line/50',
+      className,
     )}>{children}</Link>
   )
 }
@@ -219,11 +220,12 @@ export function Choix<T extends string>({
         return (
           <button
             key={o.id}
+            type="button"
             role="radio"
             aria-checked={actif}
             onClick={() => onChange(actif ? null : o.id)}
             className={cx(
-              'min-h-[44px] whitespace-nowrap rounded-lg border px-3.5 text-body-sm font-semibold transition-colors duration-court ease-doux',
+              'inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-center text-body-sm font-semibold leading-tight transition-colors duration-court ease-doux sm:px-3.5',
               actif ? (tons?.[o.id] ?? 'border-accent bg-accent text-on-accent') : 'border-line/20 bg-card text-muted hover:border-line/50 hover:text-ink',
             )}
           >
@@ -233,6 +235,35 @@ export function Choix<T extends string>({
       })}
     </div>
   )
+}
+
+/**
+ * Un long texte de Claude (correction, analyse) : les premières lignes, puis « Lire la
+ * suite » pour ne pas noyer l'écran du téléphone. Court, il s'affiche en entier.
+ */
+export function TexteLong({ children, titre, className }: { children: string; titre?: ReactNode; className?: string }) {
+  const [ouvert, setOuvert] = useState(false)
+  const long = children.length > 420 || children.split('\n').length > 8
+  return (
+    <div className={cx('rounded-lg bg-sunken p-3 sm:p-4', className)}>
+      {titre && <p className="mb-1 text-label font-semibold text-ink">{titre}</p>}
+      <p className={cx('whitespace-pre-line text-body-sm', long && !ouvert && 'line-clamp-6')}>{children}</p>
+      {long && (
+        <button type="button" onClick={() => setOuvert(o => !o)} aria-expanded={ouvert}
+          className="mt-1 inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">
+          {ouvert ? 'Replier' : 'Lire la suite'}
+        </button>
+      )}
+    </div>
+  )
+}
+
+/** Les erreurs de fabrication, en français et sans jargon pour le bénévole. */
+export function erreurLisible(e: string | null | undefined): string {
+  if (!e) return ''
+  if (/hit your .*limit|usage limit|rate limit|limite d.utilisation/i.test(e)) return 'Claude avait atteint sa limite d’utilisation. Réessaie un peu plus tard.'
+  if (/timed? ?out|délai|ETIMEDOUT/i.test(e)) return 'Claude a mis trop de temps. Réessaie.'
+  return e
 }
 
 // ── Comportement ─────────────────────────────────────────────────────────────

@@ -18,22 +18,22 @@ export default function IlAFini({ d, recharger }: { d: Dossier; recharger: () =>
     return (
       <a href={`/api/fiches/${prete.id}/enonce`} target="_blank" rel="noreferrer"
         onClick={() => void api.patch(`/fiches/${prete.id}`, { statut: 'imprimee' }).then(recharger)}
-        className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-now px-4 text-body-sm font-semibold text-ink no-underline transition-transform duration-court hover:-translate-y-px">
-        <Sparkles size={16} aria-hidden /> Il a fini : fiche mélange
+        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-now px-3 text-center leading-tight text-body-sm font-semibold text-ink no-underline transition-transform duration-court hover:-translate-y-px">
+        <Sparkles size={16} aria-hidden className="shrink-0" /> Il a fini ses devoirs
       </a>
     )
   }
-  if (enCours) return <div className="w-full min-w-[14rem] sm:w-64"><p className="mb-1 text-micro font-semibold text-muted">Fiche mélange</p><Progression d={enCours} compact /></div>
+  if (enCours) return <div className="col-span-2 w-full sm:w-64"><p className="mb-1 text-micro font-semibold text-muted">Fiche mélange</p><Progression d={enCours} compact /></div>
   return (
-    <span className="flex flex-col items-end gap-1">
-      <Button disabled={etat === 'envoi'} onClick={async () => {
+    <span className="flex flex-col items-stretch gap-1 sm:items-end">
+      <Button className="!whitespace-normal px-3 text-center leading-tight" disabled={etat === 'envoi'} onClick={async () => {
         setEtat('envoi')
         try {
           await api.post('/demandes', { eleve_id: d.eleve.id, type: 'melange', matiere: 'plusieurs', urgent: true, consignes: 'Il a fini ses devoirs.' })
           setEtat(''); recharger()
         } catch (e) { setEtat((e as Error).message) }
       }}>
-        <Sparkles size={16} aria-hidden /> {etat === 'envoi' ? 'Demande…' : 'Il a fini : fiche mélange'}
+        <Sparkles size={16} aria-hidden className="shrink-0" /> {etat === 'envoi' ? 'Demande…' : 'Il a fini ses devoirs'}
       </Button>
       {etat && etat !== 'envoi' && <span className="text-micro text-attention">{etat}</span>}
     </span>

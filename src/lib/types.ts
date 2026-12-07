@@ -51,7 +51,7 @@ export interface Demande {
   statut: StatutDemande; erreur: string | null; fiche_id: string | null; cree_le: string
   lecon_id?: string | null
   /** Avancement : l'étape en cours et le pourcentage (0 à 100). */
-  etape?: Etape | null; progres?: number; prise_le?: string | null
+  etape?: Etape | null; progres?: number; prise_le?: string | null; faite_le?: string | null
   /** En attente : combien de fiches passent avant celle-ci. */
   avant?: number | null
 }

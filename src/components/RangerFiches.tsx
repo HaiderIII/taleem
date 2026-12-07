@@ -8,9 +8,9 @@ import { MATIERES, TYPES_FICHE, type Matiere } from '../../shared/scolaire'
 
 type Rangement = 'eleve' | 'matiere' | 'date'
 const RANGEMENTS: { id: Rangement; label: string }[] = [
-  { id: 'eleve', label: 'Par élève' },
-  { id: 'matiere', label: 'Par matière' },
-  { id: 'date', label: 'Par date' },
+  { id: 'eleve', label: 'Élève' },
+  { id: 'matiere', label: 'Matière' },
+  { id: 'date', label: 'Date' },
 ]
 const CLE = 'taleem.rangement-fiches'
 
@@ -67,7 +67,10 @@ export default function RangerFiches({ fiches, onChange, vide }: { fiches: Fiche
   return (
     <div className="space-y-4">
       <div className="space-y-3">
-        <Choix label="Ranger les fiches" value={rangement} onChange={changerRangement} options={RANGEMENTS} className="grid grid-cols-3 sm:flex" />
+        <div className="flex items-center gap-3">
+          <span className="shrink-0 text-label font-semibold text-muted">Ranger par</span>
+          <Choix label="Ranger les fiches" value={rangement} onChange={changerRangement} options={RANGEMENTS} className="grid flex-1 grid-cols-3 sm:flex sm:flex-none" />
+        </div>
         <div className="relative">
           <Search size={18} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input type="search" value={recherche} onChange={e => setRecherche(e.target.value)} placeholder="Chercher un élève, un titre, une notion"

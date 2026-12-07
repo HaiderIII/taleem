@@ -44,8 +44,15 @@ export default function Eleves() {
             <Block key={classe} title={<ClasseChip classe={classe} className="px-3 py-1 text-body" />} aside={`${liste.length} élève${liste.length > 1 ? 's' : ''}`}>
               {liste.map(e => (
                 <Row key={e.id} to={`/eleves/${e.id}`} label={nomEleve(e)} icon={<Avatar prenom={e.prenom} classe={e.classe} />}
-                  detail={e.matieres.length ? <span className="mt-1 flex flex-wrap gap-1.5">{e.matieres.map(m => <MatiereChip key={m} matiere={m} />)}</span> : 'Matières à préciser'}
-                  value={[e.reserve ? `${e.reserve} en réserve` : null, e.derniere_venue ? `venu le ${dateCourte(e.derniere_venue)}` : null].filter(Boolean).join(' · ')} />
+                  detail={<>
+                    <span className="mt-1 flex flex-wrap items-center gap-1.5">
+                      {e.filiere && <ClasseChip classe={e.classe} filiere={e.filiere} />}
+                      {e.matieres.length ? e.matieres.map(m => <MatiereChip key={m} matiere={m} />) : 'Matières à préciser'}
+                    </span>
+                    {(e.reserve > 0 || e.derniere_venue) && <span className="mt-1 block text-micro text-muted">
+                      {[e.reserve ? `${e.reserve} fiche${e.reserve > 1 ? 's' : ''} en réserve` : null, e.derniere_venue ? `venu le ${dateCourte(e.derniere_venue)}` : null].filter(Boolean).join(' · ')}
+                    </span>}
+                  </>} />
               ))}
             </Block>
           ))}

@@ -1,0 +1,125 @@
+{
+  "chapitres": [
+    {
+      "titre": "Présentation de l'exercice 15 : dictée de nombres et numération décimale",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "dictée de nombres de 2 à 4 chiffres",
+        "désignation orale et désignation écrite des nombres",
+        "numération décimale de position",
+        "base 10 : rapport de 10 entre unités de numération adjacentes",
+        "suite écrite et suite orale des nombres jusqu'à 10 000 (attendu CE2)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Étape 1 : cibler les difficultés (tableau des réponses erronées)",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "lien entre dénomination orale et dénomination écrite",
+        "noms des nombres de onze à seize et des dizaines (vingt, trente, quarante…)",
+        "irrégularités de la dénomination orale à partir de 70 (soixante-dix, quatre-vingts)",
+        "discrimination des sons proches (six / dix, sept / seize)",
+        "aspect positionnel de la numération décimale",
+        "place des zéros dans les grands nombres",
+        "grande comptine",
+        "analyse des erreurs d'écriture chiffrée"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Étape 2 : passer rapidement d'une dénomination orale à une dénomination écrite",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "décomposition additive (50 + 3 = 53)",
+        "petite comptine et grande comptine",
+        "noms des nombres de onze à seize, des dizaines",
+        "écriture de nombres avec quatre-vingts et quatre-vingt-dix",
+        "suite des nombres de 10 en 10 à partir d'un nombre non rond (furet)",
+        "mémoire de travail et longueur de la suite de mots",
+        "repères spatiaux : tableau de numération, sens d'écriture de gauche à droite",
+        "discrimination visuelle des chiffres 3 et 5, 3 et 8, 6 et 9"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Jeux et activités pour travailler la dénomination orale et écrite",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "suite des nombres et écriture chiffrée (jeu de Kim sur la bande numérique, ardoise)",
+        "reconnaître un nombre à partir de ses chiffres (devinettes : unités, dizaines, pair)",
+        "combinaisons de chiffres en lettres (trois cent soixante-dix, trois cent sept, trente-sept)",
+        "cartes d'identité du nombre : écritures et décompositions",
+        "application Mathia (les nombres autrement, écrire un nombre)",
+        "vigilance : confusions auditives (trouble auditif, phonologique) et élèves allophones (chiffre 7 sans barre)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Maîtriser l'aspect positionnel : monnaie, étiquettes et classes de nombres",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "valeur des unités de numération selon la position du chiffre",
+        "échanges par groupements en base 10 (10 pièces de 1 euro, billet de 10 euros, billet de 100 euros)",
+        "tableau de numération comme outil ponctuel",
+        "ordre croissant et décroissant de chiffres tirés au sort",
+        "présence utile ou inutile du zéro",
+        "classes de nombres : unités simples, mille, millions",
+        "anticiper le nombre de chiffres d'un nombre dicté"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Zéros, grands nombres et décomposition (élèves en difficulté sur les zéros)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "utilité des zéros pour la quantité (0192, 1 092, 1 920)",
+        "nombres compris entre 100 et 1 000 (1 003, 103, 0103)",
+        "centaines, unités simples et unités de mille (trois centaines et deux unités : 302)",
+        "lecture en lettres d'un nombre écrit avec le tableau de numération (neuf mille vingt-cinq)",
+        "écriture en chiffres de nombres à zéros (trois mille six cent vingt, cinq mille six cents)",
+        "décomposition en sommes de produits (3 092 = 3 x 1 000 + 9 x 10 + 2 x 1)",
+        "justifier une écriture par la décomposition"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche d'intervention pour l'enseignant (Évaluations nationales de début de CM1, août 2026), pas une fiche élève : elle analyse les erreurs de la dictée et propose des pistes. Pas de corrigé dans le document, donc corrige_page est null. Le texte est exploitable mais bruité : des caractères parasites « àitem » dans le texte (lignes 74, 77, 81, 84, 112 à 117 de l'extraction) ; les numéros d'items du tableau p.3 ne sont pas extraits (la colonne « Items » est vide, donc on ne sait pas à quel item rattacher chaque erreur) ; les taux de réussite p.4 (« % ») sont absents ; la phrase « Les erreurs repérées aux items relèvent… » (p.4, l.156) n'a pas ses numéros d'items. Page 2 ne contient que le titre « Exercice 15 » : la dictée elle-même (12 nombres : 4 à 2 chiffres, 4 à 3, 4 à 4) n'est pas dans le texte, sans doute une image : à vérifier sur le PDF avant de s'en servir. Incohérence interne : p.2 dit « L'exercice 13 » alors que le titre dit 15. Il manque une parenthèse fermante ligne 157 (« confusion 69/79, 83/93, 81/91 »). Le document ne traite que CE2 et CM1 alors que le catalogue le donne aussi pour CM2 ; l'étape 2 vise l'objectif « jusqu'à 999 999 » en CM1. Trois points à ne pas transformer en diagnostic par un bénévole : le trouble auditif ou phonologique (orienter vers le médecin scolaire), les élèves allophones (le 7 sans barre), et les confusions de sons proches. Les ressources externes citées (guide CP p.37, application Mathia) ne sont pas dans le PDF.",
+  "indexe_le": "2026-12-07"
+}

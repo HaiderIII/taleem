@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ExternalLink } from 'lucide-react'
-import { Chip, Input, Page, PageHeader, Vide, cx } from '../components/ui'
+import { Chip, Input, Page, PageHeader, Select, Vide, cx } from '../components/ui'
 import { NIVEAUX, RESSOURCES, TYPES_RESSOURCE, type Niveau, type TypeRessource } from '../data/ressources'
 
 const sansAccents = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -71,8 +71,16 @@ function Filtres<T extends string>({ label, valeur, onChange, options }: {
   label: string; valeur: T | null; onChange: (v: T | null) => void; options: { id: T; label: string; n: number }[]
 }) {
   return (
-    <div className="-mx-marge mb-2 overflow-x-auto scrollbar-none px-marge" role="group" aria-label={label}>
-      <div className="flex gap-2">
+    <div className="mb-2" role="group" aria-label={label}>
+      {/* Au téléphone, une liste déroulante : huit boutons prendraient tout l'écran. */}
+      <label className="block sm:hidden">
+        <span className="sr-only">{label}</span>
+        <Select value={valeur ?? ''} onChange={e => onChange((e.target.value || null) as T | null)}>
+          <option value="">{label} : tous</option>
+          {options.filter(o => o.n || valeur === o.id).map(o => <option key={o.id} value={o.id}>{label} : {o.label} ({o.n})</option>)}
+        </Select>
+      </label>
+      <div className="hidden flex-wrap gap-2 sm:flex">
         <Bouton actif={!valeur} onClick={() => onChange(null)}>{label} : tous</Bouton>
         {options.map(o => (
           <Bouton key={o.id} actif={valeur === o.id} onClick={() => onChange(valeur === o.id ? null : o.id)} desactive={!o.n && valeur !== o.id}>
@@ -87,7 +95,7 @@ function Filtres<T extends string>({ label, valeur, onChange, options }: {
 function Bouton({ actif, onClick, desactive, children }: { actif: boolean; onClick: () => void; desactive?: boolean; children: React.ReactNode }) {
   return (
     <button onClick={onClick} disabled={desactive} aria-pressed={actif}
-      className={cx('min-h-[40px] shrink-0 whitespace-nowrap rounded-lg border px-3.5 text-label font-semibold transition-colors duration-court ease-doux disabled:opacity-40',
+      type="button" className={cx('min-h-[44px] shrink-0 whitespace-nowrap rounded-lg border px-3.5 text-label font-semibold transition-colors duration-court ease-doux disabled:opacity-40',
         actif ? 'border-accent bg-accent text-on-accent' : 'border-line/15 bg-card text-muted hover:border-line/40 hover:text-ink')}>
       {children}
     </button>

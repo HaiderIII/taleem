@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { FileText, Lightbulb, Printer, RotateCcw, Send, Trash2 } from 'lucide-react'
-import { Button, Champ, Chargement, Erreur, Page, PageHeader, Textarea } from '../components/ui'
+import { Button, Champ, Chargement, Erreur, Page, PageHeader, Textarea, TexteLong } from '../components/ui'
 import { Etape, FilEtapes } from '../components/Etape'
 import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { PhotosLocales, Vignettes } from '../components/Photos'
@@ -44,7 +44,7 @@ export default function Lecon() {
   return (
     <Page>
       <PageHeader section="eleves" title={l.titre || `Leçon de ${MATIERES[l.matiere].toLowerCase()}`}
-        subtitle={<span className="flex flex-wrap items-center gap-2"><Link to={`/eleves/${l.eleve_id}?tab=lecons`} className="font-semibold text-accent">{nomEleve(l)}</Link><ClasseChip classe={l.classe} /><MatiereChip matiere={l.matiere} /><span>{dateCourte(l.date)}</span></span>} />
+        subtitle={<span className="flex flex-wrap items-center gap-2"><Link to={`/eleves/${l.eleve_id}?tab=lecons`} className="inline-flex min-h-[44px] items-center font-semibold text-accent">{nomEleve(l)}</Link><ClasseChip classe={l.classe} /><MatiereChip matiere={l.matiere} /><span>{dateCourte(l.date)}</span></span>} />
       <FilEtapes etapes={['Leçon', 'Contrôle', 'Réponses', 'Mémo']} actuelle={actuelle} />
 
       <Etape n={n++} titre="La leçon" etat="fait">
@@ -136,7 +136,7 @@ function Reponses({ copies }: { copies: Copie[] }) {
       <Vignettes petit urls={copies.map((c, i) => ({ url: `/api/copies/${c.id}/image`, alt: `Ses réponses, page ${i + 1}` }))} />
       {remarque && <p className="text-body-sm"><span className="font-semibold">Ta remarque :</span> {remarque}</p>}
       {analyse
-        ? <div className="rounded-lg bg-sunken p-4"><p className="mb-1 text-label font-semibold text-ink">La correction de Claude</p><p className="whitespace-pre-line text-body-sm">{analyse}</p></div>
+        ? <TexteLong titre="La correction de Claude">{analyse}</TexteLong>
         : <p className="text-body-sm text-muted">Claude corrige ses réponses avec le mémo, juste en dessous.</p>}
     </div>
   )

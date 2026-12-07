@@ -314,7 +314,7 @@ async function remplirReserve(r) {
 }
 
 /** Le prochain PDF de la bibliothèque sans index des chapitres (null : tout est indexé). */
-function aIndexer() {
+export function aIndexer() {
   return new Promise(resolve => {
     const p = spawn('node', [join(racine, 'outils', 'ressources.mjs'), 'a-indexer'], { cwd: racine })
     let s = ''
@@ -324,7 +324,7 @@ function aIndexer() {
   })
 }
 
-async function indexer(r) {
+export async function indexer(r) {
   const { ok } = await claude(
     `Indexe le PDF « ${r.titre} » de la bibliothèque Taleem (id ${r.id}, ${r.pages} pages, ${r.matiere}, ${r.classes.join(', ')}). ` +
     `Lis son texte page par page (${r.texte} ; les pages sont séparées par un saut de page, ou node outils/ressources.mjs page ${r.id} <n>). ` +

@@ -2,8 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { BookOpenCheck, Camera, ChevronRight, Trash2 } from 'lucide-react'
 import {
-  Block, Button, Chargement, Chip, Erreur, LienBouton, Page, PageHeader, Pastille, Tabs, Vide, cx, useTabParam,
-} from '../components/ui'
+  Block, Button, Chargement, Chip, Erreur, LienBouton, Page, PageHeader, Pastille, Tabs, Vide, cx, useTabParam, TexteLong } from '../components/ui'
 import FormEleve from '../components/FormEleve'
 import FormDemande from '../components/FormDemande'
 import ListeFiches from '../components/ListeFiches'
@@ -39,10 +38,10 @@ export default function Eleve() {
     <Page>
       <PageHeader section="eleves" title={nomEleve(e)}
         subtitle={<span className="flex flex-wrap items-center gap-2"><ClasseChip classe={e.classe} filiere={e.filiere} />{e.matieres.length ? e.matieres.map(m => <MatiereChip key={m} matiere={m} />) : 'matières à préciser'}{!e.actif && ' · ne vient plus'}</span>}
-        actions={e.actif && <>
-          <LienBouton variant="primary" to={`/eleves/${e.id}/lecon`}><BookOpenCheck size={18} aria-hidden /> Contrôler une leçon</LienBouton>
+        actions={e.actif && <div className="grid w-full grid-cols-2 items-start gap-2 sm:flex sm:w-auto">
+          <LienBouton variant="primary" to={`/eleves/${e.id}/lecon`} className="!whitespace-normal px-3 text-center leading-tight"><BookOpenCheck size={18} aria-hidden className="shrink-0" /> Contrôler une leçon</LienBouton>
           <IlAFini d={d} recharger={recharger} />
-        </>} />
+        </div>} />
       <Tabs value={onglet} onChange={setOnglet} tabs={[
         { id: 'suivi', label: 'Suivi' },
         { id: 'lecons', label: `Leçons${d.lecons.length ? ` (${d.lecons.length})` : ''}` },
@@ -59,7 +58,7 @@ export default function Eleve() {
             <ListeFiches fiches={d.fiches.filter(f => f.statut === 'reserve' || f.statut === 'imprimee')} onChange={recharger}
               vide="Pas de fiche prête. Demande-en une ci-dessous, ou attends la réserve préparée par le Mac." />
           </Block>
-          <Block title="Demander une fiche"><FormDemande eleveId={e.id} onEnvoyee={recharger} /></Block>
+          <Block title="Demander une fiche"><FormDemande eleveId={e.id} matieres={e.matieres} onEnvoyee={recharger} /></Block>
           {d.demandes.some(x => x.statut !== 'faite' && x.statut !== 'annulee') && (
             <Block title="Demandes en cours"><ListeDemandes demandes={d.demandes.filter(x => x.statut !== 'faite' && x.statut !== 'annulee')} onChange={recharger} /></Block>
           )}
@@ -188,7 +187,7 @@ function Copies({ d, recharger }: { d: Dossier; recharger: () => void }) {
                     <div><p className="mb-1 text-micro text-muted">Sa copie</p><Vignettes petit urls={copies.map(c => ({ url: `/api/copies/${c.id}/image`, alt: `Copie du ${dateCourte(c.date)}` }))} /></div>
                   </div>
                   {copies.find(c => c.commentaire)?.commentaire && <p className="mt-2 text-body-sm">{copies.find(c => c.commentaire)!.commentaire}</p>}
-                  {copies.filter(c => c.analyse).map(c => <p key={c.id} className="mt-2 whitespace-pre-line rounded-lg bg-sunken p-3 text-body-sm">{c.analyse}</p>)}
+                  {copies.filter(c => c.analyse).map(c => <TexteLong key={c.id} className="mt-2">{c.analyse!}</TexteLong>)}
                   {copies.length > 0 && !copies.some(c => c.analyse) && <p className="mt-2 text-micro text-muted">Pas encore lu par Claude.</p>}
                 </li>
               )
@@ -197,8 +196,8 @@ function Copies({ d, recharger }: { d: Dossier; recharger: () => void }) {
               <li key={c.id} className="apparait">
                 <p className="mb-2 text-body font-semibold">{c.legende || (c.matiere ? MATIERES[c.matiere as Matiere] : 'Photo')} <span className="text-micro font-normal text-muted">{dateCourte(c.date)}</span></p>
                 <Vignettes petit urls={[{ url: `/api/copies/${c.id}/image`, alt: 'Copie' }]} />
-                {c.analyse && <p className="mt-2 whitespace-pre-line rounded-lg bg-sunken p-3 text-body-sm">{c.analyse}</p>}
-                <button className="mt-1 text-micro font-semibold text-attention" onClick={() => { if (confirm('Supprimer cette photo ?')) void api.delete(`/copies/${c.id}`).then(recharger) }}>Supprimer</button>
+                {c.analyse && <TexteLong className="mt-2">{c.analyse}</TexteLong>}
+                <button type="button" className="mt-1 inline-flex min-h-[44px] items-center text-micro font-semibold text-attention" onClick={() => { if (confirm('Supprimer cette photo ?')) void api.delete(`/copies/${c.id}`).then(recharger) }}>Supprimer</button>
               </li>
             ))}
           </ul>

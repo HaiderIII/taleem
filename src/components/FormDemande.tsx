@@ -11,11 +11,11 @@ const TYPES = TYPES_FORMULAIRE.map(id => ({ id, label: TYPES_FICHE[id].label }))
 const DUREES = [{ id: 'libre', label: 'Peu importe' }, ...DUREES_FICHE.map(m => ({ id: String(m), label: dureeLisible(m) }))]
 
 /** Demander une fiche à Claude : le Mac la fabrique (LaTeX → PDF) et la dépose sur le site. */
-export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; onEnvoyee?: () => void }) {
+export default function FormDemande({ eleveId, matieres, onEnvoyee }: { eleveId?: string; matieres?: Matiere[]; onEnvoyee?: () => void }) {
   const { donnees: eleves } = useDonnees<EleveListe[]>(eleveId ? null : '/eleves')
   const [eleve, setEleve] = useState(eleveId ?? '')
   const [type, setType] = useState<TypeFiche>('exercices')
-  const [matiere, setMatiere] = useState<Matiere | ''>('')
+  const [matiere, setMatiere] = useState<Matiere | ''>(matieres?.[0] ?? '')
   const [notion, setNotion] = useState('')
   const [consignes, setConsignes] = useState('')
   const [urgent, setUrgent] = useState(false)
@@ -82,7 +82,7 @@ export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; 
       </div>}
       <div>
         <span className="mb-1.5 block text-label font-semibold">Combien de temps l’occuper</span>
-        <Choix label="Durée de la fiche" options={DUREES} value={duree} onChange={v => v && setDuree(v)} className="grid grid-cols-4 sm:flex" />
+        <Choix label="Durée de la fiche" options={DUREES} value={duree} onChange={v => v && setDuree(v)} className="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2" />
         <p className="mt-1.5 text-micro text-muted">{minutes
           ? `Claude dose la fiche pour ${dureeLisible(minutes)} de travail à son rythme, avec un bonus pour s’il finit avant.`
           : 'Sinon, une fiche normale : 20 à 30 minutes, 10 à 20 pour un jeu.'}</p>

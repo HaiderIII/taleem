@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Trash2 } from 'lucide-react'
-import { Block, Button, Champ, Chargement, Chip, Erreur, Input, Page, PageHeader, Select, Textarea, Vide } from '../components/ui'
+import { Block, Button, Champ, Chargement, Chip, Erreur, Input, Page, PageHeader, Select, Textarea, Vide, TexteLong } from '../components/ui'
 import { AjoutPhotos, Vignettes } from '../components/Photos'
 import { api } from '../lib/api'
 import { dateLongue } from '../lib/dates'
@@ -44,7 +44,7 @@ export default function Travail() {
             {t.enonces.map(e => (
               <li key={e} className="space-y-1">
                 <Vignettes urls={[{ url: `/api/enonces/${e}/image`, alt: 'Énoncé' }]} />
-                <button className="text-micro font-semibold text-attention" onClick={() => { if (confirm('Retirer cette photo ?')) void api.delete(`/enonces/${e}`).then(recharger) }}>Retirer</button>
+                <button type="button" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-attention" onClick={() => { if (confirm('Retirer cette photo ?')) void api.delete(`/enonces/${e}`).then(recharger) }}>Retirer</button>
               </li>
             ))}
           </ul>
@@ -61,7 +61,7 @@ export default function Travail() {
             {parEleve.map(([eleveId, copies]) => (
               <li key={eleveId} className="apparait">
                 <p className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <Link to={`/eleves/${eleveId}?tab=copies`} className="text-body font-semibold text-ink no-underline hover:text-accent">{nomEleve(copies[0])}</Link>
+                  <Link to={`/eleves/${eleveId}?tab=copies`} className="inline-flex min-h-[44px] items-center text-body font-semibold text-ink no-underline hover:text-accent">{nomEleve(copies[0])}</Link>
                   <ClasseChip classe={copies[0].classe} />
                   {copies.find(c => c.note_ecole)?.note_ecole && <Chip tone="now">Note : {copies.find(c => c.note_ecole)!.note_ecole}</Chip>}
                 </p>
@@ -70,7 +70,7 @@ export default function Travail() {
                   {copies.map(c => <CopieVignette key={c.id} c={c} eleves={eleves ?? []} recharger={recharger} />)}
                 </ul>
                 {copies.filter(c => c.analyse).map(c => (
-                  <p key={c.id} className="mt-3 whitespace-pre-line rounded-lg bg-sunken p-3 text-body-sm">{c.analyse}</p>
+                  <TexteLong key={c.id} className="mt-3">{c.analyse!}</TexteLong>
                 ))}
               </li>
             ))}
@@ -97,7 +97,7 @@ function CopieVignette({ c, eleves, recharger }: { c: NonNullable<T['copies']>[n
   return (
     <li className="space-y-1">
       <Vignettes urls={[{ url: `/api/copies/${c.id}/image`, alt: `Copie de ${c.prenom}` }]} />
-      <button className="text-micro font-semibold text-accent" onClick={() => setOuvert(o => !o)}>{ouvert ? 'Fermer' : 'Corriger'}</button>
+      <button type="button" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent" onClick={() => setOuvert(o => !o)}>{ouvert ? 'Fermer' : 'Corriger'}</button>
       {ouvert && (
         <div className="w-56 space-y-2 rounded-lg border border-line/15 p-2">
           <Select aria-label="C’est la copie de" value={c.eleve_id} onChange={e => void api.patch(`/copies/${c.id}`, { eleve_id: e.target.value }).then(recharger)}>

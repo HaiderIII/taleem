@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { CheckCheck, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Block, Button, Chargement, Choix, Erreur, Page, PageHeader, Tabs, Vide, cx, useTabParam } from '../components/ui'
 import DateSeance from '../components/DateSeance'
 import { Avatar, ClasseChip } from '../components/Teintes'
@@ -45,6 +45,20 @@ function Appel() {
     }
   }
 
+  // Le cas courant : tout le monde est là. Un geste, puis on corrige les exceptions.
+  const [tous, setTous] = useState(false)
+  async function tousPresents() {
+    const aPointer = donnees?.filter(e => !e.presence) ?? []
+    setTous(true)
+    setDonnees(l => l?.map(e => e.presence ? e : { ...e, presence: 'present' }) ?? null)
+    try {
+      setEchec(null)
+      for (const e of aPointer) await api.put('/presences', { eleve_id: e.id, date, statut: 'present' })
+    } catch (e) {
+      setEchec((e as Error).message)
+    } finally { setTous(false) }
+  }
+
   const compte = useMemo(() => {
     const c = { present: 0, retard: 0, absent: 0, excuse: 0, rien: 0 }
     donnees?.forEach(e => { c[e.presence ?? 'rien']++ })
@@ -60,6 +74,11 @@ function Appel() {
         <Vide>Aucun élève pour l’instant. <Link to="/eleves" className="font-semibold text-accent">Ajouter les élèves</Link></Vide>
       ) : (
         <Block aside={`${compte.present + compte.retard} présents · ${compte.absent + compte.excuse} absents · ${compte.rien} à pointer`}>
+          {compte.rien > 0 && (
+            <Button variant="primary" onClick={() => void tousPresents()} disabled={tous} className="mb-2 w-full sm:w-auto">
+              <CheckCheck size={18} aria-hidden /> {compte.rien === donnees.length ? 'Tout le monde est là' : `Les ${compte.rien} autres sont là`}
+            </Button>
+          )}
           <ul className="divide-y divide-line/10">
             {donnees.map(e => (
               <li key={e.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:gap-4">
@@ -68,7 +87,7 @@ function Appel() {
                   <span className="text-body font-semibold text-ink">{nomEleve(e)}</span>
                   <ClasseChip classe={e.classe} filiere={e.filiere} />
                 </Link>
-                <Choix label={`Présence de ${e.prenom}`} options={OPTIONS} value={e.presence} onChange={v => void pointer(e.id, v)} tons={TONS} className="grid grid-cols-2 sm:flex" />
+                <Choix label={`Présence de ${e.prenom}`} options={OPTIONS} value={e.presence} onChange={v => void pointer(e.id, v)} tons={TONS} className="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2" />
               </li>
             ))}
           </ul>

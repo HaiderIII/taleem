@@ -24,12 +24,14 @@ export default function Fiches() {
   }, [attente, demandes.recharger, fiches.recharger]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const recharger = () => { void fiches.recharger(); void demandes.recharger() }
+  // La file montre ce qui attend ou se fabrique ; les fiches prêtes depuis peu restent à portée, repliées.
+  const recentes = demandes.donnees?.filter(d => d.statut === 'faite' && d.faite_le && Date.now() - Date.parse(d.faite_le) < 3 * 3600e3) ?? []
   const aImprimer = fiches.donnees?.filter(f => f.statut === 'reserve' || f.statut === 'imprimee') ?? []
   const faites = fiches.donnees?.filter(f => f.statut === 'faite' || f.statut === 'archivee') ?? []
 
   return (
     <Page>
-      <PageHeader section="fiches" subtitle="Les fiches PDF préparées par Claude pour chaque élève, à imprimer. Le corrigé est à part, pour le bénévole." />
+      <PageHeader section="fiches" subtitle="Préparées par Claude pour chaque élève, à imprimer. Le corrigé est à part, pour le bénévole." />
       {onglet !== 'demander' && <div className="mb-5"><MacStatut /></div>}
       <Tabs value={onglet} onChange={setOnglet} tabs={[
         { id: 'imprimer', label: `À imprimer${aImprimer.length ? ` (${aImprimer.length})` : ''}` },
@@ -40,7 +42,20 @@ export default function Fiches() {
       {fiches.erreur && <Erreur>{fiches.erreur}</Erreur>}
       {onglet === 'imprimer' && (fiches.donnees ? <RangerFiches fiches={aImprimer} onChange={recharger} vide="Aucune fiche prête pour l’instant." /> : <Chargement />)}
       {onglet === 'demander' && <FormDemande onEnvoyee={() => { recharger(); setOnglet('file') }} />}
-      {onglet === 'file' && (demandes.donnees ? <ListeDemandes demandes={demandes.donnees} avecEleve onChange={recharger} /> : <Chargement />)}
+      {onglet === 'file' && (demandes.donnees ? (
+        <>
+          <ListeDemandes demandes={enCours} avecEleve onChange={recharger} />
+          {recentes.length > 0 && (
+            <details className="group mt-6 rounded-xl border border-line/15 bg-card">
+              <summary className="flex min-h-[56px] cursor-pointer list-none items-center gap-3 px-4 text-body font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                <span className="flex-1">Prêtes ces dernières heures</span>
+                <span className="rounded-full bg-sunken px-2.5 py-0.5 text-label tabular-nums text-muted">{recentes.length}</span>
+              </summary>
+              <div className="border-t border-line/10 px-4"><ListeDemandes demandes={recentes} avecEleve onChange={recharger} /></div>
+            </details>
+          )}
+        </>
+      ) : <Chargement />)}
       {onglet === 'faites' && (fiches.donnees ? <RangerFiches fiches={faites} onChange={recharger} vide="Rien pour l’instant." /> : <Chargement />)}
     </Page>
   )

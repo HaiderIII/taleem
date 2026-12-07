@@ -33,13 +33,13 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide 
           </p>
           {f.resume && <p className="mt-0.5 text-body-sm text-muted">{f.resume}</p>}
           <Sources f={f} />
-          {f.lecon_id && <Link to={`/lecons/${f.lecon_id}`} className="mt-1 inline-block text-body-sm font-semibold text-accent">Voir la leçon et ses réponses</Link>}
+          {f.lecon_id && <Link to={`/lecons/${f.lecon_id}`} className="mt-1 inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">Voir la leçon et ses réponses</Link>}
           {f.imprimee_le && <p className="mt-0.5 text-micro text-muted">Imprimée {quand(f.imprimee_le)}{f.imprimee_par && ` par ${f.imprimee_par}`}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             <a href={`/api/fiches/${f.id}/enonce`} target="_blank" rel="noreferrer"
               onClick={() => f.statut === 'reserve' && void marquer(f.id, 'imprimee')}
               className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-body-sm font-semibold text-on-accent no-underline transition-colors duration-court hover:bg-accent/90">
-              <Printer size={16} aria-hidden /> Ouvrir pour imprimer
+              <Printer size={16} aria-hidden /> Imprimer
             </a>
             {!f.a_corrige && Date.now() - Date.parse(f.cree_le) < 20 * 60e3 && (
               <span className="inline-flex min-h-[44px] items-center gap-2 px-2 text-body-sm text-muted motion-safe:animate-pulse">
@@ -67,7 +67,7 @@ function Sources({ f }: { f: Fiche }) {
   if (!sources.length) return null
   return (
     <details className="group mt-1.5">
-      <summary className="inline-flex min-h-[36px] cursor-pointer list-none items-center gap-1.5 text-body-sm font-semibold text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 text-body-sm font-semibold text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
         <BookOpen size={15} aria-hidden />
         D’où viennent les exercices ({sources.length} source{sources.length > 1 ? 's' : ''})
       </summary>

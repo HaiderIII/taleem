@@ -25,6 +25,7 @@ export default function NouvelleLecon() {
   const [maintenant, setMaintenant] = useState(true)
   const [envoi, setEnvoi] = useState<string | null>(null)
   const [erreur, setErreur] = useState<string | null>(null)
+  const [toutes, setToutes] = useState(false)
 
   if (erreurDossier) return <Page><PageHeader section="eleves" /><Erreur>{erreurDossier}</Erreur></Page>
   if (!d) return <Page><PageHeader section="eleves" /><Chargement /></Page>
@@ -64,7 +65,11 @@ export default function NouvelleLecon() {
       </Etape>
 
       <Etape n={2} titre="C’est en quelle matière ?" etat={matiere ? 'fait' : photos.length ? 'actuel' : 'avenir'}>
-        <Choix label="Matière" options={ordre.map(m => ({ id: m, label: MATIERES[m] }))} value={matiere} onChange={setMatiere} />
+        {/* Ses matières d'abord ; les autres sur demande, pour ne pas faire défiler 15 boutons. */}
+        <Choix label="Matière" options={(toutes || !e.matieres.length ? ordre : ordre.filter(m => e.matieres.includes(m) || m === matiere)).map(m => ({ id: m, label: MATIERES[m] }))} value={matiere} onChange={setMatiere} />
+        {!toutes && e.matieres.length > 0 && (
+          <button type="button" onClick={() => setToutes(true)} className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">Une autre matière</button>
+        )}
         <Champ label="Le titre de la leçon (facultatif)">
           <Input value={titre} onChange={ev => setTitre(ev.target.value)} maxLength={200} placeholder="Ex. Le passé composé, les fractions" />
         </Champ>

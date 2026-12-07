@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { RotateCcw } from 'lucide-react'
-import { Button, cx } from './ui'
+import { Button, cx, erreurLisible } from './ui'
 import { api } from '../lib/api'
 import { useDonnees } from '../lib/useDonnees'
 import type { Demande } from '../lib/types'
@@ -30,7 +30,7 @@ export default function Progression({ d, onChange, compact = false }: { d: Deman
   if (d.statut === 'erreur') {
     return (
       <div className="space-y-2" role="status">
-        <p className="text-body-sm text-attention">La fiche n’a pas pu être faite.{d.erreur && ` ${d.erreur}`}</p>
+        <p className="text-body-sm text-attention">La fiche n’a pas pu être faite.{d.erreur && ` ${erreurLisible(d.erreur.replace(/^La fabrication n’a pas abouti\.\s*/, ''))}`}</p>
         {onChange && <Button onClick={() => void api.post(`/demandes/${d.id}/relancer`).then(onChange)}><RotateCcw size={16} aria-hidden /> Réessayer</Button>}
       </div>
     )
