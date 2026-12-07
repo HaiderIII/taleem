@@ -7,6 +7,8 @@ import Comportement from './pages/Comportement'
 import Eleves from './pages/Eleves'
 import Eleve from './pages/Eleve'
 import Fiches from './pages/Fiches'
+import Travaux from './pages/Travaux'
+import Travail from './pages/Travail'
 import Ressources from './pages/Ressources'
 import { Page, Vide } from './components/ui'
 
@@ -21,6 +23,8 @@ export default function App() {
             <Route path="comportement" element={<Comportement />} />
             <Route path="eleves" element={<Eleves />} />
             <Route path="eleves/:id" element={<Eleve />} />
+            <Route path="travaux" element={<Travaux />} />
+            <Route path="travaux/:id" element={<Travail />} />
             <Route path="fiches" element={<Fiches />} />
             <Route path="ressources" element={<Ressources />} />
             <Route path="*" element={<Page><div className="pt-12"><Vide>Cette page n’existe pas.</Vide></div></Page>} />

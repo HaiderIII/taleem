@@ -1,7 +1,7 @@
-import { Sun, ClipboardCheck, Smile, Users, FileText, Library, type LucideIcon } from 'lucide-react'
+import { Sun, ClipboardCheck, Smile, Users, Camera, FileText, Library, type LucideIcon } from 'lucide-react'
 
 /** Le plan du site, à un seul endroit : la barre du haut et les en-têtes de page lisent cette liste. */
-export type SectionId = 'jour' | 'presences' | 'comportement' | 'eleves' | 'fiches' | 'ressources'
+export type SectionId = 'jour' | 'presences' | 'comportement' | 'eleves' | 'travaux' | 'fiches' | 'ressources'
 
 export interface Section { id: SectionId; to: string; label: string; icon: LucideIcon }
 
@@ -10,6 +10,7 @@ export const SECTIONS: Section[] = [
   { id: 'presences',    to: '/presences',    label: 'Présences',    icon: ClipboardCheck },
   { id: 'comportement', to: '/comportement', label: 'Comportement', icon: Smile },
   { id: 'eleves',       to: '/eleves',       label: 'Élèves',       icon: Users },
+  { id: 'travaux',      to: '/travaux',      label: 'Travaux',      icon: Camera },
   { id: 'fiches',       to: '/fiches',       label: 'Fiches',       icon: FileText },
   { id: 'ressources',   to: '/ressources',   label: 'Ressources',   icon: Library },
 ]

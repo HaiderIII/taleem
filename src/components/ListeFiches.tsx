@@ -20,7 +20,7 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide 
       {fiches.map(f => (
         <li key={f.id} className="apparait py-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Chip tone={f.type === 'jeu' ? 'jeu' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
+            <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' ? 'now' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
             <Chip>{MATIERES[f.matiere]}</Chip>
             {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{STATUTS_FICHE[f.statut]}</Chip>}
             <span className="text-micro text-muted">{quand(f.cree_le)}</span>

@@ -23,6 +23,7 @@ export const MATIERES = {
   svt:        'SVT',
   histoire:   'Histoire-géo',
   methode:    'Méthode',
+  plusieurs:  'Plusieurs matières',
   autre:      'Autre',
 } as const
 export type Matiere = keyof typeof MATIERES
@@ -56,8 +57,19 @@ export const TYPES_FICHE = {
   jeu:        { label: 'Mini-jeu',   aide: 'Un jeu papier sur ce qu’il vient de travailler : labyrinthe, mots croisés, code secret…' },
   quiz:       { label: 'Quiz',       aide: 'Des questions rapides pour vérifier ce qui est retenu.' },
   evaluation: { label: 'Évaluation', aide: 'Un petit bilan pour savoir où il en est sur une notion.' },
+  melange:    { label: 'Mélange',    aide: 'Quand il a fini : un peu de tout à son niveau (calcul, français, histoire, sciences, énigmes), pour le plaisir.' },
 } as const
 export type TypeFiche = keyof typeof TYPES_FICHE
+
+/** D'où vient un travail photographié. */
+export const ORIGINES = {
+  cours:    'Fait en classe',
+  devoirs:  'Devoirs',
+  controle: 'Contrôle',
+  fiche:    'Fiche Taleem',
+  autre:    'Autre',
+} as const
+export type Origine = keyof typeof ORIGINES
 
 export const STATUTS_FICHE = {
   reserve:  'En réserve',

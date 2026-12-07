@@ -40,5 +40,11 @@ cat > $PLIST <<PLIST
 </dict></plist>
 PLIST
 
-launchctl bootstrap gui/$(id -u) $PLIST
-echo "Veilleur installé. Journal : $JOURNAL"
+if launchctl bootstrap gui/$(id -u) $PLIST 2>/dev/null; then
+  echo "Veilleur installé et démarré. Journal : $JOURNAL"
+else
+  # Depuis un terminal « en arrière-plan » (SSH, extension d'éditeur), macOS refuse de
+  # démarrer un service de la session : il démarrera à la prochaine ouverture de session.
+  echo "Veilleur installé. Il démarrera à la prochaine ouverture de session,"
+  echo "ou tout de suite si tu relances ce script depuis l'app Terminal. Journal : $JOURNAL"
+fi

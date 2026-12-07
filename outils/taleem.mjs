@@ -6,10 +6,11 @@
  *   node outils/taleem.mjs travail                         ce qui attend (demandes, copies, réserve)
  *   node outils/taleem.mjs contexte <eleve>                tout le dossier d'un élève (JSON)
  *   node outils/taleem.mjs copies <eleve> <dossier> [--toutes]
- *                                                          télécharge ses photos pas encore lues (ou toutes)
+ *                                                          télécharge ses copies pas encore lues (ou toutes)
+ *                                                          et l'énoncé des travaux auxquels elles se rattachent
  *   node outils/taleem.mjs prendre <demande>               marque la demande « en cours »
  *   node outils/taleem.mjs echec <demande> "<raison>"      marque la demande en échec
- *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation --matiere <m>
+ *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|melange --matiere <m>
  *        --titre "<titre>" [--notion "<n>"] [--resume "<r>"] --enonce <pdf> [--corrige <pdf>]
  *        [--tex <fichier.tex>] [--demande <id>]            dépose la fiche sur le site
  *   node outils/taleem.mjs profil <eleve> <fichier.md>     remplace le « point de Claude »
@@ -81,11 +82,29 @@ const commandes = {
     const d = await appel(`/agent/eleves/${eleve}/contexte`)
     const liste = d.copies.filter(c => o.toutes || !c.analyse)
     mkdirSync(dossier, { recursive: true })
+    const travaux = new Map(d.travaux.map(t => [t.id, t]))
+    const enoncesFaits = new Map()
     const sortie = []
     for (const c of liste) {
-      const fichier = join(dossier, `${c.date}_${c.id.slice(0, 8)}.jpg`)
+      const fichier = join(dossier, `copie_${c.date}_${c.id.slice(0, 8)}.jpg`)
       writeFileSync(fichier, await appel(`/copies/${c.id}/image`))
-      sortie.push({ id: c.id, fichier, date: c.date, matiere: c.matiere, legende: c.legende, fiche_id: c.fiche_id, par: c.par })
+      let travail = null
+      const t = c.travail_id && travaux.get(c.travail_id)
+      if (t) {
+        // L'énoncé du travail, téléchargé une fois même si plusieurs copies s'y rattachent.
+        if (!enoncesFaits.has(t.id)) {
+          const fichiers = []
+          for (const [i, e] of t.enonces.entries()) {
+            const f = join(dossier, `enonce_${t.id.slice(0, 8)}_${i + 1}.jpg`)
+            writeFileSync(f, await appel(`/enonces/${e}/image`))
+            fichiers.push(f)
+          }
+          enoncesFaits.set(t.id, fichiers)
+        }
+        travail = { id: t.id, origine: t.origine, titre: t.titre, date: t.date, matiere: t.matiere, fiche_id: t.fiche_id, enonces: enoncesFaits.get(t.id) }
+      }
+      sortie.push({ id: c.id, fichier, date: c.date, matiere: c.matiere, legende: c.legende, note_ecole: c.note_ecole,
+        commentaire_benevole: c.commentaire, fiche_id: c.fiche_id, par: c.par, travail })
     }
     afficher(sortie)
   },

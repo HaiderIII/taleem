@@ -29,7 +29,9 @@ export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; 
     e.preventDefault()
     setEnvoi(true); setErreur(null); setOk(false)
     try {
-      await api.post('/demandes', { eleve_id: eleve, type, matiere, notion, consignes, urgent })
+      await api.post('/demandes', type === 'melange'
+        ? { eleve_id: eleve, type, matiere: 'plusieurs', notion: '', consignes, urgent }
+        : { eleve_id: eleve, type, matiere, notion, consignes, urgent })
       setNotion(''); setConsignes(''); setUrgent(false); setOk(true)
       onEnvoyee?.()
     } catch (err) {
@@ -55,7 +57,7 @@ export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; 
         <Choix label="Type de fiche" options={TYPES} value={type} onChange={v => v && setType(v)} />
         <p className="mt-1.5 text-micro text-muted">{TYPES_FICHE[type].aide}</p>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
+      {type !== 'melange' && <div className="grid gap-5 sm:grid-cols-2">
         <Champ label="Matière">
           <Select value={matiere} onChange={e => setMatiere(e.target.value as Matiere)} required>
             <option value="">Choisir</option>
@@ -65,7 +67,7 @@ export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; 
         <Champ label="Notion" aide="Laisse vide pour que Claude choisisse d’après le suivi.">
           <Input value={notion} onChange={e => setNotion(e.target.value)} placeholder="Ex. fractions, accord du participe passé" maxLength={200} />
         </Champ>
-      </div>
+      </div>}
       <Champ label="Précisions" aide="Ce que tu as vu aujourd’hui, le temps qu’il reste, ce qui l’intéresse…">
         <Textarea value={consignes} onChange={e => setConsignes(e.target.value)} maxLength={2000}
           placeholder="Ex. il a fini ses devoirs, 20 minutes, il adore le foot. Il confond encore numérateur et dénominateur." />
@@ -76,7 +78,7 @@ export default function FormDemande({ eleveId, onEnvoyee }: { eleveId?: string; 
       </label>
       {erreur && <Erreur>{erreur}</Erreur>}
       {ok && <p className="text-body-sm font-semibold text-success" role="status">Demande envoyée. La fiche apparaîtra dans « File » puis « À imprimer ».</p>}
-      <Button variant="primary" type="submit" disabled={envoi || !(eleveId || eleve) || !matiere}>{envoi ? 'Envoi…' : 'Demander la fiche'}</Button>
+      <Button variant="primary" type="submit" disabled={envoi || !(eleveId || eleve) || (type !== 'melange' && !matiere)}>{envoi ? 'Envoi…' : 'Demander la fiche'}</Button>
     </form>
   )
 }

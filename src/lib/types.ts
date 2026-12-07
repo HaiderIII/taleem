@@ -1,4 +1,4 @@
-import type { Couleur, EtatNotion, Matiere, Presence, StatutDemande, StatutFiche, TypeFiche } from '../../shared/scolaire'
+import type { Couleur, EtatNotion, Matiere, Origine, Presence, StatutDemande, StatutFiche, TypeFiche } from '../../shared/scolaire'
 
 export interface Eleve {
   id: string; prenom: string; initiale: string; classe: string; matieres: Matiere[]
@@ -17,7 +17,18 @@ export interface Notion { matiere: Matiere; notion: string; etat: EtatNotion; co
 export interface Comportement { date: string; couleur: Couleur | null; note: string; par: string }
 export interface Copie {
   id: string; date: string; matiere: string; legende: string; fiche_id: string | null; par: string
+  travail_id: string | null; note_ecole: string | null; commentaire: string
   taille: number; analyse: string | null; analysee_le: string | null; cree_le: string
+}
+
+/** Un travail : l'énoncé (photos) et les copies des élèves qui l'ont fait. */
+export interface Travail {
+  id: string; date: string; matiere: Matiere | ''; origine: Origine; titre: string; fiche_id: string | null
+  par: string; cree_le: string; enonces: string[]
+  copies?: {
+    id: string; eleve_id: string; prenom: string; initiale: string; classe: string
+    note_ecole: string | null; commentaire: string; analyse: string | null; par: string; cree_le: string
+  }[]
 }
 export interface Fiche {
   id: string; eleve_id?: string; prenom?: string; initiale?: string; classe?: string
@@ -38,6 +49,7 @@ export interface Dossier {
   copies: Copie[]
   fiches: Fiche[]
   demandes: Demande[]
+  travaux: Travail[]
 }
 
 export const nomEleve = (e: { prenom?: string; initiale?: string }) =>

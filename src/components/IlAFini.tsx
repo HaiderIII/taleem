@@ -1,0 +1,40 @@
+import { useState } from 'react'
+import { Sparkles } from 'lucide-react'
+import { Button } from './ui'
+import { api } from '../lib/api'
+import type { Dossier } from '../lib/types'
+
+/**
+ * « Il a fini ses devoirs » : la fiche mélange de la réserve s'ouvre pour l'imprimer ;
+ * s'il n'y en a pas, elle est demandée en urgence au Mac.
+ */
+export default function IlAFini({ d, recharger }: { d: Dossier; recharger: () => void }) {
+  const [etat, setEtat] = useState<'' | 'envoi' | string>('')
+  const prete = d.fiches.find(f => f.type === 'melange' && f.statut === 'reserve')
+  const enCours = d.demandes.some(x => x.type === 'melange' && (x.statut === 'en_attente' || x.statut === 'en_cours'))
+
+  if (prete) {
+    return (
+      <a href={`/api/fiches/${prete.id}/enonce`} target="_blank" rel="noreferrer"
+        onClick={() => void api.patch(`/fiches/${prete.id}`, { statut: 'imprimee' }).then(recharger)}
+        className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-now px-4 text-body-sm font-semibold text-ink no-underline transition-transform duration-court hover:-translate-y-px">
+        <Sparkles size={16} aria-hidden /> Il a fini : fiche mélange
+      </a>
+    )
+  }
+  if (enCours) return <span className="text-body-sm text-muted" role="status">Fiche mélange en préparation…</span>
+  return (
+    <span className="flex flex-col items-end gap-1">
+      <Button disabled={etat === 'envoi'} onClick={async () => {
+        setEtat('envoi')
+        try {
+          await api.post('/demandes', { eleve_id: d.eleve.id, type: 'melange', matiere: 'plusieurs', urgent: true, consignes: 'Il a fini ses devoirs.' })
+          setEtat(''); recharger()
+        } catch (e) { setEtat((e as Error).message) }
+      }}>
+        <Sparkles size={16} aria-hidden /> {etat === 'envoi' ? 'Demande…' : 'Il a fini : fiche mélange'}
+      </Button>
+      {etat && etat !== 'envoi' && <span className="text-micro text-attention">{etat}</span>}
+    </span>
+  )
+}

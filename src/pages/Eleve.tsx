@@ -1,20 +1,21 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Trash2 } from 'lucide-react'
+import { Camera, Trash2 } from 'lucide-react'
 import {
-  Block, Button, Chargement, Chip, Erreur, Page, PageHeader, Pastille, Tabs, Vide, cx, useTabParam,
+  Block, Button, Chargement, Chip, Erreur, LienBouton, Page, PageHeader, Pastille, Tabs, Vide, cx, useTabParam,
 } from '../components/ui'
 import FormEleve from '../components/FormEleve'
 import FormDemande from '../components/FormDemande'
 import ListeFiches from '../components/ListeFiches'
 import ListeDemandes from '../components/ListeDemandes'
-import EnvoiCopies from '../components/EnvoiCopies'
+import { Vignettes } from '../components/Photos'
+import IlAFini from '../components/IlAFini'
 import NotePassation from '../components/NotePassation'
 import { api } from '../lib/api'
 import { dateCourte, dateLongue, quand } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type Dossier, type Notion } from '../lib/types'
-import { ETATS_NOTION, MATIERES, PRESENCES, cycle, type EtatNotion, type Matiere } from '../../shared/scolaire'
+import { ETATS_NOTION, MATIERES, ORIGINES, PRESENCES, cycle, type EtatNotion, type Matiere } from '../../shared/scolaire'
 
 const ONGLETS = ['suivi', 'fiches', 'copies', 'historique', 'reglages'] as const
 type Onglet = typeof ONGLETS[number]
@@ -32,11 +33,12 @@ export default function Eleve() {
   return (
     <Page>
       <PageHeader section="eleves" title={nomEleve(e)}
-        subtitle={<>{e.classe} · {e.matieres.map(m => MATIERES[m]).join(', ') || 'matières à préciser'}{!e.actif && ' · ne vient plus'}</>} />
+        subtitle={<>{e.classe} · {e.matieres.map(m => MATIERES[m]).join(', ') || 'matières à préciser'}{!e.actif && ' · ne vient plus'}</>}
+        actions={e.actif && <IlAFini d={d} recharger={recharger} />} />
       <Tabs value={onglet} onChange={setOnglet} tabs={[
         { id: 'suivi', label: 'Suivi' },
         { id: 'fiches', label: `Fiches${reserve ? ` (${reserve})` : ''}` },
-        { id: 'copies', label: `Copies${d.copies.length ? ` (${d.copies.length})` : ''}` },
+        { id: 'copies', label: `Travaux${d.travaux.length ? ` (${d.travaux.length})` : ''}` },
         { id: 'historique', label: 'Historique' },
         { id: 'reglages', label: 'Modifier' },
       ]} />
@@ -108,35 +110,48 @@ function Suivi({ d }: { d: Dossier }) {
   )
 }
 
-// ── Copies ───────────────────────────────────────────────────────────────────
+// ── Travaux ──────────────────────────────────────────────────────────────────
 
 function Copies({ d, recharger }: { d: Dossier; recharger: () => void }) {
-  const [ouverte, setOuverte] = useState<string | null>(null)
+  const sesCopies = (travailId: string) => d.copies.filter(c => c.travail_id === travailId)
+  const isolees = d.copies.filter(c => !c.travail_id)
   return (
     <>
-      <Block title="Photographier son travail">
-        <p className="mb-4 text-body-sm text-muted">Claude lit les photos pour ajuster son niveau et préparer les prochaines fiches. Évite les visages et les noms de famille dans le cadre.</p>
-        <EnvoiCopies eleveId={d.eleve.id} matieres={d.eleve.matieres} fiches={d.fiches} onEnvoye={recharger} />
+      <Block>
+        <p className="mb-4 text-body-sm text-muted">Ce qu’il a fait en classe, en devoirs ou en contrôle : l’énoncé et sa copie. Claude les lit pour connaître son niveau et ce que sa classe voit en ce moment. Évite les visages et les noms de famille dans le cadre.</p>
+        <LienBouton variant="primary" to={`/travaux?nouveau=1&eleve=${d.eleve.id}`}><Camera size={18} aria-hidden /> Déposer un travail</LienBouton>
       </Block>
-      <Block title="Ses copies">
-        {d.copies.length === 0 ? <Vide>Aucune photo pour l’instant.</Vide> : (
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {d.copies.map(c => (
-              <li key={c.id} className="apparait">
-                <button onClick={() => setOuverte(ouverte === c.id ? null : c.id)} className="block w-full overflow-hidden rounded-xl border border-line/15">
-                  <img src={`/api/copies/${c.id}/image`} alt={c.legende || `Copie du ${dateCourte(c.date)}`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-                </button>
-                <p className="mt-1.5 text-body-sm font-medium">{c.legende || (c.matiere ? MATIERES[c.matiere as Matiere] : 'Copie')}</p>
-                <p className="text-micro text-muted">{dateCourte(c.date)}{c.par && `, ${c.par}`} · {c.analyse ? 'lue par Claude' : 'pas encore lue'}</p>
-                {ouverte === c.id && (
-                  <div className="mt-2 space-y-2">
-                    {c.analyse && <p className="whitespace-pre-line rounded-lg bg-sunken p-3 text-body-sm">{c.analyse}</p>}
-                    <a href={`/api/copies/${c.id}/image`} target="_blank" rel="noreferrer" className="block text-label font-semibold text-accent">Voir en grand</a>
-                    <Button variant="danger" onClick={() => { if (confirm('Supprimer cette photo ?')) void api.delete(`/copies/${c.id}`).then(recharger) }}>
-                      <Trash2 size={16} aria-hidden /> Supprimer
-                    </Button>
+      <Block title="Ses travaux">
+        {d.travaux.length === 0 && isolees.length === 0 ? <Vide>Aucun travail déposé pour l’instant.</Vide> : (
+          <ul className="space-y-6">
+            {d.travaux.map(t => {
+              const copies = sesCopies(t.id)
+              const note = copies.find(c => c.note_ecole)?.note_ecole
+              return (
+                <li key={t.id} className="apparait">
+                  <Link to={`/travaux/${t.id}?eleve=${d.eleve.id}`} className="flex flex-wrap items-center gap-2 no-underline">
+                    <Chip tone={t.origine === 'controle' ? 'attention' : 'neutre'}>{ORIGINES[t.origine]}</Chip>
+                    {t.matiere && <Chip>{MATIERES[t.matiere]}</Chip>}
+                    <span className="text-body font-semibold text-ink hover:text-accent">{t.titre || 'Sans titre'}</span>
+                    <span className="text-micro text-muted">{dateCourte(t.date)}</span>
+                    {note && <Chip tone="now">Note : {note}</Chip>}
+                  </Link>
+                  <div className="mt-2 flex flex-wrap gap-4">
+                    {t.enonces.length > 0 && <div><p className="mb-1 text-micro text-muted">Énoncé</p><Vignettes petit urls={t.enonces.map(e => ({ url: `/api/enonces/${e}/image`, alt: 'Énoncé' }))} /></div>}
+                    <div><p className="mb-1 text-micro text-muted">Sa copie</p><Vignettes petit urls={copies.map(c => ({ url: `/api/copies/${c.id}/image`, alt: `Copie du ${dateCourte(c.date)}` }))} /></div>
                   </div>
-                )}
+                  {copies.find(c => c.commentaire)?.commentaire && <p className="mt-2 text-body-sm">{copies.find(c => c.commentaire)!.commentaire}</p>}
+                  {copies.filter(c => c.analyse).map(c => <p key={c.id} className="mt-2 whitespace-pre-line rounded-lg bg-sunken p-3 text-body-sm">{c.analyse}</p>)}
+                  {copies.length > 0 && !copies.some(c => c.analyse) && <p className="mt-2 text-micro text-muted">Pas encore lu par Claude.</p>}
+                </li>
+              )
+            })}
+            {isolees.map(c => (
+              <li key={c.id} className="apparait">
+                <p className="mb-2 text-body font-semibold">{c.legende || (c.matiere ? MATIERES[c.matiere as Matiere] : 'Photo')} <span className="text-micro font-normal text-muted">{dateCourte(c.date)}</span></p>
+                <Vignettes petit urls={[{ url: `/api/copies/${c.id}/image`, alt: 'Copie' }]} />
+                {c.analyse && <p className="mt-2 whitespace-pre-line rounded-lg bg-sunken p-3 text-body-sm">{c.analyse}</p>}
+                <button className="mt-1 text-micro font-semibold text-attention" onClick={() => { if (confirm('Supprimer cette photo ?')) void api.delete(`/copies/${c.id}`).then(recharger) }}>Supprimer</button>
               </li>
             ))}
           </ul>

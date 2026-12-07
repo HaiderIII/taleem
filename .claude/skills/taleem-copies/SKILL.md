@@ -1,12 +1,15 @@
 ---
 name: taleem-copies
-description: Lire les photos de copies d'un élève de Taleem, en tirer son niveau réel, et mettre à jour son suivi (analyse de chaque copie, carte des notions, profil). À utiliser quand des copies attendent d'être lues ou que Faiz envoie des photos.
+description: Lire les photos de copies d'un élève de Taleem (travaux de classe, devoirs, contrôles, fiches Taleem) avec leur énoncé, en tirer son niveau réel et ce que sa classe voit en ce moment, et mettre à jour son suivi (analyse de chaque copie, carte des notions, profil). À utiliser quand des copies attendent d'être lues ou que Faiz envoie des photos.
 ---
 
 # Lire les copies d'un élève
 
-Les bénévoles photographient ce que l'élève a fait (ses devoirs, une fiche Taleem). Ce
-que tu en tires règle le niveau des prochaines fiches et aide le bénévole suivant.
+Les bénévoles déposent des **travaux** : l'énoncé (photos, une fois pour tous) et la copie
+de chaque élève qui l'a fait, avec son origine (`cours` fait en classe, `devoirs`,
+`controle`, `fiche` Taleem), parfois une note et un commentaire du bénévole. Ce que tu en
+tires règle le niveau des prochaines fiches, les aligne sur le cours, et aide le bénévole
+suivant.
 
 ## 1. Récupérer
 
@@ -16,14 +19,17 @@ node outils/taleem.mjs contexte <eleve_id> > travail/copies-<eleve_id>/contexte.
 node outils/taleem.mjs copies <eleve_id> travail/copies-<eleve_id>
 ```
 
-La seconde commande liste les photos pas encore lues, avec leur fichier. Lire chaque
-image (outil Read). Si une copie correspond à une fiche Taleem (`fiche_id`), lire aussi
-son énoncé (`GET /api/fiches/<id>/tex` via le contexte, ou le titre) pour comparer.
+La seconde commande télécharge les copies pas encore lues et, pour chacune, l'énoncé de
+son travail (`travail.enonces`, des fichiers images). Lire l'énoncé puis la copie (outil
+Read) : on ne juge une réponse qu'avec la question sous les yeux. Pour une fiche Taleem
+(`fiche_id`), l'énoncé est le LaTeX de la fiche : voir `fiches` dans le contexte. Une
+copie sans énoncé se lit seule, avec prudence.
 
 ## 2. Analyser chaque copie
 
 Pour chaque photo, un texte court (fichier `analyse-<id>.txt`) :
-- ce qui a été fait, et ce qui est juste ou faux ;
+- le sujet (chapitre, notion) et d'où vient le travail ;
+- ce qui a été fait, et ce qui est juste ou faux (avec la note de l'école si elle est donnée) ;
 - le type d'erreur (calcul, méthode, consigne mal lue, notion pas comprise, inattention) ;
 - ce qui montre de l'autonomie ou au contraire beaucoup d'aide ;
 - une phrase pour le bénévole : quoi reprendre avec lui.
@@ -58,7 +64,9 @@ node outils/taleem.mjs notions <eleve_id> travail/copies-<eleve_id>/notions.json
 Le profil est le « point de Claude » que les bénévoles lisent sur la fiche de l'élève.
 Le réécrire en entier (pas d'ajout en bas), en Markdown simple, 10 à 25 lignes :
 
-- **Niveau observé** : par matière, par rapport aux attendus de sa classe.
+- **En classe en ce moment** : les chapitres vus dans les travaux récents, par matière.
+- **Niveau observé** : par matière, par rapport aux attendus de sa classe (notes de
+  contrôle comprises).
 - **Points forts**
 - **À travailler en priorité** : 2 ou 3 notions, dans l'ordre.
 - **Erreurs qui reviennent**

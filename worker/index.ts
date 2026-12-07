@@ -11,7 +11,7 @@ import {
   COOKIE, DUREE_S, creerJeton, egal, lireJeton, nettoyerPrenom,
 } from '../shared/session'
 import {
-  CLASSES, COULEURS, ETATS_NOTION, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
+  CLASSES, COULEURS, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
   PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, estDate, estMatiere,
 } from '../shared/scolaire'
 
@@ -174,29 +174,46 @@ app.patch('/eleves/:id', async c => {
 /** Effacement complet (droit à l'oubli) : l'élève et tout ce qui le concerne. */
 app.delete('/eleves/:id', async c => {
   const id = c.req.param('id')
+  const { results: travaux } = await c.env.DB.prepare('SELECT DISTINCT travail_id AS t FROM copies WHERE eleve_id = ? AND travail_id IS NOT NULL')
+    .bind(id).all<{ t: string }>()
   await c.env.DB.batch(
     ['presences', 'comportements', 'notions', 'copies', 'fiches', 'demandes']
       .map(t => c.env.DB.prepare(`DELETE FROM ${t} WHERE eleve_id = ?`).bind(id))
       .concat(c.env.DB.prepare('DELETE FROM eleves WHERE id = ?').bind(id)),
   )
+  // Un travail dont il ne reste plus aucune copie (l'élève était seul à l'avoir fait) part aussi.
+  for (const { t } of travaux) {
+    const reste = await c.env.DB.prepare('SELECT 1 FROM copies WHERE travail_id = ? LIMIT 1').bind(t).first()
+    if (!reste) await c.env.DB.batch([
+      c.env.DB.prepare('DELETE FROM enonces WHERE travail_id = ?').bind(t),
+      c.env.DB.prepare('DELETE FROM travaux WHERE id = ?').bind(t),
+    ])
+  }
   return c.json({ ok: true })
 })
+
+/** Les identifiants des photos d'énoncé d'un travail, dans l'ordre d'envoi (JSON). */
+const ENONCES_JSON = `(SELECT json_group_array(id) FROM (SELECT id FROM enonces WHERE travail_id = t.id ORDER BY cree_le))`
+const avecEnonces = (t: Record<string, unknown>) => ({ ...t, enonces: JSON.parse(String(t.enonces ?? '[]')) as string[] })
 
 async function dossier(db: D1Database, id: string) {
   const e = await db.prepare('SELECT * FROM eleves WHERE id = ?').bind(id).first<EleveLigne>()
   if (!e) return null
-  const [notions, comportements, presences, copies, fiches, demandes] = await db.batch([
+  const [notions, comportements, presences, copies, fiches, demandes, travaux] = await db.batch([
     db.prepare('SELECT matiere, notion, etat, commentaire, maj_le FROM notions WHERE eleve_id = ? ORDER BY matiere, notion').bind(id),
     db.prepare('SELECT date, couleur, note, par FROM comportements WHERE eleve_id = ? ORDER BY date DESC LIMIT 40').bind(id),
     db.prepare('SELECT date, statut FROM presences WHERE eleve_id = ? ORDER BY date DESC LIMIT 80').bind(id),
-    db.prepare('SELECT id, date, matiere, legende, fiche_id, par, taille, analyse, analysee_le, cree_le FROM copies WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 60').bind(id),
+    db.prepare('SELECT id, date, matiere, legende, fiche_id, travail_id, note_ecole, commentaire, par, taille, analyse, analysee_le, cree_le FROM copies WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 80').bind(id),
     db.prepare('SELECT id, type, matiere, notion, titre, resume, statut, demande_id, cree_le, imprimee_le, imprimee_par, corrige IS NOT NULL AS a_corrige FROM fiches WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 60').bind(id),
     db.prepare('SELECT id, type, matiere, notion, consignes, urgent, par, statut, erreur, fiche_id, cree_le FROM demandes WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 20').bind(id),
+    db.prepare(`SELECT t.*, ${ENONCES_JSON} AS enonces FROM travaux t
+      WHERE t.id IN (SELECT travail_id FROM copies WHERE eleve_id = ?) ORDER BY t.date DESC, t.cree_le DESC LIMIT 40`).bind(id),
   ])
   return {
     eleve: eleveJson(e),
     notions: notions.results, comportements: comportements.results, presences: presences.results,
     copies: copies.results, fiches: fiches.results, demandes: demandes.results,
+    travaux: (travaux.results as Record<string, unknown>[]).map(avecEnonces),
   }
 }
 
@@ -287,18 +304,42 @@ app.post('/copies', async c => {
   if (!f || typeof eleveId !== 'string' || !(photo instanceof File)) return refus(c, 400, 'Photo manquante.')
   if (!MIMES_PHOTO.includes(photo.type)) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
   if (photo.size > PHOTO_MAX_OCTETS) return refus(c, 413, 'Photo trop lourde.')
-  const date = f.get('date')
-  const matiere = f.get('matiere')
-  const ficheId = f.get('fiche_id')
+  let date = f.get('date'), matiere = f.get('matiere'), ficheId = f.get('fiche_id')
+  const travailId = texte(f.get('travail_id'), 100) || null
+  // Une copie rattachée à un travail en reprend la date, la matière et la fiche.
+  if (travailId) {
+    const t = await c.env.DB.prepare('SELECT date, matiere, fiche_id FROM travaux WHERE id = ?').bind(travailId)
+      .first<{ date: string; matiere: string; fiche_id: string | null }>()
+    if (!t) return refus(c, 404, 'Travail introuvable.')
+    date = t.date; matiere = t.matiere; ficheId = t.fiche_id
+  }
   const id = nouvelId()
-  await c.env.DB.prepare(`INSERT INTO copies (id, eleve_id, date, matiere, legende, fiche_id, par, mime, taille, data, cree_le)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+  await c.env.DB.prepare(`INSERT INTO copies (id, eleve_id, date, matiere, legende, fiche_id, travail_id, note_ecole, commentaire, par, mime, taille, data, cree_le)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
     id, eleveId, estDate(date) ? date : new Date().toISOString().slice(0, 10),
     estMatiere(matiere) ? matiere : '', texte(f.get('legende'), 300),
-    typeof ficheId === 'string' && ficheId ? ficheId : null,
+    typeof ficheId === 'string' && ficheId ? ficheId : null, travailId,
+    texte(f.get('note_ecole'), 30) || null, texte(f.get('commentaire'), 1000),
     c.get('qui'), photo.type, photo.size, await photo.arrayBuffer(), maintenant(),
   ).run()
   return c.json({ id }, 201)
+})
+
+/** Corriger une copie : la rendre à un autre élève (elle sera relue), sa note, un commentaire. */
+app.patch('/copies/:id', async c => {
+  const b = await corpsJson(c)
+  const sets: string[] = [], vals: unknown[] = []
+  if (typeof b.eleve_id === 'string') {
+    const e = await c.env.DB.prepare('SELECT id FROM eleves WHERE id = ?').bind(b.eleve_id).first()
+    if (!e) return refus(c, 404, 'Élève introuvable.')
+    sets.push('eleve_id = ?', 'analyse = NULL', 'analysee_le = NULL'); vals.push(b.eleve_id)
+  }
+  if ('note_ecole' in b) { sets.push('note_ecole = ?'); vals.push(texte(b.note_ecole, 30) || null) }
+  if ('commentaire' in b) { sets.push('commentaire = ?'); vals.push(texte(b.commentaire, 1000)) }
+  if ('legende' in b) { sets.push('legende = ?'); vals.push(texte(b.legende, 300)) }
+  if (!sets.length) return c.json({ ok: true })
+  await c.env.DB.prepare(`UPDATE copies SET ${sets.join(', ')} WHERE id = ?`).bind(...vals, c.req.param('id')).run()
+  return c.json({ ok: true })
 })
 
 app.get('/copies/:id/image', async c => {
@@ -309,6 +350,96 @@ app.get('/copies/:id/image', async c => {
 
 app.delete('/copies/:id', async c => {
   await c.env.DB.prepare('DELETE FROM copies WHERE id = ?').bind(c.req.param('id')).run()
+  return c.json({ ok: true })
+})
+
+// ── Travaux : un énoncé commun, et les copies de chaque élève qui l'a fait ──
+
+function lireTravail(b: Record<string, unknown>, partiel: boolean) {
+  const out: Record<string, unknown> = {}
+  if (!partiel || 'origine' in b) {
+    if (!(typeof b.origine === 'string' && b.origine in ORIGINES)) return { erreur: 'Dis d’où vient ce travail.' }
+    out.origine = b.origine
+  }
+  if (!partiel || 'date' in b) out.date = estDate(b.date) ? b.date : new Date().toISOString().slice(0, 10)
+  if ('matiere' in b) out.matiere = estMatiere(b.matiere) ? b.matiere : ''
+  if ('titre' in b) out.titre = texte(b.titre, 200)
+  if ('fiche_id' in b) out.fiche_id = typeof b.fiche_id === 'string' && b.fiche_id ? b.fiche_id : null
+  return { valeurs: out }
+}
+
+const COPIES_DU_TRAVAIL = `(SELECT json_group_array(json_object('id', c.id, 'eleve_id', c.eleve_id, 'prenom', e.prenom,
+  'initiale', e.initiale, 'classe', e.classe, 'note_ecole', c.note_ecole, 'commentaire', c.commentaire,
+  'analyse', c.analyse, 'par', c.par, 'cree_le', c.cree_le))
+  FROM copies c JOIN eleves e ON e.id = c.eleve_id WHERE c.travail_id = t.id)`
+const avecCopies = (t: Record<string, unknown>) => ({ ...avecEnonces(t), copies: JSON.parse(String(t.copies ?? '[]')) })
+
+app.post('/travaux', async c => {
+  const r = lireTravail(await corpsJson(c), false)
+  if ('erreur' in r) return refus(c, 400, r.erreur!)
+  const v = r.valeurs, id = nouvelId()
+  await c.env.DB.prepare('INSERT INTO travaux (id, date, matiere, origine, titre, fiche_id, par, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, v.date, v.matiere ?? '', v.origine, v.titre ?? '', v.fiche_id ?? null, c.get('qui'), maintenant()).run()
+  return c.json({ id }, 201)
+})
+
+app.get('/travaux', async c => {
+  const { results } = await c.env.DB.prepare(`SELECT t.*, ${ENONCES_JSON} AS enonces, ${COPIES_DU_TRAVAIL} AS copies
+    FROM travaux t ORDER BY t.date DESC, t.cree_le DESC LIMIT 80`).all<Record<string, unknown>>()
+  return c.json(results.map(avecCopies))
+})
+
+app.get('/travaux/:id', async c => {
+  const t = await c.env.DB.prepare(`SELECT t.*, ${ENONCES_JSON} AS enonces, ${COPIES_DU_TRAVAIL} AS copies
+    FROM travaux t WHERE t.id = ?`).bind(c.req.param('id')).first<Record<string, unknown>>()
+  return t ? c.json(avecCopies(t)) : refus(c, 404, 'Travail introuvable.')
+})
+
+app.patch('/travaux/:id', async c => {
+  const r = lireTravail(await corpsJson(c), true)
+  if ('erreur' in r) return refus(c, 400, r.erreur!)
+  const champs = Object.keys(r.valeurs)
+  if (!champs.length) return c.json({ ok: true })
+  await c.env.DB.prepare(`UPDATE travaux SET ${champs.map(k => `${k} = ?`).join(', ')} WHERE id = ?`)
+    .bind(...Object.values(r.valeurs), c.req.param('id')).run()
+  // Les copies suivent la date et la matière du travail.
+  await c.env.DB.prepare('UPDATE copies SET date = (SELECT date FROM travaux WHERE id = ?1), matiere = (SELECT matiere FROM travaux WHERE id = ?1) WHERE travail_id = ?1')
+    .bind(c.req.param('id')).run()
+  return c.json({ ok: true })
+})
+
+app.delete('/travaux/:id', async c => {
+  const id = c.req.param('id')
+  await c.env.DB.batch([
+    c.env.DB.prepare('DELETE FROM copies WHERE travail_id = ?').bind(id),
+    c.env.DB.prepare('DELETE FROM enonces WHERE travail_id = ?').bind(id),
+    c.env.DB.prepare('DELETE FROM travaux WHERE id = ?').bind(id),
+  ])
+  return c.json({ ok: true })
+})
+
+app.post('/travaux/:id/enonces', async c => {
+  const f = await c.req.formData().catch(() => null)
+  const photo = f?.get('photo')
+  if (!(photo instanceof File)) return refus(c, 400, 'Photo manquante.')
+  if (!MIMES_PHOTO.includes(photo.type)) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
+  if (photo.size > PHOTO_MAX_OCTETS) return refus(c, 413, 'Photo trop lourde.')
+  const t = await c.env.DB.prepare('SELECT id FROM travaux WHERE id = ?').bind(c.req.param('id')).first()
+  if (!t) return refus(c, 404, 'Travail introuvable.')
+  const id = nouvelId()
+  await c.env.DB.prepare('INSERT INTO enonces (id, travail_id, mime, taille, data, cree_le) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(id, c.req.param('id'), photo.type, photo.size, await photo.arrayBuffer(), maintenant()).run()
+  return c.json({ id }, 201)
+})
+
+app.get('/enonces/:id/image', async c => {
+  const r = await c.env.DB.prepare('SELECT mime, data FROM enonces WHERE id = ?').bind(c.req.param('id')).first<{ mime: string; data: unknown }>()
+  if (!r) return refus(c, 404, 'Photo introuvable.')
+  return new Response(octets(r.data), { headers: { 'content-type': r.mime, 'cache-control': 'private, max-age=31536000, immutable' } })
+})
+
+app.delete('/enonces/:id', async c => {
+  await c.env.DB.prepare('DELETE FROM enonces WHERE id = ?').bind(c.req.param('id')).run()
   return c.json({ ok: true })
 })
 
@@ -412,10 +543,14 @@ app.get('/agent/travail', async c => {
     db.prepare(`SELECT c.eleve_id, e.prenom, COUNT(*) AS n, MAX(c.cree_le) AS derniere
       FROM copies c JOIN eleves e ON e.id = c.eleve_id WHERE c.analyse IS NULL GROUP BY c.eleve_id`),
     db.prepare(`SELECT e.id AS eleve_id, e.prenom, e.classe,
-        (SELECT COUNT(*) FROM fiches f WHERE f.eleve_id = e.id AND f.statut = 'reserve') AS n
+        (SELECT COUNT(*) FROM fiches f WHERE f.eleve_id = e.id AND f.statut = 'reserve') AS n,
+        (SELECT json_group_array(type) FROM fiches f WHERE f.eleve_id = e.id AND f.statut = 'reserve') AS types
       FROM eleves e WHERE e.actif = 1`),
   ])
-  return c.json({ demandes: demandes.results, copies: copies.results, reserve: reserve.results })
+  return c.json({
+    demandes: demandes.results, copies: copies.results,
+    reserve: (reserve.results as Record<string, unknown>[]).map(r => ({ ...r, types: JSON.parse(String((r as { types?: string }).types ?? '[]')) })),
+  })
 })
 
 app.post('/agent/demandes/:id/prendre', async c => {

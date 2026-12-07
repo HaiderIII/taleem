@@ -16,7 +16,7 @@ export default function ListeDemandes({ demandes, avecEleve = false, onChange }:
             <Chip tone={TON[d.statut]}>{STATUTS_DEMANDE[d.statut]}</Chip>
             {!!d.urgent && d.statut === 'en_attente' && <Chip tone="attention">Urgent</Chip>}
             <span className="text-body font-semibold">
-              {avecEleve && `${nomEleve(d)} · `}{TYPES_FICHE[d.type].label}, {MATIERES[d.matiere]}{d.notion && ` : ${d.notion}`}
+              {avecEleve && `${nomEleve(d)} · `}{TYPES_FICHE[d.type].label}{d.type !== 'melange' && `, ${MATIERES[d.matiere]}`}{d.notion && ` : ${d.notion}`}
             </span>
           </div>
           <p className="mt-0.5 text-micro text-muted">Demandée {quand(d.cree_le)}{d.par && ` par ${d.par}`}</p>

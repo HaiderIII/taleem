@@ -5,6 +5,7 @@
  *   1. une demande de fiche (les urgentes d'abord) → Claude Code la fabrique ;
  *   2. des copies photographiées depuis plus de 10 minutes → Claude les lit ;
  *   3. sinon, un élève qui a moins de RESERVE_MIN fiches d'avance → Claude en prépare une
+ *      (d'abord une fiche mélange s'il n'en a pas, pour « il a fini »)
  *      (au plus RESERVE_PAR_JOUR par jour, pour ménager l'abonnement).
  * Claude Code tourne sans fenêtre (`claude -p`), avec l'abonnement de Faiz, dans ce dépôt.
  *
@@ -116,10 +117,15 @@ async function lireCopies(c) {
 async function remplirReserve(r) {
   travailEnCours = `réserve de ${r.prenom}`
   await pouls()
+  // Toujours une fiche mélange d'avance (pour « il a fini »), puis exercices et jeux.
+  const type = !r.types.includes('melange') ? 'melange' : 'au choix'
   const { ok } = await claude(
     `Prépare une fiche d'avance (réserve) pour l'élève Taleem ${r.eleve_id} (${r.prenom}, ${r.classe}) en suivant ` +
-    `.claude/skills/taleem-fiche/SKILL.md, sans demande. Choisis toi-même : la matière et la notion d'après son suivi, ` +
-    `et le type (exercices, ou un mini-jeu si sa dernière fiche était des exercices). ` +
+    `.claude/skills/taleem-fiche/SKILL.md, sans demande. ` +
+    (type === 'melange'
+      ? `Type : melange (matière plusieurs). `
+      : `Choisis toi-même la matière et la notion d'après son suivi et ce que sa classe voit en ce moment (travaux), ` +
+        `et le type : exercices, ou un mini-jeu si sa dernière fiche était des exercices. `) +
     `Travaille dans travail/reserve-${r.eleve_id}-${Date.now()}/. Termine par une ligne de résumé.`,
     `réserve de ${r.prenom}`,
   )

@@ -1,6 +1,6 @@
 ---
 name: taleem-fiche
-description: Fabriquer une fiche Taleem (exercices, mini-jeu, quiz ou évaluation) en LaTeX pour un élève de l'aide aux devoirs, la compiler en PDF et la déposer sur le site. À utiliser pour traiter une demande de la file, remplir la réserve d'un élève, ou quand Faiz demande une fiche.
+description: Fabriquer une fiche Taleem (exercices, mini-jeu, quiz, évaluation ou fiche mélange) en LaTeX pour un élève de l'aide aux devoirs, la compiler en PDF et la déposer sur le site. À utiliser pour traiter une demande de la file, remplir la réserve d'un élève, ou quand Faiz demande une fiche.
 ---
 
 # Fabriquer une fiche Taleem
@@ -17,8 +17,13 @@ node outils/taleem.mjs contexte <eleve_id> > travail/<id>/contexte.json
 Lire en entier : `eleve.classe`, `eleve.profil` (ton propre suivi), `eleve.infos` (ce que
 les bénévoles ont noté : goûts, besoins), `notions` (acquis / en cours / difficile),
 `comportements` (les notes de passation récentes disent ce qui s'est passé à la séance),
-`copies[].analyse`, et `fiches` (ne pas refaire la même chose : varier les exercices et
-les contextes).
+`travaux` et `copies[].analyse` (ce qu'il a fait en classe, en devoirs, en contrôle, avec
+sa note : c'est le meilleur indice de ce que sa classe voit en ce moment et de son niveau
+réel), et `fiches` (ne pas refaire la même chose : varier les exercices et les contextes).
+
+**Coller au cours.** Une fiche sert d'abord ce qu'il travaille en classe en ce moment :
+le chapitre des travaux récents (origine `cours`, `devoirs`, `controle`), au niveau que
+montrent ses copies. Un contrôle raté ou une erreur qui revient passe avant tout le reste.
 
 Si une demande est traitée, ses champs priment : `type`, `matiere`, `notion`,
 `consignes` (ce que le bénévole a vu, le temps qu'il reste, ce qui intéresse l'élève).
@@ -55,6 +60,9 @@ Commandes : `\rappel{…}`, `exo` avec titre et étoiles (1 à 3), `\lignes{n}`,
 `\seyes{n}` (primaire), `\carreaux{5cm}`, `\cadre{3cm}`, `\case[1cm]`, `jeu`,
 `\bilan`. Le reste en LaTeX ordinaire et TikZ.
 
+Pour s'inspirer d'exercices de professeurs (niveau, formulations, progressions), voir
+`ressources/sources.md` : y piocher des idées, ne pas recopier de fiche entière.
+
 Règles de toutes les fiches :
 - Une à deux pages pour l'énoncé. 20 à 30 minutes de travail (10 à 20 pour un jeu).
 - La première question est réussie à coup sûr (confiance), puis ★ → ★★★.
@@ -71,6 +79,15 @@ Selon le type :
   calculant toi-même avant de publier (chemin du labyrinthe, mot du code secret, grille).
 - **quiz** : 8 à 12 questions rapides (vrai/faux, QCM, réponse courte).
 - **evaluation** : 4 à 6 items qui couvrent la notion, du plus simple au plus complet.
+- **melange** (matière `plusieurs`) : pour l'élève qui a fini ses devoirs et s'ennuie.
+  Une fiche variée et plaisante de son niveau, 20 minutes : 6 à 8 petites activités de
+  matières différentes, par exemple un calcul mental ou une énigme de logique, une
+  question de français (conjugaison, vocabulaire, orthographe), une question d'histoire
+  ou de géographie de son programme (une carte à compléter, une frise, « qui suis-je ? »),
+  une question de sciences, quelques mots d'anglais s'il en fait, un mini-jeu pour finir.
+  Toujours dans les programmes de sa classe ou des classes d'avant (rien qu'il n'a pas
+  encore vu), avec des faits exacts. Ton de défi (« Défi 1 », des points ou des étoiles à
+  gagner). Reprendre en douceur une notion fragile au milieu des autres. Corrigé complet.
 
 **Le corrigé**, document à part avec l'option `corrige`, est pour le bénévole :
 les réponses avec les étapes, les erreurs probables à surveiller, et pour chaque
