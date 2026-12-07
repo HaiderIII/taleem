@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Installe le veilleur comme service du Mac (launchd) : il démarre à l'ouverture de
-# session et redémarre s'il s'arrête. `caffeinate -s` empêche la veille tant que le Mac
+# session (ou tout de suite en arrière-plan depuis SSH) et redémarre s'il s'arrête. `caffeinate -s` empêche la veille tant que le Mac
 # est sur secteur (sur batterie, il peut s'endormir : les demandes attendront).
 #   ./outils/installer-veilleur.sh            installer ou mettre à jour
 #   ./outils/installer-veilleur.sh retirer    arrêter et retirer
@@ -11,6 +11,7 @@ DEPOT=${0:A:h:h}
 JOURNAL=~/Library/Logs/taleem-veilleur.log
 
 launchctl bootout gui/$(id -u)/$NOM 2>/dev/null || true
+launchctl bootout user/$(id -u)/$NOM 2>/dev/null || true
 if [[ "$1" == "retirer" ]]; then rm -f $PLIST; echo "Veilleur retiré."; exit 0; fi
 
 [[ -f $DEPOT/.env.agent ]] || { echo "Il manque $DEPOT/.env.agent (TALEEM_URL, TALEEM_AGENT_TOKEN)."; exit 1; }
@@ -43,8 +44,10 @@ PLIST
 if launchctl bootstrap gui/$(id -u) $PLIST 2>/dev/null; then
   echo "Veilleur installé et démarré. Journal : $JOURNAL"
 else
-  # Depuis un terminal « en arrière-plan » (SSH, extension d'éditeur), macOS refuse de
-  # démarrer un service de la session : il démarrera à la prochaine ouverture de session.
-  echo "Veilleur installé. Il démarrera à la prochaine ouverture de session,"
-  echo "ou tout de suite si tu relances ce script depuis l'app Terminal. Journal : $JOURNAL"
+  # Pas de session à l'écran pour ce compte (SSH, ou un autre compte ouvert sur le Mac) :
+  # on le lance comme service d'arrière-plan du compte, qui n'a pas besoin de session.
+  /usr/libexec/PlistBuddy -c "Add :LimitLoadToSessionType string Background" $PLIST
+  launchctl bootstrap user/$(id -u) $PLIST
+  echo "Veilleur démarré en arrière-plan. Journal : $JOURNAL"
+  echo "Après un redémarrage du Mac, relancer ce script depuis SSH."
 fi
