@@ -27,7 +27,11 @@ cookie signé (`shared/session.ts`).
 - `outils/veilleur.mjs` : tourne en fond sur le Mac (launchd, `outils/installer-veilleur.sh`),
   traite la file de demandes, lit les copies, garde 2 fiches d'avance par élève, en
   lançant `claude -p` dans ce dépôt. Jusqu'à 3 demandes à la fois (`TALEEM_EN_MEME_TEMPS`,
-  `FICHES_EN_MEME_TEMPS` côté site), jamais deux pour le même élève. Journal : `~/Library/Logs/taleem-veilleur.log`.
+  `FICHES_EN_MEME_TEMPS` côté site), jamais deux pour le même élève. Une tâche de fond
+  (copies, réserve) prend une place : le pouls l'envoie au site (`fond`), qui la retire des
+  places libres. Pendant la séance (`TALEEM_SEANCE`, « 0 13:30 17:30 »), pas de tâche de
+  fond : les places vont aux fiches demandées. Journal : `~/Library/Logs/taleem-veilleur.log`.
+  Un second veilleur pour des essais sur un site local : `TALEEM_URL`, `TALEEM_ETAT`.
 - Skills : `.claude/skills/taleem-fiche/` (fabriquer une fiche) et
   `.claude/skills/taleem-copies/` (lire les copies, notions, profil).
 - LaTeX : `latex/taleem.cls`, exemples dans `latex/exemples/`, idées de jeux dans
@@ -55,7 +59,8 @@ cookie signé (`shared/session.ts`).
   par matière et chapitre (`notion`) dans l'onglet Cours de l'élève ; la réserve en fait
   une quand le chapitre en cours n'a pas la sienne ; les fiches d'exercices y renvoient,
   et une fiche d'exercices demandée lance celle de son chapitre (`taleem.mjs demander`).
-  Une fiche de cours sert à toute la classe : le veilleur reprend sans Claude celle d'un
+  Exemples : `latex/exemples/cours-5e.tex` (maths), `cours-histoire-4e.tex`,
+  `cours-ses-2de.tex`. Une fiche de cours sert à toute la classe : le veilleur reprend sans Claude celle d'un
   autre élève (même classe, filière, chapitre et besoin : `jumelle`), sinon Claude part de
   `cours-autres.txt`.
 - Leçons (`lecons`, `lecon_photos`) : un bénévole photographie la leçon à apprendre,
@@ -64,6 +69,8 @@ cookie signé (`shared/session.ts`).
 - Barre de progression : le veilleur lit la sortie `stream-json` de `claude -p`, en
   déduit l'étape (`etapeDe`, liste `ETAPES` dans `shared/scolaire.ts`) et l'envoie au
   site (`/agent/demandes/:id/progres`). Le site recharge toutes les 4 s pendant ce temps.
+- Textes de Claude (point sur l'élève, analyses) : markdown léger, affiché par
+  `TexteClaude` (`src/components/ui.tsx`, découpage dans `shared/texte.ts`).
 
 Quand Faiz demande une fiche ou envoie des photos dans la conversation, suivre les
 mêmes skills et publier sur le site.

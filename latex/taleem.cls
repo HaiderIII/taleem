@@ -156,6 +156,10 @@
 
 \newcommand{\cadre}[1]{\par\noindent\tikz\draw[trait, rounded corners=2pt] (0,0) rectangle (\linewidth-1pt,#1);\par}
 
+% Un blanc à compléter, de largeur fixe, dans une phrase ou un calcul : \trou ou \trou[5cm].
+% (\dotfill au milieu d'une ligne ne prend que la place qui reste, souvent rien.)
+\DeclareRobustCommand{\trou}[1][3cm]{\text{\makebox[#1]{\color{trait}\dotfill}}}
+
 % Une case à remplir dans le texte : \case ou \case[2cm]
 \newcommand{\case}[1][12mm]{\tikz[baseline=-0.8ex]\draw[encre, line width=0.5pt] (0,-0.25) rectangle (#1,0.35);}
 

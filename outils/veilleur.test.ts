@@ -111,3 +111,18 @@ describe('reprendre une fiche de cours d’un autre élève', () => {
     expect(changerPrenom('\\fiche{Lina}{5e}{Fractions}{Maths}', 'Yanis')).toBe('\\fiche{Yanis}{5e}{Fractions}{Maths}')
   })
 })
+
+import { estLaSeance } from './veilleur.mjs'
+
+describe('estLaSeance', () => {
+  const seance = ['0', '13:30', '17:30']
+  it('vrai le dimanche pendant la séance', () => {
+    expect(estLaSeance(new Date(2026, 11, 13, 14, 0), seance)).toBe(true)
+    expect(estLaSeance(new Date(2026, 11, 13, 13, 30), seance)).toBe(true)
+  })
+  it('faux avant, après, et les autres jours', () => {
+    expect(estLaSeance(new Date(2026, 11, 13, 13, 29), seance)).toBe(false)
+    expect(estLaSeance(new Date(2026, 11, 13, 17, 30), seance)).toBe(false)
+    expect(estLaSeance(new Date(2026, 11, 14, 14, 0), seance)).toBe(false)
+  })
+})

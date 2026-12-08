@@ -4,7 +4,7 @@ import { quand } from '../lib/dates'
 import { cx } from './ui'
 import { FICHES_EN_MEME_TEMPS } from '../../shared/scolaire'
 
-export interface Etat { mac: { en_ligne: boolean; vu_le: string | null; travail: string | null; pause?: string | null }; file: number; en_cours?: number; duree_s?: number | null }
+export interface Etat { mac: { en_ligne: boolean; vu_le: string | null; travail: string | null; pause?: string | null }; file: number; en_cours?: number; fond?: number; duree_s?: number | null }
 
 /** « 2 minutes environ », d'après le temps réel des dernières fiches. */
 export function dureeFiche(s: number | null | undefined): string {
@@ -27,7 +27,8 @@ export default function MacStatut({ compact = false }: { compact?: boolean }) {
   const { mac, file, duree_s } = donnees
   const enCours = donnees.en_cours ?? 0
   // Il fait plusieurs fiches à la fois : une demande part tout de suite tant qu'une place est libre.
-  const libres = Math.max(0, FICHES_EN_MEME_TEMPS - enCours)
+  // Une lecture de copies (ou la réserve) prend aussi une place.
+  const libres = Math.max(0, FICHES_EN_MEME_TEMPS - enCours - (donnees.fond ?? 0))
   const pret = mac.en_ligne && !mac.pause && file === 0 && libres > 0
   const texte = mac.pause
     ? `Claude a atteint sa limite d’utilisation : les fiches reprennent vers ${heure(mac.pause)}. Les fiches en réserve restent disponibles.`

@@ -233,7 +233,7 @@ portée seulement par la couleur.
 
 Commandes : `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `lecon`, `methode`,
 `etapes`, `\exemple{…}` et `\legende` (fiche de cours, voir « 1 ter »), `exo` avec titre et
-étoiles (1 à 3), `\lignes{n}`, `\seyes{n}` (primaire), `\carreaux{5cm}`, `\cadre{3cm}`,
+étoiles (1 à 3), `\trou[largeur]` (blanc dans une phrase), `\lignes{n}`, `\seyes{n}` (primaire), `\carreaux{5cm}`, `\cadre{3cm}`,
 `\case[1cm]`, `jeu`, `\bilan`. Le reste en LaTeX ordinaire et TikZ.
 
 **Un seul fichier `.tex`** pour l'énoncé (et un pour le corrigé) : pas de `\input` ni
@@ -245,6 +245,9 @@ Règles de toutes les fiches :
 - La première question est réussie à coup sûr (confiance), puis ★ → ★★★.
 - Assez de place pour écrire sur la feuille. Au primaire : `primaire`, peu de texte,
   consignes d'une phrase, `\seyes`.
+- Un blanc à compléter dans une phrase ou un calcul : `\trou` (3 cm) ou `\trou[5cm]`, qui
+  marche aussi dans une formule. Jamais `\dotfill` ni `\ldots` au milieu d'une ligne : ils ne
+  prennent que la place qui reste, souvent rien, et l'élève n'a plus où écrire.
 - Tutoiement, phrases courtes, pas d'emoji, pas de tiret long, pas de surtitre.
   Les contextes des problèmes reprennent ses goûts quand on les connaît.
 - Seulement le prénom de l'élève.
@@ -257,7 +260,7 @@ Selon le type :
 - **quiz** : 8 à 12 questions rapides (vrai/faux, QCM, réponse courte).
 - **evaluation** : 4 à 6 items qui couvrent la notion, du plus simple au plus complet.
 - **melange** (matière `plusieurs`) : pour l'élève qui a fini ses devoirs et s'ennuie.
-  Une fiche variée et plaisante de son niveau, 20 minutes : 6 à 8 petites activités de
+  Une fiche variée et plaisante de son niveau, 20 minutes, **deux pages au plus** : 6 à 8 petites activités de
   matières différentes, par exemple un calcul mental ou une énigme de logique, une
   question de français (conjugaison, vocabulaire, orthographe), une question d'histoire
   ou de géographie de son programme (une carte à compléter, une frise, « qui suis-je ? »),
@@ -306,7 +309,8 @@ sert au bénévole qu'une fois l'élève au travail.
 
 1. Écrire `enonce.tex`, compiler (`cd travail/<id> && tectonic -X compile enonce.tex`),
    relire le PDF une fois (rien ne déborde, pas de page presque vide, cases et lignes à
-   leur place) ; corriger seulement si c'est nécessaire.
+   leur place, **chaque blanc à compléter a de la place pour écrire**, le nombre de pages
+   suit la durée) ; corriger seulement si c'est nécessaire.
 2. Publier l'énoncé tout de suite (commande ci-dessous, sans `--corrige`) : la demande
    passe à « Prête » et la fiche s'imprime.
 3. Puis écrire `corrige.tex`, compiler, vérifier les réponses, et l'ajouter :

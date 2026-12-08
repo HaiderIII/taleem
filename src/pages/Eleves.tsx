@@ -8,7 +8,9 @@ import { api } from '../lib/api'
 import { dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe } from '../lib/types'
-import { CLASSES } from '../../shared/scolaire'
+import { CLASSES, cycle } from '../../shared/scolaire'
+
+const CYCLES = [['primaire', 'Primaire'], ['college', 'Collège'], ['lycee', 'Lycée']] as const
 
 export default function Eleves() {
   const { donnees, erreur } = useDonnees<EleveListe[]>('/eleves')
@@ -18,7 +20,10 @@ export default function Eleves() {
 
   const groupes = useMemo(() => {
     const f = (donnees ?? []).filter(e => e.actif && (!q || `${e.prenom} ${e.classe}`.toLowerCase().includes(q.toLowerCase())))
-    return CLASSES.map(c => [c, f.filter(e => e.classe === c)] as const).filter(([, l]) => l.length)
+    // Trois groupes plutôt qu'un par classe : avec peu d'élèves par classe, la liste reste courte.
+    const rang = (e: EleveListe) => CLASSES.indexOf(e.classe as typeof CLASSES[number])
+    return CYCLES.map(([id, nom]) => [nom, f.filter(e => cycle(e.classe) === id)
+      .sort((a, b) => rang(a) - rang(b) || a.prenom.localeCompare(b.prenom))] as const).filter(([, l]) => l.length)
   }, [donnees, q])
   const anciens = donnees?.filter(e => !e.actif) ?? []
 
@@ -40,17 +45,17 @@ export default function Eleves() {
       ) : (
         <>
           <div className="mb-6 max-w-sm"><Input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Chercher un prénom ou une classe" aria-label="Chercher un élève" /></div>
-          {groupes.map(([classe, liste]) => (
-            <Block key={classe} title={<ClasseChip classe={classe} className="px-3 py-1 text-body" />} aside={`${liste.length} élève${liste.length > 1 ? 's' : ''}`}>
+          {groupes.map(([nom, liste]) => (
+            <Block key={nom} title={nom} aside={`${liste.length} élève${liste.length > 1 ? 's' : ''}`}>
               {liste.map(e => (
                 <Row key={e.id} to={`/eleves/${e.id}`} label={nomEleve(e)} icon={<Avatar prenom={e.prenom} classe={e.classe} />}
                   detail={<>
                     <span className="mt-1 flex flex-wrap items-center gap-1.5">
-                      {e.filiere && <ClasseChip classe={e.classe} filiere={e.filiere} />}
+                      <ClasseChip classe={e.classe} filiere={e.filiere} />
                       {e.matieres.length ? e.matieres.map(m => <MatiereChip key={m} matiere={m} />) : 'Matières à préciser'}
                     </span>
                     {(e.reserve > 0 || e.derniere_venue) && <span className="mt-1 block text-micro text-muted">
-                      {[e.reserve ? `${e.reserve} fiche${e.reserve > 1 ? 's' : ''} en réserve` : null, e.derniere_venue ? `venu le ${dateCourte(e.derniere_venue)}` : null].filter(Boolean).join(' · ')}
+                      {[e.reserve ? `${e.reserve} fiche${e.reserve > 1 ? 's' : ''} en réserve` : null, e.derniere_venue ? `dernière venue le ${dateCourte(e.derniere_venue)}` : null].filter(Boolean).join(' · ')}
                     </span>}
                   </>} />
               ))}

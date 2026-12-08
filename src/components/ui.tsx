@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { SECTION, type SectionId } from '../lib/sections'
 import { COULEURS, type Couleur } from '../../shared/scolaire'
+import { blocs, morceaux } from '../../shared/texte'
 
 /*
  * Primitives de la charte Taleem (docs/charte.md). Une page se compose de :
@@ -239,6 +240,26 @@ export function Choix<T extends string>({
   )
 }
 
+/** Une ligne de Claude, avec son gras et son italique. */
+function Ligne({ texte }: { texte: string }) {
+  return <>{morceaux(texte).map((m, i) => m.gras ? <strong key={i} className="font-semibold text-ink">{m.texte}</strong> : m.italique ? <em key={i}>{m.texte}</em> : <span key={i}>{m.texte}</span>)}</>
+}
+
+/** Un texte écrit par Claude (markdown léger) : titres, listes, gras, sans astérisques à l'écran. */
+export function TexteClaude({ children, className }: { children: string; className?: string }) {
+  return (
+    <div className={cx('space-y-2', className)}>
+      {blocs(children).map((b, i) => b.type === 'titre'
+        ? <p key={i} className={cx('font-semibold text-ink', i > 0 && 'pt-2')}>{b.texte}</p>
+        : b.type === 'liste'
+        ? (b.ordonnee
+          ? <ol key={i} className="list-decimal space-y-1 pl-5">{b.items.map((t, j) => <li key={j}><Ligne texte={t} /></li>)}</ol>
+          : <ul key={i} className="list-disc space-y-1 pl-5">{b.items.map((t, j) => <li key={j}><Ligne texte={t} /></li>)}</ul>)
+        : <p key={i} className="whitespace-pre-line"><Ligne texte={b.texte} /></p>)}
+    </div>
+  )
+}
+
 /**
  * Un long texte de Claude (correction, analyse) : les premières lignes, puis « Lire la
  * suite » pour ne pas noyer l'écran du téléphone. Court, il s'affiche en entier.
@@ -249,7 +270,7 @@ export function TexteLong({ children, titre, className }: { children: string; ti
   return (
     <div className={cx('rounded-lg bg-sunken p-3 sm:p-4', className)}>
       {titre && <p className="mb-1 text-label font-semibold text-ink">{titre}</p>}
-      <p className={cx('whitespace-pre-line text-body-sm', long && !ouvert && 'line-clamp-6')}>{children}</p>
+      <TexteClaude className={cx('text-body-sm', long && !ouvert && 'max-h-[9.5rem] overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent)]')}>{children}</TexteClaude>
       {long && (
         <button type="button" onClick={() => setOuvert(o => !o)} aria-expanded={ouvert}
           className="mt-1 inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">

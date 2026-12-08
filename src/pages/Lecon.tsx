@@ -70,7 +70,7 @@ export default function Lecon() {
         }
         if (f.type === 'cours') {
           return (
-            <Etape key={f.id} n={n++} etat="fait" titre="La fiche de cours" aide="En rouge ce qu’il doit savoir par cœur, en vert les méthodes pour les exercices. Elle est à lui : il la garde pour réviser chez lui.">
+            <Etape key={f.id} n={n++} etat="fait" titre="La fiche de cours" aide="En rouge ce qui est à savoir par cœur, en vert les méthodes pour les exercices. L’élève la garde pour réviser à la maison.">
               <BoutonsFiche f={f} recharger={recharger} />
             </Etape>
           )
@@ -87,7 +87,7 @@ export default function Lecon() {
       })}
 
       {!occupe && dernier && (
-        <Etape n={n++} etat="actuel" titre="Et maintenant ?" aide="S’il n’a pas tout su, un nouveau contrôle reprend ce qui reste. Le mémo l’aide à réviser.">
+        <Etape n={n++} etat="actuel" titre="Et maintenant ?" aide="Si tout n’est pas su, un nouveau contrôle reprend ce qui reste. Le mémo l’aide à réviser.">
           <div className="flex flex-wrap gap-2">
             <Button variant="primary" onClick={() => void api.post(`/lecons/${l.id}/demande`, { type: 'controle', urgent: true, consignes: 'Nouveau contrôle : insiste sur ce qu’il n’a pas su la dernière fois.' }).then(recharger)}>
               <RotateCcw size={16} aria-hidden /> Refaire un contrôle
@@ -197,19 +197,19 @@ function EnvoiReponses({ l, f, recharger }: { l: LeconFil; f: Fiche; recharger: 
 
   return (
     <div className="space-y-4 rounded-xl border border-line/15 p-4">
-      <p className="text-body font-semibold text-ink">Quand il a fini : ses réponses</p>
+      <p className="text-body font-semibold text-ink">Une fois le contrôle fini : ses réponses</p>
       <PhotosLocales photos={photos} onChange={setPhotos} libelle="Photographier ses réponses" encore="Ajouter une page" />
       {photos.length > 0 && (
         <>
           <Champ label="Ce que tu as remarqué (facultatif)">
             <Textarea value={remarque} onChange={e => setRemarque(e.target.value)} maxLength={1000}
-              placeholder="Ex. il a hésité sur la 3, il a regardé sa leçon pour la dernière." />
+              placeholder="Ex. hésitation sur la 3, a regardé sa leçon pour la dernière." />
           </Champ>
           {erreur && <Erreur>{erreur}</Erreur>}
           <Button variant="primary" className="w-full sm:w-auto" disabled={!!envoi} onClick={() => void envoyer()}>
             <Send size={16} aria-hidden /> {envoi ?? 'Envoyer à Claude'}
           </Button>
-          <p className="text-micro text-muted">Claude corrige, te dit ce qu’il sait et ce qui reste, et prépare un mémo pour réviser.</p>
+          <p className="text-micro text-muted">Claude corrige, te dit ce qui est su et ce qui reste, et prépare un mémo pour réviser.</p>
         </>
       )}
     </div>

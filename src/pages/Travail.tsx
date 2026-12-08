@@ -97,7 +97,7 @@ function CopieVignette({ c, eleves, recharger }: { c: NonNullable<T['copies']>[n
   return (
     <li className="space-y-1">
       <Vignettes urls={[{ url: `/api/copies/${c.id}/image`, alt: `Copie de ${c.prenom}` }]} />
-      <button type="button" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent" onClick={() => setOuvert(o => !o)}>{ouvert ? 'Fermer' : 'Corriger'}</button>
+      <button type="button" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent" onClick={() => setOuvert(o => !o)}>{ouvert ? 'Fermer' : 'Modifier'}</button>
       {ouvert && (
         <div className="w-56 space-y-2 rounded-lg border border-line/15 p-2">
           <Select aria-label="C’est la copie de" value={c.eleve_id} onChange={e => void api.patch(`/copies/${c.id}`, { eleve_id: e.target.value }).then(recharger)}>
@@ -130,7 +130,7 @@ function AjoutCopie({ travail, eleves, eleveDefaut, recharger }: { travail: T; e
         <Champ label="Note" aide={travail.origine === 'controle' ? 'La note du contrôle.' : 'S’il y en a une.'}>
           <Input value={note} onChange={e => setNote(e.target.value)} placeholder="Ex. 12/20, A, B+" maxLength={30} />
         </Champ>
-        <Champ label="Ce que tu as remarqué" aide="Facultatif : fait seul ou aidé, temps passé, où il a bloqué.">
+        <Champ label="Ce que tu as remarqué" aide="Facultatif : fait seul ou aidé, temps passé, où ça a bloqué.">
           <Textarea rows={2} value={commentaire} onChange={e => setCommentaire(e.target.value)} maxLength={1000} />
         </Champ>
       </div>

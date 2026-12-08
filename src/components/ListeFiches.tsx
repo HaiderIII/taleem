@@ -26,7 +26,7 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide,
             <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' ? 'now' : f.type === 'memo' ? 'succes' : f.type === 'controle' || f.type === 'cours' ? 'attention' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
             <MatiereChip matiere={f.matiere} />
             {!!f.duree_min && <Chip tone="neutre">{dureeLisible(f.duree_min)}</Chip>}
-            {f.type === 'cours' && f.statut !== 'faite' && f.statut !== 'archivee' && <Chip tone="neutre">À lui donner</Chip>}
+            {f.type === 'cours' && f.statut !== 'faite' && f.statut !== 'archivee' && <Chip tone="neutre">À donner à l’élève</Chip>}
             {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{f.type === 'cours' && f.statut === 'faite' ? 'Donnée' : STATUTS_FICHE[f.statut]}</Chip>}
             {nouvelles?.has(f.id) && <Chip tone="now">Nouvelle</Chip>}
             <span className="text-micro text-muted">{quand(f.cree_le)}</span>
@@ -73,7 +73,7 @@ function Sources({ f }: { f: Fiche }) {
     <details className="group mt-1.5">
       <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-1.5 text-body-sm font-semibold text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
         <BookOpen size={15} aria-hidden />
-        D’où viennent les exercices ({sources.length} source{sources.length > 1 ? 's' : ''})
+        {f.type === 'cours' ? 'D’où vient le contenu' : 'D’où viennent les exercices'} ({sources.length} source{sources.length > 1 ? 's' : ''})
       </summary>
       <ul className="mt-1 space-y-1.5 border-l-2 border-line/15 pl-3">
         {sources.map((s, i) => (

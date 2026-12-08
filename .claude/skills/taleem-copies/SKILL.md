@@ -32,7 +32,7 @@ Pour chaque photo, un texte court (fichier `analyse-<id>.txt`) :
 - ce qui a été fait, et ce qui est juste ou faux (avec la note de l'école si elle est donnée) ;
 - le type d'erreur (calcul, méthode, consigne mal lue, notion pas comprise, inattention) ;
 - ce qui montre de l'autonomie ou au contraire beaucoup d'aide ;
-- une phrase pour le bénévole : quoi reprendre avec lui.
+- une phrase pour le bénévole : quoi reprendre avec l'élève.
 Si la photo est illisible ou hors sujet, le dire simplement.
 
 ```bash
@@ -70,7 +70,7 @@ Le réécrire en entier (pas d'ajout en bas), en Markdown simple, 10 à 25 ligne
 - **Points forts**
 - **À travailler en priorité** : 2 ou 3 notions, dans l'ordre.
 - **Erreurs qui reviennent**
-- **Ce qui marche avec lui** (d'après les notes de passation et les infos).
+- **Ce qui marche avec l'élève** (d'après les notes de passation et les infos).
 - **Prochaines fiches** : ce que tu prépareras ensuite.
 
 Faits observés seulement, ton bienveillant et concret, rien de médical ni de familial,

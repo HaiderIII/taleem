@@ -1625,6 +1625,34 @@
       "corrige": "non",
       "origine": "Ministère",
       "ajoute_le": "2026-12-07"
+    },
+    {
+      "id": "rennes-ses-2de-richesses",
+      "titre": "Fiche : création et mesure des richesses (SES seconde, académie de Rennes)",
+      "url": "https://pedagogie.ac-rennes.fr/sites/pedagogie.ac-rennes.fr/IMG/pdf/fiche_cre_ation_et_mesure_des_richesses.pdf",
+      "matiere": "ses",
+      "classes": [
+        "2de"
+      ],
+      "public": "classe",
+      "type": "cours",
+      "corrige": "non",
+      "origine": "Académie de Rennes",
+      "ajoute_le": "2026-12-08"
+    },
+    {
+      "id": "nice-ses-2de-production",
+      "titre": "Chapitre : comment crée-t-on des richesses et comment les mesure-t-on ? (SES seconde, version élève, académie de Nice, 2026)",
+      "url": "https://www.pedagogie.ac-nice.fr/ses/wp-content/uploads/sites/9/2025/03/CHAPITRE-2-SECONDE-VERSION-ELEVE-2026-1.pdf",
+      "matiere": "ses",
+      "classes": [
+        "2de"
+      ],
+      "public": "classe",
+      "type": "cours",
+      "corrige": "non",
+      "origine": "Académie de Nice",
+      "ajoute_le": "2026-12-08"
     }
   ]
 }

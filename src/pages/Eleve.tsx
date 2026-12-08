@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { BookOpenCheck, Camera, ChevronRight, Trash2 } from 'lucide-react'
 import {
-  Block, Button, Chargement, Chip, Erreur, LienBouton, Page, PageHeader, Pastille, Tabs, Vide, cx, useTabParam, TexteLong } from '../components/ui'
+  Block, Button, Chargement, Chip, Erreur, LienBouton, Page, PageHeader, Pastille, Tabs, Vide, cx, useTabParam, TexteClaude, TexteLong } from '../components/ui'
 import FormEleve from '../components/FormEleve'
 import FormDemande from '../components/FormDemande'
 import ListeFiches from '../components/ListeFiches'
@@ -100,7 +100,7 @@ function Suivi({ d }: { d: Dossier }) {
       {d.eleve.infos && <Block title="Ce que les bénévoles ont noté"><p className="texte whitespace-pre-line">{d.eleve.infos}</p></Block>}
       <Block title="Le point de Claude" aside={cycle(d.eleve.classe) === 'primaire' ? 'Primaire' : cycle(d.eleve.classe) === 'college' ? 'Collège' : 'Lycée'}>
         {d.eleve.profil
-          ? <div className="prose-taleem space-y-2 whitespace-pre-line text-body">{d.eleve.profil}</div>
+          ? <TexteClaude className="text-body">{d.eleve.profil}</TexteClaude>
           : <Vide>Claude écrira ici le niveau observé, les points forts et les erreurs qui reviennent, dès les premières copies photographiées.</Vide>}
       </Block>
       <Block title="Les notions" aside={<span className="flex flex-wrap gap-2">{(Object.keys(ETATS_NOTION) as EtatNotion[]).map(k => <span key={k} className={cx('rounded-sm px-1.5 text-micro font-semibold', TON_ETAT[k])}>{ETATS_NOTION[k]}</span>)}</span>}>
@@ -149,7 +149,7 @@ function Cours({ d, recharger }: { d: Dossier; recharger: () => void }) {
   return (
     <>
       <Block>
-        <p className="text-body-sm text-muted">Une fiche par chapitre, à lui donner : il la garde pour réviser chez lui. En <strong className="font-semibold text-attention">rouge</strong>, la leçon à savoir par cœur ; en <strong className="font-semibold text-success">vert</strong>, les méthodes pour réussir les exercices, avec un exemple.</p>
+        <p className="text-body-sm text-muted">Une fiche par chapitre, à donner à l’élève, qui la garde pour réviser à la maison. En <strong className="font-semibold text-attention">rouge</strong>, la leçon à savoir par cœur ; en <strong className="font-semibold text-success">vert</strong>, les méthodes pour réussir les exercices, avec un exemple.</p>
       </Block>
       {enCours.length > 0 && <Block title="En préparation"><ListeDemandes demandes={enCours} onChange={recharger} /></Block>}
       {parMatiere.length === 0
@@ -172,7 +172,7 @@ function Lecons({ d }: { d: Dossier }) {
   return (
     <>
       <Block>
-        <p className="mb-4 text-body-sm text-muted">Il avait une leçon à apprendre ? Prends-la en photo : Claude prépare un petit contrôle. Ensuite, la photo de ses réponses, et Claude corrige et fait un mémo pour réviser ce qui reste.</p>
+        <p className="mb-4 text-body-sm text-muted">Une leçon à apprendre ? Prends-la en photo : Claude prépare un petit contrôle. Ensuite, la photo de ses réponses, et Claude corrige et fait un mémo pour réviser ce qui reste.</p>
         <LienBouton variant="primary" to={`/eleves/${d.eleve.id}/lecon`}><BookOpenCheck size={18} aria-hidden /> Contrôler une leçon</LienBouton>
       </Block>
       <Block title="Ses leçons">
@@ -211,7 +211,7 @@ function Copies({ d, recharger }: { d: Dossier; recharger: () => void }) {
   return (
     <>
       <Block>
-        <p className="mb-4 text-body-sm text-muted">Ce qu’il a fait en classe, en devoirs ou en contrôle : l’énoncé et sa copie. Claude les lit pour connaître son niveau et ce que sa classe voit en ce moment. Évite les visages et les noms de famille dans le cadre.</p>
+        <p className="mb-4 text-body-sm text-muted">Le travail fait en classe, en devoirs ou en contrôle : l’énoncé et sa copie. Claude les lit pour connaître son niveau et ce que sa classe voit en ce moment. Évite les visages et les noms de famille dans le cadre.</p>
         <LienBouton variant="primary" to={`/travaux?nouveau=1&eleve=${d.eleve.id}`}><Camera size={18} aria-hidden /> Déposer un travail</LienBouton>
       </Block>
       <Block title="Ses travaux">
@@ -301,7 +301,7 @@ function Reglages({ d, recharger }: { d: Dossier; recharger: () => void }) {
         <FormEleve depart={e} libelle="Enregistrer" onValider={async v => { await api.patch(`/eleves/${e.id}`, v); setOk(true); recharger() }} />
         {ok && <p className="mt-3 text-body-sm font-semibold text-success" role="status">Enregistré.</p>}
       </Block>
-      <Block title={e.actif ? 'Il ne vient plus' : 'Il revient'}>
+      <Block title={e.actif ? 'Ne vient plus' : 'Revient'}>
         <p className="mb-3 text-body-sm text-muted">{e.actif ? 'Le dossier est gardé mais l’élève disparaît de l’appel et de la réserve de fiches.' : 'L’élève revient dans l’appel et la réserve de fiches.'}</p>
         <Button onClick={() => void api.patch(`/eleves/${e.id}`, { actif: !e.actif }).then(recharger)}>{e.actif ? 'Retirer de l’appel' : 'Remettre dans l’appel'}</Button>
       </Block>
