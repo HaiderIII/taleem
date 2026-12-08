@@ -35,6 +35,13 @@ Pour chaque photo, un texte court (fichier `analyse-<id>.txt`) :
 - une phrase pour le bénévole : quoi reprendre avec l'élève.
 Si la photo est illisible ou hors sujet, le dire simplement.
 
+Écriture d'enfant, crayon pâle, ratures : lire avec l'énoncé sous les yeux, il dit ce qui
+est attendu. Un passage dont la lecture n'est pas sûre est signalé tel quel (« je lis 3/12,
+peut-être 9/12 ») et ne compte jamais comme une erreur : ni dans l'analyse, ni dans les
+notions, ni dans le profil. Mieux vaut « illisible, à vérifier avec l'élève » qu'une faute
+inventée. Si plus d'un tiers de la copie est incertain, le dire en tête de l'analyse et
+demander une photo plus nette (plus près, à plat, à la lumière).
+
 ```bash
 node outils/taleem.mjs analyse <copie_id> travail/copies-<eleve_id>/analyse-<id>.txt [--fiche <fiche_id>]
 ```
