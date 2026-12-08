@@ -53,7 +53,11 @@ cookie signé (`shared/session.ts`).
   (les fiches d'exercices restent à l'association). Cadres rouges « Par cœur » (`lecon`)
   et verts « Méthode » (`methode`, `etapes`, `\exemple`) dans `latex/taleem.cls`. Rangées
   par matière et chapitre (`notion`) dans l'onglet Cours de l'élève ; la réserve en fait
-  une quand le chapitre en cours n'a pas la sienne ; les fiches d'exercices y renvoient.
+  une quand le chapitre en cours n'a pas la sienne ; les fiches d'exercices y renvoient,
+  et une fiche d'exercices demandée lance celle de son chapitre (`taleem.mjs demander`).
+  Une fiche de cours sert à toute la classe : le veilleur reprend sans Claude celle d'un
+  autre élève (même classe, filière, chapitre et besoin : `jumelle`), sinon Claude part de
+  `cours-autres.txt`.
 - Leçons (`lecons`, `lecon_photos`) : un bénévole photographie la leçon à apprendre,
   Claude fait un contrôle (`controle`), puis corrige les réponses photographiées et fait
   un mémo (`memo`). Les demandes portent `lecon_id`, et les fiches aussi.

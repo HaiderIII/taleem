@@ -140,8 +140,20 @@ filière au lycée). Rien d'approximatif : une règle de cours fausse s'apprend 
 contexte : `format: "cours"`).
 
 **Le chapitre** : `notion` de la demande, sinon le chapitre que sa classe voit en ce moment
-(travaux et leçons récents). Publier avec `--notion "<le chapitre, nom court>"` : le site
-range ses fiches de cours par matière et par chapitre. Le titre de la fiche est le nom
+(travaux et leçons récents). Publier avec `--notion "<le chapitre>"`, le nom court du
+programme (« Fractions », « Théorème de Pythagore », « Passé composé ») : le site range ses
+fiches de cours par matière et par chapitre, et le même nom permet de reprendre la fiche
+pour un autre élève.
+
+**Reprendre plutôt que refaire.** Une fiche de cours sert à tous les élèves d'une même
+classe : elle reste **impersonnelle** (le prénom seulement dans l'en-tête, pas ses goûts
+dans les exemples). Avant d'écrire, lire `cours-autres.txt` : si un autre élève de sa
+classe (et de sa filière) a déjà la fiche de ce chapitre, partir de son LaTeX
+(`node outils/taleem.mjs tex <fiche> travail/<id>/enonce.tex`), mettre son prénom dans
+l'en-tête et n'adapter que ce qui diffère : la leçon de son professeur, un élève en
+difficulté (l'essentiel seulement), une fiche aérée. Sources : celles de la fiche reprise (aucune si elle n'en a pas : ne pas en inventer).
+Le veilleur reprend déjà tout seul, sans Claude, une fiche identique (même chapitre, même
+besoin). Le titre de la fiche est le nom
 du chapitre. Si `deja-fait.txt` montre déjà une fiche de cours sur ce chapitre, la
 nouvelle la **remplace** : partir de son LaTeX (`cours/`), garder la numérotation des
 cadres, ajouter ce que la classe a vu depuis, corriger ce qui manquait.
@@ -324,6 +336,12 @@ node outils/taleem.mjs publier --eleve <eleve_id> --type <type> --matiere <matie
 `--sources` est obligatoire sauf pour un contrôle de leçon (et une fiche de cours tirée
 seulement de la leçon photographiée) : le site montre au bénévole
 d'où viennent les exercices.
+
+**Après des exercices, son cours.** Après une fiche `exercices`, `jeu`, `quiz` ou
+`evaluation` demandée par un bénévole, si `deja-fait.txt` ne montre aucune fiche de cours
+sur ce chapitre : `node outils/taleem.mjs demander --eleve <id> --type cours --matiere <m>
+--notion "<chapitre>"`. Elle part dans la file après les autres, et une seule fois par
+chapitre.
 
 `--demande` passe la demande à « Prête ». Si la notion n'est pas encore dans sa carte,
 l'y ajouter en `en_cours` (`notions`, voir `taleem-copies`).

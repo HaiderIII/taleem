@@ -558,6 +558,12 @@ app.post('/demandes', async c => {
   if (!e) return refus(c, 404, 'Élève introuvable.')
   const id = nouvelId()
   if (b.duree_min != null && lireDuree(b.duree_min) === null) return refus(c, 400, `Durée : entre ${DUREE_MIN} et ${DUREE_MAX} minutes.`)
+  // Une fiche de cours par chapitre : si la même attend déjà, on ne la demande pas deux fois.
+  if (b.type === 'cours') {
+    const deja = await c.env.DB.prepare(`SELECT id FROM demandes WHERE eleve_id = ? AND type = 'cours' AND matiere = ?
+      AND lower(trim(notion)) = lower(trim(?)) AND statut IN ('en_attente', 'en_cours')`).bind(b.eleve_id, b.matiere, texte(b.notion, 200)).first<{ id: string }>()
+    if (deja) return c.json({ id: deja.id, deja: true })
+  }
   await c.env.DB.prepare(`INSERT INTO demandes (id, eleve_id, type, matiere, notion, consignes, urgent, duree_min, par, cree_le)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
     id, b.eleve_id, b.type, b.matiere, texte(b.notion, 200), texte(b.consignes, 2000), b.urgent ? 1 : 0, lireDuree(b.duree_min), c.get('qui'), maintenant(),
@@ -683,7 +689,7 @@ app.post('/agent/pouls', async c => {
 app.get('/agent/travail', async c => {
   const db = c.env.DB
   const [demandes, copies, reserve] = await db.batch([
-    db.prepare(`SELECT d.*, e.prenom, e.classe, e.filiere, e.niveau FROM demandes d JOIN eleves e ON e.id = d.eleve_id
+    db.prepare(`SELECT d.*, e.prenom, e.classe, e.filiere, e.niveau, e.fiches_aerees FROM demandes d JOIN eleves e ON e.id = d.eleve_id
       WHERE d.statut = 'en_attente' ORDER BY d.urgent DESC, d.cree_le`),
     db.prepare(`SELECT c.eleve_id, e.prenom, COUNT(*) AS n, MAX(c.cree_le) AS derniere
       FROM copies c JOIN eleves e ON e.id = c.eleve_id WHERE c.analyse IS NULL GROUP BY c.eleve_id`),
@@ -726,6 +732,19 @@ app.post('/agent/demandes/:id/progres', async c => {
   await c.env.DB.prepare("UPDATE demandes SET etape = ?, progres = MAX(progres, ?) WHERE id = ? AND statut = 'en_cours'")
     .bind(b.etape, p, c.req.param('id')).run()
   return c.json({ ok: true })
+})
+
+/**
+ * Les fiches de cours de tous les élèves d'une classe (sans prénom) : une fiche de cours
+ * déjà faite sur le même chapitre se reprend pour un autre élève au lieu d'être refaite.
+ */
+app.get('/agent/cours', async c => {
+  const classe = c.req.query('classe') ?? ''
+  const { results } = await c.env.DB.prepare(`SELECT f.id, f.eleve_id, f.matiere, f.notion, f.titre, f.resume, f.sources, f.lecon_id, f.cree_le,
+      e.classe, e.filiere, e.niveau, e.fiches_aerees
+    FROM fiches f JOIN eleves e ON e.id = f.eleve_id
+    WHERE f.type = 'cours' AND f.statut != 'archivee' AND e.classe = ? ORDER BY f.cree_le DESC LIMIT 200`).bind(classe).all()
+  return c.json(results)
 })
 
 app.get('/agent/eleves/:id/contexte', async c => {

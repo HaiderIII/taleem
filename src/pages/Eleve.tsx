@@ -124,7 +124,7 @@ function Suivi({ d }: { d: Dossier }) {
 
 // ── Cours ────────────────────────────────────────────────────────────────────
 
-const cle = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(les?|la|l')\s*/, '').trim()
+const cle = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(les?|la|des|du)\s+|^l['’]\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim()
 
 /** Ses fiches de cours, la plus récente de chaque chapitre, par matière. */
 function chapitres(d: Dossier) {

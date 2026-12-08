@@ -18,6 +18,9 @@
  *                                                          dépose la fiche sur le site ; sources.json :
  *                                                          [{ "id": "<id bibliothèque>", "pages": "12-13", "exercices": "ex. 4 et 7" }]
  *   node outils/taleem.mjs corrige <fiche> <corrige.pdf>   ajoute le corrigé à une fiche déjà publiée
+ *   node outils/taleem.mjs demander --eleve <id> --type cours --matiere <m> --notion "<chapitre>" [--consignes "<c>"]
+ *                                                          met une demande dans la file (une seule par chapitre)
+ *   node outils/taleem.mjs tex <fiche> <fichier.tex>       télécharge le LaTeX d'une fiche (reprendre un cours)
  *   node outils/taleem.mjs deja-fait <eleve>              ses fiches récentes : exercices pris, formats, contextes
  *   node outils/taleem.mjs profil <eleve> <fichier.md>     remplace le « point de Claude »
  *   node outils/taleem.mjs notions <eleve> <fichier.json>  met à jour la carte des notions
@@ -181,6 +184,21 @@ const commandes = {
     }
     afficher({ id: l.id, eleve_id: l.eleve_id, prenom: l.prenom, classe: l.classe, matiere: l.matiere,
       titre: l.titre, date: l.date, photos, fiches })
+  },
+
+  // Le Mac demande lui-même une fiche (la fiche de cours d'un chapitre, après des exercices).
+  async demander(o) {
+    for (const k of ['eleve', 'type', 'matiere']) if (!o[k]) throw new Error(`--${k} manquant`)
+    afficher(await appel('/demandes', json('POST', { eleve_id: o.eleve, type: o.type, matiere: o.matiere,
+      notion: o.notion ?? '', consignes: o.consignes ?? '', urgent: false })))
+  },
+
+  async tex(o) {
+    const [id, fichier] = o._
+    if (!id || !fichier) throw new Error('usage : tex <fiche> <fichier.tex>')
+    mkdirSync(dirname(fichier), { recursive: true })
+    writeFileSync(fichier, (await appel(`/fiches/${id}/tex`)).toString())
+    afficher({ fichier })
   },
 
   async prendre(o) { afficher(await appel(`/agent/demandes/${o._[0]}/prendre`, { method: 'POST' })) },

@@ -78,3 +78,36 @@ describe('plusieurs fiches en même temps', () => {
     expect(attenteMinutes(7, 120)).toBe(6)
   })
 })
+
+// @ts-expect-error module JavaScript sans types
+import { changerPrenom, cleChapitre, jumelle } from './veilleur.mjs'
+
+describe('reprendre une fiche de cours d’un autre élève', () => {
+  const d = { id: 'd1', eleve_id: 'e1', prenom: 'Yanis', type: 'cours', matiere: 'maths', notion: 'Les fractions', classe: '5e', filiere: null, niveau: 'classe', fiches_aerees: 0, lecon_id: null }
+  const f = { id: 'f1', eleve_id: 'e2', matiere: 'maths', notion: 'fractions', titre: 'Les fractions', classe: '5e', filiere: null, niveau: 'avance', fiches_aerees: 0 }
+
+  it('compare les chapitres sans article, accent ni majuscule', () => {
+    expect(cleChapitre('Les Fractions')).toBe(cleChapitre('fractions'))
+    expect(cleChapitre('L’Équation')).toBe('equation')
+    expect(cleChapitre('Lecture')).toBe('lecture')
+  })
+
+  it('reprend la fiche d’un élève de même classe, même chapitre, même besoin', () => {
+    expect(jumelle(d, [f])?.id).toBe('f1')
+  })
+
+  it('refait la fiche quand quelque chose diffère', () => {
+    expect(jumelle(d, [{ ...f, classe: '4e' }])).toBeNull()
+    expect(jumelle(d, [{ ...f, filiere: 'STMG' }])).toBeNull()
+    expect(jumelle(d, [{ ...f, niveau: 'difficulte' }])).toBeNull()
+    expect(jumelle(d, [{ ...f, fiches_aerees: 1 }])).toBeNull()
+    expect(jumelle(d, [{ ...f, notion: 'Nombres relatifs' }])).toBeNull()
+    expect(jumelle(d, [{ ...f, eleve_id: 'e1' }])).toBeNull()
+    expect(jumelle({ ...d, lecon_id: 'l1' }, [f])).toBeNull() // sa propre leçon : les mots de son professeur
+    expect(jumelle({ ...d, notion: '' }, [f])).toBeNull()
+  })
+
+  it('met son prénom dans l’en-tête', () => {
+    expect(changerPrenom('\\fiche{Lina}{5e}{Fractions}{Maths}', 'Yanis')).toBe('\\fiche{Yanis}{5e}{Fractions}{Maths}')
+  })
+})

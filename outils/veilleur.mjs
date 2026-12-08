@@ -214,6 +214,56 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
  * dossier de l'élève, ce qu'il a déjà eu (deja-fait.txt) et les pages de la bibliothèque
  * les plus proches de la notion (bibliotheque.txt).
  */
+/** Le nom d'un chapitre, réduit pour comparer (« Les Fractions » = « fractions »). */
+export const cleChapitre = t => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/^(les?|la|des|du)\s+|^l['’]\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim()
+
+/**
+ * Une fiche de cours d'un autre élève qui convient telle quelle : même classe et filière,
+ * même matière, même chapitre, même besoin (en difficulté ou non, fiche aérée ou non).
+ * Alors on la reprend avec son prénom au lieu de la refaire (aucun appel à Claude).
+ */
+export function jumelle(d, cours) {
+  if (d.type !== 'cours' || d.lecon_id || !cleChapitre(d.notion)) return null
+  const fragile = e => e.niveau === 'difficulte'
+  return cours.find(f => f.eleve_id !== d.eleve_id && f.matiere === d.matiere && f.classe === d.classe &&
+    (f.filiere ?? '') === (d.filiere ?? '') && fragile(f) === fragile(d) && !!f.fiches_aerees === !!d.fiches_aerees &&
+    cleChapitre(f.notion || f.titre) === cleChapitre(d.notion)) ?? null
+}
+
+/** Met le prénom de l'élève dans l'en-tête \fiche{Prénom}{Classe}{Titre}{Matière}. */
+export const changerPrenom = (tex, prenom) => tex.replace(/\\fiche\{[^}]*\}/, `\\fiche{${prenom.replace(/[\\{}$&#^_%~]/g, '')}}`)
+
+/** Reprend la fiche de cours jumelle pour cet élève : LaTeX, prénom, PDF, dépôt. */
+async function reprendreCours(d, f, dossier, progres) {
+  try {
+    mkdirSync(dossier, { recursive: true })
+    // Le prénom de cet élève, et la classe LaTeX du dépôt (travail/<id>/ → ../../latex/taleem).
+    const tex = changerPrenom((await appel(`/fiches/${f.id}/tex`)).toString(), d.prenom)
+      .replace(/(\\documentclass(?:\[[^\]]*\])?)\{[^}]*taleem\}/, '$1{../../latex/taleem}')
+    if (!tex.includes('\\fiche{')) return false
+    writeFileSync(join(dossier, 'enonce.tex'), tex)
+    await progres('pdf')
+    const ok = await new Promise(r => {
+      const p = spawn('tectonic', ['-X', 'compile', 'enonce.tex'], { cwd: dossier })
+      p.on('close', code => r(code === 0)); p.on('error', () => r(false))
+    })
+    if (!ok || !existsSync(join(dossier, 'enonce.pdf'))) { journal(`reprise du cours : le PDF ne compile pas, Claude refait la fiche`); return false }
+    await progres('depot')
+    const fd = new FormData()
+    fd.set('eleve_id', d.eleve_id); fd.set('type', 'cours'); fd.set('matiere', d.matiere)
+    fd.set('titre', f.titre); fd.set('notion', d.notion || f.notion)
+    const resume = String(f.resume ?? '').replace(/\s*Même fiche de cours qu’un autre élève.*$/, '')
+    fd.set('resume', `${resume ? resume + ' ' : ''}Même fiche de cours qu’un autre élève de ${d.classe}, reprise à son nom.`)
+    fd.set('demande_id', d.id); fd.set('tex', tex)
+    if (f.sources) fd.set('sources', f.sources)
+    fd.set('enonce', new File([readFileSync(join(dossier, 'enonce.pdf'))], 'enonce.pdf', { type: 'application/pdf' }))
+    await appel('/agent/fiches', { method: 'POST', body: fd })
+    journal(`cours de ${d.prenom} : « ${f.titre} » repris d'une fiche déjà faite (sans Claude)`)
+    return true
+  } catch (e) { journal('reprise du cours :', e.message); return false }
+}
+
 export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}) {
   mkdirSync(dossier, { recursive: true })
   const ctx = await appel(`/agent/eleves/${eleveId}/contexte`)
@@ -228,6 +278,15 @@ export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}
     }
   }
   const e = ctx.eleve
+  // Les fiches de cours des autres élèves de sa classe : un chapitre déjà fait se reprend.
+  try {
+    const autres = (await appel(`/agent/cours?classe=${encodeURIComponent(e.classe)}`)).filter(f => f.eleve_id !== eleveId)
+    writeFileSync(join(dossier, 'cours-autres.txt'), autres.length
+      ? 'Fiches de cours déjà faites pour d’autres élèves de sa classe (reprendre plutôt que refaire, voir le skill) :\n' +
+        autres.map(f => `- ${f.matiere} · ${f.notion || f.titre} · ${f.filiere || 'voie générale'} · ` +
+          `${f.niveau === 'difficulte' ? 'en difficulté' : 'niveau classe'}${f.fiches_aerees ? ', aérée' : ''} (fiche ${f.id})`).join('\n')
+      : 'Aucune fiche de cours pour d’autres élèves de sa classe.')
+  } catch {}
   let pages = []
   if (notion && matiere && matiere !== 'plusieurs') {
     const f = { matiere, classe: e.classe, filiere: e.filiere ?? undefined }
@@ -249,7 +308,8 @@ export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}
 
 const PREPARE = dossier => `Tout est déjà préparé dans ${dossier}/ : contexte.json (son dossier, ne relance pas contexte), ` +
   `deja-fait.txt (ce qu'il a déjà eu : à ne pas resservir), bibliotheque.txt (les pages les plus proches ; ` +
-  `cherche autre chose seulement si elles ne suffisent pas) et, s'il existe, cours/ (le LaTeX de ses fiches de cours). `
+  `cherche autre chose seulement si elles ne suffisent pas), cours-autres.txt (les fiches de cours de sa classe) et, ` +
+  `s'il existe, cours/ (le LaTeX de ses fiches de cours). `
 
 export async function traiterDemande(d) {
   try { await appel(`/agent/demandes/${d.id}/prendre`, { method: 'POST' }) } catch { return }
@@ -257,6 +317,11 @@ export async function traiterDemande(d) {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ etape }),
   }).catch(e => journal('progrès :', e.message))
   const dossier = `travail/${d.id}`
+  // Le cours de ce chapitre existe déjà pour un élève comme lui : on le reprend, sans Claude.
+  if (d.type === 'cours') {
+    const f = jumelle(d, await appel(`/agent/cours?classe=${encodeURIComponent(d.classe)}`).catch(() => []))
+    if (f && await reprendreCours(d, f, join(racine, dossier), progres)) return
+  }
   if (!d.lecon_id) {
     try { await preparerDossier(d.eleve_id, join(racine, dossier), d); await progres('dossier') }
     catch (e) { journal('préparation :', e.message) }
@@ -273,6 +338,10 @@ export async function traiterDemande(d) {
     `Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` + lecon +
     (d.duree_min ? `Durée voulue : ${d.duree_min} minutes, la fiche doit l'occuper ce temps-là (partie « Une durée demandée » du skill, publier avec --duree ${d.duree_min}). ` : '') +
     (d.lecon_id ? '' : PREPARE(dossier)) +
+    (['exercices', 'jeu', 'quiz', 'evaluation'].includes(d.type)
+      ? `Après le corrigé : si deja-fait.txt ne montre aucune fiche de cours sur le chapitre de cette fiche, demande-la ` +
+        `(node outils/taleem.mjs demander --eleve ${d.eleve_id} --type cours --matiere ${d.matiere} --notion "<chapitre, nom court du programme>"). `
+      : '') +
     (d.type === 'cours'
       ? `Fiche de cours (partie « Fiche de cours » du skill) : pas de corrigé, publie dès qu'elle est prête (avec --demande ${d.id}). `
       : `L'élève attend : va droit au but, publie l'énoncé dès qu'il est prêt (avec --demande ${d.id}), puis fais le corrigé. `) +
