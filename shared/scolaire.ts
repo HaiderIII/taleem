@@ -95,7 +95,9 @@ export const TYPES_FICHE = {
   quiz:       { label: 'Quiz',       aide: 'Des questions rapides pour vérifier ce qui est retenu.' },
   evaluation: { label: 'Évaluation', aide: 'Un petit bilan pour savoir où il en est sur une notion.' },
   melange:    { label: 'Mélange',    aide: 'Quand il a fini : un peu de tout à son niveau (calcul, français, histoire, sciences, énigmes), pour le plaisir.' },
+  cours:      { label: 'Cours et méthodes', aide: 'À lui donner pour réviser chez lui : en rouge la leçon à savoir par cœur, en vert les méthodes pour réussir les exercices. Une fiche par chapitre.' },
   // Ces deux-là partent d'une leçon photographiée (page Leçon), pas du formulaire.
+  // (Le cours peut aussi partir d'une leçon : il en reprend alors les mots.)
   controle:   { label: 'Contrôle de leçon', aide: 'Une interrogation sur la leçon qu’il devait apprendre, d’après la photo de la leçon.', lecon: true },
   memo:       { label: 'Mémo',       aide: 'L’essentiel de la leçon sur une page, avec des astuces pour retenir et ce qu’il a raté.', lecon: true },
 } as const

@@ -12,7 +12,7 @@
  *                                                          déjà faits (LaTeX) et les réponses de l'élève
  *   node outils/taleem.mjs prendre <demande>               marque la demande « en cours »
  *   node outils/taleem.mjs echec <demande> "<raison>"      marque la demande en échec
- *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|melange|controle|memo --matiere <m>
+ *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|melange|cours|controle|memo --matiere <m>
  *        --titre "<titre>" [--notion "<n>"] [--resume "<r>"] --enonce <pdf> [--corrige <pdf>]
  *        [--tex <fichier.tex>] [--demande <id>] [--sources <sources.json>] [--duree <minutes>]
  *                                                          dépose la fiche sur le site ; sources.json :
@@ -97,6 +97,10 @@ export function dejaFait(contexte, n = 10) {
     for (const s of sources) if (s.id) pages.add(`${s.id} p. ${s.pages}${s.exercices ? ` (${s.exercices})` : ''}`)
   }
   if (pages.size) lignes.push('', 'Exercices déjà pris (ne pas reprendre) :', ...[...pages].map(p => `- ${p}`))
+  // Son classeur de cours : les chapitres qui ont déjà leur fiche (rouge : par cœur, vert : méthodes).
+  const cours = (contexte.fiches ?? []).filter(f => f.type === 'cours' && f.statut !== 'archivee')
+  if (cours.length) lignes.push('', 'Ses fiches de cours (chapitres déjà faits, la plus récente d’abord) :',
+    ...cours.map(f => `- ${String(f.cree_le).slice(0, 10)} · ${f.matiere} · ${f.notion || f.titre} (fiche ${f.id})`))
   return lignes.join('\n')
 }
 

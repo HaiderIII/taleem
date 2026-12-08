@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { FileText, Lightbulb, Printer, RotateCcw, Send, Trash2 } from 'lucide-react'
+import { BookMarked, FileText, Lightbulb, Printer, RotateCcw, Send, Trash2 } from 'lucide-react'
 import { Button, Champ, Chargement, Erreur, Page, PageHeader, Textarea, TexteLong } from '../components/ui'
 import { Etape, FilEtapes } from '../components/Etape'
 import { ClasseChip, MatiereChip } from '../components/Teintes'
@@ -55,7 +55,7 @@ export default function Lecon() {
         if ('demande' in el) {
           const d = el.demande
           return (
-            <Etape key={d.id} n={n++} etat="actuel" titre={d.type === 'controle' ? 'Claude prépare le contrôle' : 'Claude corrige et prépare le mémo'}>
+            <Etape key={d.id} n={n++} etat="actuel" titre={d.type === 'controle' ? 'Claude prépare le contrôle' : d.type === 'cours' ? 'Claude prépare la fiche de cours' : 'Claude corrige et prépare le mémo'}>
               <Progression d={d} onChange={recharger} />
             </Etape>
           )
@@ -64,6 +64,13 @@ export default function Lecon() {
         if (f.type === 'memo') {
           return (
             <Etape key={f.id} n={n++} etat="fait" titre="Le mémo" aide="L’essentiel de la leçon sur une page, avec des astuces pour retenir. À imprimer et à garder dans son cahier.">
+              <BoutonsFiche f={f} recharger={recharger} />
+            </Etape>
+          )
+        }
+        if (f.type === 'cours') {
+          return (
+            <Etape key={f.id} n={n++} etat="fait" titre="La fiche de cours" aide="En rouge ce qu’il doit savoir par cœur, en vert les méthodes pour les exercices. Elle est à lui : il la garde pour réviser chez lui.">
               <BoutonsFiche f={f} recharger={recharger} />
             </Etape>
           )
@@ -88,12 +95,16 @@ export default function Lecon() {
             <Button onClick={() => void api.post(`/lecons/${l.id}/demande`, { type: 'memo', urgent: true }).then(recharger)}>
               <Lightbulb size={16} aria-hidden /> Un mémo de la leçon
             </Button>
+            {!l.fiches.some(f => f.type === 'cours') && <BoutonCours l={l} recharger={recharger} />}
           </div>
         </Etape>
       )}
       {!occupe && !dernier && !enAttente.length && (
         <Etape n={n++} etat="actuel" titre="Demander le contrôle">
-          <Button variant="primary" onClick={() => void api.post(`/lecons/${l.id}/demande`, { type: 'controle', urgent: true }).then(recharger)}>Préparer le contrôle</Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="primary" onClick={() => void api.post(`/lecons/${l.id}/demande`, { type: 'controle', urgent: true }).then(recharger)}>Préparer le contrôle</Button>
+            {!l.fiches.some(f => f.type === 'cours') && <BoutonCours l={l} recharger={recharger} />}
+          </div>
         </Etape>
       )}
 
@@ -106,6 +117,15 @@ export default function Lecon() {
   )
 }
 
+/** La fiche de cours de cette leçon : à lui donner pour réviser chez lui. */
+function BoutonCours({ l, recharger }: { l: LeconFil; recharger: () => void }) {
+  return (
+    <Button onClick={() => void api.post(`/lecons/${l.id}/demande`, { type: 'cours' }).then(recharger)}>
+      <BookMarked size={16} aria-hidden /> La fiche de cours
+    </Button>
+  )
+}
+
 /** Imprimer la fiche (elle passe « imprimée ») et ouvrir le corrigé. */
 function BoutonsFiche({ f, recharger }: { f: Fiche; recharger: () => void }) {
   return (
@@ -113,7 +133,7 @@ function BoutonsFiche({ f, recharger }: { f: Fiche; recharger: () => void }) {
       <a href={`/api/fiches/${f.id}/enonce`} target="_blank" rel="noreferrer"
         onClick={() => f.statut === 'reserve' && void api.patch(`/fiches/${f.id}`, { statut: 'imprimee' }).then(recharger)}
         className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-body-sm font-semibold text-on-accent no-underline transition-colors duration-court hover:bg-accent/90">
-        <Printer size={16} aria-hidden /> Imprimer {f.type === 'memo' ? 'le mémo' : 'le contrôle'}
+        <Printer size={16} aria-hidden /> Imprimer {f.type === 'memo' ? 'le mémo' : f.type === 'cours' ? 'le cours' : 'le contrôle'}
       </a>
       {!!f.a_corrige && (
         <a href={`/api/fiches/${f.id}/corrige`} target="_blank" rel="noreferrer"

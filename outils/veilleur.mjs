@@ -219,6 +219,14 @@ export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}
   const ctx = await appel(`/agent/eleves/${eleveId}/contexte`)
   writeFileSync(join(dossier, 'contexte.json'), JSON.stringify(ctx, null, 2))
   writeFileSync(join(dossier, 'deja-fait.txt'), dejaFait(ctx))
+  // Ses fiches de cours de la matière (LaTeX) : on y renvoie et on garde les mêmes mots.
+  const cours = (ctx.fiches ?? []).filter(f => f.type === 'cours' && f.statut !== 'archivee' && (!matiere || matiere === 'plusieurs' || f.matiere === matiere)).slice(0, 6)
+  if (cours.length) {
+    mkdirSync(join(dossier, 'cours'), { recursive: true })
+    for (const f of cours) {
+      try { writeFileSync(join(dossier, 'cours', `${f.matiere}-${f.id.slice(0, 8)}.tex`), (await appel(`/fiches/${f.id}/tex`)).toString()) } catch {}
+    }
+  }
   const e = ctx.eleve
   let pages = []
   if (notion && matiere && matiere !== 'plusieurs') {
@@ -240,8 +248,8 @@ export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}
 }
 
 const PREPARE = dossier => `Tout est déjà préparé dans ${dossier}/ : contexte.json (son dossier, ne relance pas contexte), ` +
-  `deja-fait.txt (ce qu'il a déjà eu : à ne pas resservir) et bibliotheque.txt (les pages les plus proches ; ` +
-  `cherche autre chose seulement si elles ne suffisent pas). `
+  `deja-fait.txt (ce qu'il a déjà eu : à ne pas resservir), bibliotheque.txt (les pages les plus proches ; ` +
+  `cherche autre chose seulement si elles ne suffisent pas) et, s'il existe, cours/ (le LaTeX de ses fiches de cours). `
 
 export async function traiterDemande(d) {
   try { await appel(`/agent/demandes/${d.id}/prendre`, { method: 'POST' }) } catch { return }
@@ -255,7 +263,7 @@ export async function traiterDemande(d) {
   }
   const lecon = d.lecon_id
     ? `Cette fiche part d'une leçon photographiée : commence par node outils/taleem.mjs lecon ${d.lecon_id} travail/${d.id} ` +
-      `et suis la partie « Leçon » du skill (${d.type === 'memo' ? 'mémo : corrige d’abord ses réponses s’il y en a de nouvelles' : 'contrôle de leçon'}). `
+      `et suis la partie « Leçon » du skill (${d.type === 'memo' ? 'mémo : corrige d’abord ses réponses s’il y en a de nouvelles' : d.type === 'cours' ? 'fiche de cours de cette leçon, avec ses mots' : 'contrôle de leçon'}). `
     : ''
   const { sortie, quota } = await claude(
     `Traite la demande Taleem ${d.id} en suivant .claude/skills/taleem-fiche/SKILL.md. ` +
@@ -265,7 +273,9 @@ export async function traiterDemande(d) {
     `Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` + lecon +
     (d.duree_min ? `Durée voulue : ${d.duree_min} minutes, la fiche doit l'occuper ce temps-là (partie « Une durée demandée » du skill, publier avec --duree ${d.duree_min}). ` : '') +
     (d.lecon_id ? '' : PREPARE(dossier)) +
-    `L'élève attend : va droit au but, publie l'énoncé dès qu'il est prêt (avec --demande ${d.id}), puis fais le corrigé. ` +
+    (d.type === 'cours'
+      ? `Fiche de cours (partie « Fiche de cours » du skill) : pas de corrigé, publie dès qu'elle est prête (avec --demande ${d.id}). `
+      : `L'élève attend : va droit au but, publie l'énoncé dès qu'il est prêt (avec --demande ${d.id}), puis fais le corrigé. `) +
     `Travaille dans ${dossier}/. Termine par une ligne de résumé.`,
     `demande ${d.id}`,
     progres,
@@ -306,7 +316,9 @@ async function remplirReserve(r) {
     (type === 'melange'
       ? `Type : melange (matière plusieurs). `
       : `Choisis toi-même la matière et la notion d'après son suivi et ce que sa classe voit en ce moment (travaux), ` +
-        `et le type : exercices, ou un mini-jeu si sa dernière fiche était des exercices. `) +
+        `et le type : une fiche de cours (type cours) si le chapitre que sa classe voit en ce moment, d'après ses travaux ` +
+        `ou leçons récents, n'a pas encore la sienne (voir deja-fait.txt) ; sinon exercices, ou un mini-jeu si sa dernière ` +
+        `fiche était des exercices. `) +
     PREPARE(dossier) + `Publie avec --duree (ton estimation en minutes). Travaille dans ${dossier}/. Termine par une ligne de résumé.`,
     `réserve de ${r.prenom}`,
   )

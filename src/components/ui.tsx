@@ -50,7 +50,7 @@ export function Tabs<T extends string>({
     <div className={cx('onglets -mx-marge mb-6 border-b border-line/10 bg-bg/95 px-marge py-2.5 md:sticky md:top-[calc(7rem+env(safe-area-inset-top))] md:z-30 md:backdrop-blur-sm', className)}>
       {/* Téléphone : tous les onglets visibles en grille, rien à faire glisser. */}
       <div role="tablist" className={cx('grid gap-2 md:flex md:flex-wrap', tabs.length === 2 ? 'grid-cols-2' : tabs.length === 4 ? 'grid-cols-2' : 'grid-cols-3')}>
-        {tabs.map(t => (
+        {tabs.map((t, i) => (
           <button
             key={t.id}
             role="tab"
@@ -58,6 +58,8 @@ export function Tabs<T extends string>({
             onClick={() => onChange(t.id)}
             className={cx(
               'min-h-[44px] whitespace-nowrap rounded-lg border px-3 text-label font-semibold transition-colors duration-court ease-doux md:px-4',
+              // Sur trois colonnes, un onglet resté seul sur sa ligne la prend toute.
+              tabs.length > 4 && tabs.length % 3 === 1 && i === tabs.length - 1 && 'col-span-3',
               value === t.id ? 'border-accent bg-accent text-on-accent' : 'border-line/15 bg-card text-muted hover:border-line/40 hover:text-ink',
             )}
           >

@@ -11,10 +11,12 @@ const TYPES = TYPES_FORMULAIRE.map(id => ({ id, label: TYPES_FICHE[id].label }))
 const DUREES = [{ id: 'libre', label: 'Peu importe' }, ...DUREES_FICHE.map(m => ({ id: String(m), label: dureeLisible(m) }))]
 
 /** Demander une fiche à Claude : le Mac la fabrique (LaTeX → PDF) et la dépose sur le site. */
-export default function FormDemande({ eleveId, matieres, onEnvoyee }: { eleveId?: string; matieres?: Matiere[]; onEnvoyee?: () => void }) {
+export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial = 'exercices' }: {
+  eleveId?: string; matieres?: Matiere[]; onEnvoyee?: () => void; typeInitial?: TypeFiche
+}) {
   const { donnees: eleves } = useDonnees<EleveListe[]>(eleveId ? null : '/eleves')
   const [eleve, setEleve] = useState(eleveId ?? '')
-  const [type, setType] = useState<TypeFiche>('exercices')
+  const [type, setType] = useState<TypeFiche>(typeInitial)
   const [matiere, setMatiere] = useState<Matiere | ''>(matieres?.[0] ?? '')
   const [notion, setNotion] = useState('')
   const [consignes, setConsignes] = useState('')
@@ -32,9 +34,12 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee }: { eleveId?
   const qui = eleveId ?? eleve
   const reserve = useDonnees<Fiche[]>(qui ? `/fiches?eleve=${qui}&statut=reserve` : null)
   // Avec une durée demandée, seulement celles qui tiennent à peu près ce temps (± 1/3).
-  const minutes = duree === 'libre' ? null : Number(duree)
+  // Une fiche de cours n'a pas de durée : c'est l'élève qui la garde pour réviser.
+  const cours = type === 'cours'
+  const minutes = duree === 'libre' || cours ? null : Number(duree)
   const pretes = (reserve.donnees ?? []).filter(f =>
-    (type === 'melange' ? f.type === 'melange' : f.type !== 'melange' && (!matiere || f.matiere === matiere)) &&
+    (type === 'melange' || cours ? f.type === type : f.type !== 'melange' && f.type !== 'cours' && (!matiere || f.matiere === matiere)) &&
+    (!cours || !matiere || f.matiere === matiere) &&
     (!minutes || (!!f.duree_min && Math.abs(f.duree_min - minutes) <= minutes / 3)))
 
   async function envoyer(e: FormEvent) {
@@ -76,25 +81,30 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee }: { eleveId?
             {(Object.keys(MATIERES) as Matiere[]).map(m => <option key={m} value={m}>{MATIERES[m]}</option>)}
           </Select>
         </Champ>
-        <Champ label="Notion" aide="Laisse vide pour que Claude choisisse d’après le suivi.">
-          <Input value={notion} onChange={e => setNotion(e.target.value)} placeholder="Ex. fractions, accord du participe passé" maxLength={200} />
-        </Champ>
+        {cours
+          ? <Champ label="Chapitre" aide="Laisse vide pour le chapitre que sa classe voit en ce moment.">
+              <Input value={notion} onChange={e => setNotion(e.target.value)} placeholder="Ex. les fractions, le passé composé" maxLength={200} />
+            </Champ>
+          : <Champ label="Notion" aide="Laisse vide pour que Claude choisisse d’après le suivi.">
+              <Input value={notion} onChange={e => setNotion(e.target.value)} placeholder="Ex. fractions, accord du participe passé" maxLength={200} />
+            </Champ>}
       </div>}
-      <div>
+      {!cours && <div>
         <span className="mb-1.5 block text-label font-semibold">Combien de temps l’occuper</span>
         <Choix label="Durée de la fiche" options={DUREES} value={duree} onChange={v => v && setDuree(v)} className="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2" />
         <p className="mt-1.5 text-micro text-muted">{minutes
           ? `Claude dose la fiche pour ${dureeLisible(minutes)} de travail à son rythme, avec un bonus pour s’il finit avant.`
           : 'Sinon, une fiche normale : 20 à 30 minutes, 10 à 20 pour un jeu.'}</p>
-      </div>
-      {pretes.length > 0 && (
+      </div>}
+      {/* Les fiches de cours prêtes sont déjà rangées par chapitre dans l'onglet Cours. */}
+      {pretes.length > 0 && !cours && (
         <section className="rounded-xl border-2 border-success/40 bg-success/5 px-4 pt-3" aria-label="Fiches déjà prêtes">
           <p className="text-body font-semibold text-ink">Déjà prête{pretes.length > 1 ? 's' : ''} pour {choisi ? choisi.prenom : 'lui'} : rien à attendre</p>
           <p className="text-body-sm text-muted">Claude les a préparées d’avance d’après son suivi. Sinon, demande une nouvelle fiche plus bas.</p>
           <ListeFiches fiches={pretes.slice(0, 3)} onChange={() => void reserve.recharger()} vide="" />
         </section>
       )}
-      <Champ label="Précisions" aide="Ce que tu as vu aujourd’hui, ce qui l’intéresse…">
+      <Champ label="Précisions" aide={cours ? 'Ce que la classe a déjà vu du chapitre, ce qui lui pose problème…' : 'Ce que tu as vu aujourd’hui, ce qui l’intéresse…'}>
         <Textarea value={consignes} onChange={e => setConsignes(e.target.value)} maxLength={2000}
           placeholder="Ex. il a fini ses devoirs, il adore le foot. Il confond encore numérateur et dénominateur." />
       </Champ>

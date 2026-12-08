@@ -1,6 +1,6 @@
 ---
 name: taleem-fiche
-description: Fabriquer une fiche Taleem (exercices, mini-jeu, quiz, évaluation, fiche mélange, contrôle de leçon ou mémo) en LaTeX pour un élève de l'aide aux devoirs, la compiler en PDF et la déposer sur le site. À utiliser pour traiter une demande de la file, remplir la réserve d'un élève, ou quand Faiz demande une fiche.
+description: Fabriquer une fiche Taleem (exercices, mini-jeu, quiz, évaluation, fiche mélange, fiche de cours et méthodes, contrôle de leçon ou mémo) en LaTeX pour un élève de l'aide aux devoirs, la compiler en PDF et la déposer sur le site. À utiliser pour traiter une demande de la file, remplir la réserve d'un élève, ou quand Faiz demande une fiche.
 ---
 
 # Fabriquer une fiche Taleem
@@ -97,6 +97,50 @@ comment noter une réponse à moitié juste.
   questions courtes, les réponses dans le corrigé.
 - Ton simple et encourageant, du niveau de sa classe, une page.
 
+## 1 ter. La fiche de cours (type `cours`)
+
+Une fiche par chapitre, que l'élève **garde** : on la lui donne pour réviser chez lui
+(les fiches d'exercices, elles, restent à l'association). Deux sortes de cadres, et rien
+d'autre que ce qui sert :
+
+- **Cadres rouges** `\begin{lecon}[Titre] … \end{lecon}` (« Par cœur 1, 2… ») : la leçon
+  à savoir **par cœur**. Définitions, règles, propriétés, formules, dates, vocabulaire,
+  chacun formulé court et exact, avec un exemple d'une ligne. Pas de phrase de remplissage.
+- **Cadres verts** `\begin{methode}[Titre] … \end{methode}` (« Méthode 1, 2… ») : ce
+  qu'il doit **savoir appliquer** dans les exercices. Les étapes numérotées
+  (`\begin{etapes} \item …`), à la première personne (« Je repère… »), puis un exemple
+  résolu (`\exemple{…}`) pris dans la bibliothèque, rédigé comme on l'attend sur la copie.
+  Une méthode par type d'exercice du chapitre ; le piège classique en une ligne si utile.
+- `\legende` juste sous l'en-tête (ce que veulent dire le rouge et le vert), `\astuce`
+  pour un moyen de retenir juste et courant. Pas de `\bilan`, pas d'exercice, pas de corrigé.
+
+**D'où vient le contenu.** Les mots de **son professeur** d'abord : une leçon
+photographiée sur ce chapitre (`lecon_id` de la demande, ou `lecons` du contexte :
+`node outils/taleem.mjs lecon <lecon_id> travail/<id>`), ses copies et travaux. On reprend
+leurs définitions, notations et noms de propriétés. Le reste vient des pages de cours et
+des exemples de la bibliothèque, avec le vocabulaire du programme de sa classe (et de sa
+filière au lycée). Rien d'approximatif : une règle de cours fausse s'apprend par cœur.
+`sources.json` liste les pages de la bibliothèque utilisées (et pas de format ni de
+contexte : `format: "cours"`).
+
+**Le chapitre** : `notion` de la demande, sinon le chapitre que sa classe voit en ce moment
+(travaux et leçons récents). Publier avec `--notion "<le chapitre, nom court>"` : le site
+range ses fiches de cours par matière et par chapitre. Le titre de la fiche est le nom
+du chapitre. Si `deja-fait.txt` montre déjà une fiche de cours sur ce chapitre, la
+nouvelle la **remplace** : partir de son LaTeX (`cours/`), garder la numérotation des
+cadres, ajouter ce que la classe a vu depuis, corriger ce qui manquait.
+
+**Mise en page.** Une à deux pages, aérée, lisible imprimée en noir et blanc (le mot
+« Par cœur » ou « Méthode » dans chaque titre le permet). Au primaire, peu de cadres,
+des phrases très courtes. Pour un élève en difficulté, l'essentiel seulement, et la
+méthode découpée en petites étapes. Voir `latex/exemples/cours-5e.tex`.
+
+**Les autres fiches renvoient au cours.** Quand `cours/` contient une fiche de cours du
+chapitre, une fiche d'exercices reprend ses mots et renvoie à ses cadres (« Méthode 2 de
+ta fiche de cours »), et met la méthode utile dans un `\rappel` court : l'élève n'a pas
+forcément sa fiche de cours avec lui à l'association. Le mémo d'une leçon prend lui aussi
+les cadres rouges et verts (`lecon` pour l'essentiel, `methode` pour la méthode).
+
 ## 2. Prendre les exercices dans la bibliothèque
 
 **Règle de Faiz : les exercices viennent uniquement de la bibliothèque**
@@ -137,7 +181,7 @@ node outils/ressources.mjs page <id> <n> --image travail/<id>/biblio    # son im
 - Aucune donnée inventée présentée comme vraie : pas de date historique, de loi physique
   ni de règle de grammaire approximative.
 - Exceptions : le contrôle de leçon et le mémo partent de la leçon photographiée (sa seule
-  source) ; un mini-jeu prend sa forme dans `latex/jeux.md` mais ses questions dans la
+  source) ; la fiche de cours suit « 1 ter » ; un mini-jeu prend sa forme dans `latex/jeux.md` mais ses questions dans la
   bibliothèque.
 
 ## 3. Écrire le LaTeX
@@ -159,7 +203,8 @@ physique, techno), `langues`, `gestion` (STMG, SES) ; sans option, indigo. La fi
 couleurs douces et doit rester lisible imprimée en noir et blanc : aucune information
 portée seulement par la couleur.
 
-Commandes : `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `exo` avec titre et
+Commandes : `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `lecon`, `methode`,
+`etapes`, `\exemple{…}` et `\legende` (fiche de cours, voir « 1 ter »), `exo` avec titre et
 étoiles (1 à 3), `\lignes{n}`, `\seyes{n}` (primaire), `\carreaux{5cm}`, `\cadre{3cm}`,
 `\case[1cm]`, `jeu`, `\bilan`. Le reste en LaTeX ordinaire et TikZ.
 
@@ -193,6 +238,7 @@ Selon le type :
   encore vu), avec des faits exacts. Ton de défi (« Défi 1 », des points ou des étoiles à
   gagner). Reprendre en douceur une notion fragile au milieu des autres. Corrigé complet.
 
+- **cours** : voir « 1 ter » plus haut.
 - **controle**, **memo** : voir « 1 bis » plus haut.
 
 ### Une durée demandée
@@ -217,6 +263,7 @@ rythme de cet élève**, ni beaucoup moins (il attendrait sans rien faire) ni be
   1 h 30 ; recto verso compte double).
 - Publier avec `--duree <minutes>` (la durée demandée). Pour une fiche de réserve, ta propre
   estimation : le site la propose ensuite quand un bénévole cherche une fiche de ce temps.
+  Pas de durée pour une fiche de cours.
 
 **Le corrigé**, document à part avec l'option `corrige`, est pour le bénévole :
 les réponses avec les étapes, les erreurs probables à surveiller, et pour chaque
@@ -258,7 +305,8 @@ node outils/taleem.mjs publier --eleve <eleve_id> --type <type> --matiere <matie
   [--duree <minutes>]
 ```
 
-`--sources` est obligatoire sauf pour un contrôle de leçon : le site montre au bénévole
+`--sources` est obligatoire sauf pour un contrôle de leçon (et une fiche de cours tirée
+seulement de la leçon photographiée) : le site montre au bénévole
 d'où viennent les exercices.
 
 `--demande` passe la demande à « Prête ». Si la notion n'est pas encore dans sa carte,

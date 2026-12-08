@@ -18,6 +18,18 @@ describe('dejaFait (pas de redite entre les fiches)', () => {
     expect(texte).toContain('buffon-2de p. 10 (ex. 3)')
     expect(texte).toContain('Labyrinthe')
   })
+
+  it('liste ses fiches de cours par chapitre, même anciennes, sauf les archivées', () => {
+    const vieille = (i: number) => ({ cree_le: `2026-0${1 + (i % 9)}-01T10:00:00Z`, type: 'exercices', matiere: 'maths', titre: `Ex ${i}`, sources: null })
+    const texte = dejaFait({ fiches: [
+      ...Array.from({ length: 12 }, (_, i) => vieille(i)),
+      { id: 'c1', cree_le: '2026-10-01T10:00:00Z', type: 'cours', matiere: 'maths', notion: 'Les fractions', titre: 'Les fractions égales', statut: 'faite' },
+      { id: 'c2', cree_le: '2026-09-01T10:00:00Z', type: 'cours', matiere: 'francais', notion: '', titre: 'Le passé composé', statut: 'archivee' },
+    ] })
+    expect(texte).toContain('Ses fiches de cours')
+    expect(texte).toContain('maths · Les fractions (fiche c1)')
+    expect(texte).not.toContain('passé composé')
+  })
 })
 
 import { dureeLisible, lireDuree } from '../shared/scolaire'

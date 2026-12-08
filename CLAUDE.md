@@ -49,6 +49,11 @@ cookie signé (`shared/session.ts`).
   niveau, à l'aise) et `fiches_aerees` guident le choix des ressources et la mise en page.
 - Sources pédagogiques : `ressources/sources.md`. La page Ressources du site lit
   `src/data/ressources.ts` : seulement des adresses vérifiées, avec leur origine.
+- Fiches de cours (`cours`) : une par chapitre, que l'élève garde pour réviser chez lui
+  (les fiches d'exercices restent à l'association). Cadres rouges « Par cœur » (`lecon`)
+  et verts « Méthode » (`methode`, `etapes`, `\exemple`) dans `latex/taleem.cls`. Rangées
+  par matière et chapitre (`notion`) dans l'onglet Cours de l'élève ; la réserve en fait
+  une quand le chapitre en cours n'a pas la sienne ; les fiches d'exercices y renvoient.
 - Leçons (`lecons`, `lecon_photos`) : un bénévole photographie la leçon à apprendre,
   Claude fait un contrôle (`controle`), puis corrige les réponses photographiées et fait
   un mémo (`memo`). Les demandes portent `lecon_id`, et les fiches aussi.

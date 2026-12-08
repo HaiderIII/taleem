@@ -251,7 +251,9 @@ async function dossier(db: D1Database, id: string) {
     db.prepare('SELECT date, couleur, note, par FROM comportements WHERE eleve_id = ? ORDER BY date DESC LIMIT 40').bind(id),
     db.prepare('SELECT date, statut FROM presences WHERE eleve_id = ? ORDER BY date DESC LIMIT 80').bind(id),
     db.prepare('SELECT id, date, matiere, legende, fiche_id, travail_id, note_ecole, commentaire, par, taille, analyse, analysee_le, cree_le FROM copies WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 80').bind(id),
-    db.prepare(`SELECT ${FICHE_COLS} FROM fiches f WHERE f.eleve_id = ? ORDER BY f.cree_le DESC LIMIT 60`).bind(id),
+    // Les 60 dernières fiches, et toutes ses fiches de cours (son classeur, chapitre par chapitre).
+    db.prepare(`SELECT ${FICHE_COLS} FROM fiches f WHERE f.eleve_id = ?1 AND (f.type = 'cours'
+      OR f.id IN (SELECT id FROM fiches WHERE eleve_id = ?1 ORDER BY cree_le DESC LIMIT 60)) ORDER BY f.cree_le DESC`).bind(id),
     db.prepare(`SELECT ${DEMANDE_COLS} FROM demandes d WHERE d.eleve_id = ? ORDER BY d.cree_le DESC LIMIT 20`).bind(id),
     db.prepare(`SELECT t.*, ${ENONCES_JSON} AS enonces FROM travaux t
       WHERE t.id IN (SELECT travail_id FROM copies WHERE eleve_id = ?) ORDER BY t.date DESC, t.cree_le DESC LIMIT 40`).bind(id),
@@ -646,10 +648,10 @@ app.delete('/lecons/:id', async c => {
   return c.json({ ok: true })
 })
 
-/** Demander à Claude un contrôle ou un mémo sur cette leçon. */
+/** Demander à Claude un contrôle, un mémo ou la fiche de cours de cette leçon. */
 app.post('/lecons/:id/demande', async c => {
   const b = await corpsJson(c)
-  if (b.type !== 'controle' && b.type !== 'memo') return refus(c, 400, 'Contrôle ou mémo.')
+  if (b.type !== 'controle' && b.type !== 'memo' && b.type !== 'cours') return refus(c, 400, 'Contrôle, mémo ou cours.')
   const l = await c.env.DB.prepare('SELECT eleve_id, matiere, titre FROM lecons WHERE id = ?').bind(c.req.param('id'))
     .first<{ eleve_id: string; matiere: string; titre: string }>()
   if (!l) return refus(c, 404, 'Leçon introuvable.')

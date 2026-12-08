@@ -15,6 +15,8 @@
 % Pour écrire : \lignes{4}  \seyes{3}  \carreaux{5cm}  \cadre{3cm}
 % Fin :         \bilan      (l'élève dit comment ça s'est passé)
 % Jeux :        \begin{jeu}{Titre}{Règle} … \end{jeu}, et TikZ pour les grilles.
+% Cours :       \legende, \begin{lecon}[Titre] … \end{lecon} (rouge, par cœur),
+%               \begin{methode}[Titre] … \end{methode} (vert), \begin{etapes} \item …, \exemple{…}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{taleem}[2026/12/07 Fiches Taleem]
 
@@ -176,6 +178,39 @@
     \node[fill=etoile!18, rounded corners=4pt, inner sep=8pt, text width=\linewidth-16pt, anchor=north west] at (0,0)
       {{\bfseries\color{encre}Astuce.} #1};
   \end{tikzpicture}\par\medskip}
+
+% ── Fiche de cours (l'élève la garde pour réviser) ──────────────────────────
+% Cadre rouge « Par cœur » : la leçon à savoir par cœur (définitions, règles, formules).
+% Cadre vert « Méthode » : comment faire, étape par étape, pour réussir les exercices.
+% Les cadres sont numérotés (Par cœur 1, Méthode 2…) : les fiches d'exercices y renvoient.
+% Le mot du titre dit ce qu'est le cadre : la fiche reste claire imprimée en noir et blanc.
+\RequirePackage[most]{tcolorbox}
+\definecolor{rougecours}{RGB}{196,30,42}
+\definecolor{rougepale}{RGB}{253,236,236}
+\definecolor{vertcours}{RGB}{21,128,61}
+\definecolor{vertpale}{RGB}{229,246,235}
+\tcbset{taleemcours/.style={enhanced, breakable, arc=4pt, boxrule=1.6pt, left=8pt, right=8pt,
+  top=6pt, bottom=6pt, fonttitle=\bfseries\taleem@titre, coltitle=white, coltext=encre,
+  before skip=10pt, after skip=10pt, toptitle=2pt, bottomtitle=2pt}}
+\DeclareTColorBox[auto counter]{lecon}{o}{taleemcours, colframe=rougecours, colback=rougepale,
+  title={Par cœur \thetcbcounter\IfValueT{#1}{\enspace·\enspace #1}}}
+\DeclareTColorBox[auto counter]{methode}{o}{taleemcours, colframe=vertcours, colback=vertpale,
+  title={Méthode \thetcbcounter\IfValueT{#1}{\enspace·\enspace #1}}}
+% Un exemple résolu, dans une méthode : \exemple{…}
+\newcommand{\exemple}[1]{%
+  \par\smallskip\noindent\begin{tcolorbox}[enhanced, colback=white, colframe=vertcours!70, boxrule=0.6pt,
+    borderline={0.6pt}{0pt}{vertcours!70, dashed}, frame hidden, arc=3pt, left=6pt, right=6pt, top=4pt, bottom=4pt]
+    {\bfseries\color{vertcours}Exemple.} #1
+  \end{tcolorbox}}
+% Les étapes d'une méthode : \begin{etapes} \item … \end{etapes}
+\newlist{etapes}{enumerate}{1}
+\newcommand{\taleemetape}[1]{{\fboxsep=1.6pt\colorbox{vertcours}{\makebox[1.1em]{\color{white}\small\bfseries #1}}}}
+\setlist[etapes]{label={\taleemetape{\arabic*}}, leftmargin=*, itemsep=4pt, topsep=4pt}
+% En haut de la fiche de cours : à quoi servent les couleurs.
+\newcommand{\legende}{%
+  \par\noindent{\small
+  \tikz[baseline=-0.6ex]\draw[rougecours, fill=rougepale, line width=1.2pt, rounded corners=1.5pt] (0,-0.17) rectangle (0.5,0.17);~\textbf{Par cœur} : la leçon, à savoir par cœur.\hfill
+  \tikz[baseline=-0.6ex]\draw[vertcours, fill=vertpale, line width=1.2pt, rounded corners=1.5pt] (0,-0.17) rectangle (0.5,0.17);~\textbf{Méthode} : comment faire les exercices.}\par\medskip}
 
 % ── Jeux ────────────────────────────────────────────────────────────────────
 \NewDocumentEnvironment{jeu}{m m}{%

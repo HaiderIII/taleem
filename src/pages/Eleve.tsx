@@ -16,10 +16,10 @@ import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { dateCourte, dateLongue, quand } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
-import { nomEleve, type Dossier, type Notion } from '../lib/types'
+import { nomEleve, type Dossier, type Fiche, type Notion } from '../lib/types'
 import { ETATS_NOTION, MATIERES, ORIGINES, PRESENCES, cycle, type EtatNotion, type Matiere } from '../../shared/scolaire'
 
-const ONGLETS = ['suivi', 'lecons', 'fiches', 'copies', 'historique', 'reglages'] as const
+const ONGLETS = ['suivi', 'lecons', 'cours', 'fiches', 'copies', 'historique', 'reglages'] as const
 type Onglet = typeof ONGLETS[number]
 
 export default function Eleve() {
@@ -33,6 +33,7 @@ export default function Eleve() {
   if (!d) return <Page><PageHeader section="eleves" /><Chargement /></Page>
   const e = d.eleve
   const reserve = d.fiches.filter(f => f.statut === 'reserve').length
+  const nbCours = chapitres(d).length
 
   return (
     <Page>
@@ -45,6 +46,7 @@ export default function Eleve() {
       <Tabs value={onglet} onChange={setOnglet} tabs={[
         { id: 'suivi', label: 'Suivi' },
         { id: 'lecons', label: `Leçons${d.lecons.length ? ` (${d.lecons.length})` : ''}` },
+        { id: 'cours', label: `Cours${nbCours ? ` (${nbCours})` : ''}` },
         { id: 'fiches', label: `Fiches${reserve ? ` (${reserve})` : ''}` },
         { id: 'copies', label: `Travaux${d.travaux.length ? ` (${d.travaux.length})` : ''}` },
         { id: 'historique', label: 'Historique' },
@@ -52,6 +54,7 @@ export default function Eleve() {
       ]} />
       {onglet === 'suivi' && <Suivi d={d} />}
       {onglet === 'lecons' && <Lecons d={d} />}
+      {onglet === 'cours' && <Cours d={d} recharger={recharger} />}
       {onglet === 'fiches' && (
         <>
           <Block title="À imprimer" aside={`${reserve} en réserve`}>
@@ -114,6 +117,50 @@ function Suivi({ d }: { d: Dossier }) {
             </ul>
           </div>
         ))}
+      </Block>
+    </>
+  )
+}
+
+// ── Cours ────────────────────────────────────────────────────────────────────
+
+const cle = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(les?|la|l')\s*/, '').trim()
+
+/** Ses fiches de cours, la plus récente de chaque chapitre, par matière. */
+function chapitres(d: Dossier) {
+  const vus = new Map<string, Fiche>()
+  // d.fiches arrive de la plus récente à la plus ancienne : on garde la première de chaque chapitre.
+  for (const f of d.fiches) {
+    if (f.type !== 'cours' || f.statut === 'archivee') continue
+    const k = `${f.matiere}|${cle(f.notion || f.titre)}`
+    if (!vus.has(k)) vus.set(k, f)
+  }
+  return [...vus.values()]
+}
+
+function Cours({ d, recharger }: { d: Dossier; recharger: () => void }) {
+  const parMatiere = useMemo(() => {
+    const m = new Map<Matiere, Fiche[]>()
+    for (const f of chapitres(d)) m.set(f.matiere, [...(m.get(f.matiere) ?? []), f])
+    for (const l of m.values()) l.sort((a, b) => (a.notion || a.titre).localeCompare(b.notion || b.titre, 'fr'))
+    return [...m.entries()]
+  }, [d])
+  const enCours = d.demandes.filter(x => x.type === 'cours' && x.statut !== 'faite' && x.statut !== 'annulee')
+  return (
+    <>
+      <Block>
+        <p className="text-body-sm text-muted">Une fiche par chapitre, à lui donner : il la garde pour réviser chez lui. En <strong className="font-semibold text-attention">rouge</strong>, la leçon à savoir par cœur ; en <strong className="font-semibold text-success">vert</strong>, les méthodes pour réussir les exercices, avec un exemple.</p>
+      </Block>
+      {enCours.length > 0 && <Block title="En préparation"><ListeDemandes demandes={enCours} onChange={recharger} /></Block>}
+      {parMatiere.length === 0
+        ? <Block title="Ses cours"><Vide>Pas encore de fiche de cours. Demande la première ci-dessous.</Vide></Block>
+        : parMatiere.map(([m, fiches]) => (
+          <Block key={m} title={MATIERES[m]} aside={`${fiches.length} chapitre${fiches.length > 1 ? 's' : ''}`}>
+            <ListeFiches fiches={fiches} onChange={recharger} vide="" />
+          </Block>
+        ))}
+      <Block title="Demander la fiche d’un chapitre">
+        <FormDemande eleveId={d.eleve.id} matieres={d.eleve.matieres} onEnvoyee={recharger} typeInitial="cours" />
       </Block>
     </>
   )

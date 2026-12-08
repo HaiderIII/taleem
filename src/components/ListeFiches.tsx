@@ -23,10 +23,11 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide,
       {fiches.map(f => (
         <li key={f.id} className="apparait py-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' ? 'now' : f.type === 'memo' ? 'succes' : f.type === 'controle' ? 'attention' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
+            <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' ? 'now' : f.type === 'memo' ? 'succes' : f.type === 'controle' || f.type === 'cours' ? 'attention' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
             <MatiereChip matiere={f.matiere} />
             {!!f.duree_min && <Chip tone="neutre">{dureeLisible(f.duree_min)}</Chip>}
-            {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{STATUTS_FICHE[f.statut]}</Chip>}
+            {f.type === 'cours' && f.statut !== 'faite' && f.statut !== 'archivee' && <Chip tone="neutre">À lui donner</Chip>}
+            {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{f.type === 'cours' && f.statut === 'faite' ? 'Donnée' : STATUTS_FICHE[f.statut]}</Chip>}
             {nouvelles?.has(f.id) && <Chip tone="now">Nouvelle</Chip>}
             <span className="text-micro text-muted">{quand(f.cree_le)}</span>
           </div>
@@ -44,7 +45,7 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide,
               className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-body-sm font-semibold text-on-accent no-underline transition-colors duration-court hover:bg-accent/90">
               <Printer size={16} aria-hidden /> Imprimer
             </a>
-            {!f.a_corrige && Date.now() - Date.parse(f.cree_le) < 20 * 60e3 && (
+            {!f.a_corrige && f.type !== 'cours' && Date.now() - Date.parse(f.cree_le) < 20 * 60e3 && (
               <span className="inline-flex min-h-[44px] items-center gap-2 px-2 text-body-sm text-muted motion-safe:animate-pulse">
                 <FileText size={16} aria-hidden /> Corrigé en préparation…
               </span>
@@ -55,7 +56,7 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide,
                 <FileText size={16} aria-hidden /> Corrigé
               </a>
             )}
-            {f.statut === 'imprimee' && <Button onClick={() => void marquer(f.id, 'faite')}><Check size={16} aria-hidden /> Faite</Button>}
+            {f.statut === 'imprimee' && <Button onClick={() => void marquer(f.id, 'faite')}><Check size={16} aria-hidden /> {f.type === 'cours' ? 'Donnée' : 'Faite'}</Button>}
             {f.statut !== 'archivee' && <Button variant="ghost" onClick={() => void marquer(f.id, 'archivee')}><Archive size={16} aria-hidden /> Archiver</Button>}
           </div>
         </li>
