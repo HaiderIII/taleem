@@ -114,6 +114,22 @@ d'autre que ce qui sert :
 - `\legende` juste sous l'en-tête (ce que veulent dire le rouge et le vert), `\astuce`
   pour un moyen de retenir juste et courant. Pas de `\bilan`, pas d'exercice, pas de corrigé.
 
+**Selon la matière** (toutes les matières ont leur fiche de cours) :
+- maths, physique-chimie, techno : définitions, propriétés, formules et unités en rouge ;
+  en vert, une méthode par type d'exercice (calculer, démontrer, résoudre, convertir).
+- français : règles de grammaire, conjugaison, orthographe, vocabulaire littéraire en
+  rouge ; en vert, analyser une phrase, accorder, rédiger un paragraphe, répondre à une
+  question sur un texte.
+- histoire-géo, EMC : dates, repères, personnages, définitions en rouge (avec une petite
+  frise ou carte si utile) ; en vert, analyser un document, faire un croquis, rédiger un
+  développement construit.
+- SVT, santé-social : vocabulaire, schémas légendés et notions en rouge ; en vert, lire un
+  graphique, exploiter des documents, rédiger une démarche.
+- langues : vocabulaire, conjugaison et structures en rouge ; en vert, se présenter,
+  comprendre un texte, écrire quelques phrases.
+- gestion, SES, droit-éco : définitions et mécanismes en rouge ; en vert, calculer un
+  indicateur, analyser une situation d'entreprise, argumenter.
+
 **D'où vient le contenu.** Les mots de **son professeur** d'abord : une leçon
 photographiée sur ce chapitre (`lecon_id` de la demande, ou `lecons` du contexte :
 `node outils/taleem.mjs lecon <lecon_id> travail/<id>`), ses copies et travaux. On reprend
