@@ -14,6 +14,10 @@ import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
   PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
+import {
+  calculerStats, debutPeriode, estGenre, lirePeriode, mediane, SEMAINES,
+  type DemandeStat, type ExecutionStat, type FicheStat,
+} from '../shared/stats'
 
 export interface Env {
   DB: D1Database
@@ -101,14 +105,6 @@ async function lireEtat<T>(db: D1Database, cle: string): Promise<T | null> {
 async function ecrireEtat(db: D1Database, cle: string, valeur: unknown) {
   await db.prepare('INSERT INTO etat (cle, valeur) VALUES (?1, ?2) ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur')
     .bind(cle, JSON.stringify(valeur)).run()
-}
-
-/** La médiane, arrondie à la seconde (null sans données). */
-function mediane(v: number[]): number | null {
-  const t = v.filter(x => Number.isFinite(x) && x > 0).sort((a, b) => a - b)
-  if (!t.length) return null
-  const m = t.length >> 1
-  return Math.round(t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2)
 }
 
 app.get('/etat', async c => {
@@ -206,7 +202,11 @@ app.delete('/eleves/:id', async c => {
   const { results: travaux } = await c.env.DB.prepare('SELECT DISTINCT travail_id AS t FROM copies WHERE eleve_id = ? AND travail_id IS NOT NULL')
     .bind(id).all<{ t: string }>()
   await c.env.DB.batch(
-    [c.env.DB.prepare('DELETE FROM lecon_photos WHERE lecon_id IN (SELECT id FROM lecons WHERE eleve_id = ?)').bind(id)].concat(
+    [c.env.DB.prepare('DELETE FROM lecon_photos WHERE lecon_id IN (SELECT id FROM lecons WHERE eleve_id = ?)').bind(id),
+      // Les statistiques gardent le temps et le type, plus rien qui mène à l'élève.
+      c.env.DB.prepare(`UPDATE executions SET fiche_id = NULL, demande_id = NULL
+        WHERE fiche_id IN (SELECT id FROM fiches WHERE eleve_id = ?1) OR demande_id IN (SELECT id FROM demandes WHERE eleve_id = ?1)`).bind(id),
+    ].concat(
     ['presences', 'comportements', 'notions', 'copies', 'fiches', 'demandes', 'lecons']
       .map(t => c.env.DB.prepare(`DELETE FROM ${t} WHERE eleve_id = ?`).bind(id)))
       .concat(c.env.DB.prepare('DELETE FROM eleves WHERE id = ?').bind(id)),
@@ -814,11 +814,12 @@ app.post('/agent/fiches', async c => {
     : null)
   const sources = lireSources(f.get('sources'))
   if (sources === false) return refus(c, 400, 'sources : JSON attendu, [{ "titre", "url", "pages", "exercices" }].')
-  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, sources, duree_min, cree_le)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+  const avecCorrige = corrige instanceof File, cree = maintenant()
+  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, sources, duree_min, cree_le, corrige_le)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
     id, eleveId, type, matiere, champ('notion', 200), champ('titre', 200), champ('resume', 1000),
-    await enonce.arrayBuffer(), corrige instanceof File ? await corrige.arrayBuffer() : null,
-    texte(f.get('tex'), 200_000), demandeId, lecon || null, sources, lireDuree(champ('duree_min')), maintenant(),
+    await enonce.arrayBuffer(), avecCorrige ? await corrige.arrayBuffer() : null,
+    texte(f.get('tex'), 200_000), demandeId, lecon || null, sources, lireDuree(champ('duree_min')), cree, avecCorrige ? cree : null,
   )]
   if (demandeId) {
     stmts.push(c.env.DB.prepare("UPDATE demandes SET statut = 'faite', faite_le = ?, fiche_id = ?, erreur = NULL, etape = NULL, progres = 100 WHERE id = ?")
@@ -835,9 +836,91 @@ app.post('/agent/fiches/:id/corrige', async c => {
   const f = await c.req.formData().catch(() => null)
   const corrige = f?.get('corrige')
   if (!(corrige instanceof File) || corrige.size > PDF_MAX_OCTETS) return refus(c, 400, 'PDF du corrigé manquant ou trop lourd.')
-  const res = await c.env.DB.prepare('UPDATE fiches SET corrige = ?, sources = COALESCE(?, sources) WHERE id = ?')
-    .bind(await corrige.arrayBuffer(), lireSources(f?.get('sources')) || null, c.req.param('id')).run()
+  const res = await c.env.DB.prepare('UPDATE fiches SET corrige = ?, corrige_le = ?, sources = COALESCE(?, sources) WHERE id = ?')
+    .bind(await corrige.arrayBuffer(), maintenant(), lireSources(f?.get('sources')) || null, c.req.param('id')).run()
   return res.meta.changes ? c.json({ ok: true }) : refus(c, 404, 'Fiche introuvable.')
+})
+
+// ── Statistiques ─────────────────────────────────────────────────────────────
+
+const entier = (v: unknown, max = 1e12): number | null => {
+  const n = typeof v === 'string' ? Number(v) : v
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.min(Math.round(n), max) : null
+}
+
+/**
+ * Le veilleur note chaque passage de Claude. Pour une fiche, le Worker retrouve celle qui
+ * a été publiée (par la demande, ou pour la réserve la dernière fiche sans demande de
+ * l'élève depuis le début) et en tire le temps avant l'énoncé et avant le corrigé.
+ * L'élève ne sert qu'à retrouver la fiche : il n'est pas gardé.
+ */
+app.post('/agent/executions', async c => {
+  const b = await corpsJson(c)
+  if (!estGenre(b.genre)) return refus(c, 400, 'genre : demande, reserve, reprise, copies ou index.')
+  const debut = typeof b.debut === 'string' && !Number.isNaN(Date.parse(b.debut)) ? new Date(b.debut).toISOString() : null
+  const duree = entier(b.duree_s, 86_400)
+  if (!debut || duree === null) return refus(c, 400, 'debut (ISO) et duree_s attendus.')
+  const demandeId = texte(b.demande_id, 100) || null, eleveId = texte(b.eleve_id, 100) || null
+  type F = { id: string; type: string; matiere: string; cree_le: string; corrige_le: string | null }
+  let fiche: F | null = null
+  if (demandeId) {
+    fiche = await c.env.DB.prepare(`SELECT f.id, f.type, f.matiere, f.cree_le, f.corrige_le FROM fiches f
+      JOIN demandes d ON d.fiche_id = f.id WHERE d.id = ?`).bind(demandeId).first<F>()
+  } else if (eleveId && b.genre === 'reserve') {
+    fiche = await c.env.DB.prepare(`SELECT id, type, matiere, cree_le, corrige_le FROM fiches
+      WHERE eleve_id = ? AND demande_id IS NULL AND cree_le >= ? ORDER BY cree_le DESC LIMIT 1`).bind(eleveId, debut).first<F>()
+  }
+  // Les étapes : { etape: secondes depuis le début }, seulement les étapes connues.
+  const etapes: Record<string, number> = {}
+  if (b.etapes && typeof b.etapes === 'object') {
+    for (const [k, v] of Object.entries(b.etapes as Record<string, unknown>)) {
+      const n = entier(v, 86_400)
+      if (k in ETAPES && n !== null) etapes[k] = n
+    }
+  }
+  const depuis = (iso: string | null | undefined) => {
+    if (!iso) return null
+    const s = (Date.parse(iso) - Date.parse(debut)) / 1000
+    return s >= 0 ? Math.round(s) : null
+  }
+  const cout = typeof b.cout_usd === 'number' && Number.isFinite(b.cout_usd) && b.cout_usd >= 0 ? b.cout_usd : null
+  await c.env.DB.prepare(`INSERT INTO executions (id, genre, type, matiere, demande_id, fiche_id, modele, ok, quota, debut, duree_s,
+      enonce_s, corrige_s, etapes, tours, jetons_entree, jetons_sortie, jetons_cache, cout_usd)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    nouvelId(), b.genre, fiche?.type ?? (texte(b.type, 40) || null), fiche?.matiere ?? (texte(b.matiere, 40) || null),
+    demandeId, fiche?.id ?? null, texte(b.modele, 80) || null, b.ok && (b.genre === 'copies' || b.genre === 'index' || fiche) ? 1 : 0,
+    b.quota ? 1 : 0, debut, duree, depuis(fiche?.cree_le), depuis(fiche?.corrige_le),
+    Object.keys(etapes).length ? JSON.stringify(etapes) : null, entier(b.tours, 10_000),
+    entier(b.jetons_entree), entier(b.jetons_sortie), entier(b.jetons_cache), cout,
+  ).run()
+  return c.json({ ok: true, fiche_id: fiche?.id ?? null }, 201)
+})
+
+/** Les comptes de la période (?jours=7|30|90|0), pour la page Stats et `taleem.mjs stats`. */
+app.get('/stats', async c => {
+  const db = c.env.DB
+  const periode = lirePeriode(c.req.query('jours') ?? 30)
+  const depuis = debutPeriode(periode)
+  // Le graphique remonte SEMAINES séances, même si la période est plus courte.
+  const graphique = new Date(Date.now() - (SEMAINES * 7 + 7) * 864e5).toISOString()
+  const fichesDepuis = depuis && depuis > graphique ? graphique : depuis ?? ''
+  const [fiches, demandes, executions, total, premiere] = await db.batch([
+    db.prepare(`SELECT f.type, f.matiere, f.statut, f.cree_le, f.imprimee_le, f.demande_id, f.eleve_id, e.prenom, e.initiale
+      FROM fiches f JOIN eleves e ON e.id = f.eleve_id WHERE f.cree_le >= ?`).bind(fichesDepuis),
+    db.prepare('SELECT type, statut, cree_le, prise_le, faite_le FROM demandes WHERE cree_le >= ?').bind(depuis ?? ''),
+    db.prepare(`SELECT genre, type, matiere, modele, ok, quota, debut, duree_s, enonce_s, corrige_s, etapes, tours,
+      jetons_entree, jetons_sortie, jetons_cache, cout_usd FROM executions WHERE debut >= ?`).bind(depuis ?? ''),
+    db.prepare('SELECT COUNT(*) AS n FROM fiches'),
+    db.prepare('SELECT MIN(debut) AS d FROM executions'),
+  ])
+  return c.json(calculerStats({
+    fiches: fiches.results as unknown as FicheStat[],
+    demandes: demandes.results as unknown as DemandeStat[],
+    executions: executions.results as unknown as ExecutionStat[],
+    periode,
+    depuisToujours: (total.results[0] as { n: number } | undefined)?.n ?? 0,
+    mesuresDepuis: (premiere.results[0] as { d: string | null } | undefined)?.d ?? null,
+  }))
 })
 
 app.notFound(c => refus(c, 404, 'Adresse inconnue.'))

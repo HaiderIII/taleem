@@ -10,6 +10,7 @@
  *   4. la nuit (1 h à 6 h), Claude indexe la bibliothèque (ressources/bibliotheque.json) :
  *      les chapitres et notions de chaque PDF, page par page (TALEEM_INDEX_PAR_NUIT, 8).
  * Claude Code tourne sans fenêtre (`claude -p`), avec l'abonnement de Faiz, dans ce dépôt.
+ * Chaque passage est noté pour la page Stats du site (temps, étapes, jetons : voir noter).
  *
  * Réglages (.env.agent ou environnement) : TALEEM_URL, TALEEM_AGENT_TOKEN,
  * TALEEM_RESERVE_MIN (2), TALEEM_RESERVE_PAR_JOUR (6), TALEEM_MODELE_FICHES (sonnet),
@@ -147,6 +148,40 @@ export function etapeDe(outil, entree = {}) {
   return null
 }
 
+/**
+ * Ce que dit l'événement final de `claude -p --output-format stream-json` : tours,
+ * jetons, coût équivalent API (indicatif : l'abonnement est forfaitaire).
+ */
+export function mesuresDe(ev = {}) {
+  const u = ev.usage ?? {}
+  const n = v => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+  const entree = [u.input_tokens, u.cache_creation_input_tokens].map(n).filter(v => v !== null)
+  return {
+    tours: n(ev.num_turns),
+    jetons_entree: entree.length ? entree.reduce((a, b) => a + b, 0) : null,
+    jetons_sortie: n(u.output_tokens),
+    jetons_cache: n(u.cache_read_input_tokens),
+    cout_usd: n(ev.total_cost_usd),
+  }
+}
+
+/**
+ * Note un passage dans les statistiques du site (page Stats). Jamais bloquant : une
+ * statistique perdue ne doit pas empêcher une fiche.
+ */
+async function noter(genre, debut, resultat = {}, plus = {}) {
+  const { mesures = {}, etapes = {}, ok = false, quota = false, modele = null } = resultat
+  try {
+    await appel('/agent/executions', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        genre, debut: new Date(debut).toISOString(), duree_s: Math.round((Date.now() - debut) / 1000),
+        ok, quota, modele, etapes, ...mesures, ...plus,
+      }),
+    })
+  } catch (e) { journal('statistiques :', e.message) }
+}
+
 /** L'ordre des étapes (le même que ETAPES dans shared/scolaire.ts) : la barre ne recule pas. */
 const ORDRE = ['dossier', 'lecon', 'sources', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']
 
@@ -154,7 +189,7 @@ const ORDRE = ['dossier', 'lecon', 'sources', 'copie', 'ecriture', 'pdf', 'relec
  * Lance Claude Code sans fenêtre dans le dépôt, avec seulement les outils utiles.
  * `surEtape` reçoit chaque étape plus avancée que la précédente (voir etapeDe).
  */
-function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche) {
+function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche, origine = Date.now()) {
   return new Promise(resolve => {
     const dossier = join(racine, 'travail')
     mkdirSync(dossier, { recursive: true })
@@ -175,8 +210,9 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
       cwd: racine, stdio: ['ignore', 'pipe', 'pipe'],
       env: JETON_CLAUDE ? { ...process.env, CLAUDE_CODE_OAUTH_TOKEN: JETON_CLAUDE } : process.env,
     })
-    let sortie = '', reste = '', rang = -1
-    const debut = Date.now(), reperes = []
+    let sortie = '', reste = '', rang = -1, mesures = {}
+    // `origine` : quand le veilleur a commencé (préparation du dossier comprise), pour les étapes.
+    const debut = Date.now(), reperes = [], etapes = {}
     // Une ligne JSON par événement : on y repère les outils utilisés et le texte final.
     p.stdout.on('data', d => {
       const lignes = (reste + d).split('\n')
@@ -184,12 +220,15 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
       for (const l of lignes) {
         let ev
         try { ev = JSON.parse(l) } catch { continue }
-        if (ev.type === 'result') sortie += String(ev.result ?? '')
+        if (ev.type === 'result') { sortie += String(ev.result ?? ''); mesures = mesuresDe(ev) }
         if (ev.type !== 'assistant') continue
         for (const b of ev.message?.content ?? []) {
           if (b.type !== 'tool_use') continue
           const e = etapeDe(b.name, b.input)
-          if (e && ORDRE.indexOf(e) > rang) { rang = ORDRE.indexOf(e); reperes.push(`${e} ${Math.round((Date.now() - debut) / 1000)} s`); surEtape(e) }
+          if (e && ORDRE.indexOf(e) > rang) {
+            rang = ORDRE.indexOf(e); etapes[e] = Math.round((Date.now() - origine) / 1000)
+            reperes.push(`${e} ${Math.round((Date.now() - debut) / 1000)} s`); surEtape(e)
+          }
         }
       }
     })
@@ -203,9 +242,9 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
         pauseJusqua = quota
         journal(`quota Claude atteint : pause jusqu’à ${new Date(quota).toLocaleTimeString('fr-FR')}`)
       }
-      resolve({ ok: code === 0, sortie, quota: !!quota })
+      resolve({ ok: code === 0, sortie, quota: !!quota, mesures, etapes, modele: modele || null })
     })
-    p.on('error', e => { clearTimeout(minuterie); resolve({ ok: false, sortie: e.message }) })
+    p.on('error', e => { clearTimeout(minuterie); resolve({ ok: false, sortie: e.message, mesures, etapes, modele: modele || null }) })
   })
 }
 
@@ -313,6 +352,7 @@ const PREPARE = dossier => `Tout est déjà préparé dans ${dossier}/ : context
 
 export async function traiterDemande(d) {
   try { await appel(`/agent/demandes/${d.id}/prendre`, { method: 'POST' }) } catch { return }
+  const debut = Date.now()
   const progres = etape => appel(`/agent/demandes/${d.id}/progres`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ etape }),
   }).catch(e => journal('progrès :', e.message))
@@ -320,7 +360,9 @@ export async function traiterDemande(d) {
   // Le cours de ce chapitre existe déjà pour un élève comme lui : on le reprend, sans Claude.
   if (d.type === 'cours') {
     const f = jumelle(d, await appel(`/agent/cours?classe=${encodeURIComponent(d.classe)}`).catch(() => []))
-    if (f && await reprendreCours(d, f, join(racine, dossier), progres)) return
+    if (f && await reprendreCours(d, f, join(racine, dossier), progres)) {
+      return void await noter('reprise', debut, { ok: true }, { demande_id: d.id, type: d.type, matiere: d.matiere })
+    }
   }
   if (!d.lecon_id) {
     try { await preparerDossier(d.eleve_id, join(racine, dossier), d); await progres('dossier') }
@@ -330,7 +372,7 @@ export async function traiterDemande(d) {
     ? `Cette fiche part d'une leçon photographiée : commence par node outils/taleem.mjs lecon ${d.lecon_id} travail/${d.id} ` +
       `et suis la partie « Leçon » du skill (${d.type === 'memo' ? 'mémo : corrige d’abord ses réponses s’il y en a de nouvelles' : d.type === 'cours' ? 'fiche de cours de cette leçon, avec ses mots' : 'contrôle de leçon'}). `
     : ''
-  const { sortie, quota } = await claude(
+  const resultat = await claude(
     `Traite la demande Taleem ${d.id} en suivant .claude/skills/taleem-fiche/SKILL.md. ` +
     `Élève ${d.eleve_id} (${d.prenom}, ${d.classe}${d.filiere ? ` ${d.filiere}` : ''}${d.niveau === 'difficulte' ? ', en difficulté : ressources de soutien' : d.niveau === 'avance' ? ', à l’aise : approfondissement' : ''}). ` +
     `Type : ${d.type}. Matière : ${d.matiere}. ` +
@@ -350,7 +392,10 @@ export async function traiterDemande(d) {
     progres,
     // Le mémo commence par corriger ses réponses manuscrites : le modèle des copies.
     d.type === 'memo' ? MODELES.copies : MODELES.fiche,
+    debut,
   )
+  const { sortie, quota } = resultat
+  await noter('demande', debut, resultat, { demande_id: d.id, type: d.type, matiere: d.matiere })
   // Si Claude n'a pas publié, la demande est encore « en cours » : on la rend à la file si
   // c'est le quota (elle repartira à la reprise), sinon on la passe en échec.
   const apres = await appel(`/agent/eleves/${d.eleve_id}/contexte`).then(c => c.demandes.find(x => x.id === d.id))
@@ -365,21 +410,24 @@ export async function traiterDemande(d) {
 }
 
 async function lireCopies(c) {
-  await claude(
+  const debut = Date.now()
+  const resultat = await claude(
     `Lis les copies Taleem non lues de l'élève ${c.eleve_id} (${c.prenom}) en suivant .claude/skills/taleem-copies/SKILL.md. ` +
     `Travaille dans travail/copies-${c.eleve_id}/. Termine par une ligne de résumé.`,
     `copies de ${c.prenom}`,
     undefined,
     MODELES.copies,
   )
+  await noter('copies', debut, resultat)
 }
 
 async function remplirReserve(r) {
   // Toujours une fiche mélange d'avance (pour « il a fini »), puis exercices et jeux.
   const type = !r.types.includes('melange') ? 'melange' : 'au choix'
-  const dossier = `travail/reserve-${r.eleve_id}-${Date.now()}`
+  const debut = Date.now()
+  const dossier = `travail/reserve-${r.eleve_id}-${debut}`
   try { await preparerDossier(r.eleve_id, join(racine, dossier)) } catch (e) { journal('préparation :', e.message) }
-  const { ok } = await claude(
+  const resultat = await claude(
     `Prépare une fiche d'avance (réserve) pour l'élève Taleem ${r.eleve_id} (${r.prenom}, ${r.classe}${r.filiere ? ` ${r.filiere}` : ''}) en suivant ` +
     `.claude/skills/taleem-fiche/SKILL.md, sans demande. ` +
     (type === 'melange'
@@ -390,8 +438,13 @@ async function remplirReserve(r) {
         `fiche était des exercices. `) +
     PREPARE(dossier) + `Publie avec --duree (ton estimation en minutes). Travaille dans ${dossier}/. Termine par une ligne de résumé.`,
     `réserve de ${r.prenom}`,
+    undefined,
+    MODELES.fiche,
+    debut,
   )
-  if (ok) noterReserve()
+  // Le site retrouve la fiche publiée d'après l'élève et l'heure, puis oublie l'élève.
+  await noter('reserve', debut, resultat, { eleve_id: r.eleve_id })
+  if (resultat.ok) noterReserve()
 }
 
 /** Le prochain PDF de la bibliothèque sans index des chapitres (null : tout est indexé). */
@@ -406,7 +459,8 @@ export function aIndexer() {
 }
 
 export async function indexer(r) {
-  const { ok } = await claude(
+  const debut = Date.now()
+  const resultat = await claude(
     `Indexe le PDF « ${r.titre} » de la bibliothèque Taleem (id ${r.id}, ${r.pages} pages, ${r.matiere}, ${r.classes.join(', ')}). ` +
     `Lis son texte page par page (${r.texte} ; les pages sont séparées par un saut de page, ou node outils/ressources.mjs page ${r.id} <n>). ` +
     `Écris travail/index-${r.id}.json : { "chapitres": [{ "titre": "<chapitre ou thème>", "debut": <page>, "fin": <page>, ` +
@@ -417,7 +471,8 @@ export async function indexer(r) {
     undefined,
     MODELES.index,
   )
-  if (ok) noterIndex()
+  await noter('index', debut, resultat)
+  if (resultat.ok) noterIndex()
 }
 
 /**

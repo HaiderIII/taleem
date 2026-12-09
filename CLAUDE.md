@@ -65,6 +65,12 @@ cookie signé (`shared/session.ts`).
   déduit l'étape (`etapeDe`, liste `ETAPES` dans `shared/scolaire.ts`) et l'envoie au
   site (`/agent/demandes/:id/progres`). Le site recharge toutes les 4 s pendant ce temps.
 
+- Statistiques : le veilleur note chaque passage de Claude (`/agent/executions`, table
+  `executions` : genre, type, temps jusqu'à l'énoncé et au corrigé, étapes, tours, jetons,
+  coût équivalent API, indicatif). Page Stats du site (`/stats`, calcul dans
+  `shared/stats.ts`) et `node outils/taleem.mjs stats [--jours 7|30|90|0]`. Aucune donnée
+  d'élève dans `executions` : l'effacement d'un élève en détache la fiche et la demande.
+
 Quand Faiz demande une fiche ou envoie des photos dans la conversation, suivre les
 mêmes skills et publier sur le site.
 
