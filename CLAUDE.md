@@ -100,13 +100,13 @@ données d'élève dans git, dans un message de commit ou hors du site.
 - Local : `npm run db:local` une fois, puis `npm run dev` (Worker sur 8787, Vite sur
   5173 ; code `local` dans `.dev.vars`).
 - Chaque pull request est vérifiée (`.github/workflows/verifier.yml`).
-- Publier : fusionner sur `main`, l'Action `.github/workflows/deployer.yml` vérifie, applique
-  les migrations et publie (secret `CLOUDFLARE_API_TOKEN` du dépôt). À la main depuis le Mac :
-  `npm run deploy` ; migrations en ligne : `npm run db:prod`.
+- Publier : fusionner sur `main`. Cloudflare Workers Builds (branché le 2026-12-10, jeton
+  géré par Cloudflare) lance `npm run verify` puis `npx wrangler deploy` : rien ne part si un
+  test échoue. Les migrations D1 ne passent pas par là : s'il y en a une, la lancer depuis le
+  Mac avec `npm run db:prod` avant de fusionner. À la main si besoin : `npm run deploy`.
 - Commits en français, `type(section): ce qui change`, sur une branche.
 - Claude peut fusionner dans `main` et déployer une fois `npm run verify` vert (accord de
-  Faiz du 2026-12-10). Tant que le secret `CLOUDFLARE_API_TOKEN` manque au dépôt GitHub,
-  l'Action de déploiement échoue (constaté le 2026-12-10) : publier depuis le Mac avec
-  `npm run db:prod` si une migration attend, puis `npm run deploy`. Relancer ensuite le
+  Faiz du 2026-12-10). Après la fusion, vérifier que Workers Builds a
+  réussi (check Cloudflare sur le commit), sinon `npm run deploy`. Relancer ensuite le
   veilleur : `launchctl kickstart -k user/$(id -u)/fr.taleem.veilleur` (s'il ne prépare
   pas de fiche).
