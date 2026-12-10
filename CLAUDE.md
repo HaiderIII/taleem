@@ -65,6 +65,12 @@ cookie signé (`shared/session.ts`).
   déduit l'étape (`etapeDe`, liste `ETAPES` dans `shared/scolaire.ts`) et l'envoie au
   site (`/agent/demandes/:id/progres`). Le site recharge toutes les 4 s pendant ce temps.
 
+- Statistiques : le veilleur note chaque passage de Claude (`/agent/executions`, table
+  `executions` : genre, type, temps jusqu'à l'énoncé et au corrigé, étapes, tours, jetons,
+  coût équivalent API, indicatif). Page Stats du site (`/stats`, calcul dans
+  `shared/stats.ts`) et `node outils/taleem.mjs stats [--jours 7|30|90|0]`. Aucune donnée
+  d'élève dans `executions` : l'effacement d'un élève en détache la fiche et la demande.
+
 Quand Faiz demande une fiche ou envoie des photos dans la conversation, suivre les
 mêmes skills et publier sur le site.
 
@@ -86,5 +92,8 @@ données d'élève dans git, dans un message de commit ou hors du site.
 - Vérifier : `npm run verify` (types, tests, build).
 - Local : `npm run db:local` une fois, puis `npm run dev` (Worker sur 8787, Vite sur
   5173 ; code `local` dans `.dev.vars`).
-- Publier : `npm run deploy` ; migrations en ligne : `npm run db:prod`.
+- Chaque pull request est vérifiée (`.github/workflows/verifier.yml`).
+- Publier : fusionner sur `main`, l'Action `.github/workflows/deployer.yml` vérifie, applique
+  les migrations et publie (secret `CLOUDFLARE_API_TOKEN` du dépôt). À la main depuis le Mac :
+  `npm run deploy` ; migrations en ligne : `npm run db:prod`.
 - Commits en français, `type(section): ce qui change`, sur une branche.
