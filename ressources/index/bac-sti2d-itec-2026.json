@@ -1,0 +1,160 @@
+{
+  "chapitres": [
+    {
+      "titre": "Développement durable et besoin de l'hélistation (partie 1, questions 1.1 et 1.2)",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "développement durable : les trois piliers (économique, social, environnemental), un exemple pour chacun",
+        "besoin fondamental d'un projet : énoncer le besoin, puis le traduire en diagramme",
+        "diagramme des cas d'utilisation : acteurs, cas d'utilisation, compléter le schéma (DR1)",
+        "charte de chantier : tri des déchets, prévention des pollutions, consommation d'eau et d'énergie, sécurité des ouvriers, nuisances pour les riverains"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nuisances sonores et choix de la trajectoire de l'hélicoptère (questions 1.3 à 1.5)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "nuisance sonore : niveau sonore en dB(A) et distance à la source",
+        "échelle des décibels et seuils de tolérance au bruit",
+        "analyse comparative de trajectoires à partir d'un tableau (avantages, inconvénients, population impactée)",
+        "choix d'une solution selon un critère (niveau sonore le plus faible), en justifiant",
+        "conséquences d'un niveau sonore sur la santé et le bien-être des riverains"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Éclairage de l'hélistation : fonctions et conformité à la norme (questions 2.1 à 2.3)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "fonctions d'un éclairage : aider le pilote, balisage de l'aire de prise de contact et d'envol, détection d'obstacles",
+        "projecteurs et balises à LED : rôle de sécurité des usagers",
+        "périmètre d'un cercle (2πr) pour une aire circulaire",
+        "nombre de balises : division du périmètre par l'intervalle imposé, arrondi à l'entier supérieur",
+        "conformité à une norme : comparer le nombre installé au minimum imposé"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Consommation énergétique annuelle de l'éclairage (questions 2.4 à 2.7)",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "puissance absorbée et énergie consommée : E = P × t, en kWh",
+        "fonctionnement à un pourcentage de la puissance maximale, sur une durée par nuit et par an",
+        "économie d'énergie et coût de l'énergie (20 centimes d'euro le kWh)",
+        "lecture d'un tableau de caractéristiques (DT4) : puissance, tension, indice de protection",
+        "réduction de l'impact énergétique par le pilotage de l'éclairage"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Identification de l'hélicoptère : codage FSK et décodage de la trame (questions 3.1 à 3.4)",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "transmission de données : codage FSK, une fréquence par bit (« un » logique et « zéro » logique)",
+        "trame : bits start et stop, octets envoyés les bits de poids faible en premier",
+        "conversion binaire, hexadécimal et ASCII à l'aide de la table de caractères",
+        "immatriculation d'aéronef : code pays OACI, format F-XXXX, catégorie d'aéronef",
+        "autorisation d'atterrissage et authentification avant le pilotage du balisage"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Chaîne de puissance et autonomie de la batterie du Hélilock (partie 4, questions 4.1 à 4.9)",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "chaîne de puissance : alimenter ou stocker, distribuer, convertir ; flux d'énergie entre les blocs",
+        "rendement d'un bloc et rendement global, produit des rendements",
+        "transformation rotation-translation vis-écrou : vitesse linéaire v = p·ω / 2π",
+        "puissance mécanique : P = C × ω",
+        "énergie consommée et autonomie : Wh par cycle, Wh par batterie, nombre minimal de batteries",
+        "conclusion sur le dimensionnement d'un système"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Modélisation cinématique du Hélilock : classes d'équivalence, liaisons et schéma (partie A)",
+      "debut": 18,
+      "fin": 18,
+      "notions": [
+        "classes d'équivalence cinématique : pièces indéformables entre elles et rôle fonctionnel",
+        "liaisons normalisées : translations et rotations possibles selon les axes, type de liaison",
+        "nature des contacts entre classes : surfaces, appui linéaire, contact mors-patin",
+        "graphe des liaisons entre les classes d'équivalence",
+        "schéma cinématique minimal et chaîne fonctionnelle moteur, vis, noix, mors, patin",
+        "vis à double pas LH/RH : déplacement symétrique et simultané des deux mors"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contrainte axiale dans la vis de serrage (questions B.1, B.2 et B.6)",
+      "debut": 19,
+      "fin": 20,
+      "notions": [
+        "sollicitations simples : traction, compression, cisaillement, torsion ; identifier celle de la vis",
+        "section d'une vis circulaire : S = π·D² / 4",
+        "contrainte normale : σ = F / S, en MPa",
+        "limite élastique Re et coefficient de sécurité réel Re / σ",
+        "comparaison à un coefficient de sécurité conseillé et conclusion sur la conformité"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissance, couple et choix du moteur de serrage (questions B.3 à B.5)",
+      "debut": 19,
+      "fin": 20,
+      "notions": [
+        "puissance utile d'un déplacement : P = F × v",
+        "couple moteur à partir de la puissance et de la vitesse, en tenant compte du rendement de la vis",
+        "rendement de la vis-écrou (η = 0,35) et couple de maintien",
+        "lecture d'une fiche technique moteur : couple admissible, longueur, inertie, poids",
+        "choix du modèle de moteur : comparer le couple nécessaire au couple admissible"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul : aucun corrigé dans le PDF, donc corrige_page est null partout. Le PDF compte 28 pages (pieds de page 1/28 à 28/28, et la page de garde l'annonce), pas 36 comme indiqué dans la demande : à vérifier dans le catalogue. Organisation : partie commune pages 1 à 16 (questions pages 3 à 6, documents techniques DT1 à DT7 pages 9 à 13, documents réponses DR1 à DR5 pages 14 à 16) ; partie spécifique pages 17 à 28 (questions pages 18 à 20, DTS1 à DTS5 pages 21 à 25, DRS1 à DRS4 pages 26 à 28). Les chapitres donnent les pages des questions ; les documents sont ailleurs : DT1 p. 9, DT2 p. 10, DT3 et DT4 p. 11, DT5 à DT7 p. 12 et 13. Texte absent ou incomplet, à consulter en image (page <id> <n> --image) : échelle des décibels DT2 (p. 10, image seule), tableau des liaisons DTS3 (p. 23, image seule), tableau DTS5 (p. 25, partiel), figures 1 à 3 et schémas (p. 3, 7, 19, 21, 22, 27). Les DR et DRS sont des formulaires à compléter, pas des exercices à reprendre tels quels. Les lignes « EN_NDTY… » sont un filigrane à ignorer. Qualité : bon texte sur les questions et les tableaux de données (DT1, DT3, DT4, DT5, DTS1 à DTS5 en partie), questions bien numérotées.",
+  "indexe_le": "2026-12-08"
+}

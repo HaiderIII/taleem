@@ -1,0 +1,135 @@
+{
+  "chapitres": [
+    {
+      "titre": "Synthèse de l'arôme d'abricot – Q1 à Q3 : formules topologiques, groupe caractéristique, catalyseur",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "formule topologique d'une molécule",
+        "groupe caractéristique (repérer le groupe dans une formule)",
+        "nommer une fonction chimique (ester)",
+        "rôle d'un catalyseur (acide sulfurique)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cinétique – Q4 à Q6 : lecture graphique de C0, ordre de la réaction, constante k par identification",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "lecture graphique d'une concentration initiale",
+        "lecture d'une courbe concentration en fonction du temps",
+        "ordre d'une réaction (courbe de ln C en fonction de t, droite)",
+        "droite d'équation y = ax + b : coefficient directeur",
+        "identification de la constante de vitesse k"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Logarithme et exponentielle – Q7 : de ln(C(t)) = −0,154t + 2,01 à C(t) = e^2,01 × e^(−0,154t)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "fonction logarithme népérien et fonction exponentielle réciproques",
+        "e^(ln x) = x",
+        "propriété e^(a+b) = e^a × e^b",
+        "passer d'une égalité sur ln à une égalité sur la fonction"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Temps de demi-réaction – Q8 et Q9 : définition, résolution de C(t) = C0/2 avec le logarithme",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "définition du temps de demi-réaction",
+        "résoudre une équation e^(at) = b avec le logarithme népérien",
+        "calcul avec ln et arrondi de la valeur de t1/2",
+        "fonction exponentielle décroissante"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Limite et interprétation – Q10 et Q11 : limite de C(t) en +∞, lecture de la figure 1",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "limite d'une exponentielle décroissante en +∞",
+        "limite de e^u quand u tend vers −∞",
+        "interpréter une limite pour une concentration qui tend vers 0",
+        "lecture graphique d'une courbe qui tend vers une asymptote"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonction 5x² − 2x + 8 ln(x) – Q1 et Q2 : image d'un nombre, fonction dérivée",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "calcul de l'image d'un nombre par une fonction",
+        "ln(1) = 0",
+        "dérivée d'une somme et d'un produit par une constante",
+        "dérivée de x² et de ln(x)",
+        "domaine de définition ]0 ; +∞["
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissances d'exponentielle – Q3 : écrire e^(−12) / e^3 sous la forme e^k",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "propriété e^a / e^b = e^(a−b)",
+        "écrire un nombre sous la forme e^k avec k entier relatif",
+        "calcul sur les puissances"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équation différentielle y' = 3y − 12 – Q4 : vérifier qu'une fonction est solution",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "équation différentielle y' = ay + b",
+        "vérifier qu'une fonction est solution d'une équation différentielle",
+        "dérivée de e^(3x) et d'une constante",
+        "égalité entre expressions avec exponentielle"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul, sans corrigé : corrige_page est null partout. Le PDF (3 pages) contient l'exercice 1 (physique-chimie et mathématiques, 5 pts), puis l'exercice 3 (mathématiques, 4 pts). Page 1 : l'exercice 1 jusqu'à la figure 1 et Q4. Page 2 : la figure 2, Q5 à Q11 de l'exercice 1 (Q7, Q10 : maths ; Q5, Q6, Q8, Q9, Q11 : physique-chimie avec des notions de maths), puis Q1 et Q2 de l'exercice 3. Page 3 : Q3 et Q4 de l'exercice 3, et une note de bas de page. Il n'y a pas d'exercice 2 dans le texte : il est probablement de physique-chimie seule, hors de la partie maths (à vérifier sur le PDF). Les figures 1 et 2 (courbes de concentration et de ln C) ne se lisent pas dans le texte : C0 (Q4) et l'interprétation (Q11) demandent l'image de la page 1 et 2. Le texte de l'exercice 3, Q4 : « f(x) = 4 e 3x +4 » est lu comme 4e^(3x) + 4, qui est bien solution de (E) ; à vérifier sur le PDF. Une note de bas de page (« Le texte original donne « étant » ») est restée dans le texte, à ignorer. Les niveaux et classes sont une estimation d'après les notions et la difficulté, à relire.",
+  "indexe_le": "2026-12-08"
+}

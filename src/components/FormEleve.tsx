@@ -76,7 +76,7 @@ export default function FormEleve({ depart, libelle, onValider, onAnnuler }: {
           )}
         </div>
       </fieldset>
-      <Champ label="À savoir" aide="Ce qui aide à le suivre : ce qu’il aime, un besoin particulier, ce qui marche avec lui. Rien de médical ni de familial.">
+      <Champ label="À savoir" aide="Ce qui aide : ses goûts, un besoin particulier, ce qui marche avec l’élève. Rien de médical ni de familial.">
         <Textarea value={d.infos} onChange={e => maj({ infos: e.target.value })} maxLength={4000} />
       </Champ>
       {erreur && <Erreur>{erreur}</Erreur>}

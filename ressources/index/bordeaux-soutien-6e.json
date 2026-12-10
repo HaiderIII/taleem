@@ -1,0 +1,130 @@
+{
+  "chapitres": [
+    {
+      "titre": "Problèmes multiplicatifs : paquets, rangées, fois plus",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "multiplication de nombres entiers",
+        "multiplier par 10 et par 100",
+        "produit de deux nombres pour un total (paquets, rangées)",
+        "problème de « fois plus »",
+        "problème à plusieurs étapes (multiplier par 10, puis par 5)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Multiplier et diviser par 10 dans des problèmes",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "multiplication de nombres entiers",
+        "division par 10 (combien de paquets, combien de tas)",
+        "quotient et reste d'une division",
+        "multiplier par 10 et par 100",
+        "problème de « fois plus »"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Capacités, multiples et diviseurs : bonbonnes et tables",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "mesures de contenance (litre)",
+        "division et reste",
+        "multiples et diviseurs (16, 24)",
+        "décomposition d'un nombre en produit de deux entiers",
+        "recherche de toutes les possibilités"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fractions décimales : dixièmes et centièmes",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "fractions décimales",
+        "dixièmes et centièmes",
+        "égalité entre un dixième et dix centièmes (1/10 = 10/100)",
+        "comparer des fractions décimales",
+        "calcul rapide avec fractions décimales"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Comparer des nombres décimaux",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "écriture décimale et désignation en unités, dixièmes, centièmes, millièmes",
+        "comparer des nombres décimaux avec les symboles < et >",
+        "comparer des nombres décimaux de parties entières différentes",
+        "comparer des nombres ayant un nombre différent de décimales"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Périmètres de polygones avec des nombres décimaux",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "périmètre d'un polygone (somme des longueurs des côtés)",
+        "addition de nombres décimaux",
+        "comparer des périmètres de pentagone et d'hexagone",
+        "unité de longueur commune aux mesures"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Problèmes avec nombres décimaux : soda, tee-shirts, escalier, partage",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "ranger des nombres décimaux dans l'ordre croissant",
+        "multiplier un nombre décimal par un nombre entier (5,20 € × 100)",
+        "addition et comparaison de hauteurs décimales en mètres",
+        "partage et division d'un nombre entier par 10 avec résultat décimal (53 € en 10 parts)",
+        "unités de mesure : litre, mètre, euro"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Qualité : texte extrait du PDF correct pour l'essentiel, mais avec des erreurs de ligatures : « 8 » à la place de « ti » (con8ent, cen8ème, u8liser), « . » à la place de « ti » (résolu.on, frac.ons), « ﬁ » et « ﬀ » mal rendus (vériﬁer, chiﬀres). Les fractions en écriture mixte (p. 5 exercice 1 ; figures de périmètres p. 6) ne sont pas extraites : on ne lit que « 5 + ... et 5 + ... », donc les énoncés de comparaison et les longueurs des figures sont à vérifier sur le PDF. Aucun corrigé dans le document (7 pages : couverture et sommaire, séances 1, 2, 4, 6, 7 ; le sommaire ne mentionne ni séance 3 ni séance 5). Le document est un support élève : pas de corrigé, donc corrige_page null partout. Les pages 2 et 3 sont des suites d'exercices de résolution de problèmes multiplicatifs, peu de notions nouvelles ; la page 6 mêle périmètres et problèmes décimaux, d'où deux chapitres sur cette page.",
+  "indexe_le": "2026-12-08"
+}

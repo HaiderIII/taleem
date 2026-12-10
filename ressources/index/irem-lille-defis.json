@@ -1,0 +1,61 @@
+{
+  "chapitres": [
+    {
+      "titre": "Défi n°1 : compléter une figure symétrique, puis la colorier",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "symétrie axiale",
+        "symétrique d'un segment par rapport à une droite",
+        "axe de symétrie",
+        "construction à la règle (segments)",
+        "figure symétrique"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Défi n°4 : résumer un message codé par 5 dessins",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "codage par substitution",
+        "décodage à partir des fréquences des lettres",
+        "fréquence d'apparition (pourcentage) des lettres dans un texte",
+        "lecture et exploitation d'un tableau de fréquences",
+        "rédaction d'un résumé"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": 5
+    },
+    {
+      "titre": "Défi n°6 : le circuit numérique (quels nombres donnent une papillote ?)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "nombres entiers",
+        "programme de calcul (doubler, ajouter 1, retrancher 20, diviser par 3)",
+        "multiples de 3 et divisibilité",
+        "comparaison à 10 et à 3",
+        "algorithmique : test « si… alors… sinon »",
+        "raisonnement par cas, argumentation"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": 6
+    }
+  ],
+  "remarques": "PDF court (6 pages) : seulement trois défis sur les six de la série (n°1, n°4, n°6). Pages 1 et 2 = présentation et fiche technique, sans exercice, donc pas de chapitre. Les énoncés sont courts et ouverts, et les défis sont faits pour des groupes. Le texte extrait ne donne ni la règle de la machine du défi 6 (c'est un organigramme en image, page 6) ni les tableaux du défi 4 (fréquences en image, page 4) : les notions de ces deux chapitres viennent de la lecture de l'image, pas du texte. Le corrigé du défi 4 (page 5) est seulement annoncé (« Deux exemples de réponses ») : les réponses sont en images, le texte n'en donne aucune. Le défi 1 n'a pas de corrigé dans le PDF. Le corrigé du défi 6 (réponse 4, 9, 12, 16, 18, 19) est dans le texte, avec un commentaire sur les types de raisonnement, mais pas la démarche. Bon matériau pour un prolongement (algorithmique, codage), à réserver aux élèves à l'aise ; pas de contenu de soutien hormis le défi 1.",
+  "indexe_le": "2026-12-08"
+}

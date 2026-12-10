@@ -1,0 +1,116 @@
+{
+  "chapitres": [
+    {
+      "titre": "Cadrage : domaine et attendus de fin de CM2",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "nombres entiers : utiliser et représenter",
+        "calculer avec des nombres entiers",
+        "calcul mental",
+        "compétences chercher et raisonner"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Objectifs : mémorisation des tables et propriétés de la multiplication",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "calcul mental de multiplications d'entiers",
+        "répertoire multiplicatif",
+        "tables de multiplication",
+        "mémorisation des faits numériques",
+        "commutativité de la multiplication",
+        "associativité de la multiplication",
+        "distributivité de la multiplication"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Déroulé de la séance et parcours des fiches « Je me teste »",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "fiches « Je me teste » Multiplication (1) à (3)",
+        "autocorrection",
+        "double et moitié",
+        "commutativité",
+        "multiplication par 10",
+        "tables de 3, 4, 5 et 6"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Modalités de travail, erreurs et remédiation",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "défauts de mémorisation des multiplications",
+        "modélisation des propriétés de la multiplication",
+        "correction croisée",
+        "fiches de remédiation traitées dans l'ordre",
+        "trace écrite"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : principes de mémorisation et outils numériques",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "automatismes en calcul",
+        "pratique répétée",
+        "espacement des apprentissages",
+        "test et retour immédiat sur erreur",
+        "tables de multiplication (contenus de cycle 2)",
+        "120 secondes (niveaux 1 et 2)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Tutorat entre pairs",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "tutorat entre pairs",
+        "réciprocité des rôles de tuteur et tutoré",
+        "formation des élèves au tutorat",
+        "organisation des échanges entre élèves"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche professeur (Ministère, Éduscol) pour une séance de soutien en calcul mental : objectif de mémorisation des tables et des propriétés de la multiplication, avec un parcours autonome « Je me teste » / remédiations. Pas de corrigé dans le PDF (catalogue : corrige non). Ce qui manque : la « fiche élève en annexe » (p. 2 et 4) n'est pas dans le PDF, donc ni les fiches Multiplication (1) à (6) ni les fiches thématiques (double et moitié, commutativité, multiplication par 10, tables de 3 à 6) ne sont disponibles ; le texte ne donne aucun exercice. Le schéma de parcours (p. 3) est mal extrait : le lien entre fiches « Je me teste » et fiches thématiques est reconstitué à partir de la mise en page, à vérifier sur le PDF. Le texte ne cite que « Multiplication (1) à (6) » sans détailler (4) à (6). Les classes 5e (catalogue) n'apparaissent pas dans le texte : seuls CM2 et 6e sont cités. Les ressources externes (MathsMentales, Défi Tables, 120 secondes, vidéos Prim à bord) ne sont pas vérifiées ici. Utile surtout comme cadre pédagogique (principes de mémorisation, tutorat), peu comme source d'exercices.",
+  "indexe_le": "2026-12-08"
+}

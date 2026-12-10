@@ -1,0 +1,166 @@
+{
+  "chapitres": [
+    {
+      "titre": "Présentation : constat, objectifs et déroulé des 7 séances",
+      "debut": 2,
+      "fin": 6,
+      "notions": [
+        "principe de position (rang des chiffres dans l'écriture)",
+        "principe décimal (10 unités d'un ordre = 1 unité de l'ordre supérieur)",
+        "unités de numération : unités, dizaines, centaines, milliers, millions, milliards",
+        "décomposer et recomposer un nombre",
+        "grands nombres entiers jusqu'à 12 chiffres"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Séance 1 : dénombrer une collection non organisée",
+      "debut": 7,
+      "fin": 11,
+      "notions": [
+        "dénombrer une collection (stratégie de regroupement plutôt que comptage un à un)",
+        "regroupements par 10 : paquet de 10 unités = 1 dizaine, 10 dizaines = 1 centaine",
+        "1 millier = 10 centaines = 100 dizaines = 1 000 unités",
+        "compter de mille en mille, cent en cent, dix en dix",
+        "écrire en chiffres un nombre trouvé par comptage (2 831)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Séance 2 : dénombrer une collection déjà groupée, lire et écrire un nombre",
+      "debut": 12,
+      "fin": 19,
+      "notions": [
+        "dénombrer une collection déjà groupée (technique de position)",
+        "rangs d'écriture : unités au 1er rang, dizaines au 2e, centaines au 3e, milliers au 4e",
+        "rôle du zéro pour marquer une unité absente (1 304, pas 134)",
+        "lire un nombre à quatre chiffres (« mille-trois-cent-quatre » : le « un » ne se dit pas devant mille)",
+        "changement de point de vue sur les unités : 1 centaine = 10 dizaines = 100 unités",
+        "écrire en chiffres une description en unités (4 C 3 D = 43 D)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Séance 3 : ordre de grandeur du million, grands nombres",
+      "debut": 20,
+      "fin": 24,
+      "notions": [
+        "ordre de grandeur du million (estimer puis dénombrer une grande collection de carreaux)",
+        "dénombrer par groupements de 10 × 10 carreaux, puis multiplier par 100 ou par la largeur × la longueur",
+        "dizaine de milliers (5e rang), centaine de milliers (6e rang), million (7e rang), milliard",
+        "relations : 10 milliers = 1 dizaine de milliers ; 10 centaines de milliers = 1 million",
+        "lire et écrire de grands nombres (47 080 309 ; 651 000 004)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Séance 4 : multiplier par 10 et par 100 (commutativité, glisse-nombre)",
+      "debut": 25,
+      "fin": 30,
+      "notions": [
+        "multiplier par 10 : les unités deviennent des dizaines, les dizaines des centaines",
+        "multiplier par 100 : chaque chiffre prend une valeur 100 fois plus grande",
+        "commutativité de la multiplication par 10 (23 × 10 = 10 × 23)",
+        "décomposition et distributivité (10 × (2 dizaines + 3 unités))",
+        "conversions : 20 dizaines = 2 centaines, 30 unités = 3 dizaines",
+        "glisse-nombre pour décaler les chiffres"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Séance 5 : relations entre nombres, jeu de rapidité et jeu du chiffroscope",
+      "debut": 31,
+      "fin": 37,
+      "notions": [
+        "lire et écrire des nombres dictés (100 345 ; 56 002 000 ; 7 800 009)",
+        "calcul mental avec les mots « mille » et « million » (dix fois trois-cent-mille ; six-millions divisé par dix)",
+        "tableau de numération : ajouter les colonnes nécessaires",
+        "utiliser des zéros pour écrire le nombre (82 dizaines = 820)",
+        "conversions entre unités (40 dizaines = 400 unités, ou 4 centaines)",
+        "principe de position et principe décimal, pour entiers et décimaux",
+        "jeu du chiffroscope : cartes Unité de numération et cartes Nombre, tirages de 3 à 5 cartes, jeu collaboratif (pages 35-36 : sélections de cartes par niveau)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Séance 6 : décomposer en unités, commandes du marchand et problèmes",
+      "debut": 38,
+      "fin": 42,
+      "notions": [
+        "décomposer un nombre en centaines, dizaines et unités (base dix) ou en milliers, centaines, dizaines, unités (base mille)",
+        "écrire un nombre à partir d'un stock limité (commande de cubes, bûchettes, planches)",
+        "multiplication par 100 (100 boîtes de 54 crayons)",
+        "division par 100 avec reste (7 563 carreaux en paquets de 100)",
+        "multiplication par 10 dans un problème (24 rangées de 10 tables)",
+        "échanger des pièces de 1 euro contre des billets de 100 euros (division, quotient et reste)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Séance 7 : utiliser la numération et évaluer ses progrès",
+      "debut": 43,
+      "fin": 45,
+      "notions": [
+        "écrire en chiffres un nombre dicté en lettres (cinq-mille-vingt-deux ; quinze-millions-deux-mille-trente-neuf)",
+        "écrire en lettres un nombre écrit en chiffres (304 007 ; 10 009 000)",
+        "composer un nombre à partir de milliers, centaines, dizaines, unités, sans ordre imposé",
+        "équivalences : 1 million = 1 000 milliers ; 8 centaines = 80 dizaines ; 80 centaines = 8 milliers",
+        "écriture décomposée : (5 × 1 000) + (2 × 10) + 4 = 5 024",
+        "décomposition d'un nombre en centaines et unités ou en milliers et unités (6 375 = 63 centaines 75 unités)",
+        "jeu du chiffroscope (U7 et N4, jusqu'au milliard) puis petit test individuel, correction en binômes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Qualité : très bon document pédagogique (progression en 7 séances, phases de manipulation, verbalisation, synthèses, documents professeur et élève pour chaque séance, sélections de cartes pour le chiffroscope pp. 35-36). Les niveaux de classe ne sont pas indiqués dans le texte : classes déduites des objectifs (« attendus de fin de CM2 ») et des sélections p. 35-36 (CE2 y figure pour les nombres jusqu'à 10 000 ; la séance 5 la garde, les autres chapitres sont CM1-6e). Manque : aucun corrigé (corrige_page à null partout) ; les réponses des questions élèves (p. 17-19 et 45), du QCM de la séance 4 (p. 30 : par exemple 80 700 = 807 × 100, à vérifier) et des problèmes (p. 41-42) ne figurent pas. Images absentes du texte extrait : les collections de bûchettes (p. 9, p. 13, p. 17-19 questions 1 à 9), le schéma « 23 × 10 / 10 × 23 » (p. 26-27) et le « matériel à photocopier » (p. 27) ; il faut regarder le PDF pour ces pages avant de fabriquer une fiche. Doublons dans le texte extrait : le paragraphe « Il est important de ne pas oublier… » et « Mais il ne faut pas oublier… » (p. 3) répètent la même idée ; ne pas les prendre deux fois. Coquille probable : « 3 56 pièces » (p. 40 et p. 42, problème 5), à lire comme 356 pièces dans le PDF avant d'en faire un exercice.",
+  "indexe_le": "2026-12-08"
+}

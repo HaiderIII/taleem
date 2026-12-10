@@ -1,0 +1,215 @@
+{
+  "chapitres": [
+    {
+      "titre": "Ex. 1 Physique-Chimie et Maths – Q1 à Q4 : cinématique, vitesse et accélération d'un véhicule",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "lecture d'un graphique v(t) : nature du mouvement (uniforme, accéléré, ralenti)",
+        "accélération instantanée a(t) = dérivée de la vitesse",
+        "dérivée d'une fonction affine (v(t) = 2t)",
+        "distance parcourue = intégrale de la vitesse, interprétée comme aire sous la courbe",
+        "estimation d'une aire en unités d'aire (u.a.)",
+        "vitesse moyenne = distance / durée",
+        "conversion m·s⁻¹ en km·h⁻¹"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 1 Physique-Chimie et Maths – Q5 à Q7 : bilan des forces et principe fondamental de la dynamique",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "inventaire des forces agissant sur un véhicule en mouvement",
+        "forces négligées dans une modélisation",
+        "principe fondamental de la dynamique (F = M·a), forme vectorielle puis norme",
+        "vérification numérique d'une intensité de force (unités kg, m·s⁻², N)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 2 Préserver son audition – Q1 à Q5 : niveau sonore, intensité et distance à la source",
+      "debut": 4,
+      "fin": 6,
+      "notions": [
+        "protocole expérimental (générateur basses fréquences, haut-parleur, sonomètre, mètre ruban)",
+        "placer un point sur un graphique à partir d'une mesure (document-réponse, p. 15)",
+        "intensité sonore I en W·m⁻² et niveau sonore L en dB",
+        "échelle logarithmique : L = 10 log(I / I0), seuil d'audibilité I0",
+        "I = I0 × 10^(L/10) : passer du niveau à l'intensité",
+        "fonction inverse du carré de la distance (I en fonction de 1/D²), modèle I = k / D²",
+        "décrire une évolution à partir d'un graphique (proportionnalité)",
+        "conclure sur un risque à partir d'une valeur calculée (93 dB au plus loin)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 2 Préserver son audition – Q6 et Q7 : atténuation d'une protection auditive",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "atténuation A = 20 log(U sans bouchon / U avec bouchon), en dB",
+        "lecture d'un oscillogramme : amplitude, sensibilité verticale (mV/div) et horizontale (ms/div)",
+        "calcul d'une amplitude à partir de la sensibilité et du nombre de divisions",
+        "logarithme décimal et calcul de rapport",
+        "soustraction de niveaux sonores (102 dB moins l'atténuation)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 2 Préserver son audition – Q8 et Q9 : fréquence d'un son, son pur et son complexe",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "fréquence d'un signal périodique : période T et f = 1/T",
+        "lecture d'un oscillogramme pour mesurer une période",
+        "spectre en amplitude d'un son",
+        "son pur (une seule fréquence) et son complexe (plusieurs fréquences)",
+        "justifier une réponse à partir d'un spectre"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 2 Préserver son audition – Q10 : atténuation selon la fréquence et perception de la voix",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "lecture d'un tableau de mesures (fréquence, atténuation)",
+        "comparer des valeurs et repérer une évolution",
+        "modification du timbre d'un son par un filtrage",
+        "justifier une conclusion à partir de données expérimentales"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 3 Mathématiques – Partie I : nombres complexes, forme exponentielle et produit",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "forme algébrique d'un nombre complexe et partie réelle, partie imaginaire",
+        "module et argument d'un nombre complexe",
+        "passage de la forme algébrique à la forme exponentielle (détailler les calculs)",
+        "angles remarquables",
+        "conjugué d'un nombre complexe",
+        "produit de nombres complexes en forme exponentielle",
+        "démontrer qu'un nombre complexe est réel"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 3 Mathématiques – Partie II : équation différentielle y' = −4y + 80",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "équation différentielle linéaire du premier ordre y' = ay + b",
+        "ensemble des solutions : forme K·e^(at) plus une solution constante",
+        "détermination de la constante avec une condition initiale f(0) = 100",
+        "limite d'une fonction exponentielle en +∞ (sans justification demandée)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 4 Un traitement respectueux de la biodiversité – Q1 à Q5 : pH, acidité et préservation du milieu",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "pH-mètre et mesure du pH",
+        "solution acide, neutre, basique : valeurs de pH",
+        "concentration en ions oxonium H3O+ et acidité d'une solution",
+        "calcul d'un pH à partir d'une concentration (logarithme décimal, pH = −log[H3O+])",
+        "lecture d'un tableau : plages de pH et niveau de risque (poissons, plantes, bactéries)",
+        "interpréter une mesure par rapport à une préconisation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 4 Un traitement respectueux de la biodiversité – Q6 à Q8 : quantité de matière et volume de l'étang",
+      "debut": 12,
+      "fin": 13,
+      "notions": [
+        "concentration molaire C = n / V (unités mol·L⁻¹, mol, L)",
+        "volume d'un parallélépipède rectangle V = L × ℓ × p",
+        "conversion m³ en L (1 m³ = 1 000 L)",
+        "calcul d'une quantité de matière n = C × V",
+        "notation scientifique et puissances de 10"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 4 Un traitement respectueux de la biodiversité – Q9 à Q11 : dilution par ajout d'eau",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "dilution : conservation de la quantité de matière (n avant = n après)",
+        "sens d'évolution du pH lors d'un ajout d'eau pure",
+        "calcul d'un volume final à partir d'une concentration cible",
+        "commenter un résultat numérique au regard de la faisabilité (ordre de grandeur, volume d'eau)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ex. 4 Un traitement respectueux de la biodiversité – Q12 à Q14 : ajout de carbonate de calcium, masse et choix de la méthode",
+      "debut": 13,
+      "fin": 14,
+      "notions": [
+        "couples acide/base (H3O+ / H2O ; HCO3⁻ / CO3²⁻)",
+        "équation-bilan d'une réaction acido-basique",
+        "espèce majoritaire dans un domaine de pH",
+        "masse molaire d'un composé à partir des masses molaires atomiques (Ca, C, O)",
+        "quantité de matière n = m / M, calcul d'une masse m = n × M",
+        "choisir une méthode en la justifiant (critère de réalisme)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet officiel seul, sans corrigé : corrige_page est null partout. Le texte compte 15 pages (pieds de page « Page : n / 15 », p. 15 = document-réponse), pas 16 : si le PDF en a 16, vérifier la page manquante. Pagination établie d'après les pieds de page. Les figures ne sont pas dans le texte : graphique v(t) de l'Ex. 1 (p. 2), plan de la zone de concert (p. 4), oscillogrammes du document 6 (p. 7), spectre du document 7 (p. 8), plan de l'étang (p. 11), document-réponse (p. 15). Pour Q1 et Q3 de l'Ex. 1, Q6 et Q8 de l'Ex. 2, Q9 de l'Ex. 2 : il faut le PDF pour lire la courbe, les oscillogrammes et le spectre. Formules abîmées dans l'extraction, à vérifier sur le PDF avant usage : intégrale de l'Ex. 1 Q3 (bornes), relation L = 10 log(I/I0) et I0 en puissance de 10 (Ex. 2), I = 14,3 × 1/D² (Ex. 2 Q3), z₂ et Z (Ex. 3 Partie I), exposants de l'Ex. 4 (CO3²⁻, HCO3⁻, [H3O+]). Le document-réponse (p. 15) est pour Q2 de l'Ex. 2 (graphe I en fonction de 1/D²). Niveaux et classes : tous « classe » (Tle, spécialité STI2D) : estimation d'après le programme, à relire.",
+  "indexe_le": "2026-12-08"
+}

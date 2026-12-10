@@ -68,15 +68,15 @@ export const estMatiere = (m: unknown): m is Matiere => typeof m === 'string' &&
 
 export const PRESENCES = {
   present: 'Présent',
-  retard:  'En retard',
+  retard:  'Retard',
   absent:  'Absent',
   excuse:  'Excusé',
 } as const
 export type Presence = keyof typeof PRESENCES
 
 export const COULEURS = {
-  vert:   { label: 'Vert',   sens: 'Bonne séance, concentré' },
-  orange: { label: 'Orange', sens: 'Agité ou peu concentré par moments' },
+  vert:   { label: 'Vert',   sens: 'Bonne séance, au travail' },
+  orange: { label: 'Orange', sens: 'Agitation ou manque de concentration par moments' },
   rouge:  { label: 'Rouge',  sens: 'Séance difficile, à surveiller' },
 } as const
 export type Couleur = keyof typeof COULEURS
@@ -91,15 +91,15 @@ export type EtatNotion = keyof typeof ETATS_NOTION
 
 export const TYPES_FICHE = {
   exercices:  { label: 'Exercices',  aide: 'Une fiche d’exercices à son niveau, avec le corrigé à part pour le bénévole.' },
-  jeu:        { label: 'Mini-jeu',   aide: 'Un jeu papier sur ce qu’il vient de travailler : labyrinthe, mots croisés, code secret…' },
+  jeu:        { label: 'Mini-jeu',   aide: 'Un jeu papier sur ce qui vient d’être travaillé : labyrinthe, mots croisés, code secret…' },
   quiz:       { label: 'Quiz',       aide: 'Des questions rapides pour vérifier ce qui est retenu.' },
-  evaluation: { label: 'Évaluation', aide: 'Un petit bilan pour savoir où il en est sur une notion.' },
-  melange:    { label: 'Mélange',    aide: 'Quand il a fini : un peu de tout à son niveau (calcul, français, histoire, sciences, énigmes), pour le plaisir.' },
-  cours:      { label: 'Cours et méthodes', aide: 'À lui donner pour réviser chez lui : en rouge la leçon à savoir par cœur, en vert les méthodes pour réussir les exercices. Une fiche par chapitre.' },
+  evaluation: { label: 'Évaluation', aide: 'Un petit bilan pour savoir où en est l’élève sur une notion.' },
+  melange:    { label: 'Mélange',    aide: 'Quand les devoirs sont finis : un peu de tout à son niveau (calcul, français, histoire, sciences, énigmes), pour le plaisir.' },
+  cours:      { label: 'Cours et méthodes', aide: 'À donner à l’élève pour réviser à la maison : en rouge la leçon à savoir par cœur, en vert les méthodes pour réussir les exercices. Une fiche par chapitre.' },
   // Ces deux-là partent d'une leçon photographiée (page Leçon), pas du formulaire.
   // (Le cours peut aussi partir d'une leçon : il en reprend alors les mots.)
-  controle:   { label: 'Contrôle de leçon', aide: 'Une interrogation sur la leçon qu’il devait apprendre, d’après la photo de la leçon.', lecon: true },
-  memo:       { label: 'Mémo',       aide: 'L’essentiel de la leçon sur une page, avec des astuces pour retenir et ce qu’il a raté.', lecon: true },
+  controle:   { label: 'Contrôle de leçon', aide: 'Une interrogation sur la leçon à apprendre, d’après la photo de la leçon.', lecon: true },
+  memo:       { label: 'Mémo',       aide: 'L’essentiel de la leçon sur une page, avec des astuces pour retenir et ce qui a été raté.', lecon: true },
 } as const
 export type TypeFiche = keyof typeof TYPES_FICHE
 /** Les types qu'on demande avec le formulaire (les autres passent par une leçon). */

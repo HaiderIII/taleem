@@ -1,0 +1,79 @@
+{
+  "chapitres": [
+    {
+      "titre": "Commentaire : Feydeau, Tailleur pour dames, acte I, scènes 5 et 6",
+      "debut": 2,
+      "fin": 4,
+      "notions": [
+        "commentaire littéraire",
+        "théâtre : dialogue, répliques et didascalies",
+        "comique de situation",
+        "quiproquo",
+        "mensonge et embarras d'un personnage",
+        "registre comique et ironie",
+        "théâtre du XVIIe au XXIe siècle : la bourgeoisie du XIXe siècle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contraction et essai, sujet A : Rabelais, Gargantua, la bonne éducation",
+      "debut": 6,
+      "fin": 8,
+      "notions": [
+        "littérature d'idées du XVIe au XVIIIe siècle",
+        "humanisme et éducation : Rabelais, Gargantua",
+        "contraction de texte : idée principale, reformulation, nombre de mots, repères",
+        "texte argumentatif : thèse, arguments, exemples",
+        "connecteurs logiques",
+        "essai : question, développement organisé, appui sur les textes étudiés et sur sa culture personnelle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contraction et essai, sujet B : La Bruyère, Les Caractères, « De l'Homme »",
+      "debut": 9,
+      "fin": 11,
+      "notions": [
+        "littérature d'idées : moraliste, portrait, satire",
+        "peindre les mœurs et examiner la nature humaine",
+        "représentation et vérité de l'homme",
+        "contraction de texte : idée principale, reformulation, nombre de mots, repères",
+        "texte argumentatif : comparaison sociale, frustration, exemples",
+        "essai : question, développement organisé, appui sur les textes étudiés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contraction et essai, sujet C : Olympe de Gouges, Déclaration des droits de la femme et de la citoyenne",
+      "debut": 12,
+      "fin": 14,
+      "notions": [
+        "littérature d'idées et combat pour l'égalité",
+        "Déclaration des droits, écriture militante, droits de l'homme et de la citoyenne",
+        "argumentation : thèse, arguments, concession",
+        "contraction de texte : idée principale, reformulation, nombre de mots, repères",
+        "lexique de la domination et de l'émancipation",
+        "essai : engagement collectif, développement organisé, appui sur les textes étudiés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet officiel de l'épreuve anticipée 2024 (1re), 14 pages, sans corrigé ni barème : corrige_page est null partout. Découpage par sujet : le commentaire (p. 2 à 4) et les trois sujets de contraction-essai A, B, C. Les pages 1 (garde et consignes) et 5 (choix entre les sujets) n'entrent dans aucun chapitre. Le sujet ne reproduit pas les œuvres étudiées (Gargantua, Les Caractères, la Déclaration de Gouges) : il renvoie à l'œuvre vue en classe, à compléter si l'élève n'a pas le texte. Texte extrait proprement, notes de bas de page présentes. Comptes de mots donnés pour les textes à contracter : 754 (A), 658 (B), 759 (C). Les consignes de contraction (189, 165 et 190 mots, avec repères tous les 50 mots) sont dans les chapitres correspondants.",
+  "indexe_le": "2026-12-08"
+}

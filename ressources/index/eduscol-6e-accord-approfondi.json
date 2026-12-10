@@ -1,0 +1,116 @@
+{
+  "chapitres": [
+    {
+      "titre": "Public visé, compétences et enjeu de la séance",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "accord sujet-verbe",
+        "repérer un verbe conjugué",
+        "identifier la fonction sujet dans une phrase simple",
+        "orthographe grammaticale",
+        "révision orthographique",
+        "prendre en compte les normes de l'écrit pour formuler, transcrire et réviser"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Attendus de fin de CM2 et de 6e, repères de progression",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "identifier le sujet, même quand il est inversé",
+        "accord du verbe avec le sujet",
+        "sujet inversé",
+        "sujet composé (deux noms, ou groupe nominal avec adjectif ou complément du nom)",
+        "correction textuelle et orthographique",
+        "réinvestir les notions d'étude de la langue en expression écrite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Phase 1 : écriture libre et relevé des erreurs d'accord",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "texte narratif ou descriptif",
+        "accord sujet-verbe dans un texte produit",
+        "difficultés syntaxiques : sujet inversé, sujet éloigné du verbe, pronom entre le verbe et le sujet",
+        "lecture à voix haute de son texte"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Phase 2 : relecture guidée, démarche en cinq étapes",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "encadrer les verbes conjugués et souligner leur sujet",
+        "identifier le verbe conjugué",
+        "tests du sujet : « qui est-ce qui ? », « qu'est-ce qui ? », « c'est… qui », remplacement par un pronom personnel sujet, sujet difficilement effaçable",
+        "identifier la personne grammaticale et le nombre (singulier, pluriel)",
+        "identifier le groupe et le temps du verbe",
+        "choisir la désinence exigée par l'accord sujet-verbe",
+        "oral collectif sur trois ou quatre verbes issus des textes des élèves"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Phase 3 : écriture à contraintes et révision",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "contrainte d'écriture : n'utiliser que des sujets au pluriel",
+        "réécriture avec les modifications que cela implique",
+        "accord des verbes avec leur(s) sujet(s)",
+        "relecture en binôme des accords sujet-verbe",
+        "liste de verbes imposés (courir, jouer, aboyer, manger…)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Articulation avec le cours de français et ressources",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "réinvestir l'accord sujet-verbe au-delà de la session",
+        "identifier le sujet d'un verbe pour comprendre un texte",
+        "relecture d'une dictée et révision d'un travail d'écriture",
+        "grammaire du français du CP à la 6e (ressource complémentaire)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche professeur (Ministère de l'Éducation nationale, Éduscol), 6 pages, texte extrait proprement : les pages sont bien séparées et le pied de page « Page n sur 6 » confirme la numérotation. Aucune fiche d'exercices pour élèves, aucun corrigé ni aucune phrase à accorder : c'est une trame de séance (phases, consignes, démarche en cinq étapes, sujets d'écriture donnés en exemple). Utile comme méthode et comme appui pour fabriquer des exercices d'accord sujet-verbe, mais il faudra écrire soi-même les phrases et les corrigés. Les « Fin CM2 / Fin de 6e » sont des repères de progression, pas des exercices. Le document précise que la session compte 6 séances mais ne donne le contenu que d'une ; il y a une coquille dans le texte (« 6 séance »). Public : mélange de soutien (phase 2) et d'approfondissement (phase 3), d'où les niveaux par chapitre. Pas de notes de l'auteur sur la durée exacte hors les 10 minutes d'écriture.",
+  "indexe_le": "2026-12-08"
+}

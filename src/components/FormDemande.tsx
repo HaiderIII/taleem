@@ -5,7 +5,8 @@ import { api } from '../lib/api'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe, type Fiche } from '../lib/types'
 import ListeFiches from './ListeFiches'
-import { DUREES_FICHE, MATIERES, TYPES_FICHE, TYPES_FORMULAIRE, dureeLisible, type Matiere, type TypeFiche } from '../../shared/scolaire'
+import { aujourdhui } from '../lib/dates'
+import { DUREES_FICHE, MATIERES, TYPES_FICHE, TYPES_FORMULAIRE, dureeLisible, estJourDeSeance, type Matiere, type TypeFiche } from '../../shared/scolaire'
 
 const TYPES = TYPES_FORMULAIRE.map(id => ({ id, label: TYPES_FICHE[id].label }))
 const DUREES = [{ id: 'libre', label: 'Peu importe' }, ...DUREES_FICHE.map(m => ({ id: String(m), label: dureeLisible(m) }))]
@@ -20,7 +21,8 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
   const [matiere, setMatiere] = useState<Matiere | ''>(matieres?.[0] ?? '')
   const [notion, setNotion] = useState('')
   const [consignes, setConsignes] = useState('')
-  const [urgent, setUrgent] = useState(false)
+  // null : pas touché, la valeur par défaut s'applique (voir plus bas).
+  const [urgent, setUrgent] = useState<boolean | null>(null)
   const [duree, setDuree] = useState('libre')
   const [erreur, setErreur] = useState<string | null>(null)
   const [envoi, setEnvoi] = useState(false)
@@ -36,6 +38,9 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
   // Avec une durée demandée, seulement celles qui tiennent à peu près ce temps (± 1/3).
   // Une fiche de cours n'a pas de durée : c'est l'élève qui la garde pour réviser.
   const cours = type === 'cours'
+  // Le jour de séance, l'élève est là : la fiche est pour tout de suite. Une fiche de cours, elle, part à la maison.
+  const seance = estJourDeSeance(aujourdhui())
+  const pourTouteSuite = urgent ?? (seance && !cours)
   const minutes = duree === 'libre' || cours ? null : Number(duree)
   const pretes = (reserve.donnees ?? []).filter(f =>
     (type === 'melange' || cours ? f.type === type : f.type !== 'melange' && f.type !== 'cours' && (!matiere || f.matiere === matiere)) &&
@@ -47,9 +52,9 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
     setEnvoi(true); setErreur(null); setOk(false)
     try {
       await api.post('/demandes', type === 'melange'
-        ? { eleve_id: eleve, type, matiere: 'plusieurs', notion: '', consignes, urgent, duree_min: minutes }
-        : { eleve_id: eleve, type, matiere, notion, consignes, urgent, duree_min: minutes })
-      setNotion(''); setConsignes(''); setUrgent(false); setDuree('libre'); setOk(true)
+        ? { eleve_id: eleve, type, matiere: 'plusieurs', notion: '', consignes, urgent: pourTouteSuite, duree_min: minutes }
+        : { eleve_id: eleve, type, matiere, notion, consignes, urgent: pourTouteSuite, duree_min: minutes })
+      setNotion(''); setConsignes(''); setUrgent(null); setDuree('libre'); setOk(true)
       onEnvoyee?.()
     } catch (err) {
       setErreur((err as Error).message)
@@ -93,24 +98,24 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
         <span className="mb-1.5 block text-label font-semibold">Combien de temps l’occuper</span>
         <Choix label="Durée de la fiche" options={DUREES} value={duree} onChange={v => v && setDuree(v)} className="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2" />
         <p className="mt-1.5 text-micro text-muted">{minutes
-          ? `Claude dose la fiche pour ${dureeLisible(minutes)} de travail à son rythme, avec un bonus pour s’il finit avant.`
+          ? `Claude dose la fiche pour ${dureeLisible(minutes)} de travail à son rythme, avec un bonus si la fiche est finie avant.`
           : 'Sinon, une fiche normale : 20 à 30 minutes, 10 à 20 pour un jeu.'}</p>
       </div>}
       {/* Les fiches de cours prêtes sont déjà rangées par chapitre dans l'onglet Cours. */}
       {pretes.length > 0 && !cours && (
         <section className="rounded-xl border-2 border-success/40 bg-success/5 px-4 pt-3" aria-label="Fiches déjà prêtes">
-          <p className="text-body font-semibold text-ink">Déjà prête{pretes.length > 1 ? 's' : ''} pour {choisi ? choisi.prenom : 'lui'} : rien à attendre</p>
+          <p className="text-body font-semibold text-ink">Déjà prête{pretes.length > 1 ? 's' : ''} pour {choisi ? choisi.prenom : 'cet élève'} : rien à attendre</p>
           <p className="text-body-sm text-muted">Claude les a préparées d’avance d’après son suivi. Sinon, demande une nouvelle fiche plus bas.</p>
           <ListeFiches fiches={pretes.slice(0, 3)} onChange={() => void reserve.recharger()} vide="" />
         </section>
       )}
-      <Champ label="Précisions" aide={cours ? 'Ce que la classe a déjà vu du chapitre, ce qui lui pose problème…' : 'Ce que tu as vu aujourd’hui, ce qui l’intéresse…'}>
+      <Champ label="Précisions" aide={cours ? 'Ce que la classe a déjà vu du chapitre, ce qui pose problème…' : 'Ce que tu as vu aujourd’hui, ce qui l’intéresse…'}>
         <Textarea value={consignes} onChange={e => setConsignes(e.target.value)} maxLength={2000}
-          placeholder="Ex. il a fini ses devoirs, il adore le foot. Il confond encore numérateur et dénominateur." />
+          placeholder="Ex. devoirs finis, adore le foot. Confond encore numérateur et dénominateur." />
       </Champ>
-      <label className="flex min-h-[44px] items-center gap-3">
-        <input type="checkbox" checked={urgent} onChange={e => setUrgent(e.target.checked)} className="h-5 w-5" />
-        <span className="text-body">J’en ai besoin tout de suite (passe en tête de file)</span>
+      <label className="flex min-h-[44px] items-start gap-3">
+        <input type="checkbox" checked={pourTouteSuite} onChange={e => setUrgent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
+        <span className="text-body">Pour tout de suite (passe avant les fiches d’avance){seance && !cours && <span className="block text-micro text-muted">Coché d’office le jour de séance.</span>}</span>
       </label>
       {erreur && <Erreur>{erreur}</Erreur>}
       {ok && <p className="text-body-sm font-semibold text-success" role="status">Demande envoyée. Tu peux suivre où elle en est juste en dessous ; elle arrivera ensuite dans « À imprimer ».</p>}

@@ -1,0 +1,157 @@
+{
+  "chapitres": [
+    {
+      "titre": "Raccordement routier",
+      "debut": 6,
+      "fin": 14,
+      "notions": [
+        "nombre dérivé en un point et tangente à une courbe",
+        "fonction dérivée",
+        "tangente à un cercle en un point (perpendiculaire au rayon)",
+        "produit scalaire (perpendicularité, coordonnées du centre)",
+        "coordonnées du centre et rayon d'un cercle",
+        "fonction polynôme de degré 3 (calcul et lecture)",
+        "conversion km/h en m/s",
+        "accélération γ = v²/R, lecture d'un tableau à double entrée",
+        "arrondis et erreurs d'arrondi"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Étude d'une scie sauteuse",
+      "debut": 15,
+      "fin": 20,
+      "notions": [
+        "fonctions trigonométriques : sinus d'un angle orienté, cercle trigonométrique",
+        "dérivée de t → sin(ωt)",
+        "fréquence de rotation (tours par minute), conversion en tours par seconde",
+        "vitesse angulaire ω = 2πF (rad/s)",
+        "vitesse moyenne et vitesse instantanée (taux d'accroissement, limite, dérivée)",
+        "maximum d'une fonction (amplitude)",
+        "proportionnalité et conversion d'unités (mm, m, min, s)",
+        "référentiels, trajectoires, vitesse",
+        "transformation d'un mouvement de rotation en translation alternative"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Mouvements vibrants",
+      "debut": 21,
+      "fin": 29,
+      "notions": [
+        "fonctions circulaires x → sin x et x → cos x",
+        "cercle trigonométrique, radian, mesure d'un angle orienté",
+        "coordonnées polaires (facultatif)",
+        "fonction sinusoïdale t → a sin(ωt + φ) : amplitude, pulsation, phase à l'origine",
+        "période et fréquence (f = 1/T, ω = 2π/T)",
+        "lecture graphique : extremum, points d'intersection avec l'axe des abscisses",
+        "mouvement circulaire uniforme et vitesse angulaire constante",
+        "ondes mécaniques : ondes progressives, ondes longitudinales et transversales",
+        "schéma cinématique et liaisons entre solides",
+        "comportement résonnant"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Courant porteur et boîtier CPL",
+      "debut": 30,
+      "fin": 43,
+      "notions": [
+        "fonctions trigonométriques : tension V sin(ωt), a sin(ωt + φ)",
+        "valeur efficace et valeur maximale (division par √2)",
+        "pulsation ω, période T, fréquence f (f = 1/T, ω = 2π/T)",
+        "lecture graphique : période, amplitude, maximum d'une courbe",
+        "somme de deux fonctions sinusoïdales de fréquences différentes",
+        "fonction définie par morceaux, fonction non continue",
+        "nombre dérivé et tangente (une sinusoïde se confond localement avec une droite)",
+        "pourcentages (tolérance -10 %, +6 %)",
+        "vitesse de transmission (bits/s), durée d'un bit, proportionnalité",
+        "codage binaire et hexadécimal, conversion d'une base à l'autre"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": 32
+    },
+    {
+      "titre": "Six Sigma",
+      "debut": 56,
+      "fin": 64,
+      "notions": [
+        "moyenne d'une série statistique",
+        "écart-type",
+        "étendue, valeurs extrêmes",
+        "classes, effectifs, centre de classe, histogramme",
+        "pourcentage de valeurs dans un intervalle",
+        "intervalle, bornes inférieure et supérieure, inégalités (6σ ≤ L − l)",
+        "valeur absolue : écart à une valeur attendue",
+        "comparaison de séries statistiques (dispersion autour de la moyenne)",
+        "tableur : moyenne et écart-type d'une colonne",
+        "calcul littéral (formule de l'écart-type)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Transmission de données et loi binomiale",
+      "debut": 65,
+      "fin": 68,
+      "notions": [
+        "probabilités, arbre pondéré, probabilité d'un chemin",
+        "événements contraires, probabilité d'au moins un événement",
+        "épreuve de Bernoulli, répétition d'épreuves indépendantes",
+        "loi binomiale, coefficient binomial",
+        "suite géométrique (raison, expression de u_n)",
+        "suite définie par récurrence : p_n = (q − p) p_(n−1) + p",
+        "limite d'une suite (exemples, convergence vers 1/2)",
+        "tableur : représentation graphique d'une loi binomiale",
+        "codage binaire, bits, transmission de données"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Transfert thermique",
+      "debut": 69,
+      "fin": 79,
+      "notions": [
+        "fonction homographique (1/x) et fonction polynôme de degré 3",
+        "étude de variations, signe de la dérivée, minimum d'une fonction",
+        "résolution graphique et par le calcul d'une équation f(x) = k",
+        "inéquation et intervalle",
+        "tableur pour conjecturer un minimum",
+        "formules d'aires (rectangle, triangle, pavillon)",
+        "trigonométrie (tangente dans un triangle rectangle, angle de 30°)",
+        "proportionnalité, conversion d'unités (cm en m)",
+        "addition de grandeurs en série (résistances thermiques)",
+        "lecture de tableau de valeurs"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte propre dans l'ensemble, mais les figures (captures GeoGebra et Scilab, histogrammes, courbes du courant porteur et de la transfert thermique) sont des images absentes du texte : à regarder avec page <id> <n> --image. Pages = numéros du PDF (sommaire imprimé + 1). Document de 2012, écrit pour les enseignants : les réponses sont souvent dans le commentaire, sans corrigé séparé, sauf les tableaux « Corrigé » du courant porteur (pp. 32, 41, 42 et 43 ; l'index ne retient que la p. 32). Introduction (pp. 4-5) et annexes de cohérence et tableau des points d'ancrage (pp. 80-83) non indexés comme chapitres. Coquilles à vérifier avant tout usage en fiche : p. 74, « R_mur = 417/700 + 1/(10λ) » alors que les valeurs du texte (0,14 + 0,03 + 0,22 + 0,0057 + 0,02) donnent ≈ 0,416, soit 417/1000 ; p. 27, « ω exprimée en m.s-1 » (c'est des rad.s-1) ; p. 34, m(t) avec 74 400 Hz alors que le texte annonce 74,0 kHz ; p. 63, 11/138 ≈ 7,97 % et non 7,98 %. Programme de 2011 (BO du 17 mars 2011) : les intitulés sont à relire au regard du programme en vigueur.",
+  "indexe_le": "2026-12-08"
+}

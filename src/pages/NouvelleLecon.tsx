@@ -75,10 +75,10 @@ export default function NouvelleLecon() {
         </Champ>
       </Etape>
 
-      <Etape n={3} titre="Il le fait quand ?" etat={manque ? 'avenir' : 'actuel'}>
+      <Etape n={3} titre="Le contrôle, c’est quand ?" etat={manque ? 'avenir' : 'actuel'}>
         <div role="radiogroup" aria-label="Quand" className="grid gap-3 sm:grid-cols-2">
           <Carte actif={maintenant} onClick={() => setMaintenant(true)} icone={<Zap size={20} aria-hidden />}
-            titre="Maintenant" texte="Il est là : le contrôle passe en tête de file et arrive en 2 minutes environ." />
+            titre="Maintenant" texte="L’élève est là : le contrôle passe en tête de file et arrive en 2 minutes environ." />
           <Carte actif={!maintenant} onClick={() => setMaintenant(false)} icone={<Clock size={20} aria-hidden />}
             titre="À la prochaine séance" texte="Le contrôle sera prêt à imprimer la prochaine fois." />
         </div>

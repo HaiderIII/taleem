@@ -1,0 +1,280 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calcul avec les nombres relatifs",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "nombres relatifs",
+        "somme algébrique (suppression des parenthèses)",
+        "règle des signes pour la multiplication et la division",
+        "priorités opératoires (PEMDAS)",
+        "signe d'un produit ou d'un quotient"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul avec les fractions",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "fractions égales",
+        "réduction au même dénominateur",
+        "addition et soustraction de fractions",
+        "multiplication de fractions (décomposition en facteurs premiers avant calcul)",
+        "division par une fraction (multiplication par l'inverse)",
+        "fraction irréductible",
+        "priorités opératoires avec des fractions"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissances et écriture scientifique",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "puissances à exposant positif",
+        "puissances à exposant négatif",
+        "puissances de 10",
+        "préfixes (kilo, méga, giga, téra, milli, micro, nano, pico)",
+        "règles de calcul sur les puissances (produit, quotient, puissance de puissance)",
+        "écriture scientifique",
+        "écriture décimale d'un produit par une puissance de 10",
+        "conversion d'unités"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul littéral : développer et factoriser",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "développer (simple et double distributivité)",
+        "réduire une expression littérale",
+        "factoriser (facteur commun)",
+        "développement du carré d'une somme ou d'une différence"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations du premier degré",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "solution d'une équation",
+        "vérifier qu'une valeur est solution",
+        "résoudre une équation du premier degré (regrouper les termes en x, puis les constantes, diviser par le coefficient de x)",
+        "équations de la forme ax = b et x + a = b"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pourcentages",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "appliquer un pourcentage",
+        "déterminer un pourcentage (effectif ÷ effectif total)",
+        "arrondi à 0,1 près",
+        "retrouver une quantité à partir d'un pourcentage"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Triangles semblables",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "triangles semblables",
+        "angles homologues",
+        "côtés homologues proportionnels",
+        "cas de similitude AA, CAC et CCC",
+        "calcul d'angles et de longueurs avec des triangles semblables"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Théorème de Pythagore",
+      "debut": 10,
+      "fin": 11,
+      "notions": [
+        "triangle rectangle et hypoténuse",
+        "théorème de Pythagore pour calculer une longueur (hypoténuse ou côté de l'angle droit)",
+        "réciproque du théorème de Pythagore (vérifier qu'un triangle est rectangle)",
+        "valeur exacte d'une longueur (racine carrée)",
+        "perpendiculaires et angle droit dans une situation concrète (mur d'équerre, armoire)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Volumes",
+      "debut": 12,
+      "fin": 13,
+      "notions": [
+        "volume d'un prisme et d'un cylindre (aire de la base × hauteur)",
+        "volume d'une pyramide et d'un cône (un tiers × aire de la base × hauteur)",
+        "aire d'un disque",
+        "périmètre et aire d'une base carrée",
+        "conversions de volumes (cm³, m³, litres)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Proportionnalité",
+      "debut": 13,
+      "fin": 14,
+      "notions": [
+        "grandeurs proportionnelles",
+        "tableau de proportionnalité (quotients égaux)",
+        "représentation graphique (points alignés avec l'origine)",
+        "quatrième proportionnelle",
+        "pyramide multiplicative"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Vitesse moyenne",
+      "debut": 13,
+      "fin": 14,
+      "notions": [
+        "vitesse moyenne (distance = vitesse × temps)",
+        "calcul d'un temps à partir d'une distance et d'une vitesse",
+        "durées en heures, minutes et secondes",
+        "conversion de minutes et d'heures"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Statistiques : effectifs, fréquences et moyennes",
+      "debut": 15,
+      "fin": 16,
+      "notions": [
+        "effectif et effectif total",
+        "fréquence",
+        "moyenne simple",
+        "moyenne pondérée (valeur × effectif)",
+        "tableau d'effectifs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 16,
+      "fin": 17,
+      "notions": [
+        "expérience aléatoire",
+        "issue et événement",
+        "probabilité (cas favorables ÷ cas possibles)",
+        "probabilité comprise entre 0 et 1",
+        "somme des probabilités des issues égale à 1",
+        "événement contraire",
+        "tirage successif sans remise"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Tableur",
+      "debut": 18,
+      "fin": 19,
+      "notions": [
+        "cellule et plage de cellules",
+        "formule débutant par le signe =",
+        "références de cellules",
+        "opérations + - * /",
+        "fonctions SOMME et MOYENNE",
+        "séparateurs ; (et) et : (jusqu'à)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Scratch et programmes de calcul",
+      "debut": 20,
+      "fin": 21,
+      "notions": [
+        "script Scratch (drapeau vert, blocs de répétition, mesure d'angle)",
+        "angle d'un triangle équilatéral",
+        "programme de calcul",
+        "expression algébrique associée à un programme de calcul",
+        "associer une figure à un script"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Livret de révisions de 21 pages, un rappel de cours suivi d'exercices pour chaque thème, niveau classe pour 4e et 3e. Le PDF ne contient pas de corrigé : il existe un document séparé, pasteur-revisions-3e-corrige (16 pages), donc corrige_page est null partout. Le texte extrait perd une partie de la mise en forme : exposants et indices réduits à des chiffres collés ou décalés (« 34 » pour 3⁴, « 5– 2 », fractions éclatées sur plusieurs lignes, p. 4 et 6). Plusieurs exercices renvoient à une figure, un tableau ou un graphique absent du texte : triangles des p. 9-11, armoire et mur (p. 11), tente et verre (p. 12-13), graphiques et tableaux de proportionnalité (p. 14), dé et tableau de médailles (p. 15, 19), cellules du tableur (p. 18), figures et scripts Scratch (p. 21). Ces exercices sont à vérifier sur le PDF avant d'en faire une fiche. Coquilles dans les énoncés : « Appolo », « parcout », « obenues », « a-ton ». La page 2 est une table des matières, la page 21 renvoie vers des automatismes en ligne (QR code, lien non vérifié). Le texte donne tous les rappels de cours, bien utilisables pour une fiche de révision.",
+  "indexe_le": "2026-12-08"
+}

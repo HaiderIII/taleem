@@ -1,0 +1,109 @@
+{
+  "chapitres": [
+    {
+      "titre": "Public, enjeux et compétences visées",
+      "debut": 1,
+      "fin": 3,
+      "notions": [
+        "accord sujet-verbe",
+        "orthographe grammaticale",
+        "identifier le verbe conjugué",
+        "identifier le sujet du verbe",
+        "personne et nombre du sujet",
+        "groupe du verbe",
+        "temps et mode du verbe (présent de l'indicatif)",
+        "désinence verbale",
+        "terminaisons homophones",
+        "sujet inversé",
+        "phrase simple"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Phase 1 : observation et manipulation (verbe conjugué, sujet)",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "verbe conjugué",
+        "sujet du verbe conjugué",
+        "question « qui est-ce qui ? » / « qu'est-ce qui ? »",
+        "c'est… qui (encadrement du sujet)",
+        "remplacement du sujet par un pronom personnel sujet",
+        "le sujet régit l'accord du verbe",
+        "sujet difficilement effaçable",
+        "phrase simple au présent de l'indicatif"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Phase 2 : entraînement (sujet inversé, GN avec adjectif)",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "verbe conjugué",
+        "sujet inversé",
+        "groupe nominal sujet avec adjectif",
+        "tests et manipulations pour identifier le sujet",
+        "stratégies de vérification au tableau",
+        "correction collective et verbalisation des stratégies",
+        "phrase simple au présent de l'indicatif"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Phase 3 : micro-dictée (vigilance orthographique)",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "accord sujet-verbe à l'écrit",
+        "personne et nombre du sujet",
+        "groupe du verbe",
+        "temps du verbe (présent)",
+        "choix de la désinence",
+        "dictée à l'adulte et justification de l'orthographe",
+        "vigilance orthographique"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Phase 4 : réinvestissement en écriture et articulation avec le cours",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "rédaction de phrases simples au présent",
+        "accord sujet-verbe en production d'écrit",
+        "relecture et révision ciblées sur les accords sujet-verbe",
+        "identification du sujet pour la compréhension d'un texte"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche professeur (séance 1 d'une session de soutien), pas une fiche élève : elle décrit une démarche en quatre phases, avec corpus de phrases, consignes et éléments de restitution, mais aucun exercice à imprimer ni corrigé. Les deux corpus (phases 1 et 2) sont dans le texte, utiles pour fabriquer des exercices ; la phase 3 (micro-dictée) et la phase 4 (deux phrases à écrire) sont des activités de classe. Les pages 1 et 2 sont surtout des repères (public, résultats des évaluations nationales) ; le tableau des désinences homophones (page 2) et les corpus des phases 1 et 2 (pages 4 et 5) sont exploitables pour fabriquer des exercices. Manque : pas de corrigé ni de fiche élève ; la séance ne traite que le présent de l'indicatif, sans autres temps.",
+  "indexe_le": "2026-12-08"
+}

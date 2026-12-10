@@ -1,0 +1,47 @@
+{
+  "chapitres": [
+    {
+      "titre": "Consignes et déroulement de la dictée",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "ponctuation dictée puis relecture sans ponctuation",
+        "liaisons marquées à la lecture",
+        "écrire une ligne sur deux (présentation de la copie)",
+        "relecture finale sans nouvelle question"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Dictée : la vie marine menacée (Alice Ferney, Le Règne du vivant)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "accord du participe passé avec être (« sont passés » ; « nées »)",
+        "accord du verbe avec un sujet inversé (« Où sont passés… »)",
+        "accord du verbe après un pronom relatif (« miniatures… qui en brisent »)",
+        "pronoms relatifs qui et que (« la forme la plus audacieuse que prend la pêche »)",
+        "homophones grammaticaux : où / ou, son / sont, leur / leurs, a / à, et / est",
+        "pluriel des noms et des adjectifs (œufs, coureurs, rois, grands)",
+        "accord de l'adjectif (grâce fugitive, précision naturelle)",
+        "futur simple (il n'y aura, sera)",
+        "verbe pronominal (se dépeuplent)",
+        "orthographe lexicale (décennie, désertification, fébrilement, fraîchement, dévorer)",
+        "ponctuation : virgules dans l'énumération, point d'interrogation, point final"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul : le PDF ne contient ni corrigé ni barème détaillé de la dictée, donc corrige_page est null. La page 1 est la page de garde (titre, durée, rappel) : elle ne porte aucun contenu à travailler, donc aucun chapitre. Le texte (une seule page, environ 110 mots, extrait d'Alice Ferney) est fiable et bien délimité, mais il est court et n'a qu'un passage : toutes les notions sont donc sur la même page. Les titres de la page 1 sortent avec des espaces parasites (« D IPL ÔME NAT IONAL DU BR EVET ») : sans impact sur la dictée, mais à ne pas reprendre tel quel. Il manque une liste de mots difficiles et un corrigé annoté, qu'il faudrait écrire à partir de ce texte si on veut une fiche de correction.",
+  "indexe_le": "2026-12-08"
+}

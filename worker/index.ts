@@ -108,7 +108,7 @@ async function ecrireEtat(db: D1Database, cle: string, valeur: unknown) {
 }
 
 app.get('/etat', async c => {
-  const pouls = await lireEtat<{ vu_le: string; travail?: string; pause?: string | null }>(c.env.DB, 'pouls')
+  const pouls = await lireEtat<{ vu_le: string; travail?: string; pause?: string | null; fond?: number }>(c.env.DB, 'pouls')
   const enLigne = !!pouls && Date.now() - Date.parse(pouls.vu_le) < POULS_MAX_MS
   // Quota Claude atteint : le Mac est allumé mais ne fabrique plus jusqu'à `pause`.
   const pause = enLigne && pouls?.pause && Date.parse(pouls.pause) > Date.now() ? pouls.pause : null
@@ -124,6 +124,8 @@ app.get('/etat', async c => {
     mac: { en_ligne: enLigne, vu_le: pouls?.vu_le ?? null, travail: enLigne && !pause ? pouls?.travail ?? null : null, pause },
     file: (file.results[0] as { n: number } | undefined)?.n ?? 0,
     en_cours: (file.results[0] as { c: number } | undefined)?.c ?? 0,
+    // Copies ou réserve en cours : une place de moins pour les demandes.
+    fond: enLigne && !pause ? pouls?.fond ?? 0 : 0,
     duree_s: mediane((durees.results as { s: number }[]).map(r => r.s)),
   })
 })
@@ -679,6 +681,7 @@ app.post('/agent/pouls', async c => {
   await ecrireEtat(c.env.DB, 'pouls', {
     vu_le: maintenant(), travail: texte(b.travail, 200) || null,
     pause: typeof b.pause === 'string' && !Number.isNaN(Date.parse(b.pause)) ? b.pause : null,
+    fond: typeof b.fond === 'number' && Number.isInteger(b.fond) && b.fond >= 0 && b.fond <= 3 ? b.fond : 0,
   })
   // Une demande prise il y a plus de 20 minutes sans réponse : le Mac a dû s'arrêter en route.
   await c.env.DB.prepare(`UPDATE demandes SET statut = 'en_attente', prise_le = NULL, etape = NULL, progres = 0

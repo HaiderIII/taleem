@@ -58,7 +58,7 @@ export default function Progression({ d, onChange, compact = false }: { d: Deman
     pct = 1
     const avant = d.avant ?? 0
     // Le Mac fait plusieurs fiches à la fois : tant qu'une place est libre, elle part tout de suite.
-    const place = avant < FICHES_EN_MEME_TEMPS
+    const place = avant + (etat?.fond ?? 0) < FICHES_EN_MEME_TEMPS
     texte = place ? 'Le Mac va s’y mettre' : `En file : ${avant} fiche${avant > 1 ? 's' : ''} avant la sienne`
     detail = place ? `Prête dans ${dureeFiche(etat?.duree_s)}.` : `Environ ${attenteMinutes(avant, etat?.duree_s ?? 120)} minutes en tout.`
   }

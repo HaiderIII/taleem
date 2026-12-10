@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Block, Chargement, Choix, Erreur, Page, PageHeader, Pastille, Select, Tabs, Textarea, Vide, TON_COULEUR, useTabParam } from '../components/ui'
+import { CheckCheck } from 'lucide-react'
+import { Block, Button, Chargement, Choix, Erreur, Page, PageHeader, Pastille, Select, Tabs, Textarea, Vide, TON_COULEUR, useTabParam } from '../components/ui'
 import DateSeance from '../components/DateSeance'
 import { Avatar, ClasseChip } from '../components/Teintes'
 import NotePassation from '../components/NotePassation'
@@ -20,7 +21,7 @@ export default function Comportement() {
   const [onglet, setOnglet] = useTabParam<typeof ONGLETS[number]>('seance', ONGLETS)
   return (
     <Page>
-      <PageHeader section="comportement" subtitle="Une couleur par élève et par séance, et une note pour le bénévole qui le suivra la prochaine fois." />
+      <PageHeader section="comportement" subtitle="Une couleur par élève et par séance, et une note pour le bénévole qui prendra le relais la prochaine fois." />
       <Tabs tabs={[{ id: 'seance', label: 'Séance' }, { id: 'notes', label: 'Toutes les notes' }]} value={onglet} onChange={setOnglet} />
       {onglet === 'seance' ? <Seance /> : <Notes />}
     </Page>
@@ -32,6 +33,18 @@ function Seance() {
   const { donnees, erreur, setDonnees } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
   const presents = donnees?.filter(e => e.presence === 'present' || e.presence === 'retard') ?? []
   const liste = presents.length ? presents : donnees ?? []
+  const sansCouleur = liste.filter(e => !e.couleur)
+  const [echec, setEchec] = useState<string | null>(null)
+  const [enCours, setEnCours] = useState(false)
+  // Le cas courant : presque tout le monde en vert. Un geste, puis on change les exceptions.
+  async function tousEnVert() {
+    const ids = new Set(sansCouleur.map(e => e.id))
+    setEnCours(true); setEchec(null)
+    setDonnees(l => l?.map(x => ids.has(x.id) ? { ...x, couleur: 'vert' } : x) ?? null)
+    try {
+      for (const e of sansCouleur) await api.put('/comportements', { eleve_id: e.id, date, couleur: 'vert', note: e.note ?? '' })
+    } catch (err) { setEchec((err as Error).message) } finally { setEnCours(false) }
+  }
 
   return (
     <>
@@ -46,6 +59,15 @@ function Seance() {
       {!donnees ? <Chargement /> : donnees.length === 0 ? <Vide>Aucun élève pour l’instant.</Vide> : (
         <>
           {!presents.length && <p className="mb-4 text-body-sm text-muted">L’appel n’est pas fait : tous les élèves sont affichés. <Link to="/presences" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Faire l’appel</Link></p>}
+          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {sansCouleur.length > 0 && (
+              <Button variant="primary" onClick={() => void tousEnVert()} disabled={enCours} className="w-full sm:w-auto">
+                <CheckCheck size={18} aria-hidden /> {sansCouleur.length === liste.length ? 'Tous en vert' : `Les ${sansCouleur.length} autres en vert`}
+              </Button>
+            )}
+            <p className="text-body-sm text-muted" aria-live="polite">{liste.length - sansCouleur.length} sur {liste.length} avec leur couleur</p>
+          </div>
+          {echec && <Erreur>Pas enregistré : {echec}</Erreur>}
           {liste.map(e => (
             <FicheEleve key={`${e.id}-${date}`} e={e} date={date}
               majLocale={(c, n) => setDonnees(l => l?.map(x => x.id === e.id ? { ...x, couleur: c, note: n } : x) ?? null)} />
@@ -81,7 +103,7 @@ function FicheEleve({ e, date, majLocale }: { e: LigneSeance; date: string; majL
         <label className="block">
           <span className="mb-1.5 block text-label font-semibold">Pour le prochain bénévole</span>
           <Textarea rows={2} value={note} onChange={ev => setNote(ev.target.value)} onBlur={() => note !== (e.note ?? '') && void enregistrer(e.couleur, note)}
-            placeholder="Ce qu’il a fait, où il bloque, ce qui a marché, ce qu’il reste à finir…" maxLength={2000} />
+            placeholder="Ce qui a été fait, où ça bloque, ce qui a marché, ce qui reste à finir…" maxLength={2000} />
         </label>
         {etat && etat !== 'envoi' && etat !== 'ok' && <Erreur>Pas enregistré : {etat}</Erreur>}
       </div>

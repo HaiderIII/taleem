@@ -1,0 +1,222 @@
+{
+  "chapitres": [
+    {
+      "titre": "Finalité de l'entreprise et problématique : engagement responsable et finalité économique",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "finalité de l'entreprise",
+        "finalité économique",
+        "engagement responsable",
+        "démarche de RSE (responsabilité sociétale de l'entreprise)",
+        "équilibre des performances économiques, environnementales et sociales",
+        "présentation d'une entreprise (création, activité, effectif, points de vente)",
+        "problématique d'un dossier de gestion"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Diagnostic externe : environnement du marché du café bio",
+      "debut": 4,
+      "fin": 10,
+      "notions": [
+        "diagnostic externe",
+        "opportunités et menaces",
+        "marché du café bio",
+        "demande des consommateurs",
+        "volatilité des cours des matières premières (café, cacao)",
+        "droits de douane et contexte international (taxes américaines)",
+        "réglementation européenne : RDUE, diligence raisonnée, déclaration de conformité",
+        "tendances de consommation (café et environnement)",
+        "certification bio et labels"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Approche mercatique : produit, prix, distribution et chaîne de valeur",
+      "debut": 4,
+      "fin": 10,
+      "notions": [
+        "approche mercatique",
+        "marketing-mix (produit, prix, distribution, communication)",
+        "produit bio et qualité",
+        "distribution directe (boutique, site web) et indirecte (grande distribution, épiceries fines)",
+        "chaîne de valeur (activités principales, activités de soutien)",
+        "amont et aval de la chaîne de valeur",
+        "approvisionnement et transport",
+        "maîtrise du processus de fabrication (torréfaction, conchage)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Stratégie globale et stratégie d'intégration",
+      "debut": 4,
+      "fin": 11,
+      "notions": [
+        "stratégie globale (domination par les coûts, différenciation, focalisation)",
+        "stratégie de développement et de croissance",
+        "stratégie d'intégration verticale (intégration amont, intégration aval)",
+        "avantages de l'intégration (maîtrise de la qualité, des coûts, de l'approvisionnement)",
+        "limites de l'intégration (investissements, complexité)",
+        "cohérence entre stratégie et engagements environnementaux"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Choix de financement et stratégie financière : autofinancement, fonds propres, endettement, levée de fonds",
+      "debut": 5,
+      "fin": 11,
+      "notions": [
+        "choix de financement",
+        "autofinancement",
+        "capitaux propres (capital des fondateurs, fonds propres)",
+        "endettement et crédit bancaire",
+        "levée de fonds et partenaires financiers (BPI France, Crédit Mutuel)",
+        "investissement (voilier-cargo, chocolaterie-torréfaction)",
+        "pertinence d'un choix de financement au regard de la stratégie"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Analyse financière : taux d'évolution global et annuel du chiffre d'affaires et du résultat net",
+      "debut": 5,
+      "fin": 11,
+      "notions": [
+        "taux d'évolution global",
+        "taux d'évolution annuel",
+        "chiffre d'affaires",
+        "résultat net",
+        "calcul d'un pourcentage d'évolution",
+        "commentaire d'un résultat chiffré",
+        "lecture d'un tableau de performance (millions d'euros, euros)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Analyse financière : taux de marge d'un produit et comparaison au secteur",
+      "debut": 5,
+      "fin": 11,
+      "notions": [
+        "taux de marge",
+        "marge commerciale",
+        "prix de vente HT",
+        "coût de revient",
+        "comparaison à un taux de marge sectoriel",
+        "rentabilité commerciale d'un produit",
+        "lecture d'une fiche de coûts"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Commerce en ligne et engagement environnemental : intérêts et limites de la boutique en ligne",
+      "debut": 5,
+      "fin": 13,
+      "notions": [
+        "commerce en ligne (e-commerce)",
+        "boutique en ligne et site web de l'entreprise",
+        "numérique et stratégie de distribution",
+        "point relais et livraison",
+        "impact environnemental (émissions de gaz à effet de serre, emballages, transport)",
+        "livraison express, aérienne, à domicile",
+        "intérêts et limites du commerce en ligne au regard de l'engagement responsable",
+        "retours de colis et comportement du consommateur"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Management : style de direction des dirigeants",
+      "debut": 6,
+      "fin": 13,
+      "notions": [
+        "style de direction",
+        "management participatif et concertation",
+        "délégation et autonomie des salariés",
+        "comité de pilotage et comité de direction",
+        "prise de décision (décisions discutées, décisions finales des dirigeants)",
+        "proximité et communication interne",
+        "vision à moyen et long terme des dirigeants",
+        "complémentarité des dirigeants (opérationnel, stratégie)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Management : facteurs de motivation des salariés",
+      "debut": 6,
+      "fin": 14,
+      "notions": [
+        "motivation des salariés",
+        "facteurs de motivation (intrinsèques, extrinsèques)",
+        "salaire et rémunération au-dessus du SMIC",
+        "participation et actionnariat salarié",
+        "reconnaissance, autonomie, cohésion d'équipe",
+        "conditions de travail et aménagements",
+        "insertion sociale et professionnelle (salariés en ESAT)",
+        "adhésion aux décisions"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Performance globale : engagement responsable et création de valeur (RSE, performance sociale et environnementale)",
+      "debut": 6,
+      "fin": 15,
+      "notions": [
+        "performance globale",
+        "performance économique, sociale et environnementale",
+        "RSE (responsabilité sociétale de l'entreprise)",
+        "engagement responsable et création de valeur",
+        "image de marque et attractivité",
+        "mécénat et partenariat associatif",
+        "insertion sociale (ESAT), emploi local",
+        "transition énergétique et transport décarboné",
+        "rédaction argumentée d'une quinzaine de lignes"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet officiel seul, sans corrigé ni barème détaillé : corrige_page null partout. Le barème indicatif n'est donné que par dossier (34, 35 et 31 points sur 100, page 2) ; la question 3.3 (une quinzaine de lignes) est la seule consigne de forme. Pagination 1/15 à 15/15 complète et cohérente avec la couverture. Les chapitres se chevauchent volontairement : le dossier 1 et le dossier 2 partagent les documents 5, 7 et 8, et le dossier 3 reprend les documents 8 et 13. Qualité du texte : l'extraction garde beaucoup de coupures de mots en fin de ligne (« pro-duits », « aug-mentation », « fran-çaise », « diffici-lement ») à rattacher avant toute fiche ; chaque page porte un code parasite (EN_NDTYzMT2UzNjge3Mj2Y0MmTYxMj4AxNjcOxMTeQwMGDkx) et un code d'épreuve (26-MGMSGNME1) à retirer. Incohérences internes du sujet à signaler à qui prépare les fiches : (1) le document 14 annonce 7 400 € pour 70 000 tablettes à 10 centimes, soit 7 000 € ; (2) le chiffre d'affaires de 13 millions cité dans le document 2 (article d'avril 2025) ne correspond ni à 2024 (10,2 M€) ni à 2025 (15 M€) du document 8 ; (3) le document 13 dit « depuis 2013 : production de chocolats 100 % BIO » alors que la page 3 situe le démarrage de l'activité chocolat en 2016 ; (4) le prénom du directeur général diffère : « Jacques Séné » dans les documents 1 et 12, « François Séné » dans le document 2 ; (5) « Stéphan » et « Stephan » Foucault selon les documents ; (6) la note 2 de la page 3 écrit ESAT « Établissements et services d'accompagnement par le travail », le document 13 « Établissements ou services d'aide par le travail ». Le tableau du document 8 est lisible (CA en millions, résultat net en euros) mais sa mise en page est perdue dans le texte. Pour le taux de marge (document 9), l'énoncé mêle coût de revient et prix HT : à préciser avec la base de calcul choisie par l'école.",
+  "indexe_le": "2026-12-08"
+}

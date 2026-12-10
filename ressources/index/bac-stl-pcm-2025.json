@@ -1,0 +1,256 @@
+{
+  "chapitres": [
+    {
+      "titre": "Estérification : formules topologiques, groupes caractéristiques, catalyse",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "formule topologique",
+        "groupe caractéristique",
+        "fonction ester",
+        "fonction acide carboxylique",
+        "alcool",
+        "synthèse d'un ester",
+        "catalyseur et son rôle",
+        "arôme et molécule"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cinétique chimique : ordre d'une réaction, constante de vitesse, temps de demi-réaction",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "concentration",
+        "lecture graphique d'une concentration initiale",
+        "ordre d'une réaction",
+        "constante de vitesse k",
+        "temps de demi-réaction t1/2",
+        "logarithme népérien de la concentration",
+        "droite d'approximation affine",
+        "identification de coefficients"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions exponentielle et logarithme népérien (maths de l'exercice 1)",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "ln et exp",
+        "écriture e^(a+b) = e^a × e^b",
+        "limite en +infini",
+        "interpréter une limite sur un graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Sécurité des lasers : classes, puissance et éclairement énergétique",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "classe de laser",
+        "puissance ou flux énergétique",
+        "éclairement énergétique E",
+        "aire d'un disque πR²",
+        "conversion d'unités (mW·m⁻², µW·cm⁻²)",
+        "divergence d'un faisceau",
+        "propagation rectiligne",
+        "danger pour l'œil"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ondes électromagnétiques : longueur d'onde, fréquence, célérité, domaines du spectre",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "longueur d'onde λ",
+        "fréquence ν",
+        "célérité de la lumière c",
+        "relation λ = c / ν",
+        "domaines infrarouge, visible",
+        "spectre électromagnétique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Laser : principe, doublage de fréquence, spectre d'émission",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "diode laser et pompage",
+        "oscillateur à ion Nd3+",
+        "cristal doubleur de fréquence",
+        "spectre d'émission",
+        "puissances relatives des raies",
+        "filtre optique",
+        "propriétés du rayonnement laser (monochromatique, directif, cohérent)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions : image d'un nombre et dérivée (avec ln)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "image d'un réel par une fonction",
+        "fonction définie sur ]0 ; +∞[",
+        "dérivée d'une somme",
+        "dérivée de x² et de ln(x)",
+        "fonction dérivable"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissances de e : écriture e^k avec k entier relatif",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "quotient de puissances",
+        "exposant entier relatif",
+        "propriétés de l'exponentielle",
+        "écriture sous la forme e^k"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations différentielles y' = ay + b",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "équation différentielle du premier ordre",
+        "vérifier qu'une fonction est solution",
+        "dérivée de e^(ax)",
+        "substitution dans une équation"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Acides aminés : groupes caractéristiques et fonctions chimiques",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "acide α-aminé",
+        "carbone α",
+        "groupe carboxyle (–COOH) et fonction acide carboxylique",
+        "groupe amine (–NH2) et fonction amine",
+        "radical R",
+        "glycine"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Stéréoisomérie : carbone asymétrique, chiralité, règles CIP, représentation de Cram",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "carbone asymétrique",
+        "molécule chirale ou non chirale",
+        "énantiomères",
+        "règles de Cahn, Ingold et Prelog",
+        "configuration absolue (R) et (S)",
+        "représentation en perspective de Cram",
+        "numéro atomique Z"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Couples acide-base de l'alanine, pKa, diagramme de distribution",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "couple acide-base",
+        "pKa",
+        "espèce acide, basique, amphotère",
+        "diagramme de distribution en fonction du pH",
+        "pH d'un milieu (lait)",
+        "lecture de diagramme"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Point isoélectrique (pI) de l'alanine",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "point isoélectrique pI",
+        "charge électrique nette nulle",
+        "espèce ionique (zwitterion)",
+        "lecture du pI sur un diagramme de distribution"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Électrophorèse : migration d'une espèce sous champ électrique",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "électrophorèse",
+        "champ électrique",
+        "ligne de dépôt",
+        "migration d'une espèce chargée",
+        "effet du pH sur la charge"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet officiel seul, sans corrigé dans le PDF : corrige_page est null partout. Le texte extrait ne contient pas le contenu des figures (courbes des figures 1, 2, 4, 6, 7 ; schémas des figures 3, 5) : les valeurs lues sur graphiques (C0, t1/2, spectre) ne sont pas vérifiables ici. Le sujet mélange physique-chimie et mathématiques : les exercices 1 et 3 ont des questions de maths (signalées dans l'énoncé), les exercices 2 et 4 sont de physique-chimie ; l'identifiant « physique » ne couvre donc qu'une partie. Symboles mal extraits (« +H3N », « e−12 », indices et exposants) : vérifier les formules sur le PDF avant de les donner aux élèves. Les pages 1 et 10 sont la couverture et la dernière page de l'exercice 4 ; la page 1 ne contient aucune notion.",
+  "indexe_le": "2026-12-08"
+}

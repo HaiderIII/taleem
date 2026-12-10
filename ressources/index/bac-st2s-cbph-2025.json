@@ -1,0 +1,532 @@
+{
+  "chapitres": [
+    {
+      "titre": "Chimie : formule développée et groupe fonctionnel de l'acroléine",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "formule topologique",
+        "formule développée",
+        "groupe fonctionnel",
+        "groupe carbonyle",
+        "aldéhyde",
+        "nommer une molécule"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Radioactivité : désintégration alpha et rayonnement gamma",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "noyau",
+        "nucléide",
+        "conservation du nombre de masse A et du nombre de charge Z",
+        "radioactivité alpha",
+        "noyau instable",
+        "noyau stable",
+        "rayonnement gamma",
+        "polonium 210"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Combustion incomplète et ajustement d'une équation de réaction",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "équation de réaction",
+        "ajustement des coefficients stœchiométriques",
+        "conservation de la matière",
+        "combustion incomplète",
+        "monoxyde de carbone",
+        "toluène"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Gaz parfaits et oxygénothérapie (P×V = n×R×T)",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "gaz parfait",
+        "loi des gaz parfaits",
+        "quantité de matière",
+        "pression",
+        "volume",
+        "température en kelvin",
+        "conversion d'unités (bar, L, m3)",
+        "constante des gaz parfaits",
+        "débit",
+        "durée d'utilisation",
+        "oxygénothérapie"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Acide cyanhydrique dans l'eau : acide selon Brönsted",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "acide selon Brönsted",
+        "couple acide/base",
+        "transfert de proton",
+        "réaction acido-basique avec l'eau",
+        "ion H3O+",
+        "ion cyanure CN-",
+        "ion thiocyanate SCN-"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Solution mère : dissolution d'un solide ionique et concentration",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "quantité de matière",
+        "masse molaire",
+        "concentration en quantité de matière",
+        "dissolution d'un solide ionique",
+        "équation de dissolution",
+        "masse à peser",
+        "mode opératoire de préparation d'une solution",
+        "thiocyanate de potassium"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Spectrophotométrie : absorbance et longueur d'onde optimale",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "spectre d'absorption",
+        "absorbance",
+        "longueur d'onde",
+        "longueur d'onde optimale pour la mesure",
+        "ion coloré",
+        "lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Dosage par étalonnage et tabagisme passif",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "dosage par étalonnage",
+        "courbe d'étalonnage",
+        "concentration en masse (mg·L-1)",
+        "facteur de dilution",
+        "lecture graphique",
+        "construction graphique",
+        "valeurs de référence",
+        "interprétation d'un marqueur biologique",
+        "tabagisme passif"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Appareil génital féminin, symptômes et diagnostic de l'endométriose",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "appareil génital féminin",
+        "endomètre",
+        "myomètre",
+        "endométriose",
+        "maladie chronique",
+        "douleurs pelviennes",
+        "règles douloureuses",
+        "symptômes",
+        "ménorrhée",
+        "échographie endovaginale",
+        "scanographie abdomino-pelvienne",
+        "principe de l'échographie (ultrasons)",
+        "diagnostic",
+        "vocabulaire médical",
+        "racines grecques et latines",
+        "définition de termes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Message nerveux de la douleur : nocicepteurs, fibres sensitives, cerveau",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "nocicepteur",
+        "récepteur de la douleur",
+        "nerf sensitif",
+        "fibre nerveuse",
+        "moelle épinière",
+        "cerveau",
+        "potentiel d'action",
+        "influx nerveux",
+        "codage du message nerveux",
+        "codage en fréquence",
+        "intégration cérébrale de la douleur",
+        "amplification de la douleur",
+        "lésions endométriales"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Traitements de l'endométriose : antalgiques, hormonaux, hystérectomie",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "traitement curatif",
+        "traitement symptomatique",
+        "antalgique",
+        "anti-inflammatoire",
+        "traitement hormonal",
+        "pilule contraceptive",
+        "hystérectomie",
+        "racines d'un terme",
+        "définition de termes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Électrostimulation et effet antalgique",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "stimulation",
+        "inhibition",
+        "potentiel d'action",
+        "récepteurs non nociceptifs",
+        "contrôle de la douleur",
+        "électrostimulation",
+        "impulsion électrique",
+        "effet antalgique"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pilule oestroprogestative et muqueuse utérine",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "cycle menstruel",
+        "muqueuse utérine",
+        "endomètre",
+        "hormones oestrogènes",
+        "progestérone",
+        "pilule oestroprogestative",
+        "contraception",
+        "lien entre hormones et douleur",
+        "diminution de la douleur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cancer du col de l'utérus : HPV, protéine P53 et cycle cellulaire",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "cancer du col de l'utérus",
+        "papillomavirus humain (HPV)",
+        "infection sexuellement transmissible",
+        "protéine P53",
+        "mutation de l'ADN",
+        "gène P53",
+        "tumeur",
+        "cycle cellulaire",
+        "phases du cycle",
+        "réplication de l'ADN",
+        "point de contrôle",
+        "mort cellulaire",
+        "réparation de l'ADN",
+        "rôle de la protéine P53"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cancérogenèse, frottis et diagnostic du cancer du col de l'utérus",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "cancérogenèse",
+        "étapes de la cancérogenèse",
+        "épithélium",
+        "lame basale",
+        "tissu conjonctif",
+        "frottis cervico-vaginal",
+        "examen cytopathologique",
+        "cellules cancéreuses",
+        "tumeur maligne",
+        "colpo-hystérectomie",
+        "radiothérapie",
+        "chimiothérapie",
+        "principe de la chimiothérapie",
+        "dépistage"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Vaccination contre le HPV : anticorps, rappel et prévention",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "vaccin",
+        "fragments non pathogènes",
+        "réponse immunitaire",
+        "anticorps",
+        "rappel vaccinal",
+        "prévention",
+        "neutralisation des virus",
+        "prévention de l'infection",
+        "prévention des cancers",
+        "maladies induites par le HPV"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Bilan : endométriose et cancer du col de l'utérus (origine, diagnostic, prévention, traitements)",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "synthèse",
+        "origine d'une pathologie",
+        "diagnostic",
+        "prévention",
+        "traitement",
+        "tableau",
+        "carte mentale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Document 1 : observation microscopique de l'endomètre et du myomètre",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "histologie",
+        "tissu épithélial",
+        "tissu conjonctif",
+        "tissu musculaire lisse",
+        "endomètre",
+        "myomètre",
+        "observation microscopique",
+        "grossissement",
+        "caractéristiques histologiques"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents 3A et 3B : potentiels d'action selon l'intensité et électrostimulation",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "potentiel d'action",
+        "enregistrement électrique d'une fibre nerveuse",
+        "intensité de la stimulation",
+        "perception de la douleur",
+        "stimulation",
+        "inhibition",
+        "codage du message nerveux"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents 4A et 4B : évolution de la muqueuse utérine sans ou sous pilule",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "muqueuse utérine",
+        "endomètre",
+        "cycle menstruel",
+        "évolution au cours de l'année",
+        "pilule oestroprogestative",
+        "absence de contraception"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Document 5 : volume de la tumeur après réactivation du gène P53",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "tumeur",
+        "volume tumoral",
+        "gène P53",
+        "réactivation du gène",
+        "irradiation",
+        "souris",
+        "expérience et témoin",
+        "interprétation de résultats",
+        "action anti-tumorale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Document 7 : étapes de la cancérogenèse et frottis cervico-vaginal",
+      "debut": 14,
+      "fin": 14,
+      "notions": [
+        "cancérogenèse",
+        "épithélium",
+        "lame basale",
+        "tissu conjonctif",
+        "cellules infectées",
+        "noyaux cellulaires",
+        "frottis",
+        "observation microscopique",
+        "cellules cancéreuses"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Document 8 : anticorps après vaccination, rôle des anticorps, maladies du HPV",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "concentration en anticorps",
+        "injections successives",
+        "rappel vaccinal",
+        "réponse immunitaire",
+        "rôle des anticorps",
+        "neutralisation",
+        "infection des cellules",
+        "maladies induites par le HPV",
+        "hommes et femmes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Document 2 : localisation des lésions de l'endométriose (appareil génital)",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "appareil génital féminin",
+        "ovaire",
+        "trompe",
+        "vagin",
+        "utérus",
+        "endomètre",
+        "myomètre",
+        "lésions endométriales",
+        "localisation"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Document 6 : quantité d'ADN d'une cellule au cours du cycle cellulaire",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "cycle cellulaire",
+        "phases du cycle",
+        "quantité d'ADN",
+        "réplication de l'ADN",
+        "division cellulaire",
+        "temps en heures",
+        "délimiter un cycle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul, sans corrigé : corrige_page est null partout. Le PDF compte 16 pages numérotées (« Page n sur 16 »). Le texte extrait a une 17e page vide, qui n'est pas indexée. Les pages 1 et 2 (page de garde, consignes, présentation du thème) ne sont pas indexées en chapitre. Les documents (pages 11 à 16) sont indexés à part, un chapitre par document ou par couple de documents. Document 2 et document 6 (page 16) sont à rendre avec la copie de BPH. Le texte extrait ne contient que les légendes et étiquettes des schémas, graphiques et tableaux (documents 3A-3B, 4A-4B, 5, 7A-7B, 8A-8C, 1 et 2) : les courbes, les spectres et les images de cellules ne sont pas lisibles dans le texte, il faut la page image pour les questions qui s'y rattachent (2.1.1, 2.2.2, 1.2.2, 1.2.5, 1.2.6, 2.3.1). Certaines formules sont mal extraites (par exemple « 2 C7H8 + … O2 » et les nucléides 206*Pb, 206Pb). Chimie (exercice 2, question 7) demande une construction sur graphique tracée sur la copie : pas de corrigé pour la valeur de la concentration. Les chapitres de la BPH se recouvrent par endroits (p. 9-10 : cancer du col et cycle cellulaire), la recherche renvoie le premier chapitre qui correspond.",
+  "indexe_le": "2026-12-08"
+}

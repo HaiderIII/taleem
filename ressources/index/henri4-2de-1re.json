@@ -1,0 +1,249 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calcul numérique : fractions, puissances, racines carrées",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "fractions irréductibles (addition, multiplication, fractions imbriquées)",
+        "priorités de calcul et parenthèses",
+        "puissances, exposants négatifs, produits de puissances",
+        "racine carrée : simplifier, sortir un facteur du radical",
+        "rendre un dénominateur rationnel",
+        "écriture décimale d'un nombre",
+        "produit à motif répété (simplification de produit)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 14
+    },
+    {
+      "titre": "Calcul algébrique : développer, factoriser, identités remarquables",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "développer et réduire un produit de binômes",
+        "factoriser (facteur commun, identités remarquables)",
+        "identités remarquables (carré d'une somme ou d'une différence, différence de deux carrés)",
+        "expressions avec puissances et radicaux",
+        "somme et produit de deux nombres (Ex 20 : calculs à partir de x + y et xy)",
+        "formule de Héron (démonstration par calcul littéral)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 15
+    },
+    {
+      "titre": "Algorithmique : boucles, organigrammes et programmes Python",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "variables et affectation",
+        "boucle pour (for) et boucle tant que (while)",
+        "passer d'un organigramme à un programme Python",
+        "reste de la division euclidienne (modulo, test de parité)",
+        "test si … alors … sinon",
+        "lire un algorithme : déterminer la sortie pour une entrée donnée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 17
+    },
+    {
+      "titre": "Algorithmique : dichotomie, simulation et jeux",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "dichotomie (encadrement d'une solution par tests de signe)",
+        "précision d'une valeur approchée (10 puissance −P)",
+        "simulation par tirage aléatoire (random, randint)",
+        "compteur et moyenne sur N candidats",
+        "jeu de devinette (boucle, comparaison, nombre d'essais)",
+        "entraînement aux tables (aléatoire, pourcentage de réussite)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 17
+    },
+    {
+      "titre": "Équations du premier et du second degré",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "équation du premier degré (ramener à ax = b)",
+        "équation produit (un produit de facteurs est nul)",
+        "équation avec racines carrées (x² = a, solutions ±√a)",
+        "équation du second degré : compléter le carré (forme x − α)² = β)",
+        "discriminant et nombre de solutions",
+        "changement de variable X = x² (équations bicarrées)",
+        "équation avec radicaux à reconnaître et factoriser"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": 19
+    },
+    {
+      "titre": "Problèmes mis en équation",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "mise en équation d'un problème (choix de l'inconnue x)",
+        "partage d'une fortune (problème d'Euler, fractions de x)",
+        "équation à partir d'une fraction (ajout d'un même nombre au numérateur et au dénominateur)",
+        "aires et volumes (carreaux, section de cube, comprimés)",
+        "vitesses, distances et temps (trains, canoë, voyageurs)",
+        "mélange et concentration (solution à 30 % et 20 %)",
+        "longueur d'une ficelle (périmètre d'un cercle)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 20
+    },
+    {
+      "titre": "Systèmes d'équations",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "système de deux équations à deux inconnues (substitution, combinaison)",
+        "système avec inconnues au dénominateur (changement d'inconnues)",
+        "système avec radicaux",
+        "système à trois inconnues",
+        "système non linéaire (une équation du second degré)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 21
+    },
+    {
+      "titre": "Inéquations, intervalles et tableaux de signes",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "intervalles, réunion et intersection d'intervalles",
+        "inéquation du premier degré",
+        "tableau de signes d'un produit et d'un quotient",
+        "signe d'un trinôme du second degré (racines, positif à l'extérieur des racines)",
+        "inéquations avec quotients et valeurs interdites",
+        "inéquation avec radicaux (existence et signe)",
+        "discussion selon un paramètre (Ex 57, n entier)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": 21
+    },
+    {
+      "titre": "Fonctions : domaine, lecture graphique, comparaisons",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "domaine de définition (dénominateur non nul, racine carrée positive)",
+        "image et antécédent, lecture graphique",
+        "résoudre f(x) = k ou f(x) = g(x) graphiquement",
+        "signe d'une fonction (lecture graphique, ensemble où f est positive)",
+        "comparer (x + 1)² et x² selon le signe de x",
+        "encadrer x² à partir d'un encadrement de x"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 23
+    },
+    {
+      "titre": "Fonctions : transformations de courbes et trinômes",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "courbe image par symétrie (axe des abscisses, axe des ordonnées)",
+        "courbe image par translation de vecteur",
+        "courbe image par compression ou dilatation verticale",
+        "forme factorisée, forme développée d'un trinôme (lecture graphique : racines, sommet)",
+        "abscisse du sommet d'une parabole : −b/(2a)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": 24
+    },
+    {
+      "titre": "Fonctions : modélisation et extremums",
+      "debut": 10,
+      "fin": 11,
+      "notions": [
+        "fonction définie par morceaux (aire d'une figure selon la position d'un point)",
+        "fonction aire ou volume à optimiser (aire maximale, volume maximal)",
+        "distance minimale (somme de deux longueurs, trajet AMI)",
+        "fonction du second degré : maximum atteint au sommet",
+        "parabole et modèle physique (toboggan, bond d'une grenouille)",
+        "valeur absolue : somme de distances, nombre de solutions selon un paramètre",
+        "raisonnement par l'absurde sur une fonction (croissance stricte)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": 24
+    },
+    {
+      "titre": "Vecteurs : relation de Chasles, colinéarité, alignement",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "relation de Chasles et égalités de vecteurs",
+        "vecteurs colinéaires et points alignés",
+        "parallélogramme et égalités de vecteurs",
+        "placer un point défini par une relation vectorielle",
+        "coefficients x et y d'une combinaison AM = x AB + y AC",
+        "milieu d'un segment et vecteurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 25
+    },
+    {
+      "titre": "Repérage du plan : coordonnées, droites et configurations",
+      "debut": 12,
+      "fin": 13,
+      "notions": [
+        "coordonnées d'un vecteur et d'un milieu, centre de gravité",
+        "coordonnées du quatrième sommet d'un parallélogramme",
+        "nature d'un triangle (isocèle, rectangle, réciproque de Pythagore)",
+        "distance entre deux points, aire d'un triangle",
+        "repère non orthonormé (B ; BC ; BA) et coordonnées",
+        "équation de droite : vecteur directeur, coefficient directeur, équation cartésienne",
+        "droites parallèles et colinéarité (déterminant)",
+        "intersection de deux droites, aire d'un quadrilatère, distance d'un point à une droite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 26
+    }
+  ],
+  "remarques": "Livret de 27 pages au total (couverture = page 1 ; la page imprimée n correspond à la page PDF n+1). Les exercices sont en pages 3 à 13 (88 exercices, pictogrammes ★ pour la difficulté), les réponses en pages 14 à 27. Les réponses sont là pour presque tous les exercices, mais souvent réduites au résultat : seuls quelques exercices sont corrigés avec le raisonnement, comme l'annonce la préface. Dans le texte extrait : Ex 47 n'a que « Faire le calcul. » ; plusieurs corrigés s'arrêtent sur « ⇐⇒ . . . » (Ex 36.4, 36.6, 37.4) ; le corrigé de l'Ex 50 est illisible (équation mal extraite) ; Ex 38 et Ex 45 donnent seulement les solutions. Les organigrammes (Ex 23 à 28), les graphiques (Ex 60, 64, 65) et la plupart des figures (Ex 10, 41, 52, 66, 68, 69, 71, 74 à 79, 86) ne sont pas dans le texte : il faut le PDF pour les exercices qui en dépendent. Les radicaux, fractions et exposants sont souvent mal placés dans le texte extrait : relire les énoncés avant de les donner à un élève. Le livret ne couvre ni les statistiques, ni les probabilités, ni la trigonométrie, ni le théorème de Thalès, ni la dérivation ou les suites. La répartition 2de/1re est un classement à partir du contenu, pas une référence au programme officiel.",
+  "indexe_le": "2026-12-08"
+}

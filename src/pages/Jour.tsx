@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
-import { ClipboardCheck, FileText, Smile } from 'lucide-react'
+import { Camera, ClipboardCheck, FileText, Smile } from 'lucide-react'
 import { Block, Chargement, Erreur, LienBouton, Page, PageHeader, Vide } from '../components/ui'
-import MacStatut from '../components/MacStatut'
+import MacStatut, { type Etat } from '../components/MacStatut'
 import NotePassation from '../components/NotePassation'
 import { Avatar, ClasseChip } from '../components/Teintes'
 import { aujourdhui, dateLongue } from '../lib/dates'
 import { NOM_JOUR_SEANCE, derniereSeance, estJourDeSeance, joursEntre, prochaineSeance } from '../../shared/scolaire'
 import { useSession } from '../lib/session'
 import { useDonnees } from '../lib/useDonnees'
-import { nomEleve, type LigneSeance } from '../lib/types'
+import { nomEleve, type LigneSeance, type Travail } from '../lib/types'
 
 const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
@@ -26,6 +26,14 @@ export default function Jour() {
   const presents = seance ? donnees?.filter(e => e.presence === 'present' || e.presence === 'retard') ?? [] : []
   const aLire = (presents.length ? presents : pourLaSeance ?? []).filter(e => e.precedente?.note || e.precedente?.couleur === 'rouge')
   const reserve = donnees?.reduce((s, e) => s + e.reserve, 0) ?? 0
+  // Pendant la séance : où en sont les couleurs, les fiches que le Mac prépare, les copies photographiées.
+  const colores = presents.filter(e => e.couleur).length
+  const { donnees: etat } = useDonnees<Etat>(seance ? '/etat' : null)
+  const enPreparation = (etat?.file ?? 0) + (etat?.en_cours ?? 0)
+  const { donnees: travaux } = useDonnees<Travail[]>(seance ? '/travaux' : null)
+  const copiesDuJour = travaux?.filter(t => t.date === auj).reduce((n, t) => n + (t.copies?.length ?? 0), 0) ?? 0
+  const detailFiches = [reserve ? `${reserve} prête${reserve > 1 ? 's' : ''} à imprimer` : null,
+    enPreparation ? `${enPreparation} en préparation` : null].filter(Boolean).join(' · ') || 'Demander une fiche'
   const dans = joursEntre(auj, prochaine)
   const sousTitre = seance
     ? <>{majuscule(dateLongue(auj))} · <span className="font-semibold text-ink">jour de séance</span></>
@@ -38,11 +46,14 @@ export default function Jour() {
       {!donnees ? <Chargement /> : (
         <>
           <Block>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className={seance ? 'grid gap-3 sm:grid-cols-2' : 'grid gap-3 sm:grid-cols-3'}>
               <Raccourci to="/presences" icone={<ClipboardCheck size={20} />} titre={seance ? 'Faire l’appel' : 'Appel de dimanche dernier'}
                 detail={donnees.length ? `${pointes} sur ${donnees.length} pointés` : 'Ajoute d’abord les élèves'} />
-              <Raccourci to="/comportement" icone={<Smile size={20} />} titre="Comportement" detail={seance ? 'Couleur et note de fin de séance' : 'Les notes de dimanche dernier'} />
-              <Raccourci to="/fiches" icone={<FileText size={20} />} titre="Fiches" detail={reserve ? `${reserve} prête${reserve > 1 ? 's' : ''} à imprimer` : 'Demander une fiche'} />
+              <Raccourci to="/comportement" icone={<Smile size={20} />} titre="Comportement"
+                detail={!seance ? 'Les notes de dimanche dernier' : presents.length ? `${colores} sur ${presents.length} avec leur couleur` : 'Couleur et note de fin de séance'} />
+              <Raccourci to="/fiches" icone={<FileText size={20} />} titre="Fiches" detail={detailFiches} />
+              {seance && <Raccourci to="/travaux?nouveau=1" icone={<Camera size={20} />} titre="Photographier une copie"
+                detail={copiesDuJour ? `${copiesDuJour} copie${copiesDuJour > 1 ? 's' : ''} aujourd’hui` : 'Devoirs, contrôle : Claude suit son niveau'} />}
             </div>
           </Block>
           <Block title={seance ? 'À savoir aujourd’hui' : `À savoir pour ${NOM_JOUR_SEANCE}`} aside={presents.length ? 'élèves présents' : 'tous les élèves'}>

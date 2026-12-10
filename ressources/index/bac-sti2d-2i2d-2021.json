@@ -1,0 +1,420 @@
+{
+  "chapitres": [
+    {
+      "titre": "Présentation de la chaudière et de son fonctionnement",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "système technique et ses fonctions",
+        "fonctionnement d'une chaudière à granulés",
+        "stockage et alimentation en matière",
+        "silo textile et aspiration des granulés",
+        "combustion, échangeur air-eau, évacuation des fumées"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie 1 : gaz à effet de serre et énergies du chauffage",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "impact environnemental",
+        "analyse du cycle de vie",
+        "lecture de tableau et de graphique",
+        "calcul de pourcentage et comparaison de données",
+        "développement durable"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie 2 : particules fines PM10 et chauffage au bois",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "pollution atmosphérique",
+        "particules PM10 et santé",
+        "calcul de pourcentage",
+        "comparaison de solutions de chauffage"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie 3 : consommation annuelle de granulés et choix du silo",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "pouvoir calorifique inférieur",
+        "énergie thermique et rendement",
+        "masse volumique et conversion d'unités",
+        "volume de stockage et dimensionnement",
+        "lecture graphique de production et de consommation",
+        "développement durable : économie, social, environnement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie 4 : diagramme de blocs internes et flux",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "diagramme de blocs internes",
+        "flux d'information",
+        "flux de matière",
+        "flux d'énergie"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie 4 : puissance de chauffe et courbe de chauffe",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "régulation climatique et courbe de chauffe",
+        "quantité de chaleur Q = m·C·(f − i)",
+        "capacité thermique massique",
+        "puissance, énergie et durée",
+        "conversion de temps (minutes en secondes)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie 4 : débit de granulés et cycles de la vis de dosage",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "moto-réducteur et vitesse de rotation (tr/min)",
+        "volume utile et masse volumique",
+        "conversion d'unités (g/mm³, kg/m³)",
+        "débit massique",
+        "commande discontinue en cycles"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie 4 : mélange air-granulés, sonde lambda et régulation du volume d'air",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "richesse du mélange et coefficient lambda",
+        "zone idéale de combustion",
+        "masse volumique de l'air et débit volumique",
+        "chaîne d'information et d'action",
+        "régulation automatique en boucle",
+        "algorigramme : boucle Tant que, Si, consigne de vitesse"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents techniques DT1 : émissions de gaz à effet de serre et de particules",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "gaz à effet de serre et biomasse",
+        "répartition des énergies du chauffage des foyers",
+        "particules fines PM10 et leurs effets sur la santé",
+        "foyer ouvert et foyer fermé avec insert"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents techniques DT2 à DT5 : énergies, chaudière, vis de dosage et silo",
+      "debut": 13,
+      "fin": 14,
+      "notions": [
+        "pouvoir calorifique inférieur (PCi)",
+        "caractéristiques d'une chaudière (puissance, rendement, émissions)",
+        "vis de dosage et volume utile",
+        "masse volumique des granulés",
+        "dimensionnement d'un silo (volume, tonnage)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents techniques DT6 et DT7 : production de granulés et courbe de chauffe",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "production et consommation de granulés en France",
+        "lecture graphique",
+        "courbe de chauffe pour une régulation climatique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents techniques DT8 et DT9 : moto-réducteur et richesse du mélange",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "caractéristiques d'un moto-réducteur",
+        "rapport masse air / masse granulés",
+        "sonde lambda et zones de fonctionnement (riche, pauvre, idéale)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie A : capteurs de pesage et masse du silo",
+      "debut": 20,
+      "fin": 20,
+      "notions": [
+        "capteur de pesage et jauges de contrainte",
+        "déformation et signal électrique",
+        "charge équivalente et répartition des masses",
+        "capacité nominale d'un capteur"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie A : chaîne d'information de la mesure (amplificateur, CAN)",
+      "debut": 21,
+      "fin": 21,
+      "notions": [
+        "chaîne d'information",
+        "tension analogique et tension amplifiée",
+        "gain d'un amplificateur",
+        "conversion analogique-numérique",
+        "tension pleine échelle, quantum et résolution",
+        "nombre de bits d'un CAN"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie A : précision de la mesure et temps de consommation",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "erreur de mesure et précision",
+        "masse minimale détectée",
+        "calcul de durée à partir d'un débit",
+        "analyse critique d'une chaîne d'acquisition"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie B : algorithme de calcul de la masse de granulés",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "algorithme et variables (types entier, flottant, liste)",
+        "boucle Pour",
+        "accès à un élément de liste par son indice",
+        "fonction de lecture d'entrée analogique",
+        "conversion et partie entière (INT)",
+        "tare"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie B : requête HTTP GET et trame capturée",
+      "debut": 23,
+      "fin": 23,
+      "notions": [
+        "protocole HTTP et méthode GET",
+        "passage de paramètre dans une requête",
+        "trame réseau et lecture hexadécimale",
+        "code ASCII",
+        "vérification de la bonne réception d'une donnée"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie C : protocole eBUS, trames de requête et de réponse",
+      "debut": 23,
+      "fin": 24,
+      "notions": [
+        "bus de communication numérique série",
+        "architecture en nœuds et adresses",
+        "trame de requête et trame de réponse",
+        "adresse source et destination, contrôle CRC, ACQ",
+        "codage hexadécimal",
+        "bit de start, bit de stop, bit de poids faible en premier",
+        "débit en bits/s et durée de transmission"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie D : réseau domestique, adresses IP et MAC, trame Ethernet",
+      "debut": 25,
+      "fin": 25,
+      "notions": [
+        "réseau local et adresses IP (hexadécimal et décimal pointé)",
+        "adresse MAC",
+        "trame Ethernet",
+        "identification d'un appareil à partir d'une capture"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie D : client, serveur et base de données, diagramme de séquence",
+      "debut": 25,
+      "fin": 25,
+      "notions": [
+        "architecture client-serveur",
+        "diagramme de séquence",
+        "requête HTTP et page HTML",
+        "interrogation d'une base de données",
+        "algorigramme d'affichage conditionnel",
+        "seuils de référence et couleur d'affichage"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie E : dimensionnement de la base de données",
+      "debut": 26,
+      "fin": 26,
+      "notions": [
+        "taille d'un enregistrement (octets)",
+        "conversion octets et ko",
+        "horodatage",
+        "volume de stockage sur plusieurs années",
+        "viabilité d'une solution technique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents techniques DTS1 et DTS2 : capteur de pesage à jauges de contrainte",
+      "debut": 27,
+      "fin": 27,
+      "notions": [
+        "implantation des capteurs sous les pieds d'un silo",
+        "barreau métallique et zones de contrainte",
+        "jauge de contrainte et fil résistif"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents techniques DTS3 et DTS4 : caractéristiques du capteur et du CAN",
+      "debut": 28,
+      "fin": 28,
+      "notions": [
+        "tension différentielle d'un capteur en fonction de la charge et de la tension d'alimentation",
+        "valeur numérique N en fonction de la tension d'entrée",
+        "résolution d'un CAN"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents techniques DTS5 et DTS6 : schéma du réseau domestique et trame Ethernet",
+      "debut": 29,
+      "fin": 29,
+      "notions": [
+        "schéma d'un réseau local",
+        "serveur web et base de données hébergés",
+        "trame Ethernet"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Documents techniques DTS7 et DTS8 : trame HTTP capturée et table ASCII",
+      "debut": 30,
+      "fin": 30,
+      "notions": [
+        "trame en hexadécimal et en ASCII",
+        "table ASCII et correspondance hexadécimal-caractère",
+        "requête GET et paramètre masse"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle STI2D"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul, sans corrigé : corrige_page est null partout (le corrigé officiel est un autre PDF, à ajouter à la bibliothèque si on veut le relier). Le texte est exploitable, mais les schémas et graphiques ne passent pas dans le texte : à lire sur le PDF pour les valeurs de DT6 (production et consommation 2019, Q3.5), la courbe de DT7 (Q4.2), le graphe de DT9 (Q4.10), les courbes de DTS3 (Q A.5), les trames de DTS7 (Q B.3 et B.4), le chronogramme de la question C2, le schéma de DTS5 et la trame Ethernet de DTS6. Les symboles grecs et mathématiques ont disparu à l'extraction (λ de la sonde, ρ de la masse volumique de l'eau et de l'air, les rapports dans les formules de Q4.3, Q4.8 et A.8) : vérifier chaque formule sur l'image. Les tableaux de DRS1 à DRS6 et DR1-DR2 sont des feuilles à compléter : pas indexées comme chapitres, elles sont rattachées aux parties correspondantes. La page 2 (sommaire) et la page 19 (répartition de la partie spécifique : choix B ou C, A, D et E obligatoires) ne sont pas indexées. Le niveau est une estimation : les parties A à E (spécifique SIN) sont proposées en approfondi, sauf la partie E et la partie A.9-A.10 en classe.",
+  "indexe_le": "2026-12-08"
+}

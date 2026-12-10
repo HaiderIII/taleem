@@ -1,0 +1,121 @@
+{
+  "chapitres": [
+    {
+      "titre": "Responsabilité du fait des animaux : gardien et présomption de responsabilité",
+      "debut": 2,
+      "fin": 4,
+      "notions": [
+        "responsabilité civile délictuelle",
+        "responsabilité du fait des animaux (art. 1243)",
+        "propriétaire et gardien de l'animal",
+        "garde de l'animal",
+        "présomption de responsabilité",
+        "dommage causé par un animal",
+        "confier son animal (vétérinaire, chenil, ami)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Responsabilité civile délictuelle : fait personnel, négligence et réparation du dommage",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "responsabilité civile délictuelle",
+        "fait générateur",
+        "faute, négligence, imprudence (art. 1240 et 1241)",
+        "fait d'autrui et choses sous sa garde (art. 1242)",
+        "dommage et préjudice (dommages corporels, perte de revenus)",
+        "réparation du dommage",
+        "qualification juridique des parties (victime, responsable)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Causes d'exonération : faute de la victime, force majeure et responsabilité partagée",
+      "debut": 2,
+      "fin": 4,
+      "notions": [
+        "cause étrangère",
+        "exonération totale ou partielle de responsabilité",
+        "force majeure",
+        "faute de la victime",
+        "responsabilité partagée",
+        "rôle de la jurisprudence (arrêt de la cour d'appel de Riom, Cour de cassation du 7 avril 2022)",
+        "finalité du droit de la responsabilité : indemniser la victime"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Chômage et politiques de l'emploi : politiques actives et passives",
+      "debut": 5,
+      "fin": 8,
+      "notions": [
+        "chômage structurel",
+        "taux de chômage",
+        "politique active de l'emploi",
+        "politique passive de l'emploi",
+        "assurance-chômage",
+        "dégressivité des allocations chômage",
+        "coût du travail",
+        "formation professionnelle et alternance"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Inégalités sur le marché du travail : diplôme, âge, catégorie socioprofessionnelle, sexe",
+      "debut": 5,
+      "fin": 7,
+      "notions": [
+        "inégalités sur le marché du travail",
+        "taux de chômage selon le diplôme, l'âge et la CSP",
+        "chômage des jeunes et des non-qualifiés",
+        "sous-emploi (temps partiel subi)",
+        "inégalités femmes-hommes sur le marché du travail",
+        "précarité de l'emploi (CDD, intérim)",
+        "lecture d'un tableau statistique (lecture, champ, source)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Mesures publiques contre le chômage : contrats aidés, formation, réforme de l'assurance-chômage",
+      "debut": 6,
+      "fin": 8,
+      "notions": [
+        "contrat aidé",
+        "effet d'enfermement",
+        "capital humain",
+        "subvention à l'embauche et exonération de cotisations",
+        "réforme de l'assurance-chômage (conditions d'ouverture de droits)",
+        "salaire minimum",
+        "évaluation d'une politique publique (effets positifs et pervers)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet officiel seul, sans corrigé (corrige : non), donc corrige_page null. Le texte est propre dans l'ensemble, avec 8 pages (pagination 1/8 à 8/8 ; la couverture annonce « 10 pages », ce qui ne correspond pas au fichier). Points à vérifier : l'annexe 4 (sous-emploi selon le sexe) n'est qu'un graphique, et seule la valeur de lecture 6,2 % des femmes en emploi est présente, donc les chiffres des hommes et l'évolution sont absents ; l'annexe 2 contient un crochet « [développement du] » et l'annexe 3 une phrase tronquée (« La loi précise que donc… ») ; des passages sont entre crochets [...] dans les extraits de textes. Le titre de la bibliothèque mentionne « Polynésie » mais le texte ne le dit pas. Le sujet ne comporte pas de barème ni de consignes de correction ; les chapitres juridiques sont pages 2 à 4, les économiques pages 5 à 8, avec chevauchements voulus entre chapitres de thèmes proches.",
+  "indexe_le": "2026-12-08"
+}

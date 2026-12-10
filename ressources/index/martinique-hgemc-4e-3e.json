@@ -1,0 +1,90 @@
+{
+  "chapitres": [
+    {
+      "titre": "Géographie : se repérer dans l'espace",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "continents",
+        "océans",
+        "lignes imaginaires : équateur, tropiques du Cancer et du Capricorne, cercles polaires arctique et antarctique",
+        "métropoles mondiales",
+        "points de passage stratégiques",
+        "planisphère"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Histoire : se repérer dans le temps (repères de 5e et de 4e)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "repères chronologiques de 5e et de 4e : Hégire (622), découverte de l'Amérique (1492), règne personnel de Louis XIV (1661-1715), suffrage universel masculin (1848), lois Ferry (1881-1882), loi de séparation des Églises et de l'État (1905), prise de la Bastille (14 juillet 1789), Déclaration des droits de l'homme et du citoyen (26 août 1789)",
+        "personnages et lieux de 4e : Tiers-État, Comité de salut public, Bastille, Napoléon Ier, philosophes des Lumières (séparation des pouvoirs, tolérance religieuse), peinture de la répression espagnole, machine à vapeur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Lexique de géographie",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "métropole",
+        "mondialisation",
+        "exode rural",
+        "croissance urbaine",
+        "émigration"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Lexique d'histoire",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "traite négrière triangulaire",
+        "colonie",
+        "Code noir (1685)",
+        "démocratie",
+        "syndicat"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "EMC : analyser et comprendre un document (la liberté)",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "liberté",
+        "libertés individuelles : liberté de pensée, de conscience, d'opinion",
+        "libertés collectives : liberté d'association, de manifester, de vote",
+        "loi : encadrer la liberté, protéger le bien-être de tous",
+        "Déclaration des droits de l'homme et du citoyen, article 4",
+        "responsabilité liée à la liberté"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Livret de révisions de 7 pages sans corrigé : aucune page de réponses, donc corrige_page à null partout. Page 1 : couverture et consignes, sans chapitre. Pages 2-3 : les réponses (continents 1 à 6, océans A à E, métropoles et points de passage) reposent sur un planisphère en image, absent du texte extrait ; impossible de vérifier les réponses attendues à partir du texte. Page 3 : la numérotation des points de passage est fautive (le repère « 3 » figure deux fois, le second devrait être « 4 »). Page 4 : l'exercice 1 est un appariement dont la colonne de droite est mélangée (voulu). Page 5 : lexique de géographie et d'histoire, définitions à compléter, sans liste de mots fournie. Pages 6-7 : texte d'EMC avec questions de compréhension et activité d'écriture libre ; la page 7 contient aussi quatre liens YouTube (Révolution industrielle, conquêtes coloniales, IIIe République, tourisme), non indexés comme chapitres. Les grilles « Niveau de maîtrise » (insuffisante, fragile, satisfaisante, très bonne) de chaque page donnent des compétences utiles au suivi, sans être des chapitres. Le livret ne contient aucun contenu de 3e, malgré son titre « de la 4e vers la 3e » : il révise la 4e et prépare la 3e. Fautes repérées : « Aout » (août) et « Connaitre » (connaître), sans accent.",
+  "indexe_le": "2026-12-08"
+}

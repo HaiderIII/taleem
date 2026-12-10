@@ -1,0 +1,83 @@
+{
+  "chapitres": [
+    {
+      "titre": "Commentaire : la montée de la peur dans un château hanté (Huysmans, En rade, 1887)",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "commentaire de texte en deux axes : mise en scène de l'inquiétude et de l'effroi, puis jeu avec la peur et mise à distance",
+        "le roman et le récit du Moyen Âge au XXIe siècle : récit fantastique, lieu hanté, suspense",
+        "point de vue interne : les pensées et les sensations de Jacques sont racontées de l'intérieur",
+        "progression de la tension : crescendo des bruits, retours en arrière, hésitation du personnage",
+        "peur de l'inconnu opposée au danger connu (l. 10-14), analyse de la peur",
+        "figures de style : personnification (« les murs s'étiraient »), comparaison et métaphore (« deux rouelles de phosphore », « une lutte corps à corps »), champ lexical de l'effroi et du bruit",
+        "rythme des phrases, ponctuation, effet de chute avec le chat-huant révélé",
+        "lecture critique : se moquer de sa propre peur, se rassurer par la raison, ce que le texte fait au lecteur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contraction (184 mots) et essai : la parole et la bonne éducation (Atlan et Droit ; Rabelais, Gargantua)",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "contraction de texte : 184 mots, tolérance de 10 % (165 à 203 mots), repère toutes les 50 mots, nombre de mots indiqué à la fin",
+        "repérer la thèse, les arguments et les exemples d'un texte argumentatif, puis les reformuler avec ses propres mots",
+        "objet d'étude : la littérature d'idées du XVIe siècle au XVIIIe siècle",
+        "parcours : la bonne éducation ; Rabelais, Gargantua, chapitres XI à XXIV (éducation humaniste)",
+        "essai argumenté : question « Est-il essentiel d'apprendre à échanger dans une bonne éducation ? », plan organisé, thèse, arguments, exemples, ouverture",
+        "prendre appui sur plusieurs textes : Rabelais, le texte de la contraction, les œuvres étudiées dans l'année",
+        "lexique de l'argumentation : concession, cause, conséquence, opposition"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contraction (192 mots) et essai : peindre les hommes, entre caricature et simplification (La Bruyère, Les Caractères ; Durand)",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "contraction de texte : 192 mots, tolérance de 10 % (173 à 211 mots), repère toutes les 50 mots",
+        "reformuler une idée philosophique : la notion de caractère, la réduction, le « socio-type »",
+        "objet d'étude : la littérature d'idées du XVIe siècle au XVIIIe siècle ; parcours : peindre les hommes, examiner la nature humaine",
+        "genres de la satire et du portrait moral : maxime, réflexion, portrait, caricature, humour",
+        "La Bruyère, moraliste, et Théophraste : tradition de la peinture des mœurs",
+        "essai argumenté : « Peut-on échapper à la simplification et à la caricature… ? », nuancer une thèse, exemples tirés des œuvres étudiées et de sa culture",
+        "citations et sources : bien identifier l'auteur de chaque idée (Zola, Barthes, Arendt, Spinhirny)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contraction (192 mots) et essai : écrire et combattre pour l'égalité (Olympe de Gouges ; Zeniter)",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "contraction de texte : 192 mots, tolérance de 10 % (173 à 211 mots), repère toutes les 50 mots",
+        "discours à la première personne (énonciation), doute et examen de soi dans un texte d'idées",
+        "objet d'étude : la littérature d'idées du XVIe siècle au XVIIIe siècle ; parcours : écrire et combattre pour l'égalité",
+        "Olympe de Gouges, Déclaration des droits de la femme et de la citoyenne : préambule et postambule, droits et égalité",
+        "littérature engagée : rôle de l'écrivain, utilité et limites de l'écriture, engagement politique",
+        "essai argumenté : « À quoi ça sert, tout ça ? » (question de Zeniter reprise), plan organisé, arguments et exemples",
+        "citations dans un texte : Sarraute, Fuentes, Gary, Divry, et la façon de les introduire et de les commenter"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet officiel complet (9 pages, Bac techno 2025, français, épreuve anticipée) : les trois sujets en parallèle (commentaire, contraction + essai A, B ou C) sont traités comme des chapitres séparés, un seul est à traiter par élève. Les bornes de pages viennent des pieds de page « page n/9 » (le texte n'a pas de saut de page explicite). La page 1 est la couverture (durée, coefficient, consignes générales), non indexée. Aucun corrigé, aucune grille de notation ni barème détaillé dans le PDF : corrige_page est null partout. Les textes sont complets, avec leurs notes de bas de page, et l'extraction est propre (pas de tableau ni d'image). Niveau : le commentaire est noté « classe », les trois contraction + essai « approfondi » (choix d'indexation, la source ne le précise pas). Les word-counts des contractions (184, 192, 192 mots) figurent dans les notions pour pouvoir fabriquer des fiches de contraction calibrées.",
+  "indexe_le": "2026-12-08"
+}

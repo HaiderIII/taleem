@@ -1,0 +1,188 @@
+{
+  "chapitres": [
+    {
+      "titre": "Les transformations numériques et l'intelligence collective (présentation du parcours)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "transformations numériques des organisations",
+        "technologies numériques : intelligence artificielle, automatisation, robotique",
+        "progiciel de gestion intégré",
+        "espace numérique de travail (ENT)",
+        "système d'information",
+        "intelligence collective",
+        "opportunités et risques du numérique",
+        "agilité ou rigidité organisationnelle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "1.1 Mener une recherche et une veille d'information",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "qualité d'une information et de sa source",
+        "moteur de recherche et publicité",
+        "requête avancée",
+        "adresse web (URL)",
+        "veille informationnelle",
+        "réseau social, lettre d'abonnement, alerte"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "1.2 Gérer des données",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "fichiers et dossiers",
+        "métadonnées d'un fichier",
+        "solutions de stockage (supports amovibles, services en ligne)",
+        "arborescence de fichiers",
+        "enregistrement d'un document"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "1.3 Traiter des données",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "tableur : calculs, formules",
+        "graphique",
+        "données ouvertes (open data)",
+        "format de fichier de tableur",
+        "saisie et manipulation de données",
+        "visualisation de données",
+        "vocabulaire des données (données massives)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "2.2 Partager et publier",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "réseaux sociaux : vocabulaire et fonctionnement",
+        "diversité des réseaux sociaux",
+        "modèle économique des réseaux sociaux",
+        "hashtag et mention"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "2.3 Collaborer",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "agenda en ligne",
+        "sondage en ligne",
+        "édition collaborative d'un document partagé",
+        "outils d'édition collaborative en ligne"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "2.4 S'insérer dans le monde numérique",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "GAFAM et enjeux associés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "3.1 Développer des documents textuels",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "diaporama : mise en forme, contenu, formats de fichier",
+        "mise en forme des caractères",
+        "alignement, interligne et styles de paragraphe",
+        "traitement de texte et formats de fichier"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "3.2 Développer des documents multimédia",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "acquisition et recomposition d'une image",
+        "formats de son et de vidéo",
+        "retouche d'image et formats de fichier",
+        "redimensionnement d'une image matricielle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "4.2 Protéger les données personnelles et la vie privée",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "données à caractère personnel",
+        "diffusion publique de données personnelles",
+        "loi informatique et libertés, autorité de contrôle",
+        "offres promotionnelles et courriers non sollicités",
+        "traces de navigation : historique et cookies"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "5.2 Construire un environnement numérique",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "gestes de base de la navigation (clic droit, double clic, raccourcis clavier)",
+        "ports des équipements informatiques"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Ce n'est pas un cours avec exercices : c'est une liste de « sujets Pix » (compétences numériques à évaluer sur la plateforme Pix, environ 47 sujets) rangés par domaine. Pas de corrigé, pas de consigne, donc rien à reprendre tel quel dans une fiche : utile comme carte des compétences numériques du programme et pour cadrer une fiche (ex. 1.3 tableur, 4.2 données personnelles). Les intitulés sont des compétences, pas des notions de cours : les notions ci-dessus sont reformulées avec les mots de l'école. Le document ne donne aucun exemple ni contexte d'entreprise, et la page 1 ne couvre que l'introduction (thèmes 1 et 2 des questions de gestion ; le thème 1 n'est présenté qu'à travers le « Lien programmes »). Le texte extrait se termine sur « Ports informatiques » en page 3 : vérifier sur le PDF s'il n'y a pas une suite (domaine 5.1, 5.3 ou autres sujets) qui n'aurait pas été extraite. Le parcours est à usage de test Pix : à utiliser comme référentiel, pas comme source d'exercices.",
+  "indexe_le": "2026-12-08"
+}

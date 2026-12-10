@@ -44,7 +44,7 @@ const MODELES = {
 const JETON_CLAUDE = env('CLAUDE_CODE_OAUTH_TOKEN', '')
 // Effort de réflexion (low, medium, high) : plus bas = plus rapide. Vide : celui de Claude Code.
 const EFFORT = env('TALEEM_EFFORT', '')
-const ATTENTE_COPIES_MS = 10 * 60e3
+const ATTENTE_COPIES_MS = Number(env('TALEEM_ATTENTE_COPIES_MIN', 10)) * 60e3
 // La nuit (heures du Mac), quand rien n'attend, Claude indexe la bibliothèque : un PDF à la
 // fois, au plus TALEEM_INDEX_PAR_NUIT par nuit, pour ne pas entamer le quota de la semaine.
 const NUIT = [Number(env('TALEEM_NUIT_DEBUT', 1)), Number(env('TALEEM_NUIT_FIN', 6))]
@@ -53,7 +53,8 @@ const DUREE_MAX_MS = 15 * 60e3
 // Demandes de fiches traitées en même temps (une seule à la fois par élève, pour qu'elles
 // ne se répètent pas). Le reste (copies, réserve, index) attend que la file soit vide.
 const EN_MEME_TEMPS = Math.max(1, Number(env('TALEEM_EN_MEME_TEMPS', 3)))
-const fichierEtat = join(homedir(), '.taleem-veilleur.json')
+// TALEEM_ETAT : un autre fichier d'état, pour un second veilleur (essais sur un site local).
+const fichierEtat = env('TALEEM_ETAT', '') || join(homedir(), '.taleem-veilleur.json')
 
 function lireEnvAgent() {
   const f = join(racine, '.env.agent')
@@ -76,6 +77,15 @@ function noterReserve() {
 /** La nuit en cours est comptée à la date du soir où elle a commencé. */
 const nuitDe = (d = new Date()) => { const x = new Date(d); if (x.getHours() < 12) x.setDate(x.getDate() - 1); return x.toISOString().slice(0, 10) }
 export const estLaNuit = (d = new Date(), [debut, fin] = NUIT) => d.getHours() >= debut && d.getHours() < fin
+// Pendant la séance (dimanche, heures du Mac), les trois places vont aux fiches demandées :
+// copies et réserve attendent la fin. TALEEM_SEANCE : « jour début fin », 0 = dimanche.
+const SEANCE = (env('TALEEM_SEANCE', '0 13:30 17:30')).split(/\s+/)
+const minutes = (hm) => { const [h, m = '0'] = hm.split(':'); return Number(h) * 60 + Number(m) }
+/** Vrai pendant la séance : pas de tâche de fond, pour que les demandes trouvent une place. */
+export const estLaSeance = (d = new Date(), [j, debut, fin] = SEANCE) => {
+  const m = d.getHours() * 60 + d.getMinutes()
+  return d.getDay() === Number(j) && m >= minutes(debut) && m < minutes(fin)
+}
 function noterIndex() {
   const e = etat()
   const n = e.nuit === nuitDe() ? (e.index ?? 0) + 1 : 1
@@ -99,11 +109,13 @@ function lancer(cle, libelle, tache) {
     .catch(e => journal(`erreur (${libelle}) :`, e.message))
     .finally(() => { enCours.delete(cle); travailEnCours = [...enCours.values()].join(', '); void pouls() })
 }
+/** Places prises par une tâche de fond (copies, réserve, index) : le site les retire des places libres. */
+const tachesDeFond = () => [...enCours.keys()].filter(k => k.startsWith('fond:')).length
 /** Quota Claude atteint : plus rien n'est lancé avant cette date (ms). */
 let pauseJusqua = 0
 async function pouls() {
   const pause = pauseJusqua > Date.now() ? new Date(pauseJusqua).toISOString() : null
-  try { await appel('/agent/pouls', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ travail: travailEnCours, pause }) }) }
+  try { await appel('/agent/pouls', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ travail: travailEnCours, pause, fond: tachesDeFond() }) }) }
   catch (e) { journal('pouls :', e.message) }
 }
 
@@ -497,14 +509,14 @@ async function tour() {
   if (pauseJusqua > Date.now()) return
   const t = await appel('/agent/travail')
   const demandes = [...enCours.keys()].filter(k => k.startsWith('demande:')).length
-  const fond = [...enCours.keys()].some(k => k.startsWith('fond:'))
   // Une tâche de fond (réserve, copies) occupe une place tant qu'elle tourne.
-  const places = EN_MEME_TEMPS - demandes - (fond ? 1 : 0)
+  const places = EN_MEME_TEMPS - demandes - tachesDeFond()
   for (const d of aLancer(t.demandes, clesOccupees(), places)) {
     void lancer(`demande:${d.id}|eleve:${d.eleve_id}`, `fiche pour ${d.prenom}`, () => traiterDemande(d))
   }
   // Le reste, un à la fois, seulement quand aucune demande n'attend ni ne tourne.
   if (t.demandes.length || enCours.size) return
+  if (estLaSeance()) return
   const copie = t.copies.find(c => Date.now() - Date.parse(c.derniere) > ATTENTE_COPIES_MS)
   if (copie) return void lancer(`fond:copies|eleve:${copie.eleve_id}`, `lecture des copies de ${copie.prenom}`, () => lireCopies(copie))
   if (reserveDuJour() < RESERVE_PAR_JOUR) {

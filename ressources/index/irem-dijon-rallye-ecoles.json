@@ -1,0 +1,578 @@
+{
+  "chapitres": [
+    {
+      "titre": "Étape 1, ex. 1 : Retour à la case départ (trouver le nombre d'une case)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "remonter un programme de calcul (opérations inverses)",
+        "multiplier et diviser par un petit nombre (×3, :2)",
+        "additions et soustractions dans un programme enchaîné",
+        "tâtonnement organisé (essais croissants ou décroissants)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": 26
+    },
+    {
+      "titre": "Étape 1, ex. 2 : Les rectangles (compter les rectangles d'une figure)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "reconnaître un rectangle, un carré étant un rectangle",
+        "repérer des sous-figures dans une figure plus grande",
+        "dénombrement méthodique par taille de rectangle",
+        "sommets, côtés, segments horizontaux et verticaux"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": 27
+    },
+    {
+      "titre": "Étape 1, ex. 3 : Les drapeaux (combien de drapeaux différents ?)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "dénombrement par arbre des choix (3 couleurs, 3 zones)",
+        "produit de nombres (3 × 3 × 3 = 27)",
+        "répétition de couleurs autorisée ou non",
+        "organiser une liste complète sans oublier de cas"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": 28
+    },
+    {
+      "titre": "Étape 1, ex. 4 : Les glaces déformantes (reconstituer une figure à partir de bandes)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "repérage sur un quadrillage et lignes du quadrillage",
+        "reproduction d'une figure sur quadrillage déformé",
+        "initiation à la perspective cavalière et linéaire",
+        "assemblage de morceaux de figure sans chevauchement"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 30
+    },
+    {
+      "titre": "Étape 1, ex. 5 : Au terrain de foot (heures et durées)",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "lire et écrire l'heure (heures et minutes)",
+        "ajouter et soustraire des minutes avec passage de l'heure",
+        "ordonner des horaires",
+        "calcul sur des nombres complexes (heures, minutes)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 32
+    },
+    {
+      "titre": "Étape 1, ex. 6 : Le carré caché (somme de neuf nombres dans une grille de 100)",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "numération : position d'un nombre dans une grille de 100 (lignes et colonnes)",
+        "addition de neuf nombres et sommes à atteindre",
+        "chiffre des unités d'une somme",
+        "recherche par encadrement et essais raisonnés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 33
+    },
+    {
+      "titre": "Étape 1, ex. 7 : À la cafétéria (deux prix, un total de 96 €)",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "multiplication et addition (9 € et 12 € par repas)",
+        "décomposer un nombre en somme de deux produits",
+        "tâtonnement par encadrement",
+        "toutes les solutions d'un problème"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 36
+    },
+    {
+      "titre": "Étape 1, ex. 8 : Le calendrier perpétuel (chiffres sur les faces de deux cubes)",
+      "debut": 10,
+      "fin": 11,
+      "notions": [
+        "numération : chiffres des dizaines et des unités",
+        "écrire les dates du mois (01 à 31) avec des chiffres",
+        "symétrie centrale (le 6 et le 9 se correspondent)",
+        "dénombrement des faces disponibles et raisonnement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 38
+    },
+    {
+      "titre": "Étape 1, ex. 9 : 29 février (quel jour de la semaine ?)",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "semaine de 7 jours et calcul avec les jours",
+        "division euclidienne par 7 (le reste donne le décalage)",
+        "année de 365 ou 366 jours",
+        "calendrier et jours de la semaine"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 39
+    },
+    {
+      "titre": "Étape 1, ex. 10 : Quel désordre ! (retrouver deux additions)",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "additions posées et numération (unités, dizaines, centaines)",
+        "recherche organisée de solutions multiples",
+        "sommes qui donnent 30 et 40 (compléments à la dizaine)",
+        "signes opératoires et écriture des nombres (zéros en tête)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 39
+    },
+    {
+      "titre": "Étape 2, ex. 1 : Sudoku (4 lettres sur une grille 4 × 4)",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "logique et déduction",
+        "règles de lignes, colonnes et carrés de 2 × 2",
+        "repérer en premier les cases faciles à compléter",
+        "observation et organisation"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": 40
+    },
+    {
+      "titre": "Étape 2, ex. 2 : Pauvre Nestor (chemin sur un cube par additions et soustractions)",
+      "debut": 14,
+      "fin": 14,
+      "notions": [
+        "calcul mental : ajouter 5 et soustraire 3",
+        "enchaîner des calculs pour suivre un chemin",
+        "repérer les faces et les cases voisines d'un cube",
+        "choix et impasses dans un parcours"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": 40
+    },
+    {
+      "titre": "Étape 2, ex. 3 : L'autocollant porte-bonheur (aire en carreaux et demi-carreaux)",
+      "debut": 14,
+      "fin": 14,
+      "notions": [
+        "mesurer une aire en carreaux, sans formule",
+        "demi-carreaux et additions (18 + 20 demi-carreaux = 28)",
+        "unités d'aire",
+        "conservation des aires et des longueurs par symétrie"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": 41
+    },
+    {
+      "titre": "Étape 2, ex. 4 : Le pont suspendu (traverser à quatre avec des masses limitées)",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "additions de masses en kilogrammes",
+        "comparaison à une limite (150 kg)",
+        "soustraction pour trouver ce qu'il reste à charger",
+        "organiser toutes les solutions (arbre de dénombrement)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": 42
+    },
+    {
+      "titre": "Étape 2, ex. 5 : Noir, c'est noir (axe de symétrie d'une figure)",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "symétrie axiale : repérer un axe de symétrie",
+        "reproduire une figure symétrique par rapport à un axe",
+        "recherche systématique des axes possibles",
+        "vocabulaire des polygones (zones, côtés)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 44
+    },
+    {
+      "titre": "Étape 2, ex. 6 : Les diodes de la calculette (compter des segments allumés)",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "numération : écrire les nombres de 0 à 30",
+        "additions de nombres répétés (50 + 70 + 100 + 11)",
+        "tableau de données (nombre de diodes par chiffre)",
+        "multiplication par 10 pour compter les dizaines"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 45
+    },
+    {
+      "titre": "Étape 2, ex. 7 : La combinaison mystérieuse (chiffres d'un nombre de six chiffres)",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "numération : chiffres des unités, dizaines, centaines, milliers",
+        "nombres pairs et impairs",
+        "double et moitié d'un nombre",
+        "raisonnement par élimination de cas et somme de chiffres"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 46
+    },
+    {
+      "titre": "Étape 2, ex. 8 : Les cubes de mon petit frère (empiler 108 cubes)",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "somme des premiers nombres entiers (1 + 2 + … + 14)",
+        "addition répétée et stratégie de dessin",
+        "encadrer un résultat (105 et 120 autour de 108)",
+        "nombres triangulaires (extension)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 47
+    },
+    {
+      "titre": "Étape 2, ex. 9 : L'itinéraire du tram (compléter les horaires)",
+      "debut": 17,
+      "fin": 17,
+      "notions": [
+        "lire et compléter un horaire",
+        "addition et soustraction de durées en heures et minutes",
+        "raisonnement : même distance, même durée de trajet",
+        "calcul sur des nombres complexes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 48
+    },
+    {
+      "titre": "Étape 2, ex. 10 : Les marguerites (le dernier pétale)",
+      "debut": 17,
+      "fin": 17,
+      "notions": [
+        "division avec reste (259 839 : 6 = 43 306 reste 3)",
+        "cycle répété de six étapes",
+        "lien entre le reste et la position dans le cycle",
+        "raisonnement sur les multiples"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 49
+    },
+    {
+      "titre": "Étape 3, ex. 1 : Le minimum de couleurs (régions de la figure)",
+      "debut": 18,
+      "fin": 18,
+      "notions": [
+        "dénombrer des figures (7 cercles)",
+        "colorier une figure avec le moins de couleurs possible",
+        "régions voisines et régions qui ne se touchent qu'en un point",
+        "raisonnement par cas (deux couleurs suffisent ici)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": 50
+    },
+    {
+      "titre": "Étape 3, ex. 2 : Des suites de nombres (règles d'ajout et de multiplication)",
+      "debut": 18,
+      "fin": 18,
+      "notions": [
+        "suite régulière : ajouter toujours le même nombre",
+        "suite multiplicative : multiplier toujours par le même nombre (×3)",
+        "découvrir la règle à partir des termes connus",
+        "différences entre termes successifs (+1, +2, +3…)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": 51
+    },
+    {
+      "titre": "Étape 3, ex. 3 : En plein dans le mille ! (flèches sur une cible)",
+      "debut": 19,
+      "fin": 19,
+      "notions": [
+        "addition de points (1000, 500, 200, 100)",
+        "décomposer un total en sommes de points",
+        "soustraction de pénalités (−150 points hors cible)",
+        "chercher toutes les solutions d'un problème avec contraintes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": 52
+    },
+    {
+      "titre": "Étape 3, ex. 4 : Les camions (14 véhicules, 64 roues)",
+      "debut": 20,
+      "fin": 20,
+      "notions": [
+        "problème à deux inconnues (voitures et camions)",
+        "tableau de recherche systématique",
+        "multiplication par 4 et par 6 (roues)",
+        "système de deux équations (extension)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": 53
+    },
+    {
+      "titre": "Étape 3, ex. 5 : Les chiens de monsieur Hugo (caniches jeunes et vieux)",
+      "debut": 20,
+      "fin": 20,
+      "notions": [
+        "raisonner avec deux caractères (caniches, jeunes)",
+        "énumérer tous les cas possibles",
+        "addition et soustraction pour trouver le nombre minimum",
+        "vérifier une solution avec le total donné"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 54
+    },
+    {
+      "titre": "Étape 3, ex. 6 : Les pièces de monnaie (sommes possibles avec 20, 10, 5 et 1 centimes)",
+      "debut": 20,
+      "fin": 20,
+      "notions": [
+        "sommes de pièces en centimes",
+        "additions de deux, trois ou quatre nombres",
+        "dénombrement par arbre ou par tableau",
+        "nombre de combinaisons sans somme nulle (2⁴ − 1, extension)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 55
+    },
+    {
+      "titre": "Étape 3, ex. 7 : L'hôtel d'Hexa l'abeille (agrandissements en hexagones)",
+      "debut": 21,
+      "fin": 21,
+      "notions": [
+        "suite de nombres par étapes (1 + 6 + 12 + 18 + 24)",
+        "multiplication par 6 et additions successives",
+        "reconnaître des hexagones qui pavent le plan",
+        "nombres hexagonaux centrés (extension)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 57
+    },
+    {
+      "titre": "Étape 3, ex. 8 : Les bonbons (partage en 4 puis en 5 parts)",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "division avec reste (partage équitable)",
+        "multiples de 4 et de 5 et reste",
+        "tester des valeurs dans un encadrement",
+        "raisonnement par contraintes successives"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 60
+    },
+    {
+      "titre": "Étape 3, ex. 9 : Qui s'y frotte s'y pique (trois cartes, permutations)",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "permutations de trois objets (six dispositions)",
+        "dénombrement exhaustif de tous les cas",
+        "raisonnement par cas pour conclure (1 cas sur 6, 5 cas sur 6)",
+        "ordre et échanges successifs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 61
+    },
+    {
+      "titre": "Étape 3, ex. 10 : Drôle de calculatrice (+1 et ×2 pour afficher 2012)",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "opérations inverses (diviser par 2, retrancher 1)",
+        "puissances de 2 et multiplications répétées",
+        "raisonnement sur le chemin le plus court",
+        "écrire une suite d'opérations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 63
+    },
+    {
+      "titre": "Bonus : message-mystère CE2 (doubles, moitiés, chiffres, périmètres)",
+      "debut": 65,
+      "fin": 65,
+      "notions": [
+        "doubles, moitiés, tiers",
+        "tables de multiplication (3 × 7, 8 × 4, 9 × 3)",
+        "numération : chiffre des centaines, nombre de dizaines et de milliers",
+        "périmètre d'un carré et d'un triangle",
+        "nombre de jours dans une année, de secondes dans une heure"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": 68
+    },
+    {
+      "titre": "Bonus : message-mystère CM1 (décimaux, conversions, fractions)",
+      "debut": 66,
+      "fin": 66,
+      "notions": [
+        "fractions simples (dixième, quart, tiers, moitié)",
+        "décimaux : centièmes, additions (12,62 + 59), multiplication par 10",
+        "conversions (kg et tonnes, secondes et minutes, mm et cm)",
+        "périmètre et aire d'un carré",
+        "nombres : million, nombre de chiffres"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1"
+      ],
+      "corrige_page": 68
+    },
+    {
+      "titre": "Bonus : message-mystère CM2 (grands nombres, décimaux, conversions)",
+      "debut": 67,
+      "fin": 67,
+      "notions": [
+        "grands nombres : million, milliard, nombre de chiffres",
+        "décimaux : additions, multiplications par 10 et 100, 0,5 × 3",
+        "divisions : tiers, dixième, moitié, partie entière",
+        "conversions (m et cm, t et kg, h, min et s)",
+        "aire et périmètre (carré de côté 11 cm, triangle de côté 0,5 cm)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 68
+    },
+    {
+      "titre": "Bonus : histoires écrites par des élèves (les nombres en récit)",
+      "debut": 69,
+      "fin": 69,
+      "notions": [
+        "rédiger un court récit dont le héros est un nombre",
+        "ordre des nombres (1 à 5, classement)",
+        "écriture chiffrée et valeur d'un chiffre (0, 5 et 5)",
+        "lecture et réécriture d'histoires mathématiques"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte utilisable, mais pas propre. Les numéros d'exercices, les consignes et les réponses sont lisibles, et les corrigés de l'étape 3 (p. 50 à 63) passent bien. Pertes : fractions, exposants et formules sont aplatis (ex. p. 5 « 12 3 = 36 », p. 39 « 3 365 + 1 366 = 1 461 = 208 7 + 5 », formules de l'hôtel p. 57 et de la combinatoire p. 29 illisibles). Plusieurs énoncés sont des figures dont le texte ne garde que la consigne : étape 1 ex. 1, 2, 4 (glaces, seule la consigne est là, pas de solution écrite p. 30-31) ; étape 2 ex. 3, 5, 8 (cubes) ; étape 3 ex. 1 (cercles), 3 (cible sans schéma), 7 (hôtel). À voir sur le PDF avant de fabriquer une fiche. Les numéros de page sont ceux imprimés en bas de page (cohérents avec le sommaire p. 2-3 : p. 1 couverture, p. 70 remerciements) ; à vérifier sur le PDF. Plusieurs encadrés « Pour aller plus loin » relèvent du collège et du lycée (équation, théorème de Gauss, combinaisons, suites récurrentes, théorème des quatre couleurs) : ils ne sont pas dans les notions et ne doivent pas être donnés aux élèves du primaire. Niveaux (soutien, classe) et notions : jugement sur le texte, pas un référentiel. Le corrigé de l'étape 1 ex. 4 (p. 30-31) n'a pas de réponse, seulement des pistes d'activité. L'énoncé étape 3 ex. 9 contient une erreur signalée par le rallye (p. 61) : le corrigé donne les deux versions. Plusieurs énoncés citent ecoles.ac-rouen.fr (étape 2 ex. 4 à 7, étape 3 ex. 4 et 10) : à citer comme source, ne pas copier. Chapitres non indexés : présentation et sommaires (p. 2 à 4), répartition des domaines (p. 4), remerciements et membres du groupe (p. 70), et consigne commune du message-mystère (p. 64) : cette consigne vaut pour les trois chapitres bonus.",
+  "indexe_le": "2026-12-08"
+}

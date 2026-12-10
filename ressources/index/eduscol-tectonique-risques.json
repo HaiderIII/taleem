@@ -1,0 +1,107 @@
+{
+  "chapitres": [
+    {
+      "titre": "Cadrage du thème : attendu, idées clefs, notions à acquérir",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "lithosphère, enveloppe solide superficielle de la Terre",
+        "plaques lithosphériques mobiles les unes par rapport aux autres",
+        "répartition géographique des zones actives du globe",
+        "activité du globe située aux frontières de plaques",
+        "aléa, enjeux, vulnérabilité, risque",
+        "mesures de prévention, de protection, d'adaptation ou d'atténuation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Répartition mondiale des zones à risques volcaniques et sismiques (planisphère, kmz, Prezi)",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "répartition des zones à risques sismiques et volcaniques",
+        "coïncidence des volcans actifs et des zones sismiques",
+        "localisation sur un planisphère",
+        "plaque lithosphérique, mise en évidence par la répartition des risques",
+        "unité des recommandations face aux risques"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Risques sismiques : affiches de prévention et comportements à adopter",
+      "debut": 4,
+      "fin": 17,
+      "notions": [
+        "risque sismique",
+        "séisme",
+        "comportements à adopter en cas de séisme",
+        "mesures de prévention et de protection",
+        "comportements individuel et collectif responsables",
+        "unité des recommandations dans le monde"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercices d'évacuation et de mise en sécurité dans le monde",
+      "debut": 18,
+      "fin": 20,
+      "notions": [
+        "exercice d'évacuation",
+        "mise en sécurité en cas de séisme",
+        "mesures d'adaptation et de protection",
+        "comportements individuel et collectif responsables pour se protéger des risques naturels"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Risques liés aux éruptions volcaniques : affiches de prévention et information (dont le Mont Fuji)",
+      "debut": 21,
+      "fin": 31,
+      "notions": [
+        "risque volcanique",
+        "éruption volcanique explosive",
+        "gaz émis lors d'une éruption",
+        "comportements à adopter en cas d'éruption volcanique",
+        "information des populations sur un risque volcanique",
+        "volcanisme explosif et zones de convergence lithosphérique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Extraits vidéo de prévention des séismes (liens seulement)",
+      "debut": 32,
+      "fin": 32,
+      "notions": [
+        "prévention du risque sismique",
+        "recommandations en cas de séisme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Ressource d'accompagnement Éduscol (mai 2017), pas une bibliothèque d'exercices : 37 documents iconographiques (affiches de prévention de plus de vingt pays, photos d'exercices d'évacuation), une démarche sur le planisphère (fichier kmz à construire avec Google Earth, ou Prezi) et une liste de liens vidéo. Aucune question ni corrigé : corrige_page est null partout, les exercices seraient à écrire à partir des affiches. Le texte extrait ne contient que les titres, légendes et sources des affiches ; ce que disent les affiches (texte en langue d'origine, pictogrammes) n'est pas dans la couche texte. Les chapitres sont donc indexés sur leurs titres et légendes, pas sur le contenu des affiches : à vérifier sur les images (page <n> --image) avant de tirer une fiche. Beaucoup de documents sont en espagnol, anglais, russe, grec, thaï, chinois ou japonais, donc peu exploitables pour un élève sans traduction. Plusieurs sources sont des blogs (la ressource le signale elle-même). Le document ne distingue pas soutien, classe et approfondi : tout est indexé « classe ». Les vidéos ne sont que des liens (titres), sans contenu. Le fichier kmz n'est pas dans le PDF. Cadrage (p. 1) et démarche (p. 2-3) sont les pages les plus utiles pour une fiche de cours ; les pages 4 à 31 servent surtout à des questions d'analyse de documents.",
+  "indexe_le": "2026-12-09"
+}

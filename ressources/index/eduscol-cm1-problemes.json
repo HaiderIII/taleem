@@ -1,0 +1,169 @@
+{
+  "chapitres": [
+    {
+      "titre": "Objectifs de la fiche et attendus de CE2 évalués",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "résoudre des problèmes additifs en une étape, parties-tout et comparaison",
+        "résoudre des problèmes additifs en deux étapes",
+        "résoudre des problèmes multiplicatifs en une étape",
+        "résoudre des problèmes mixtes en deux ou trois étapes",
+        "résoudre des problèmes avec un tableau à double entrée ou un diagramme en barres"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Problèmes à une étape : additifs et multiplicatif (exercices 2 et 16)",
+      "debut": 2,
+      "fin": 4,
+      "notions": [
+        "problème additif parties-tout : composer deux parties pour trouver le tout",
+        "problème additif de comparaison : trouver l'écart entre deux quantités",
+        "problème additif de transformation : état initial, transformation, état final",
+        "problème multiplicatif : recherche du nombre de parts (5 × ? = 35)",
+        "lecture d'un histogramme puis addition de deux données"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": 7
+    },
+    {
+      "titre": "Problèmes à deux étapes (exercices 2 et 16)",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "problème mixte à deux étapes, champs additif et multiplicatif, recherche d'un tout",
+        "problème additif à deux étapes : recherche d'une partie quand le tout et les autres parties sont connus",
+        "transformation successive d'un état : ajout puis retrait, recherche de l'état final",
+        "enchaînement de deux sous-problèmes et étape intermédiaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": 7
+    },
+    {
+      "titre": "Cibler les difficultés : catégories d'erreurs et réponses attendues",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "résolution de problèmes à une et deux étapes",
+        "compréhension du sens global de l'énoncé et de ses données chiffrées",
+        "sens des opérations et modélisation",
+        "technique opératoire et calcul mental"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": 7
+    },
+    {
+      "titre": "Compréhension fragile du sens global de l'énoncé et des données chiffrées",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "lire un énoncé à voix haute et expliciter le vocabulaire",
+        "lever les implicites : quantité « par jour », nombre total de repas ou de croquettes",
+        "sens de « de plus que » et « fois plus que » (addition ou multiplication)",
+        "comprendre les questions, placées en début d'énoncé si besoin",
+        "lire un graphique (histogramme) et associer les données à la question",
+        "verbaliser ce qu'on cherche, ce qu'on sait et la nature de la grandeur",
+        "cohérence locale et globale d'un énoncé, inférences",
+        "distinguer données utiles et inutiles"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Maîtrise fragile du sens des opérations et de la modélisation",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "sens de l'addition, de la soustraction et de la multiplication",
+        "modélisation par schéma en barres (partie-tout, comparaison)",
+        "analogie avec un problème déjà travaillé en classe",
+        "reconnaître les grandeurs, leurs valeurs et leurs relations dans un énoncé",
+        "représentations : dessin, schéma, tableau"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Maîtrise fragile de la technique opératoire et du calcul mental",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "addition posée et gestion des retenues",
+        "numération : unités, dizaines, centaines et groupements (100 U = 10 D = 1 C)",
+        "décomposition et recomposition des nombres (455 U = 45 D + 5 U)",
+        "calcul en ligne par décomposition, appui sur un schéma en barres",
+        "tableau de numération pour l'alignement des chiffres",
+        "tables d'addition"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Objectifs d'apprentissage visés en CM1",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "résoudre des problèmes additifs en une étape, parties-tout et comparaison",
+        "résoudre des problèmes additifs en deux ou trois étapes",
+        "résoudre des problèmes multiplicatifs de type parties-tout en une étape",
+        "résoudre des problèmes de comparaison multiplicative",
+        "résoudre des problèmes mixtes en deux ou trois étapes",
+        "résoudre des problèmes de dénombrement",
+        "résoudre des problèmes d'optimisation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Problèmes à plusieurs étapes : difficultés et pistes",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "problèmes en plusieurs étapes : éviter de réduire la résolution à « trouver la bonne opération »",
+        "faire apparaître les étapes intermédiaires et verbaliser la stratégie",
+        "schématisation : combiner jusqu'à deux schémas pour trouver la réponse",
+        "stratégie par analogie avec les problèmes à une étape",
+        "vérifier que l'étape intermédiaire n'a pas été prise pour la réponse"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte bien extrait, page par page (pieds de page « n sur 11 » fiables). Fiche d'intervention Éduscol, août 2026 : elle donne les données et les réponses attendues des exercices 2 et 16 des évaluations, mais pas les énoncés complets. Il faut donc les chercher ailleurs (évaluations nationales) avant de les réutiliser. Corrigé : pas de fichier séparé, les réponses sont dans le tableau p. 7 (corrige_page 7), et aussi en clair p. 3 (P3, P4) et p. 4 (P9). Incohérences à vérifier : (1) le tableau p. 7 range les problèmes à plusieurs étapes de l'exercice 16 en P1 à P4 (841, 23, 330, 1700), alors que le texte les nomme P7, P8 et P9 ; (2) le problème des croquettes est « n° 6 » p. 8 et « n° 1 » p. 9, et apparaît comme P1 au tableau ; (3) le P9 (histogramme) est dit à une étape p. 4, mais figure dans le tableau des problèmes à plusieurs étapes. Plusieurs renvois renvoient à des guides externes (CP pages 6, 69-72, 94-96 ; CM pages 29-30, 45, 103) qui ne sont pas dans le PDF. Les « Ressources pour aller plus loin » (p. 11) ne sont pas indexées. Les chapitres se recouvrent sur certaines pages (p. 8-10) car les pistes d'intervention sont imbriquées.",
+  "indexe_le": "2026-12-08"
+}

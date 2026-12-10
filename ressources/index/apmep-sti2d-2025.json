@@ -1,0 +1,92 @@
+{
+  "chapitres": [
+    {
+      "titre": "Pertes d'énergie dans le réseau électrique (PCM) – Q6 et Q7 : primitive et intégrale",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "primitive d'une fonction",
+        "vérifier qu'une fonction est une primitive (dérivation de sin et cos)",
+        "dérivée d'une fonction composée (sin(ωt))",
+        "intégrale définie",
+        "calcul d'une intégrale à l'aide d'une primitive",
+        "énergie = puissance × temps (mW, mJ, minute)",
+        "arrondi à l'unité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice Maths – Q1 : nombres complexes, affixe et forme exponentielle (plan complexe)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "affixe d'un point du plan complexe",
+        "forme exponentielle d'un nombre complexe",
+        "module et argument",
+        "lecture graphique dans le plan complexe",
+        "angles remarquables (π/4)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice Maths – Q2 : équation différentielle y' = 2y − 0,5 et condition initiale",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "équation différentielle y' = ay + b",
+        "ensemble des solutions (forme Ke^{ax} + constante)",
+        "dérivée de e^{ax}",
+        "nombre dérivé en un point, condition initiale",
+        "détermination d'une constante"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice Maths – Q3 : fonction exponentielle, résoudre e^(−0,016x) − 2 = 0",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "fonction exponentielle",
+        "résoudre e^x = a avec le logarithme népérien",
+        "valeur exacte puis valeur approchée (à 10⁻²)",
+        "résolution d'une équation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice Maths – Q4 : propriétés du logarithme népérien, démontrer une égalité pour x > 0",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "logarithme népérien : ln(a/b) = ln a − ln b",
+        "logarithme d'une puissance : ln(aⁿ) = n ln a",
+        "domaine de définition (x > 0)",
+        "démonstration d'une égalité",
+        "manipulation d'expressions avec ln"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul, sans corrigé : corrige_page est null partout. Le PDF (4 pages) contient deux exercices. Page 1 : la fin de l'exercice PCM (physique-chimie et maths), uniquement les questions 6 et 7 de maths ; les questions 1 à 5 de physique-chimie ne sont pas dans ce PDF. Pages 2 à 4 : l'exercice Maths (Q1 à Q4), puis une seconde version des mêmes questions intitulée « Exercice MQ1 » à « MQ4 » (p. 3 et 4), avec les mêmes énoncés : ce sont des doublons, à ne pas compter deux fois ; je n'ai indexé que la première version. Les figures ne sont pas lisibles dans le texte : la figure du plan complexe (Q1, p. 2 ; MQ1, p. 3) et les choix A-B-C-D des réponses se lisent sur le PDF. Le texte est propre (ligatures « ﬁ », « ﬂ » présentes mais lisibles, exposants et indices extraits correctement). Pour Q3, l'énoncé est f(x) = e^(−0,016x) − 2 ; l'exposant est extrait sur une seule ligne, donc vérifier sur le PDF. Niveaux et classes : estimation d'après les notions et la difficulté, à relire.",
+  "indexe_le": "2026-12-08"
+}

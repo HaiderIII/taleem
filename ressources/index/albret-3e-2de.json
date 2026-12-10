@@ -1,0 +1,149 @@
+{
+  "chapitres": [
+    {
+      "titre": "Multiples, diviseurs, nombres premiers",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "division euclidienne (dividende, diviseur, quotient, reste)",
+        "multiple et diviseur, divisibilité",
+        "diviseur commun à deux entiers",
+        "critères de divisibilité par 2, 3, 5, 9 et 10",
+        "nombre premier",
+        "décomposition en produit de facteurs premiers"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul fractionnaire",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "fraction irréductible (simplifier, diviseur commun de 1)",
+        "égalité de fractions (produit en croix)",
+        "addition et soustraction de fractions (multiple commun, dénominateur commun)",
+        "produit de fractions (décomposition en facteurs premiers avant de simplifier)",
+        "inverse d'un nombre non nul",
+        "quotient de fractions (multiplier par l'inverse)",
+        "prendre une fraction d'une quantité",
+        "expressions avec fractions et parenthèses, priorités des opérations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissances et notation scientifique",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "puissance d'un nombre à exposant entier positif",
+        "puissance à exposant négatif, puissance d'exposant zéro",
+        "règles de calcul sur les puissances (produit, quotient, puissance de puissance)",
+        "puissance d'un produit et d'un quotient, même exposant",
+        "attention aux parenthèses : (-5)² et -5²",
+        "écriture scientifique (a × 10^p avec 1 ≤ a < 10)",
+        "ordre de grandeur, écriture décimale d'un nombre en notation scientifique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul littéral : développer, réduire, factoriser",
+      "debut": 8,
+      "fin": 10,
+      "notions": [
+        "expression algébrique, reconnaître une somme et un produit",
+        "simple distributivité, développer et réduire",
+        "double distributivité",
+        "identités remarquables : carré d'une somme, carré d'une différence, produit somme-différence",
+        "factoriser : facteur commun, puis identité remarquable a² - b²",
+        "réduire une expression, regrouper les termes semblables"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "équation, solution, résoudre une équation",
+        "valeur numérique d'une expression",
+        "équations équivalentes (ajouter, soustraire, multiplier ou diviser par un nombre non nul)",
+        "équation du premier degré",
+        "équation produit nul (un produit est nul si un de ses facteurs est nul)",
+        "équation du second degré : second membre nul puis factorisation",
+        "équation avec fractions : réduire au même dénominateur",
+        "mise en équation d'un problème (âges, longueurs)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Image, antécédent, courbe représentative",
+      "debut": 13,
+      "fin": 15,
+      "notions": [
+        "fonction, ensemble de départ et ensemble d'arrivée",
+        "image et antécédent, notation f(x)",
+        "une image peut avoir plusieurs antécédents, une fonction donne une seule image",
+        "tableau de valeurs d'une fonction",
+        "courbe représentative, lecture graphique d'images et d'antécédents",
+        "reconnaître une fonction à partir d'une courbe"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions affines et linéaires",
+      "debut": 13,
+      "fin": 16,
+      "notions": [
+        "fonction affine x ↦ ax + b, coefficient directeur, ordonnée à l'origine",
+        "fonction linéaire x ↦ ax (images proportionnelles aux antécédents)",
+        "fonction constante (a = 0)",
+        "représentation graphique : droite passant par (0 ; b) et (1 ; a)",
+        "calculer l'image et l'antécédent d'un nombre par une fonction affine",
+        "reconnaître une fonction affine, linéaire ou constante à partir de son écriture"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Le livret ne contient aucun corrigé : corrige_page est null partout. Les exercices résolus (p. 3, 4, 6, 8, 9, 11) servent de modèles, mais les exercices « A vous de jouer » et les énigmes n'ont pas de réponses dans le PDF. Pas de difficulté graduée dans le livret : tout est en « classe », les énigmes (p. 3, 5, 7, 12) et l'exercice 5 de la p. 10 sont plutôt des défis. Éléments absents du texte extrait : les organigrammes (p. 3, exercice 2), les graphiques des exercices 2 et 3 (p. 15 et 16, questions 8 à 12), donc ces exercices sont illisibles sans l'image. Certaines formules sont mal extraites (fractions empilées, cartes mentales en colonnes : p. 4, 6, 11, 13), à vérifier sur la page. Coquille dans le livret : p. 6, « 3 756 = 3,746 × 1 000 » (il faut 3,756). Le problème du bambou (p. 12, exercice 4) relève du théorème de Pythagore ou d'une mise en équation : Pythagore n'est dans aucun chapitre du livret. La page 17 (ouverture vers la 1re) n'est pas un chapitre de maths, je l'ai laissée de côté. La page 1 (introduction) non plus. Les chapitres « Image, antécédent, courbe » et « Fonctions affines et linéaires » partagent la page 13 (cours sur les deux notions).",
+  "indexe_le": "2026-12-08"
+}

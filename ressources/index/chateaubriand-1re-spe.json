@@ -1,0 +1,117 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calcul numérique et littéral",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "calculer avec des fractions : simplifier, additionner, multiplier, diviser",
+        "calculer avec des puissances : exposants, règles de calcul",
+        "calculer avec des racines carrées",
+        "valeur absolue d'un réel",
+        "développer : distributivité simple et double, identités remarquables",
+        "factoriser : facteur commun, identités remarquables",
+        "résoudre une inéquation du premier degré",
+        "résoudre une équation du premier degré, équation produit nul, équation quotient, équation x² = a",
+        "résoudre une inéquation produit ou quotient avec tableau de signes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "formes d'une fonction, images et antécédents",
+        "lire un point sur une courbe",
+        "ensemble de définition d'une fonction (lecture graphique), intervalles",
+        "résoudre graphiquement une équation f(x) = k et f(x) = g(x)",
+        "résoudre graphiquement une inéquation f(x) < k et f(x) < g(x)",
+        "tableau de signes d'une fonction",
+        "tableau de variations d'une fonction",
+        "fonctions affines : bases, problèmes, signe",
+        "fonctions de référence : carré, cube, inverse, racine carrée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations de droite",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "déterminer une équation cartésienne de droite",
+        "utiliser une équation cartésienne de droite",
+        "équation réduite de droite",
+        "déterminer le point d'intersection de deux droites sécantes : résolution de systèmes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Géométrie vectorielle",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "construire la somme de vecteurs",
+        "relation de Chasles",
+        "démontrer avec des vecteurs : Chasles, parallélogramme, milieu",
+        "calculer les coordonnées d'un vecteur et d'un point",
+        "milieu et coordonnées, longueur et coordonnées",
+        "démontrer avec des coordonnées : colinéarité, déterminant, alignement, parallélisme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "calculer une probabilité dans une expérience à une épreuve",
+        "calculer une probabilité dans une expérience à deux épreuves"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Statistiques",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "calculer avec des proportions : bases, pourcentages, pourcentage de pourcentage",
+        "calculer avec des variations : taux d'évolution, taux global, taux réciproque",
+        "déterminer les caractères d'une série statistique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Document de 3 pages : un sommaire de fiches et de liens, sans énoncés ni corrigés. Les exercices (« Exercices 1 à 7 », etc.) et les corrigés (« Corrigé n ») sont dans d'autres documents hors de ce PDF : ne pas attribuer d'exercices à ces pages, ni de corrigé (corrige_page à null). Les liens « Lien n » (Yvan Monka, jaicompris.com, maths-et-tiques) ne sont pas résolus dans le texte. Le texte extrait est abîmé : ligatures cassées (« ﬁ », « ﬀ »), « -on » pour « -tion », lettres manquantes (« Dq », « Dn », « me8re »), ce qui a été rétabli dans les notions. Les chapitres sont des thèmes du programme de seconde, à consolider avant la 1re ; le niveau « classe » est donné faute d'indication dans le document. Le chapitre « Fonctions » (page 2) regroupe plusieurs sous-thèmes, qui restent sur la même page.",
+  "indexe_le": "2026-12-08"
+}

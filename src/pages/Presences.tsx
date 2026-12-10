@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCheck, ChevronLeft, ChevronRight } from 'lucide-react'
-import { Block, Button, Chargement, Choix, Erreur, Page, PageHeader, Tabs, Vide, cx, useTabParam } from '../components/ui'
+import { CheckCheck, ChevronLeft, ChevronRight, UserPlus } from 'lucide-react'
+import { Block, Button, Champ, Chargement, Choix, Erreur, Input, Page, PageHeader, Select, Tabs, Vide, cx, useTabParam } from '../components/ui'
 import DateSeance from '../components/DateSeance'
 import { Avatar, ClasseChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { aujourdhui, dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe, type LigneSeance } from '../lib/types'
-import { PRESENCES, type Presence, derniereSeance } from '../../shared/scolaire'
+import { CLASSES, FILIERES, PRESENCES, cycle, type Filiere, type Presence, derniereSeance } from '../../shared/scolaire'
+
+const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`
 
 const OPTIONS = (Object.keys(PRESENCES) as Presence[]).map(id => ({ id, label: PRESENCES[id] }))
 const TONS: Partial<Record<Presence, string>> = {
@@ -32,7 +34,7 @@ export default function Presences() {
 
 function Appel() {
   const [date, setDate] = useState(() => derniereSeance())
-  const { donnees, erreur, setDonnees } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
+  const { donnees, erreur, setDonnees, recharger } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
   const [echec, setEchec] = useState<string | null>(null)
 
   async function pointer(id: string, statut: Presence | null) {
@@ -73,7 +75,7 @@ function Appel() {
       {!donnees ? <Chargement /> : donnees.length === 0 ? (
         <Vide>Aucun élève pour l’instant. <Link to="/eleves" className="font-semibold text-accent">Ajouter les élèves</Link></Vide>
       ) : (
-        <Block aside={`${compte.present + compte.retard} présents · ${compte.absent + compte.excuse} absents · ${compte.rien} à pointer`}>
+        <Block aside={`${pluriel(compte.present + compte.retard, 'présent')} · ${pluriel(compte.absent + compte.excuse, 'absent')} · ${compte.rien} à pointer`}>
           {compte.rien > 0 && (
             <Button variant="primary" onClick={() => void tousPresents()} disabled={tous} className="mb-2 w-full sm:w-auto">
               <CheckCheck size={18} aria-hidden /> {compte.rien === donnees.length ? 'Tout le monde est là' : `Les ${compte.rien} autres sont là`}
@@ -91,9 +93,73 @@ function Appel() {
               </li>
             ))}
           </ul>
+          <NouvelEleve date={date} onAjoute={recharger} />
         </Block>
       )}
     </>
+  )
+}
+
+/** Un nouveau venu pendant l'appel : prénom, initiale, classe, et il est pointé présent. Le reste se complète sur sa page. */
+function NouvelEleve({ date, onAjoute }: { date: string; onAjoute: () => Promise<unknown> | void }) {
+  const [ouvert, setOuvert] = useState(false)
+  const [d, setD] = useState({ prenom: '', initiale: '', classe: '', filiere: 'generale' })
+  const [envoi, setEnvoi] = useState(false)
+  const [erreur, setErreur] = useState<string | null>(null)
+  const [fait, setFait] = useState<{ id: string; prenom: string } | null>(null)
+  const lycee = !!d.classe && cycle(d.classe) === 'lycee'
+
+  async function ajouter(e: React.FormEvent) {
+    e.preventDefault()
+    setEnvoi(true); setErreur(null)
+    try {
+      const { id } = await api.post<{ id: string }>('/eleves', { prenom: d.prenom, initiale: d.initiale, classe: d.classe, filiere: lycee ? d.filiere : null })
+      await api.put('/presences', { eleve_id: id, date, statut: 'present' })
+      setFait({ id, prenom: d.prenom.trim() })
+      setD({ prenom: '', initiale: '', classe: '', filiere: 'generale' }); setOuvert(false)
+      await onAjoute()
+    } catch (err) { setErreur((err as Error).message) } finally { setEnvoi(false) }
+  }
+
+  return (
+    <div className="mt-4 border-t border-line/10 pt-4">
+      {fait && !ouvert && (
+        <p className="mb-3 text-body-sm text-ink" role="status">
+          {fait.prenom} est dans l’appel, présence notée. <Link to={`/eleves/${fait.id}`} className="font-semibold text-accent">Ses matières et son niveau</Link> se complètent plus tard.
+        </p>
+      )}
+      {!ouvert ? (
+        <Button type="button" variant="secondary" onClick={() => { setOuvert(true); setFait(null) }}><UserPlus size={18} aria-hidden /> Nouvel élève</Button>
+      ) : (
+        <form onSubmit={ajouter} className="space-y-4">
+          <p className="text-body font-semibold text-ink">Nouvel élève, présent aujourd’hui</p>
+          <div className="grid grid-cols-[1fr_5rem] gap-3 sm:grid-cols-[1fr_6rem_9rem]">
+            <Champ label="Prénom"><Input value={d.prenom} onChange={e => setD({ ...d, prenom: e.target.value })} required maxLength={30} autoFocus /></Champ>
+            <Champ label="Initiale"><Input value={d.initiale} onChange={e => setD({ ...d, initiale: e.target.value })} maxLength={2} /></Champ>
+            <div className="col-span-2 sm:col-span-1">
+              <Champ label="Classe">
+                <Select value={d.classe} onChange={e => setD({ ...d, classe: e.target.value })} required>
+                  <option value="">Choisir</option>
+                  {CLASSES.map(c => <option key={c} value={c}>{c}</option>)}
+                </Select>
+              </Champ>
+            </div>
+          </div>
+          {lycee && (
+            <Champ label="Voie">
+              <Select value={d.filiere} onChange={e => setD({ ...d, filiere: e.target.value })}>
+                {(Object.keys(FILIERES) as Filiere[]).map(f => <option key={f} value={f}>{FILIERES[f].label}</option>)}
+              </Select>
+            </Champ>
+          )}
+          {erreur && <Erreur>{erreur}</Erreur>}
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" variant="primary" disabled={envoi}>{envoi ? 'Ajout…' : 'Ajouter et pointer présent'}</Button>
+            <Button type="button" variant="ghost" onClick={() => setOuvert(false)}>Annuler</Button>
+          </div>
+        </form>
+      )}
+    </div>
   )
 }
 
@@ -163,7 +229,7 @@ function Historique() {
               })}
             </tbody>
           </table>
-          <p className="mt-4 text-micro text-muted">P présent · R en retard · A absent · E excusé</p>
+          <p className="mt-4 text-micro text-muted">P présent · R retard · A absent · E excusé</p>
         </div>
       )}
     </>
