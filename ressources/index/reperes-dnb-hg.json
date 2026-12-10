@@ -1,0 +1,179 @@
+{
+  "chapitres": [
+    {
+      "titre": "Repères d'histoire de la classe de 6e",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "Naissance de l'agriculture en Mésopotamie (VIIIe millénaire av. J.-C.) et de l'écriture (IVe millénaire av. J.-C.)",
+        "Le temps de la Bible (IIe et Ier millénaire av. J.-C.)",
+        "Athènes au Ve siècle av. J.-C. : Périclès et le Parthénon",
+        "Fondation de Marseille par les Phocéens (vers 600 av. J.-C.)",
+        "Archimède (IIIe siècle av. J.-C.)",
+        "Victoire de César contre Vercingétorix à Alésia (52 av. J.-C.)",
+        "Début du christianisme (Ier siècle)",
+        "Apogée de l'Empire romain (IIe siècle) et dislocation de l'Empire romain (Ve siècle)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repères d'histoire de la classe de 5e",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "Baptême de Clovis (496)",
+        "L'Hégire, début de l'ère musulmane (622)",
+        "Couronnement de Charlemagne (800) et partage de Verdun (843)",
+        "Avènement d'Hugues Capet (987) et bataille de Bouvines (1214)",
+        "Le siècle de Saint Louis (XIIIe siècle) et le temps des cathédrales",
+        "Chute de Constantinople (1453)",
+        "Imprimerie en Occident et Bible de Gutenberg (milieu du XVe siècle)",
+        "Découverte de l'Amérique et prise de Grenade (1492)",
+        "Réformes protestantes de Luther et Calvin (XVIe siècle)",
+        "Massacre de la Saint-Barthélemy (1572)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repères d'histoire de la classe de 4e",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "Règne personnel de Louis XIV à Versailles (1661-1715)",
+        "Révocation de l'édit de Nantes (1685)",
+        "L'Encyclopédie (milieu du XVIIIe siècle)",
+        "Machine à vapeur de James Watt et début de l'âge industriel (2e moitié du XVIIIe siècle)",
+        "Prise de la Bastille et Déclaration des droits de l'homme et du citoyen (1789)",
+        "Proclamation de la République (1792) et premier Empire de Napoléon Ier (1804-1815)",
+        "Congrès de Vienne (1815) et monarchie constitutionnelle (1815-1848)",
+        "Seconde République et suffrage universel masculin (1848-1852)",
+        "Second Empire de Napoléon III (1852-1870) et troisième République (1870-1940)",
+        "La Commune de Paris (1871)",
+        "Pasteur et le vaccin contre la rage (1885)",
+        "Affaire Dreyfus (1898)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repères d'histoire de la classe de 3e",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "Première Guerre mondiale : début (août 1914) et armistice (11 novembre 1918)",
+        "Révolutions russes (1917) et collectivisation des terres en URSS (1929)",
+        "Hitler chancelier allemand (janvier 1933) et lois de Nuremberg (1935)",
+        "Front populaire : lois sociales (1936)",
+        "Procès de Moscou et Grande Terreur en URSS (1936-1938)",
+        "Seconde Guerre mondiale : invasion de la Pologne (septembre 1939) et appel du Général de Gaulle (18 juin 1940)",
+        "Droit de vote des femmes (1944) et Sécurité sociale en France (1945)",
+        "Capitulation allemande (8 mai 1945) et bombe atomique sur Hiroshima (août 1945)",
+        "Indépendance de l'Inde et plan Marshall (1947)",
+        "Déclaration universelle des droits de l'homme (1948)",
+        "IVe République (1947-1958) et République populaire de Chine (1949)",
+        "Guerre d'Algérie (1954-1962)",
+        "Traité de Rome (1957) et années de Gaulle (1958-1969)",
+        "Années Mitterrand (1981-1995) et années Chirac (1995-2007)",
+        "Éclatement de l'URSS (1991) et traité de Maastricht (1992)",
+        "Attentat du World Trade Center (11 septembre 2001) et l'euro (2002)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repères géographiques : grands repères terrestres",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "Lignes imaginaires : équateur, tropiques, cercles polaires",
+        "Zones chaudes, tempérées et froides",
+        "Continents et océans",
+        "Grandes chaînes de montagnes : Himalaya, Andes, Rocheuses, Alpes",
+        "Déserts (Sahara) et forêts denses (Amazonie, Afrique centrale)",
+        "Grands fleuves : Nil, Congo, Gange, Yangzi, Amazone, Mississippi",
+        "Isthmes de Suez et de Panamá, détroit de Gibraltar"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repères géographiques : population (Afrique, Asie, Amérique, agglomérations)",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "États et villes d'Afrique, d'Asie et d'Amérique étudiés : Maghreb, Égypte, Inde, Chine, Japon, États-Unis, Canada, Mexique, Brésil, ALENA",
+        "Grandes agglomérations : Le Caire, Pékin, Shanghai, Bombay, Calcutta, Tokyo, New York, Los Angeles, São Paulo, Mexico",
+        "Foyers de peuplement",
+        "Mégalopoles américaine, japonaise et européenne"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repères géographiques : l'Europe",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "Mers principales : Méditerranée, mer du Nord, mer Noire, mer Baltique",
+        "Grands fleuves : Volga, Danube, Rhin",
+        "États de l'Europe, dont les 27 États de l'Union européenne, et leurs capitales",
+        "Capitales politiques de l'Union européenne : Bruxelles, Luxembourg, Strasbourg"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repères géographiques : la France",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "Fleuves : Garonne, Loire, Rhône, Rhin, Seine",
+        "Montagnes : Alpes, Jura, Massif central, Pyrénées, Vosges",
+        "Grandes agglomérations : Bordeaux, Clermont-Ferrand, Lille, Lyon, Marseille, Metz, Nancy, Nantes, Nice, Paris, Rennes, Rouen, Strasbourg, Toulouse",
+        "Régions administratives et DROM-COM"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Liste de repères à mémoriser, sans exercice ni corrigé : aucune page de corrigé, donc corrige_page est null partout. Les pages 1 à 3 couvrent entièrement le document ; la page 1 contient les repères de 6e, 5e et 4e, la page 2 ceux de 3e, la page 3 les repères géographiques. Le PDF ne dit pas à quelle classe rattacher la géographie : elle est indiquée pour toutes les classes du collège, à vérifier. Niveau « classe » partout, faute d'indication de difficulté. Points à vérifier avant usage : « IVe République (1947-1958) » est à corriger en 1946-1958 (la Constitution date de 1946) ; « ALENA » est remplacé depuis 2020 par l'ACEUM (USMCA) ; « 22 régions administratives » correspond à la carte d'avant 2016 (13 régions métropolitaines depuis, 18 avec les outre-mer) ; « Bombay » et « Calcutta » sont d'anciens noms (Mumbai, Kolkata). Coquilles : « Panamá » (accent), « États- Unis », « IIIème siècle », « Ve siècle av JC » sans point. Les liens Internet (mesexercices, skyrock, pagesperso-orange, ac-amiens) sont anciens et peuvent ne plus répondre. Le document est une liste de dates et de noms, sans explication : pour travailler un repère, il faut une fiche ou un cours à côté.",
+  "indexe_le": "2026-12-08"
+}

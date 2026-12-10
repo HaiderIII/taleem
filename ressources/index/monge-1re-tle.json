@@ -1,0 +1,179 @@
+{
+  "chapitres": [
+    {
+      "titre": "Équations et inéquations du second degré, polynômes",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "Résoudre une équation du second degré (discriminant, racines)",
+        "Factoriser un polynôme de degré 3 quand une racine est connue",
+        "Déterminer un polynôme du second degré à partir de conditions",
+        "Paramètre dans une équation du second degré (discriminant, somme et produit des racines)",
+        "Tableau de signes d'un trinôme et résolution d'inéquations",
+        "Équations avec quotients : mise au même dénominateur, condition d'existence"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonction exponentielle",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "Écrire une expression sous la forme e^u(x)",
+        "Règles de calcul sur les exponentielles (produit, quotient, puissance)",
+        "Simplifier des expressions avec e^x et e^(-x)",
+        "Résoudre des équations et inéquations exponentielles (e^u = e^v, e^u < e^v)",
+        "Résoudre une équation du second degré en e^x par changement de variable (e^(2x) + 2e^x - 3 = 0)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Dérivation et étude de fonctions",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "Ensemble de définition et de dérivabilité d'une fonction",
+        "Calculer une fonction dérivée (somme, produit, quotient, composée, e^u)",
+        "Signe de la dérivée et tableau de variations, extremum",
+        "Tangente à une courbe, nombre dérivé, équation réduite de la tangente",
+        "Points où la tangente est horizontale ou parallèle à une droite",
+        "Position relative d'une courbe et d'une droite (étude du signe d'une différence)",
+        "Lecture graphique d'une fonction et de sa dérivée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Suites",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "Calculer les premiers termes d'une suite définie par récurrence",
+        "Reconnaître une suite arithmétique ou géométrique, raison, terme général",
+        "Somme des termes d'une suite arithmétique ou géométrique (S_n)",
+        "Suite arithmético-géométrique : suite auxiliaire géométrique (v_n = u_n - l)",
+        "Suite homographique et représentation graphique par la courbe et y = x (escalier)",
+        "Sens de variation d'une suite (étude de u_(n+1) - u_n, ou du quotient)",
+        "Algorithme Python avec while : tableau à compléter, interpréter un affichage",
+        "Conjecturer une limite ou un sens de variation à partir d'un tableau de valeurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités : arbres, conditionnement, indépendance",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "Probabilité d'un événement, complémentaire, union et intersection",
+        "Arbre pondéré et calcul de probabilités conditionnelles",
+        "Tableau d'effectifs et probabilités à partir d'un tableau",
+        "Événements indépendants (P(A ∩ B) = P(A) × P(B))",
+        "Formule des probabilités totales",
+        "Loi de probabilité d'une variable aléatoire : probabilités manquantes, espérance, variance, écart type",
+        "Probabilité d'un événement dans un contexte concret (sondage, tombola, passages à l'infirmerie)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Trigonométrie : cercle trigonométrique et équations",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "Conversion degrés et radians",
+        "Valeurs remarquables du cosinus et du sinus sur le cercle trigonométrique",
+        "Mesure principale d'un angle",
+        "Placer un point image d'un réel sur le cercle trigonométrique",
+        "Résoudre cos(x) = a, sin(x) = a sur [0 ; 2π[ ou un autre intervalle",
+        "Inéquations trigonométriques sur un intervalle (cos(x) ≥ a, sin(x) > 0)",
+        "Identité cos²(x) + sin²(x) = 1 ; cos(x - π/2) et sin(x + π/4) ramenés à cos ou sin"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Produit scalaire",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "Produit scalaire de deux vecteurs (par projection orthogonale, par les normes et l'angle)",
+        "Calcul de produits scalaires avec des points d'un carré ou d'un triangle équilatéral",
+        "Projeté orthogonal d'un point sur une droite et longueur d'une hauteur",
+        "Angle géométrique entre deux vecteurs (mesure en degrés)",
+        "Produit scalaire avec un vecteur et une droite (identité de Chasles)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Géométrie analytique : droites et cercles",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "Vecteur normal à une droite et équation cartésienne ax + by + c = 0",
+        "Droite perpendiculaire passant par un point donné",
+        "Projeté orthogonal d'un point sur une droite (coordonnées)",
+        "Hauteur d'un triangle, aire d'un triangle à partir des coordonnées",
+        "Médiatrice d'un segment, équation d'une médiatrice",
+        "Équation cartésienne d'un cercle (forme développée, centre et rayon)",
+        "Cercle de diamètre [AB] et intersection d'un cercle et d'une droite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repérage dans l'espace",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "Repère orthonormé de l'espace et coordonnées d'un point",
+        "Coordonnées d'un vecteur, décomposition sur une base",
+        "Coordonnées du milieu d'un segment",
+        "Coordonnées d'un point défini par une relation vectorielle (AT = 2/3 AK)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Pas de corrigé dans le PDF : la page 1 renvoie à une solution non détaillée sur le site du lycée (hors bibliothèque), donc corrige_page est null. Pages 2 à 8 = exercices 1 à 53 ; la page 1 est la préface et les deux parcours (parcours 1 = exercices indispensables, parcours 2 = exercices plus difficiles). Le texte extrait est lisible mais les exposants, indices et symboles sont souvent mal séparés (ex. 8, 9, 10, 11, 17, 25, 38, 40, 45) : à relire avant de s'en servir pour une fiche. Les figures (cercle trigonométrique ex. 41, courbes ex. 12, 14, 22, 24, 45, cubes ex. 53) ne figurent pas dans le texte. Le livret n'a pas de chapitre séparé pour les limites ni pour les fonctions de référence. Les exercices 26 et 27 (algorithmes, suites) et 35 (Bac) sont les plus exigeants. Les pictogrammes de difficulté ⋆⋆ sont dans le texte, mais leur sens exact n'est pas donné pour chaque exercice : à vérifier sur le PDF avant de classer par niveau.",
+  "indexe_le": "2026-12-08"
+}

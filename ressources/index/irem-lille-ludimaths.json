@@ -1,0 +1,76 @@
+{
+  "chapitres": [
+    {
+      "titre": "Présentation et fiche technique du rallye",
+      "debut": 1,
+      "fin": 1,
+      "notions": [],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Organisation : arbitres, barème et liste des 10 énigmes",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "parité et multiples (nombres écrits en chiffres, maximum)",
+        "sommes et transactions avec des billets (monnaie)",
+        "aire : reconstituer des rectangles avec des carrés",
+        "figures planes : reconstituer des formes, pavages, pentaminos",
+        "solides : construire un solide à partir de vues en couleur",
+        "parcours et faces d'un cube",
+        "logique : aligner des pions selon des contraintes, déduire à partir d'indices"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Diabolique symbolique (codage de chiffres, addition et tables de multiplication)",
+      "debut": 4,
+      "fin": 6,
+      "notions": [
+        "numération décimale : chiffres, nombres à deux et trois chiffres",
+        "addition de deux nombres (calcul mental et posé)",
+        "table de multiplication (par 7, par 3, par 13 et 14)",
+        "multiples d'un nombre (multiples de 7 entre 90 et 100)",
+        "raisonnement par essais et élimination",
+        "prolongement : codage par substitution (chiffre de César) et fréquences"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 4
+    },
+    {
+      "titre": "Le retour du carreleur géomètre (rectangles, carrés et aire)",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "aire d'un rectangle : nombre de carreaux = longueur × largeur",
+        "carré : rectangle dont les côtés sont égaux",
+        "multiplication et décomposition d'un nombre en produit de deux facteurs",
+        "diviseurs et multiples (6, 8, 10, 12 carreaux)",
+        "dénombrement et addition des aires",
+        "prolongement : pavés et cubes, décompositions en trois dimensions"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 7
+    }
+  ],
+  "remarques": "Qualité : le texte se lit bien pour les pages 1 à 3 (présentation, arbitres, liste des énigmes) et pour les énoncés de « Diabolique symbolique » (p. 4) et du « Retour du carreleur géomètre » (p. 7). Il manque beaucoup : les solutions sont des grilles et des dessins en images, donc absents du texte (p. 4 à 8 ; à lire en image avec `page irem-lille-ludimaths <n> --image`). Page 6 : le texte est mélangé (phrases coupées, « Les multiples de 7 … » inséré au milieu d'une phrase) ; relire l'image avant de s'appuyer dessus. Seuls 2 des 10 énigmes ont un énoncé et un corrigé dans ce PDF ; les 8 autres (« Lumineux », « Le puzzle de l'oncle Sam », « Des blocs ? », « Arlechien », « Marchandages », « Cube qui roule… », « Elèves et cartables », « A ski ! », « Pentanimos ») n'apparaissent que par leur titre et une ligne de thème, sans matériel ni solution : elles ne sont pas indexées en chapitres séparés. Le chapitre « Organisation » (p. 2-3) couvre la liste de ces 10 énigmes. Le PDF est un document de rallye (CM2 et 6e), pas un cours : la colonne « classes » suit le texte, alors que le catalogue indique 6e à 3e. Les pages « 113 à 120 » imprimées sont des folios ; les numéros d'index sont les pages du PDF (1 à 8). Le corrigé de « Diabolique symbolique » commence en bas de la page 4 (« Solutions : Plateau n°1 ») et se poursuit en pages 5 et 6 ; celui du « carreleur » commence en page 7. Les énigmes sont prévues pour une quinzaine de minutes ; l'arbitre doit pouvoir donner un coup de pouce, ce qui est documenté dans les consignes (utile pour la fiche).",
+  "indexe_le": "2026-12-08"
+}

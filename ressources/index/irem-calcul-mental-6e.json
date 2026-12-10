@@ -1,0 +1,582 @@
+{
+  "chapitres": [
+    {
+      "titre": "Pourquoi pratiquer le calcul mental (introduction)",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "calcul mental et calcul posé",
+        "calcul réfléchi",
+        "ordre de grandeur pour contrôler un résultat",
+        "calcul littéral (20 − a, distributivité)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Programmes de cycle 3 et de 6e (extraits)",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "tables d'addition et de multiplication",
+        "multiplier ou diviser par 10, 100, 1000",
+        "ordre de grandeur d'une somme, d'une différence, d'un produit",
+        "critères de divisibilité",
+        "quotient exact sous forme fractionnaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Sommes et différences : tableaux à compléter",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "addition",
+        "soustraction",
+        "somme",
+        "différence",
+        "tableau à double entrée"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Décomposer un nombre en sommes et différences",
+      "debut": 16,
+      "fin": 18,
+      "notions": [
+        "décomposition en somme de deux termes (18 = 10 + 8)",
+        "décomposition en différence (30 − 12)",
+        "somme et différence de deux entiers",
+        "calcul réfléchi par décomposition (18 + 13 = 18 + 10 + 3)",
+        "terme, somme, différence"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Additions et soustractions à trous",
+      "debut": 19,
+      "fin": 20,
+      "notions": [
+        "addition à trous",
+        "soustraction à trous",
+        "nombre manquant",
+        "compléments avec des décimaux"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Compléments à 1, 10, 100, 1000",
+      "debut": 21,
+      "fin": 21,
+      "notions": [
+        "complément à 1, 10, 100, 1000",
+        "compléments de nombres décimaux",
+        "complément à 100 d'un entier"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Sommes et différences de décimaux",
+      "debut": 22,
+      "fin": 24,
+      "notions": [
+        "somme de deux décimaux",
+        "différence de deux décimaux",
+        "décimaux avec le même nombre de décimales",
+        "décimaux avec un nombre différent de décimales"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ordre de grandeur d'une somme ou d'une différence",
+      "debut": 25,
+      "fin": 26,
+      "notions": [
+        "ordre de grandeur d'une somme",
+        "ordre de grandeur d'une différence",
+        "arrondir à la centaine, au millier",
+        "contrôler un résultat"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Tables de multiplication",
+      "debut": 27,
+      "fin": 27,
+      "notions": [
+        "tables de multiplication",
+        "produit",
+        "facteurs"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Décomposer en produit de facteurs",
+      "debut": 28,
+      "fin": 28,
+      "notions": [
+        "décomposition en produit de facteurs",
+        "facteurs",
+        "diviseurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Encadrer par deux multiples consécutifs",
+      "debut": 29,
+      "fin": 29,
+      "notions": [
+        "multiples",
+        "multiples consécutifs",
+        "encadrement d'un nombre"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Multiplier et diviser par 2",
+      "debut": 30,
+      "fin": 31,
+      "notions": [
+        "multiplier par 2",
+        "diviser par 2 (moitié)",
+        "décimaux",
+        "calcul de gauche à droite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Double, triple, moitié, tiers",
+      "debut": 32,
+      "fin": 32,
+      "notions": [
+        "double",
+        "triple",
+        "moitié",
+        "tiers",
+        "vocabulaire des multiplications et divisions"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Comparer des produits sans les calculer",
+      "debut": 33,
+      "fin": 33,
+      "notions": [
+        "ordre de grandeur d'un produit",
+        "multiplier par un nombre plus grand ou plus petit que 1",
+        "comparer avec < ou >"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Multiplier et diviser par 10, 100, 1000, 10 000",
+      "debut": 34,
+      "fin": 34,
+      "notions": [
+        "multiplier par 10, 100, 1000, 10 000",
+        "diviser par 10, 100, 1000",
+        "décalage de la virgule"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Produit d'un entier par un décimal",
+      "debut": 35,
+      "fin": 35,
+      "notions": [
+        "produit d'un entier par un décimal",
+        "produit de deux décimaux"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Multiplier et diviser par 4",
+      "debut": 36,
+      "fin": 36,
+      "notions": [
+        "multiplier par 4 (deux fois par 2)",
+        "diviser par 4 (deux fois par 2)",
+        "décimaux"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Multiplier et diviser par 5",
+      "debut": 37,
+      "fin": 37,
+      "notions": [
+        "multiplier par 5 (× 10 puis ÷ 2)",
+        "diviser par 5 (× 2 puis ÷ 10)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Multiplier par 0,1 ; 0,01 ; 0,001",
+      "debut": 38,
+      "fin": 38,
+      "notions": [
+        "multiplier par 0,1, 0,01, 0,001",
+        "diviser par 10, 100, 1000",
+        "écriture décimale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Conversion horaire : multiplier par 60",
+      "debut": 39,
+      "fin": 39,
+      "notions": [
+        "heures et minutes",
+        "1 h = 60 min",
+        "multiplier par 60"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Proportionnalité",
+      "debut": 40,
+      "fin": 40,
+      "notions": [
+        "proportionnalité",
+        "tableau de proportionnalité",
+        "coefficient de proportionnalité",
+        "prix unitaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Critères de divisibilité par 2, 3, 4, 5, 7, 9",
+      "debut": 41,
+      "fin": 43,
+      "notions": [
+        "multiples et diviseurs",
+        "critères de divisibilité par 2, 3, 4, 5, 9",
+        "divisibilité par 7",
+        "nombre divisible"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Divisibilité : vrai ou faux, justifier",
+      "debut": 44,
+      "fin": 45,
+      "notions": [
+        "critères de divisibilité",
+        "justifier une réponse",
+        "vrai ou faux",
+        "divisibilité par 10"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Dans … combien de fois : divisions et tables",
+      "debut": 46,
+      "fin": 47,
+      "notions": [
+        "division (dans … combien de fois)",
+        "tables de multiplication",
+        "division exacte",
+        "quotient"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Divisions en ligne, quotients entiers",
+      "debut": 48,
+      "fin": 49,
+      "notions": [
+        "division en ligne",
+        "quotient entier",
+        "résultat exact",
+        "tables de multiplication pour diviser"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Division euclidienne : quotient et reste",
+      "debut": 50,
+      "fin": 51,
+      "notions": [
+        "division euclidienne",
+        "quotient",
+        "reste",
+        "égalité caractéristique (dividende = diviseur × quotient + reste)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Quotient : un entier plus une fraction",
+      "debut": 52,
+      "fin": 53,
+      "notions": [
+        "quotient sous forme entier plus fraction",
+        "fraction inférieure à 1",
+        "écriture fractionnaire",
+        "numérateur et dénominateur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Encadrer une fraction par deux entiers consécutifs",
+      "debut": 54,
+      "fin": 55,
+      "notions": [
+        "fraction",
+        "encadrement par deux entiers consécutifs",
+        "quotient de deux entiers",
+        "ordre de grandeur d'un quotient"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Quotient décimal exact : dividende entier",
+      "debut": 56,
+      "fin": 56,
+      "notions": [
+        "quotient décimal exact",
+        "écriture à virgule",
+        "division par 2, 4, 5, 8, 10, 100"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Quotient décimal exact : plusieurs stratégies",
+      "debut": 57,
+      "fin": 58,
+      "notions": [
+        "division décimale exacte",
+        "décomposition du dividende (20 : 5 + 1 : 5)",
+        "division par 5 et par 8",
+        "double et moitié"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Division par 2, 4, 5, 10, 100, 1000",
+      "debut": 59,
+      "fin": 60,
+      "notions": [
+        "division par 2, 4, 5",
+        "division par 10, 100, 1000",
+        "division d'un nombre décimal",
+        "décalage de la virgule"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Quotient exact d'un décimal par un entier",
+      "debut": 61,
+      "fin": 61,
+      "notions": [
+        "division d'un décimal par un entier",
+        "quotient exact",
+        "centièmes"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Conversion horaire : diviser par 60",
+      "debut": 62,
+      "fin": 62,
+      "notions": [
+        "minutes et heures",
+        "division par 60",
+        "reste en minutes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Résultats nationaux de l'évaluation d'entrée en 6e (annexe 1)",
+      "debut": 63,
+      "fin": 64,
+      "notions": [
+        "calcul mental automatisé",
+        "tables de multiplication",
+        "compléments",
+        "relations entre nombres d'usage courant",
+        "calcul réfléchi"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Test de calcul mental d'entrée en 6e (annexe 2) et grille de codage",
+      "debut": 65,
+      "fin": 67,
+      "notions": [
+        "tables de multiplication",
+        "division",
+        "multiplication et division par 10, 100",
+        "compléments",
+        "décimaux",
+        "calcul réfléchi (60 : 4)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": 66
+    }
+  ],
+  "remarques": "Numérotation : les pages sont celles du PDF tel que lu par outils/ressources.mjs (page 1 vide, page 2 = couverture). Elles sont décalées de +2 par rapport aux numéros imprimés (la fiche A1 imprimée p. 13 est p. 15 ici). Pas de corrigé : chaque fiche élève a un exemple résolu en tête, et seule la grille de codage du test (p. 66) donne des réponses attendues ; corrige_page n'est donc renseigné que pour le test. Le sommaire indique des « tableaux à compléter » et des « tableaux vierges » pour l'enseignant : les fiches x.3 (et M1.2, M4.4, M5.4, M8.5, M10.4, D4.3…) sont des modèles vides, sans énoncé rempli. Qualité : le texte est propre pour les énoncés, mais les grilles à compléter ne contiennent pas de texte exploitable et l'extraction coupe quelques phrases (p. 11 : « un nombre dont une v… »). Le fichier date de 2010 (dépôt légal) et cite les programmes de 2008 (B.O.E.N.), alors que le catalogue indique 2025 : les repères de programme sont à vérifier. Le CD (diaporamas, jeux, logiciels) n'est pas dans le PDF. Les pourcentages et la fraction d'une quantité sont renvoyés à la 5e par les auteurs (p. 11). La préface et l'introduction (p. 5 à 8) servent surtout au contexte pédagogique.",
+  "indexe_le": "2026-12-08"
+}

@@ -1,0 +1,193 @@
+{
+  "chapitres": [
+    {
+      "titre": "QCM : calcul, pourcentages et équations",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "pourcentage d'une quantité (20 % de 500)",
+        "coefficient multiplicateur d'une hausse en pourcentage (+5 %)",
+        "produit d'un entier par une fraction",
+        "équation admettant deux solutions réelles (x² = 4)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : fonctions affines, images et antécédents",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "équation d'une droite lue sur un graphique (coefficient directeur, ordonnée à l'origine)",
+        "image d'un nombre par une fonction donnée par une expression",
+        "antécédent d'un nombre : résoudre f(x) = 0 avec un produit de facteurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : signe d'une fonction du second degré",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "tableau de signes d'une fonction polynôme du second degré",
+        "racines lues sur une parabole",
+        "signe d'un produit de facteurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : conversions d'unités et moyenne pondérée",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "conversion d'unités (mètres et kilomètres)",
+        "produit par un nombre entier (20 tours d'une piste)",
+        "moyenne pondérée par des coefficients"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : tableau à double entrée, diagramme et probabilités",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "lecture d'un tableau à double entrée (effectifs, totaux)",
+        "probabilité conditionnelle (choisir parmi une catégorie de clients)",
+        "pourcentage d'un secteur de diagramme circulaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 1 : lecture graphique, images, antécédents et tangentes",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "image et antécédent par lecture graphique",
+        "nombre dérivé lu comme coefficient directeur d'une tangente",
+        "tangente horizontale et extremum",
+        "tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 1 : fonction polynôme du second degré et forme factorisée",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "calcul d'image avec une expression algébrique",
+        "vérification d'une égalité par développement et factorisation",
+        "résolution d'une équation produit nul"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 1 : fonction dérivée, signe de la dérivée et variations",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "fonction dérivée d'un polynôme du second degré",
+        "signe d'une fonction affine et tableau de signes",
+        "variations d'une fonction déduites du signe de sa dérivée"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2 partie A : abonnement à hausse fixe (suite arithmétique)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "suite arithmétique : passer de a(n) à a(n+1) en ajoutant la raison",
+        "raison d'une suite arithmétique",
+        "interprétation d'un terme dans un contexte (année)",
+        "nature d'une suite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2 partie B : hausse en pourcentage (suite géométrique)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "suite géométrique : coefficient multiplicateur (1 + t)",
+        "hausse de 10 % traduite en multiplication par 1,1",
+        "raison d'une suite géométrique",
+        "nature d'une suite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2 partie C : comparaison des deux offres avec un tableur",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "formule de tableur à étirer (références relatives et absolues)",
+        "différence de deux suites c(n) = a(n) − b(n)",
+        "seuil : première année où une valeur dépasse une autre",
+        "lecture de termes dans une feuille de calcul"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 3 : tableau à double entrée, affirmations vrai ou faux",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "tableau d'effectifs à double entrée et totaux",
+        "proportion d'un effectif dans le total (pourcentage)",
+        "probabilité d'un événement à partir d'un tableau",
+        "probabilité conditionnelle (parmi les élèves ayant un équipement individuel)",
+        "justification d'une affirmation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul : aucun corrigé dans ce PDF (corrige_page null partout ; le corrigé est à chercher dans un autre PDF). Le texte est propre pour l'énoncé des QCM et des exercices, mais les figures n'en font pas partie : courbes et droite (QCM 5, QCM 8, exercice 1), diagramme circulaire du QCM 12 (secteurs sans pourcentages dans le texte), feuille de calcul de l'exercice 2 partie C (colonnes mélangées dans le texte). Ces éléments sont à lire sur l'image de la page (`node outils/ressources.mjs page apmep-eam-techno-2026 <n> --image <dossier>`). Les chapitres se recouvrent parfois sur une même page (QCM 2 et 3, exercice 1) : ce sont des thèmes différents sur la même page.",
+  "indexe_le": "2026-12-08"
+}

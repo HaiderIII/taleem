@@ -1,0 +1,374 @@
+{
+  "chapitres": [
+    {
+      "titre": "Compétences mathématiques évaluées (démarche, seconde professionnelle)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "S'approprier : rechercher, extraire et organiser l'information, traduire des informations, des codages",
+        "Analyser/Raisonner : émettre des conjectures, proposer une méthode de résolution, choisir un modèle, évaluer des ordres de grandeur",
+        "Réaliser : mettre en œuvre les étapes d'une démarche, calculer, changer de registre, effectuer des procédures courantes",
+        "Valider : exploiter et interpréter les résultats, critiquer un résultat, argumenter, conduire un raisonnement logique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nombres et calculs : domaine et groupes de maîtrise",
+      "debut": 12,
+      "fin": 13,
+      "notions": [
+        "passer d'une représentation d'un nombre à une autre (écriture décimale ou fractionnaire, notation scientifique, repérage sur une droite graduée)",
+        "comparer, ranger, encadrer des nombres rationnels (écriture décimale, fractionnaire ou scientifique)",
+        "associer à des objets des ordres de grandeur, vérifier la vraisemblance d'un résultat",
+        "calculer avec des nombres relatifs, des fractions, des nombres décimaux",
+        "effectuer des calculs numériques simples impliquant des puissances, notation scientifique",
+        "modéliser et résoudre des problèmes mettant en jeu la divisibilité",
+        "traduire un problème (programme de calcul, périmètre, aire) par une expression algébrique ; substituer dans une expression ; déterminer la structure d'une expression (somme, produit)",
+        "mettre un problème en équation et résoudre algébriquement des équations du premier degré"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Organisation et gestion de données, fonctions : domaine et groupes de maîtrise",
+      "debut": 14,
+      "fin": 15,
+      "notions": [
+        "lire et interpréter des données (données brutes, tableau, diagramme en bâtons, diagramme circulaire, histogramme)",
+        "calculer des effectifs, des fréquences",
+        "calculer et interpréter des indicateurs de position ou de dispersion (moyenne, médiane, étendue)",
+        "reconnaître une situation de proportionnalité ou de non-proportionnalité ; calculer une quatrième proportionnelle",
+        "utiliser une formule liant deux grandeurs ; résoudre des problèmes de pourcentages, d'échelles, d'agrandissement-réduction",
+        "passer d'un mode de représentation d'une fonction à un autre ; déterminer l'image ou un antécédent d'un nombre par une fonction",
+        "modéliser un phénomène continu par une fonction (notamment linéaire, affine) ; résoudre des problèmes modélisés par des fonctions"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Espace et géométrie : domaine et groupes de maîtrise",
+      "debut": 16,
+      "fin": 17,
+      "notions": [
+        "repérer sur une droite graduée, dans le plan muni d'un repère orthogonal, dans un parallélépipède rectangle, sur une sphère",
+        "reconnaître des solides (pavé droit, cube, prisme, cylindre, pyramide, cône, boule)",
+        "construire et mettre en relation des représentations de solides (perspective cavalière, vues de face, de dessus, sections planes, patrons)",
+        "mener des calculs impliquant des grandeurs mesurables, notamment des grandeurs composées, exprimer les résultats dans les unités adaptées",
+        "effectuer des conversions d'unités (longueur, aire, volume, capacité)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : groupes de maîtrise",
+      "debut": 18,
+      "fin": 19,
+      "notions": [
+        "techniques opératoires avec des nombres entiers et des fractions (multiplication)",
+        "écriture symbolique d'un grand nombre entier et écriture en langage naturel",
+        "vocabulaire géométrique de base, lecture directe d'un diagramme circulaire",
+        "définition d'une puissance, calcul avec des nombres relatifs",
+        "calculer une quatrième proportionnelle",
+        "substitution dans une expression algébrique, notion de fraction"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : tableau des 18 questions",
+      "debut": 20,
+      "fin": 21,
+      "notions": [
+        "effectuer des calculs numériques simples impliquant des puissances, notation scientifique",
+        "passer d'une représentation d'un nombre à une autre (repérage sur une droite graduée, écriture décimale ou fractionnaire, écriture en lettres)",
+        "calculer avec des nombres relatifs, des fractions, des nombres décimaux",
+        "calculer une quatrième proportionnelle",
+        "automatiser les conventions d'écritures du calcul littéral, substituer un nombre dans une expression",
+        "effectuer des calculs et des comparaisons pour traiter des problèmes",
+        "lire et interpréter un diagramme circulaire",
+        "effectuer des conversions d'unités",
+        "construire et mettre en relation des représentations de solides (vues en perspective cavalière, de face, de dessus)",
+        "mener des calculs impliquant des grandeurs mesurables (grandeurs composées, volume, rayon)",
+        "déterminer, à partir d'un mode de représentation, l'image ou un antécédent d'un nombre par une fonction",
+        "mobiliser les connaissances des figures et configurations pour déterminer des grandeurs géométriques (hypoténuse)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes Q1 : puissance d'un nombre entier (10 puissance 5)",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "effectuer des calculs numériques simples impliquant des puissances, notamment en utilisant la notation scientifique",
+        "définition d'une puissance d'exposant positif"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 22
+    },
+    {
+      "titre": "Automatismes Q2 : repérer une fraction sur une droite graduée",
+      "debut": 23,
+      "fin": 23,
+      "notions": [
+        "passer d'une représentation d'un nombre à une autre (repérage sur une droite graduée)",
+        "lire l'abscisse, non décimale, d'un point sur une droite graduée en écriture fractionnaire"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 23
+    },
+    {
+      "titre": "Automatismes Q3 : puissance d'un nombre entier (7 au carré)",
+      "debut": 24,
+      "fin": 24,
+      "notions": [
+        "effectuer des calculs numériques simples impliquant des puissances",
+        "définition d'une puissance d'exposant positif"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 24
+    },
+    {
+      "titre": "Automatismes Q4 : produit de trois nombres relatifs",
+      "debut": 25,
+      "fin": 25,
+      "notions": [
+        "calculer un produit de nombres relatifs",
+        "règle des signes de la multiplication"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 25
+    },
+    {
+      "titre": "Automatismes Q5 : écrire un grand nombre en toutes lettres",
+      "debut": 26,
+      "fin": 26,
+      "notions": [
+        "passer de l'écriture décimale d'un grand nombre à son écriture en toutes lettres (millions, milliers)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 26
+    },
+    {
+      "titre": "Automatismes Q6 : quatrième proportionnelle par produits en croix",
+      "debut": 27,
+      "fin": 27,
+      "notions": [
+        "calculer une quatrième proportionnelle à partir de l'égalité des produits en croix",
+        "notion de proportionnalité, retour à l'unité",
+        "calculs avec des fractions"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 27
+    },
+    {
+      "titre": "Automatismes Q7 : substituer un nombre dans une expression littérale (2x pour x = 8)",
+      "debut": 28,
+      "fin": 28,
+      "notions": [
+        "substituer un nombre dans une expression algébrique",
+        "automatiser les conventions d'écriture du calcul littéral (2x = 2 × x)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 28
+    },
+    {
+      "titre": "Automatismes Q8 : passer d'une écriture décimale à une écriture fractionnaire (0,7)",
+      "debut": 29,
+      "fin": 29,
+      "notions": [
+        "utiliser diverses représentations d'un même nombre (écriture décimale ou fractionnaire)",
+        "passer d'une écriture décimale à une écriture fractionnaire (dixièmes)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 29
+    },
+    {
+      "titre": "Automatismes Q9 : produit de deux fractions",
+      "debut": 30,
+      "fin": 30,
+      "notions": [
+        "calculer le produit de deux nombres en écriture fractionnaire",
+        "fraction non simplifiable, produit de numérateurs et de dénominateurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 30
+    },
+    {
+      "titre": "Automatismes Q10 : différence entre deux nombres relatifs (hausse de température)",
+      "debut": 31,
+      "fin": 31,
+      "notions": [
+        "effectuer des calculs et des comparaisons pour traiter des problèmes",
+        "déterminer la différence entre deux nombres relatifs de signes différents (10 moins −4)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 31
+    },
+    {
+      "titre": "Automatismes Q11 : quatrième proportionnelle dans une situation simple",
+      "debut": 32,
+      "fin": 32,
+      "notions": [
+        "calculer une quatrième proportionnelle dans une situation simple",
+        "coefficient de proportionnalité, produit en croix",
+        "reconnaître un modèle additif erroné en proportionnalité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 32
+    },
+    {
+      "titre": "Automatismes Q12 : diagramme circulaire, angle et pourcentage",
+      "debut": 33,
+      "fin": 33,
+      "notions": [
+        "lire et interpréter des données sous forme de diagramme circulaire",
+        "associer un secteur angulaire de 90° à une proportion (un quart du disque, 25 %)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 33
+    },
+    {
+      "titre": "Automatismes Q13 : tableau de conversion d'unités (cm, mm)",
+      "debut": 34,
+      "fin": 34,
+      "notions": [
+        "effectuer des conversions d'unités (longueur)",
+        "comprendre un tableau de conversion (position des chiffres, décimales)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 34
+    },
+    {
+      "titre": "Automatismes Q14 : vue de droite d'un solide (perspective et vue de face)",
+      "debut": 35,
+      "fin": 35,
+      "notions": [
+        "construire et mettre en relation des représentations de solides (perspective cavalière, vues de face, de droite)",
+        "passer d'une vue 3D à une vue 2D (cubes)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 35
+    },
+    {
+      "titre": "Automatismes Q15 : rayon d'un cercle à partir de son diamètre",
+      "debut": 36,
+      "fin": 36,
+      "notions": [
+        "mener des calculs impliquant des grandeurs mesurables",
+        "distinguer diamètre et rayon d'un cercle (rayon = moitié du diamètre)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 36
+    },
+    {
+      "titre": "Automatismes Q16 : volume d'un cône, substitution dans une formule",
+      "debut": 37,
+      "fin": 37,
+      "notions": [
+        "substituer deux indéterminées dans une formule (rayon, hauteur)",
+        "grandeurs composées : volume du cône (1/3 × π × R² × h)",
+        "conventions d'écriture du calcul littéral (carré, produit implicite)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 37
+    },
+    {
+      "titre": "Automatismes Q17 : antécédent sur une représentation graphique d'une fonction affine",
+      "debut": 38,
+      "fin": 38,
+      "notions": [
+        "déterminer, à partir d'un mode de représentation, un antécédent d'un nombre par une fonction affine",
+        "lire et interpréter une représentation graphique modélisant une situation concrète"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 38
+    },
+    {
+      "titre": "Automatismes Q18 : hypoténuse d'un triangle rectangle dans une figure complexe",
+      "debut": 39,
+      "fin": 39,
+      "notions": [
+        "déterminer l'hypoténuse d'un triangle rectangle dans une figure composée de plusieurs triangles rectangles",
+        "mobiliser les connaissances des figures et configurations pour déterminer des grandeurs géométriques"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de pro"
+      ],
+      "corrige_page": 39
+    }
+  ],
+  "remarques": "Texte bien extrait pour les pages 7 et 12 à 39 ; les pages 41 et 42 (fiches de restitution) sont des images sans texte. Pas de corrigé séparé : la réponse attendue et l'analyse des distracteurs sont sur la même page que chaque question (corrige_page = page de la question). Plusieurs énoncés sont des images, donc absents du texte : Q2 (droite graduée), Q13 (tableaux), Q14 (solides), Q15 (cercle), Q18 (figure), Q16 (formule en partie). Les 39 questions hors test spécifique (nombres 14, organisation 13, espace 12) ne figurent pas dans ce PDF : seuls leurs descriptifs de groupes de maîtrise y sont, donc aucun exercice exploitable pour ces trois domaines. Les niveaux (soutien ou classe) sont des estimations faites à partir des descriptifs de groupes de maîtrise, le PDF ne classe pas les questions. Non indexé : contexte et modalités (p. 3 à 6), contexte des situations et restitutions (p. 8 à 11), annexes (p. 40 à 44), administratif. Le PDF est un test de diagnostic : pour fabriquer des fiches, il sert surtout de référence de niveau (cycle 4) et d'ordre de grandeur des automatismes attendus.",
+  "indexe_le": "2026-12-08"
+}

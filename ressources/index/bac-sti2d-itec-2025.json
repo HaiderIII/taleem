@@ -1,0 +1,165 @@
+{
+  "chapitres": [
+    {
+      "titre": "Partie commune Q1.1 à Q1.2 : démarche HQE, trois piliers du développement durable, cibles et niveaux de performance",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "développement durable : piliers économique, social et environnemental",
+        "démarche HQE (Haute Qualité Environnementale) et éco-conception d'un bâtiment",
+        "cibles HQE, niveaux « Performant » et « Très performant »",
+        "lecture d'un document technique pour identifier des cibles",
+        "exigences d'un diagramme des exigences, quantifier les exigences satisfaites"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie commune Q2.1 à Q2.3 : coefficient de transfert thermique U, déperditions thermiques par paroi et part des éléments architecturaux",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "résistance thermique Rt et coefficient de transfert thermique U = 1 / Rt",
+        "déperdition thermique D = U × S pour une paroi",
+        "déperdition totale des parois Dtotpar, somme des déperditions",
+        "pourcentage d'une partie dans un total, tableau de répartition",
+        "argumenter les éléments architecturaux les plus déperditifs",
+        "déperditions de la ventilation mécanique double flux (VMC) et déperditions totales finales Dtotfin"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie commune Q2.4 à Q2.6 : puissance thermique perdue Ptp, apports solaires thermiques Asth et bilan thermique de la halle",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "puissance thermique perdue Ptp = Dtot × ΔT, ΔT = Tint − Text",
+        "unités : W·K⁻¹, kW, conversion",
+        "apports solaires thermiques Asth = Is × S (surface vitrée)",
+        "somme d'un tableau d'apports solaires par orientation",
+        "pourcentage d'apports par rapport à la puissance perdue, comparaison à une exigence"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie commune Q3.1 à Q3.3 : gestion des eaux pluviales, coefficient de ruissellement, temps de vidange et volume des bassins de rétention",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "coefficient de ruissellement Cr = Va / Vp",
+        "volume d'eau absorbée et volume précipité (crue centennale)",
+        "débit de fuite en l·s⁻¹ et conversion en m³·h⁻¹",
+        "temps de vidange tv = volume / débit, conversion en heures",
+        "volume d'un bassin enterré (parallélépipède)",
+        "conclure sur la conformité d'un ouvrage (stockage et évacuation)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie commune Q4.1 à Q4.4 : confort hygrothermique, débits d'air de la CTA et vitesse de l'air dans les gaines (VMC double flux)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "confort hygrothermique : température résultante sèche, taux d'humidité relative",
+        "réglages d'une centrale de traitement de l'air (CTA) et justification du confort",
+        "bilan des débits d'air (air neuf, air vicié, échangeur) sur un schéma aéraulique",
+        "débit volumique Q = S × V, section circulaire d'une gaine (diamètre 800 mm)",
+        "conversion m³·h⁻¹ en m³·s⁻¹",
+        "vitesse de circulation de l'air et conformité acoustique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie commune Q5.1 à Q5.2 : qualité sanitaire de l'eau, ratios litre par baigneur et chlore gazeux",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "consommation annuelle d'eau et ratio litre eau par baigneur",
+        "tableau de répartition des consommations (nettoyage, évaporation, vidange, renouvellement, douches)",
+        "étiquette de diagnostic de performance, lecture d'une classe",
+        "concentration massique en mg·L⁻¹ (chlore gazeux), conversion kg vers mg, m³ vers L",
+        "durée d'ouverture et débit de renouvellement (m³·h⁻¹)",
+        "vérifier une valeur par rapport à une exigence"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie spécifique Q A.1 à Q A.5 : mise à l'eau PMR, choix du système, liaisons mécaniques, masse et pression hydraulique du vérin",
+      "debut": 23,
+      "fin": 24,
+      "notions": [
+        "choix d'un système à partir d'un tableau comparatif (capacité de levage, rotation, énergie, fixation)",
+        "exigences (1.5.1 hors de l'eau, 1.5.2 dans l'eau) et validation d'un système",
+        "liaisons mécaniques : nom, axe, symbole (liaison linéaire annulaire, glissière, pivot)",
+        "rôle d'un guidage (rail, rainure) et de la tige d'un vérin",
+        "masse totale et poids P = m × g (g = 10 m·s⁻²)",
+        "pression hydraulique p = F / S, conversion bar et daN·cm⁻²",
+        "conclure sur l'aptitude d'un système à soulever une charge"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie spécifique Q B.1 à Q B.3 : validation de l'ancrage par cheville chimique, dynamique des forces graphique et coefficient de sécurité",
+      "debut": 24,
+      "fin": 24,
+      "notions": [
+        "inventaire des actions mécaniques sur un système isolé (poids, action en A, action en B)",
+        "dynamique des forces : résolution graphique, échelle de lecture (20 mm pour 500 N)",
+        "projection orthogonale d'un vecteur force sur un axe",
+        "lecture d'un catalogue (résistance à la traction en service Nrec, valeur ultime Nrd)",
+        "coefficient de sécurité Cs = résistance / charge, conclusion sur la validation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Partie spécifique Q C.1 à Q C.2 : choix du matériau inox du piston, limite élastique et contrainte maximale",
+      "debut": 25,
+      "fin": 25,
+      "notions": [
+        "familles d'aciers inoxydables (inox 304, inox 316, version L, brossé ou poli miroir)",
+        "choix d'un matériau selon l'usage (intérieur, extérieur, milieu marin, soudure)",
+        "limite élastique d'un matériau et lecture d'une fiche",
+        "contrainte maximale en MPa, résultats d'une simulation par éléments finis",
+        "conclure sur l'aptitude d'un matériau à résister aux sollicitations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet officiel seul, sans corrigé : corrige_page est null partout. Pagination établie d'après les pieds de page « Page n/31 » : les 31 pages sont présentes et dans l'ordre. Partie commune pp. 1 à 20 (questions pp. 5 à 8, documents DT1 à DT9 pp. 9 à 16, documents réponses DR1 à DR4 pp. 17 à 20). Partie spécifique pp. 21 à 31 (questions pp. 22 à 25, documents DTS1 à DTS5 pp. 26 à 29, documents réponses DRS1 et DRS2 pp. 30 à 31). Les chapitres ne reprennent pas les pages de documents : pour chaque question, il faut ouvrir aussi les DT et DR cités (ex. Q1.2 : DT1 p. 9 et DT2 p. 10 ; Q2.1 : DR1 p. 17 ; Q3.3 : DT7 p. 15 ; Q4.4 : DR3 p. 19 ; Q5.1 : DR4 p. 20 ; Q A.1 : DTS1 p. 26 ; Q B.2 : DRS2 p. 31 ; Q C.1 : DTS5 p. 29). Figures et schémas absents du texte : DT2 (diagramme des exigences, p. 10), DT3 (vues, p. 11), DT4 (types de parois, p. 12), DT6 (plan de masse, p. 14), DT7 (zone de rétention, p. 15), DTS2 (vérin, p. 27), DTS3 (catalogue Hilty, p. 27), DTS4 (plan d'ensemble, p. 28), DTS5 (simulation FEM, p. 29), DRS1 et DRS2 (schémas à compléter, pp. 30 et 31) : il faut le PDF (node outils/ressources.mjs page bac-sti2d-itec-2025 <n> --image). Tableaux incomplets dans l'extraction : DT5 (irradiation solaire Is absente), DR1 tableaux 1 et 2 (cases « ……… » à compléter par l'élève, dont D de la ligne 11 et Dtotpar), DR2 (lignes Verticale Ouest, Horizontale et Asthtot à compléter), DR4 (tableau 4 à compléter, total), DTS1 (tableau comparatif des six modèles : colonnes à relire sur le PDF, la mise en page est éclatée). Valeur de Nrec du catalogue Hilty (DTS3, Q B.3) à relire sur le PDF. Ordre de lecture de DTS1 et DRS2 à vérifier visuellement. Les niveaux « classe » et les classes « Tle » sont une estimation d'après le programme (spécialité ITEC), à relire. Données utiles pour corriger plus tard : Dtotfin = 6 110 W·K⁻¹ donné au Q2.4, Ptp = 146 kW attendu, Vp = 369 m³ et Cr = 82 %, g = 10 m·s⁻², 1 bar = 1 daN·cm⁻², Is et S par orientation en DT5.",
+  "indexe_le": "2026-12-08"
+}

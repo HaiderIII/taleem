@@ -1,0 +1,161 @@
+{
+  "chapitres": [
+    {
+      "titre": "QCM : fractions, pourcentages et pourcentages successifs",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "fraction et écriture décimale",
+        "pourcentage d'une quantité",
+        "évolution en pourcentage successive (baisse de 10 % puis hausse de 10 %)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : antécédent par lecture graphique",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "fonction définie par sa représentation graphique",
+        "antécédent d'un nombre",
+        "lecture graphique"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : équation du premier degré",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "équation du premier degré à une inconnue",
+        "résolution d'une équation (regrouper les x d'un côté)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : image d'un point par une fonction polynôme du second degré",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "fonction polynôme du second degré",
+        "image d'un nombre par une fonction",
+        "point d'une courbe et coordonnées (abscisse, ordonnée)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : coefficient directeur d'une droite",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "droite et équation réduite y = mx + p",
+        "coefficient directeur (taux de variation entre deux points)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : médiane d'une série statistique",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "série statistique",
+        "médiane d'une série (ordonner les valeurs)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 1 : tableau à double entrée et probabilités conditionnelles",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "tableau à double entrée (effectifs, totaux)",
+        "probabilité d'un événement sur une population",
+        "intersection d'événements",
+        "probabilité conditionnelle P_F(E)",
+        "événements indépendants"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2, partie A : suite arithmétique (placement à intérêt simple)",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "suite arithmétique, raison",
+        "relation de récurrence a_(n+1) = a_n + r",
+        "expression de a_n en fonction de n",
+        "seuil atteint par une suite (inéquation)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2, partie B : suite géométrique (augmentation de 2 %) et tableur",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "suite géométrique, raison",
+        "coefficient multiplicateur d'une hausse de 2 %",
+        "relation de récurrence b_(n+1) = q × b_n",
+        "expression de b_n en fonction de n",
+        "lecture d'un tableur pour trouver un seuil"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2, partie C : bilan et comparaison de deux placements",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "comparaison de deux suites",
+        "justification d'un choix à partir des résultats"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul, 4 pages, sans corrigé dans ce PDF (corrige_page null). Le texte extrait est bon, mais des éléments sont sur l'image uniquement : la courbe de la question 3 du QCM (p. 1), le tableau à compléter de l'exercice 1 (p. 2, données manquantes), et l'extrait de tableur de l'exercice 2 (p. 4). Pour ces questions, regarder la page en image (`page ... <n> --image`). Les exercices 2 A et B sont de la même famille (suite arithmétique puis géométrique) et peuvent être regroupés dans une fiche sur les suites. Bon à savoir : le bloc QCM est court et varié, donc utile en séance d'échauffement. Il manque un corrigé pour ce sujet.",
+  "indexe_le": "2026-12-08"
+}

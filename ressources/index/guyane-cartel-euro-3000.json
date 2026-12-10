@@ -1,0 +1,258 @@
+{
+  "chapitres": [
+    {
+      "titre": "Présentation du jeu et prise de connaissance",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "simulation d'entreprise",
+        "objectifs du jeu",
+        "règles du jeu",
+        "constitution des groupes",
+        "rôle de l'enseignant"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Création de l'entreprise : caractéristiques",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "forme juridique",
+        "type et statut de l'entreprise",
+        "taille",
+        "secteur d'activité",
+        "métier",
+        "champ d'action géographique",
+        "finalité de l'entreprise"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Organisation interne : fonctions et ressources de l'entreprise",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "fonctions de l'entreprise (rôle, acteurs)",
+        "organisation interne",
+        "ressources de l'entreprise",
+        "ressources humaines, matérielles et financières",
+        "justification des ressources"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Premier cycle : embauches et achats",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "recrutement et salariés",
+        "budget et trésorerie",
+        "achats et fournisseurs",
+        "prix d'achat unitaire",
+        "quantité achetée",
+        "prix moyen du marché",
+        "comparaison au marché",
+        "décision d'achat"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Premier cycle : production et stocks",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "capacité de production",
+        "lots complets",
+        "stocks incomplets",
+        "coût du stock",
+        "gestion des stocks"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Premier cycle : ventes et campagne publicitaire",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "décision stratégique et décision opérationnelle",
+        "campagne publicitaire",
+        "communication",
+        "objectifs d'une campagne",
+        "prix de vente",
+        "volume des ventes",
+        "prix du marché"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Premier cycle : situation en fin de cycle et position sur le marché",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "part de marché",
+        "chiffre d'affaires",
+        "position concurrentielle",
+        "comparaison du prix de vente au marché",
+        "analyse d'une situation satisfaisante ou difficile"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Bilan et analyse de la situation (fin du 1er cycle)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "analyse de la situation de l'entreprise",
+        "compte de résultat",
+        "audit",
+        "banque",
+        "environnement",
+        "décisions et nouveaux objectifs",
+        "synthèse écrite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cycles 2 à 5 : salariés, achats et ventes",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "effectifs par fonction (ouvriers, commerciaux, administratifs)",
+        "suivi d'un cycle à l'autre",
+        "nombre de lots",
+        "prix d'un lot complet",
+        "prix moyen du marché",
+        "prix de vente"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cycles 2 à 5 : trésorerie et stocks",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "montant de la trésorerie",
+        "impact des achats sur la trésorerie",
+        "stocks par composant",
+        "suivi des stocks"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Résultats par cycle : compte de résultat et indicateurs",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "montant du compte courant",
+        "chiffre d'affaires",
+        "part de marché",
+        "bénéfice ou perte",
+        "taux de rentabilité",
+        "marge",
+        "suivi des résultats"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Annexes : définitions et formules (rappels de connaissances)",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "compte de résultat",
+        "charges et produits",
+        "chiffre d'affaires (formule)",
+        "bénéfice (formule)",
+        "rentabilité",
+        "profit",
+        "marge commerciale",
+        "BFR",
+        "fonds de roulement (FR)",
+        "point mort",
+        "audit"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Question de gestion : thèmes et synthèse orale",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "de l'individu à l'acteur (activité humaine, charge ou ressource)",
+        "gestion ressources humaines et performance",
+        "gestion et création de valeur",
+        "évaluation et performance",
+        "décisions de gestion",
+        "temps et risque"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Dossier élève vierge : aucun corrigé dans le PDF (corrige_page à null partout). Le texte extrait est lisible, les pages sont bien séparées (pied « Page N sur 11 »). Le dossier s'appuie sur les écrans du jeu Cartel (marché du mois, chart, compte de résultat, audit, banque), qui ne sont pas dans le PDF : les réponses dépendent de la partie jouée, donc l'élève ne peut pas les trouver seul. Il manque les définitions attendues et les formules (BFR, point mort, rentabilité, marge) comme corrigé. Quelques artefacts d'extraction : « 1 cycle / er » (p. 4 et 6), tableaux de p. 3, 4, 6 et 8 réduits à leurs en-têtes, et « entrepriseplus » (p. 5). Les chapitres 5 et 6 se chevauchent (production, ventes), et les pages 7 et 8 couvrent les cycles 2 à 5 ; les découpes sont thématiques, pas strictement par cycle.",
+  "indexe_le": "2026-12-08"
+}

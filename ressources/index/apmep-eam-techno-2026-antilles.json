@@ -1,0 +1,270 @@
+{
+  "chapitres": [
+    {
+      "titre": "QCM : pourcentages, remise et évolutions successives",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "pourcentage d'une quantité",
+        "remise",
+        "taux d'évolution",
+        "évolutions successives (hausse puis baisse)",
+        "proportion d'une partie dans un tout (produit de pourcentages)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : formule de conversion et transformation de formule",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "remplacer une lettre par une valeur dans une formule",
+        "exprimer une variable en fonction d'une autre (formule inverse)",
+        "résolution d'équation du premier degré",
+        "calcul fractionnaire"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : droites, équation réduite et coefficient directeur",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "équation réduite d'une droite y = ax + b",
+        "coefficient directeur",
+        "ordonnée à l'origine",
+        "lecture graphique",
+        "coefficient directeur à partir de deux points"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : signe d'une fonction et lecture graphique",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "tableau de signes",
+        "racines d'une fonction",
+        "intervalle de définition",
+        "signe positif ou négatif lu sur une courbe"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : médiane, quartiles et proportion d'élèves",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "minimum",
+        "premier quartile",
+        "médiane",
+        "troisième quartile",
+        "maximum",
+        "proportion cumulée (au moins 75 % des notes sont inférieures ou égales au troisième quartile)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : diagramme en pourcentages (répartition par âge)",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "répartition en pourcentages",
+        "addition de proportions",
+        "lecture d'un diagramme",
+        "proportion d'une tranche d'âge"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "QCM : probabilité dans un tableau d'effectifs (univers restreint)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "tableau à double entrée (effectifs, totaux)",
+        "probabilité d'un événement",
+        "probabilité conditionnelle (univers restreint aux garçons)",
+        "fraction d'effectifs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 1 : suite géométrique, évolution de 5 % par an",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "suite (u_n) définie par un terme initial et une évolution",
+        "coefficient multiplicateur 0,95",
+        "relation u_(n+1) = 0,95 × u_n",
+        "suite géométrique",
+        "raison d'une suite géométrique",
+        "calcul détaillé d'un terme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 1 : lire une suite dans un tableur (seuil, comparaison à un pourcentage)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "tableur et colonnes de termes",
+        "seuil : premier rang où u_n passe sous une valeur",
+        "comparaison à 30 % de la valeur initiale",
+        "lecture de valeurs dans un tableau de suite"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 1 : représentation graphique d'une suite",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "représentation graphique d'une suite (nuage de points)",
+        "décroissance d'une suite",
+        "justifier un choix de graphique",
+        "lien suite et fonction exponentielle (approche)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2 : tableau croisé, événement contraire et intersection",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "tableau d'effectifs à double entrée",
+        "événement contraire",
+        "intersection d'événements (C ∩ E)",
+        "probabilité d'un événement par dénombrement",
+        "interprétation d'une probabilité dans le contexte"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2 : probabilité conditionnelle",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "probabilité conditionnelle P_E(C)",
+        "probabilité sachant un événement",
+        "interprétation d'une probabilité conditionnelle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2 : loi de probabilité d'une variable aléatoire, espérance",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "variable aléatoire discrète X",
+        "loi de probabilité",
+        "probabilité P(X ⩾ 2) et événement contraire",
+        "espérance E(X) comme moyenne pondérée",
+        "interprétation de l'espérance"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 3 : signe d'un produit de facteurs (vrai ou faux)",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "fonction factorisée sous forme de produit",
+        "signe d'un produit de facteurs",
+        "tableau de signes",
+        "justifier vrai ou faux"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 3 : fonction du second degré, tangente et variations",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "nombre dérivé (taux d'accroissement)",
+        "équation de la tangente en un point",
+        "dérivée d'une fonction polynôme",
+        "sens de variation d'une fonction du second degré",
+        "repère orthonormé"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 3 : fonction polynôme du second degré, racines et axe de symétrie",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "forme factorisée d'un polynôme du second degré",
+        "racines d'une fonction du second degré",
+        "axe de symétrie",
+        "calcul de g(0) à partir de la forme factorisée"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul : aucun corrigé dans le fichier texte, donc corrige_page à null. Les 8 pages sont bien couvertes (pages 1 à 8, repérées par les pieds de page « Antilles-Guyane N » ; la page 1 n'a pas de numéro imprimé). Textes lisibles dans l'ensemble, mais à vérifier sur le PDF : les graphiques de l'exercice 1 (question 3, p. 6) sont ici réduits à des suites de « + » et ne se lisent pas ; l'expression de la question 6 (p. 2) et les fractions des questions 5 et 8 sont brouillées ; les graphiques des questions 7 et 9 ne sont pas reproduits dans le texte. Les chapitres de l'exercice 3 tiennent tous sur la page 8 et se recoupent un peu. Le contenu relève du programme de première technologique (épreuve anticipée 2026, Antilles-Guyane).",
+  "indexe_le": "2026-12-08"
+}

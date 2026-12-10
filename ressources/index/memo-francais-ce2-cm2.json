@@ -1,0 +1,595 @@
+{
+  "chapitres": [
+    {
+      "titre": "Le verbe : infinitif, groupes, temps simples et composés, modes",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "verbe conjugué",
+        "infinitif",
+        "radical et terminaison",
+        "groupes de verbes (1er, 2e, 3e)",
+        "temps simple et temps composé",
+        "auxiliaire être ou avoir",
+        "participe passé",
+        "modes (indicatif, infinitif, conditionnel, impératif, subjonctif, participe)",
+        "personnes de conjugaison",
+        "indicateurs de temps",
+        "passé, présent, futur"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le présent de l'indicatif (1er, 2e et 3e groupes, verbes être, avoir, aller, faire, dire)",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "présent de l'indicatif",
+        "terminaisons -e, -es, -e, -ons, -ez, -ent",
+        "terminaisons -is, -is, -it, -issons, -issez, -issent",
+        "verbes en -cer et -ger (accord avec nous : ç et ge)",
+        "verbes en -eler, -eter, -ier, -uer, -ouer",
+        "verbes du 3e groupe (partir, venir, prendre, pouvoir, vouloir)",
+        "verbes en -eindre, -aindre, -oindre",
+        "verbes irréguliers fréquents : être, avoir, aller, faire, dire"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le futur simple",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "futur simple",
+        "radical du futur et terminaisons -ai, -as, -a, -ons, -ez, -ont",
+        "verbes en -re (prendre : enlever le e final)",
+        "verbes en -ier, -uer, -ouer au futur",
+        "futur des verbes fréquents : être, avoir, aller, faire, dire"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L'imparfait (1er et 2e groupes, puis verbes fréquents du 3e groupe)",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "imparfait de l'indicatif",
+        "terminaisons -ais, -ais, -ait, -ions, -iez, -aient",
+        "radical des verbes en -er et en -ir (-iss-)",
+        "verbes en -ier, -yer (ii, yi)",
+        "verbes en -cer et -ger (ç et ge)",
+        "verbes irréguliers fréquents : être, avoir, aller, faire, dire, voir",
+        "temps du passé : description, actions longues ou habituelles"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le passé simple (1er et 2e groupes, puis verbes fréquents du 3e groupe)",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "passé simple (temps de l'écrit)",
+        "terminaisons -a et -èrent (1er groupe)",
+        "terminaisons -it et -irent (2e groupe)",
+        "passé simple en -ut, -urent (être, avoir, pouvoir, vouloir, devoir)",
+        "passé simple en -int, -inrent (venir, tenir et leur famille)",
+        "reconnaître le temps à partir du contexte"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le passé composé (auxiliaires être et avoir, accord du participe passé)",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "passé composé",
+        "auxiliaire être ou avoir au présent",
+        "participe passé (-é, -i, -is, -u, -t)",
+        "accord du participe passé avec être (avec le sujet)",
+        "pas d'accord du participe passé avec avoir",
+        "verbes aller, être, naître (participe en -é)",
+        "verbes venir, sortir (être)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le présent de l'impératif",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "impératif présent",
+        "3 personnes sans sujet exprimé",
+        "terminaisons -e, -ons, -ez (1er groupe)",
+        "terminaisons -is, -issons, -issez (2e groupe)",
+        "impératif de être, avoir, aller, faire, dire, voir, venir, prendre (sois, aie, va...)",
+        "phrases injonctives : ordre ou conseil"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le présent du conditionnel (vers la 6e)",
+      "debut": 14,
+      "fin": 14,
+      "notions": [
+        "présent du conditionnel",
+        "radical du futur et terminaisons de l'imparfait -ais, -ais, -ait, -ions, -iez, -aient",
+        "phrase avec si : condition à l'imparfait, conséquence au conditionnel",
+        "être, avoir, chanter, finir au conditionnel"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Les pronoms personnels",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "pronom (remplace un nom ou un groupe nominal)",
+        "pronoms personnels singuliers et pluriels",
+        "éviter les répétitions",
+        "remplacer un groupe nominal par un pronom"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le nom commun et le nom propre",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "nom commun",
+        "nom propre et majuscule",
+        "déterminant devant le nom commun",
+        "nom désignant une chose, un lieu, un animal, un sentiment, une personne"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Les déterminants",
+      "debut": 17,
+      "fin": 17,
+      "notions": [
+        "déterminant (genre et nombre du nom)",
+        "articles définis (le, la, les, l') et indéfinis (un, une, des)",
+        "articles contractés (au, aux, du, des)",
+        "déterminants possessifs (mon, ton, son...)",
+        "déterminants démonstratifs (ce, cet, cette, ces)",
+        "déterminants exclamatifs et interrogatifs (quel...)",
+        "déterminants indéfinis (chaque, tout, certain...)",
+        "déterminants numéraux cardinaux et ordinaux"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L'adjectif qualificatif",
+      "debut": 18,
+      "fin": 18,
+      "notions": [
+        "adjectif qualificatif",
+        "accord en genre et en nombre avec le nom",
+        "place de l'adjectif (avant ou après le nom)",
+        "groupe nominal"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le complément du nom (vers la 6e)",
+      "debut": 19,
+      "fin": 19,
+      "notions": [
+        "complément du nom (CDN)",
+        "introduit par une préposition ou un article contracté",
+        "CDN nom, pronom, infinitif, adverbe",
+        "groupe nominal"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La proposition subordonnée relative (vers la 6e)",
+      "debut": 20,
+      "fin": 20,
+      "notions": [
+        "proposition subordonnée relative (PSR)",
+        "pronoms relatifs qui, que, dont, où",
+        "information complémentaire sur un nom",
+        "phrase complexe",
+        "éviter la répétition"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L'adverbe",
+      "debut": 21,
+      "fin": 21,
+      "notions": [
+        "adverbe (mot invariable qui complète un verbe ou un adjectif)",
+        "adverbes de lieu, de temps, de manière, de quantité",
+        "formation en -ment à partir du féminin de l'adjectif",
+        "complément circonstanciel"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Les prépositions",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "préposition (mot invariable qui introduit un complément)",
+        "prépositions courantes (à, de, dans, par, pour, en, vers, avec, sans, sous, chez, sur)",
+        "prépositions de lieu (sur, derrière, sous, devant)",
+        "prépositions de temps (depuis, avant, après)",
+        "complément circonstanciel"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La phrase simple et complexe, les types de phrases",
+      "debut": 23,
+      "fin": 23,
+      "notions": [
+        "phrase (suite de mots qui a un sens, majuscule et ponctuation finale)",
+        "phrase simple (un verbe conjugué)",
+        "phrase complexe (plusieurs verbes conjugués, plusieurs propositions)",
+        "phrase déclarative, interrogative, exclamative, injonctive",
+        "ponctuation finale : point, point d'exclamation, point d'interrogation, points de suspension"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La forme affirmative et la forme négative",
+      "debut": 24,
+      "fin": 24,
+      "notions": [
+        "forme affirmative et forme négative",
+        "négation encadrant le verbe (ne... pas, jamais, plus, point, aucun, personne, rien)",
+        "négation ni... ni",
+        "négation partielle ne... que"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Les fonctions sujet et prédicat",
+      "debut": 25,
+      "fin": 25,
+      "notions": [
+        "sujet (qui est-ce qui ?)",
+        "sujet : groupe nominal, pronom, nom propre, groupe infinitif",
+        "sujet inversé",
+        "prédicat (verbe et expansion)",
+        "verbe d'action et verbe d'état",
+        "verbe encadré par ne... pas ou il faut"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Les compléments de verbe : COD et COI",
+      "debut": 26,
+      "fin": 26,
+      "notions": [
+        "complément de verbe (non déplaçable, non supprimable)",
+        "complément d'objet direct (COD) : question qui ? quoi ?",
+        "complément d'objet indirect (COI) : question à qui ? à quoi ? de qui ? de quoi ?",
+        "préposition à ou de",
+        "pronom et infinitif comme compléments"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L'attribut du sujet",
+      "debut": 27,
+      "fin": 27,
+      "notions": [
+        "attribut du sujet",
+        "verbes d'état (être, paraître, sembler, rester, devenir, demeurer, avoir l'air)",
+        "attribut : nom ou adjectif",
+        "accord de l'attribut avec le sujet"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Les compléments circonstanciels (compléments de phrase)",
+      "debut": 28,
+      "fin": 28,
+      "notions": [
+        "complément de phrase (déplaçable, supprimable)",
+        "complément circonstanciel de lieu, de temps, de manière (CCL, CCT, CCM)",
+        "CC de but, de cause, de moyen (vers la 6e)",
+        "groupe nominal, adverbe, préposition dans le CC"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Les homophones grammaticaux (a/à, ont/on, est/et, sont/son, ce/se, ces/ses, ou/où, la/là, c'est/s'est, leur/leurs, tout/tous)",
+      "debut": 29,
+      "fin": 30,
+      "notions": [
+        "homophones grammaticaux",
+        "a / à (avoir ou préposition)",
+        "ont / on",
+        "est / et",
+        "sont / son",
+        "ce / se",
+        "ces / ses",
+        "ou / où",
+        "la / là",
+        "c'est / s'est",
+        "leur / leurs",
+        "tout / tous",
+        "remplacement par un autre mot pour choisir la bonne forme"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La formation du féminin des noms et des adjectifs",
+      "debut": 31,
+      "fin": 31,
+      "notions": [
+        "féminin des noms (ajout de -e, accent grave, transformation des lettres finales, consonne doublée)",
+        "noms au féminin différent ou identique",
+        "féminin des adjectifs (ajout de -e, consonne doublée, -f devient -ve, -x devient -se, -ce, -sse, -et devient -ète, -er devient -ère)",
+        "adjectifs à terminaison très différente (nouveau, frais, public)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le pluriel des noms et des adjectifs",
+      "debut": 32,
+      "fin": 32,
+      "notions": [
+        "pluriel des noms (ajout de s)",
+        "noms en -s, -x, -z",
+        "noms en -ou (sept en -oux)",
+        "noms en -au, -eau, -eu (x) et exceptions",
+        "noms en -al (-aux) et -ail (s ou -aux)",
+        "pluriel des adjectifs (ajout de s, -eau, -al)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le participe passé et l'infinitif (verbes en -er)",
+      "debut": 33,
+      "fin": 33,
+      "notions": [
+        "participe passé en -é et infinitif en -er (même son [e])",
+        "distinction par remplacement par un verbe du 3e groupe",
+        "accord du participe passé avec le sujet (avec être)",
+        "verbes du 1er groupe"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L'ordre alphabétique",
+      "debut": 34,
+      "fin": 34,
+      "notions": [
+        "alphabet (26 lettres, 6 voyelles, 20 consonnes)",
+        "ordre alphabétique : première, deuxième, troisième lettre",
+        "ranger des mots comme dans un dictionnaire"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le dictionnaire : sens propre et sens figuré",
+      "debut": 35,
+      "fin": 35,
+      "notions": [
+        "dictionnaire (prononciation, orthographe, sens, classe grammaticale, famille, synonymes, contraires, étymologie)",
+        "forme de l'entrée : infinitif, singulier, masculin singulier",
+        "mots repères",
+        "plusieurs sens d'un mot et contexte",
+        "sens propre et sens figuré",
+        "abréviations (adj., v., fig., nom masculin)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Famille de mots, dérivation (préfixes, suffixes)",
+      "debut": 36,
+      "fin": 36,
+      "notions": [
+        "famille de mots (radical identique ou de même origine)",
+        "dérivation",
+        "préfixes (re-, dés-, in-, anti-, pré-, tri-, hémi-, chrono-)",
+        "suffixes (-ière, -ement, -eur, -ation...)",
+        "radical, préfixe, suffixe",
+        "mot dérivé"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Homonymie, synonymie et antonymie",
+      "debut": 37,
+      "fin": 37,
+      "notions": [
+        "homonymes (même prononciation, sens différent, orthographe parfois identique)",
+        "homonymes de genre différent (le voile / la voile)",
+        "synonymes (sens identique ou voisin, éviter les répétitions)",
+        "antonymes (mots différents ou préfixes in-, im-, il-, ir-, dé-, dés-, mal-)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Les niveaux de langage (familier, courant, soutenu)",
+      "debut": 38,
+      "fin": 38,
+      "notions": [
+        "niveau de langage (selon la personne, la situation, oral ou écrit)",
+        "niveau familier, courant, soutenu",
+        "synonymes d'un niveau à l'autre"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Pages numérotées comme le fichier texte : p. 1 = couverture, p. 2 = sommaire, p. 3 = VC1, etc. (numéro imprimé sur la page = numéro ici moins 2). Chaque page est une leçon de 1 à 2 pages, avec exemples, tableaux et une boîte « Pour t'assurer que tu as bien compris… » (questions à faire à la maison). Il n'y a pas de corrigé dans le PDF : corrige_page est null partout ; les questions n'ont pas de réponses, donc les fiches doivent produire leurs propres corrigés (à partir des sources, pas de la mémoire). Les liens « Vidéo à consulter » et « Sur le blog » n'ont pas d'adresse dans le texte extrait. Le texte extrait est abîmé sur plusieurs tableaux, à relire sur le PDF avant d'en tirer des exercices : p. 5 (« Jefaire » au présent être/avoir), p. 6 (tableau du futur, lignes mêlées), p. 7 (tableau de l'imparfait mélangé), p. 11 (« sorti€ »), p. 12 (« chcahnatnéter », tableau avoir), p. 13 (impératif : tableau désordonné), p. 17 (page des déterminants, texte superposé), p. 23 (phrase : texte superposé), p. 24 (texte superposé), p. 28 (CC : texte superposé), p. 29 et p. 30 (homophones : texte superposé, « Ne coCnefsonedst »). Le contenu paraît juste à la lecture (je n'ai pas vérifié chaque règle), mais le programme des niveaux n'est pas indiqué sur les pages : les classes sont une estimation d'après les notions, sauf « vers la 6e » qui est écrit dans le document (p. 14, 19, 20, 28). Pas de subjonctif ni de passé antérieur dans ce mémo. Les chapitres regroupent les pages d'un même thème (présent, imparfait, passé simple, passé composé, homophones).",
+  "indexe_le": "2026-12-08"
+}

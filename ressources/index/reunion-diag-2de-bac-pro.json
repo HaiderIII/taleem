@@ -1,0 +1,331 @@
+{
+  "chapitres": [
+    {
+      "titre": "Lire un graphique : production d'électricité sur une journée",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "lecture graphique : repérer un maximum sur une courbe",
+        "lire les axes (heures, puissance ou production)",
+        "répondre par une période de la journée"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ranger des nombres relatifs",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "nombres relatifs : positifs et négatifs",
+        "comparer des nombres décimaux négatifs",
+        "ranger dans l'ordre croissant",
+        "comparer -3 et -3,15 (le plus petit n'est pas celui qui a le moins de chiffres)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Placer des fractions sur une droite graduée",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "fractions : numérateur et dénominateur",
+        "droite graduée et graduations",
+        "placer une fraction supérieure à 1 sur un axe",
+        "fractions de même dénominateur"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Priorités des opérations et puissances",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "ordre des opérations (priorités, multiplication avant addition et soustraction)",
+        "carré d'un nombre (puissance 3²)",
+        "calcul avec des nombres relatifs (3 - 9)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Mise en équation d'un problème",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "choisir une inconnue (x = prix d'un bouchon)",
+        "traduire un énoncé par une équation du premier degré",
+        "écrire une égalité à partir des données (achat, total payé)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Problème d'achats : addition et soustraction de prix",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "calcul avec des nombres décimaux (prix en euros et centimes)",
+        "multiplier un prix par une quantité (2 bouteilles à 1,50 €)",
+        "calculer la monnaie rendue (soustraction)",
+        "résoudre un problème en plusieurs étapes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repérage dans un plan : lignes et colonnes",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "repérage sur un plan quadrillé ou en grille (lignes et colonnes)",
+        "lire une position dans un tableau à double entrée",
+        "vocabulaire : ligne, colonne, case"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Suivre un programme de déplacement",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "programme de déplacement (instructions : avancer, tourner, gauche, droite)",
+        "sens de déplacement et orientation",
+        "lire un plan ou un dessin pour trouver une issue"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Solides et figures : parallélépipède rectangle",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "parallélépipède rectangle : sommets, arêtes, faces",
+        "nature d'une figure (triangle, quadrilatère, rectangle)",
+        "reconnaître les faces et les arêtes d'un solide en perspective"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Conversions d'unités de longueur et calcul de longueurs",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "unités de longueur : km, hm, dam, m, dm, cm, mm",
+        "tableau de conversion (sorte d'échelle de 10 en 10)",
+        "additionner des longueurs exprimées dans des unités différentes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Diagramme en bâtons et tableau d'effectifs",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "lire un diagramme en bâtons (axe des effectifs, catégories)",
+        "effectif d'une catégorie",
+        "compléter un tableau d'effectifs",
+        "effectif total (somme des effectifs)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Moyenne d'une série de notes",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "moyenne d'une série de valeurs (somme divisée par l'effectif)",
+        "notes sur 20"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Tableau de proportionnalité",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "proportionnalité : coefficient de proportionnalité",
+        "compléter un tableau de proportionnalité (masse et prix)",
+        "passage par le coefficient ou par la règle de trois"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Lire une courbe d'étalonnage",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "lecture graphique : abscisse et ordonnée",
+        "courbe étalon (fonction représentée par un graphique)",
+        "lire la concentration correspondant à une valeur donnée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Lire des prix sur un document et justifier une réponse",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "lecture d'informations dans un document (carte, menu, tarifs)",
+        "justifier une affirmation par des calculs ou une lecture",
+        "distinguer prix affiché et prix supposé"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Somme des angles d'un triangle",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "somme des angles d'un triangle (180°)",
+        "calcul d'un angle manquant",
+        "démontrer une valeur d'angle (raisonnement en étapes)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Théorème de Pythagore",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "triangle rectangle : hypoténuse et côtés de l'angle droit",
+        "théorème de Pythagore : BC² = AB² + AC²",
+        "calculer un côté avec une racine carrée",
+        "dire si une valeur est vraie ou fausse à partir du calcul"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Comparer des fractions",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "fractions équivalentes (4/8 = 1/2)",
+        "comparer deux fractions d'une même grandeur (une pizza)",
+        "fraction d'une quantité"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Prix au kilo et grandeurs produit",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "prix unitaire (€ par kg)",
+        "calculer le prix total : quantité × prix au kilo",
+        "comparer deux achats avec des quantités et des prix différents",
+        "décimaux (multiplication de 1,5 par 3)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pourcentage et remise",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "pourcentage d'une quantité (20 % de 150 €)",
+        "remise : prix après réduction",
+        "vérifier une affirmation par le calcul"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "11 pages, texte extrait proprement mais sans les images : graphique de la question 1, axe de la question 3, diagramme de la question 11, figures des questions 8, 9 et 16, courbe étalon de la question 14, document (barquette de frites, burger) de la question 15 ne sont pas lisibles dans le texte, donc ces chapitres sont indexés d'après leur intitulé seulement. Mise en forme des fractions perdue : question 3 (2, 10, 14 au-dessus de 5 : à vérifier sur le PDF) et question 18 (« 48 » et « 12 » sont très probablement 4/8 et 1/2). Pas de corrigé dans le document, donc corrige_page est null partout. Les pages 10 et 11 sont la grille d'évaluation du professeur (compétences, niveaux 0 à 3), pas des exercices : elles ne forment pas de chapitre. Vérifications faites à la main pour un futur corrigé : question 10 = 3,25 m ; question 12 = 11 ; question 13 : coefficient 3, donc 21 € pour 7 kg et 9 kg pour 27 € ; question 17 : l'hypoténuse est BC, donc AC = √7 ≈ 2,65 m, la réponse est non ; question 19 : 3 kg coûtent 4,50 € et 2 kg coûtent 4,20 €, l'affirmation est fausse ; question 20 : remise de 30 €, prix 120 €, affirmation fausse ; question 18 : si 4/8 = 1/2, Pierre a tort.",
+  "indexe_le": "2026-12-08"
+}

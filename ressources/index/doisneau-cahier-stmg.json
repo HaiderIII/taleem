@@ -1,0 +1,176 @@
+{
+  "chapitres": [
+    {
+      "titre": "Fractions",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "somme et différence de fractions de même dénominateur",
+        "produit de fractions : numérateur × numérateur, dénominateur × dénominateur",
+        "quotient : diviser par une fraction revient à multiplier par son inverse",
+        "fraction irréductible"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissances et décomposition en facteurs premiers",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "règles sur les puissances : produit, quotient, puissance négative, puissance d'une puissance",
+        "écriture d'un nombre en produit de facteurs premiers",
+        "simplification d'expressions avec des puissances"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Développer, factoriser, identités remarquables",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "simple distributivité et facteur commun",
+        "double distributivité",
+        "identités remarquables : (a − b)(a + b), (a + b)², (a − b)²",
+        "développer et réduire, factoriser une expression"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Taux d'évolution, augmentation et diminution",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "taux d'évolution t et coefficient multiplicateur CM = 1 + t",
+        "valeur finale : ν1 = ν0 × CM",
+        "augmentation et diminution en pourcentage",
+        "passer d'un coefficient multiplicateur au taux puis au pourcentage d'évolution",
+        "évolutions successives"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions : lecture graphique",
+      "debut": 5,
+      "fin": 7,
+      "notions": [
+        "image d'un nombre et antécédent(s) lus sur la courbe",
+        "ensemble de définition d'une fonction",
+        "point appartenant ou non à la courbe représentative",
+        "tableau de variations et tableau de signe lus sur un graphique"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonction affine : coefficient directeur et ordonnée à l'origine",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "fonction affine f(x) = mx + p",
+        "coefficient directeur m = Δy / Δx",
+        "ordonnée à l'origine p",
+        "expression algébrique d'une fonction affine lue sur un graphique",
+        "tracer la courbe d'une fonction affine"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul algébrique : image, antécédent, point sur la courbe",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "calcul d'une image f(x) en remplaçant x par la valeur",
+        "antécédent : résoudre f(x) = k",
+        "point appartenant à la courbe : vérifier y = f(x)",
+        "calcul de l'image par une fonction affine, y compris avec des fractions"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonction dérivée et nombre dérivé",
+      "debut": 10,
+      "fin": 11,
+      "notions": [
+        "dérivées de a, x, x², x³",
+        "dérivée d'une somme et de k × u(x)",
+        "dérivée d'un polynôme",
+        "nombre dérivé"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Étude de signe d'une fonction",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "signe de mx + p : signe opposé de m avant la racine, signe de m après",
+        "signe de a(x − x1)(x − x2) : signe de a à l'extérieur des racines",
+        "signe de a(x − x0)² : signe de a partout sauf en x0",
+        "tableau de signe, résolution de f(x) = 0"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Tableau de variations",
+      "debut": 12,
+      "fin": 13,
+      "notions": [
+        "sens de variation : f croissante si f' est positive, décroissante si f' est négative",
+        "tableau de variations à partir du signe de la dérivée",
+        "calcul de la dérivée puis de f(x) en un point (valeur aux bornes du tableau)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": 13
+    }
+  ],
+  "remarques": "Texte extrait lisible mais abîmé : exposants, barres de fraction et tableaux sont mélangés, et les symboles sont remplacés (‚ pour les puces, ´ pour le moins, ` pour le plus, ˆ pour la multiplication, “ pour le signe égal). Les figures ne sont pas dans le texte : les exercices 12 à 16, 19 et 20 et les tableaux de signe demandent de lire le graphique sur l'image de la page. Numérotation : la page 1 est la couverture (sans pied de page) ; les pieds « n/12 » commencent à la page 2, donc chaque page PDF = pied − 1 (les pages de ce fichier sont celles du PDF). Pas de corrigé des exercices : seul le corrigé de l'exemple du tableau de variations (page 13) est donné, les exercices 25 et 26 n'en ont pas. L'exercice 11 demande la calculatrice. Les chapitres sont indexés par thème, pas par classe : le cahier mêle des révisions de 1re et des notions de fin d'année (dérivée, signe, variations).",
+  "indexe_le": "2026-12-08"
+}

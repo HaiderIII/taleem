@@ -1,0 +1,147 @@
+{
+  "chapitres": [
+    {
+      "titre": "Pourcentages et évolutions",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "pourcentage d'une quantité",
+        "coefficient multiplicateur",
+        "hausse et baisse en pourcentage",
+        "taux d'évolution",
+        "évolutions successives",
+        "remise et prix après remise",
+        "proportion et pourcentage"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "lecture graphique d'une fonction",
+        "image et antécédent",
+        "tableau de signes",
+        "tableau de variations",
+        "signe d'une fonction affine",
+        "signe d'un produit de facteurs",
+        "résolution graphique de f(x) = 0 et de f(x) < 0, f(x) > 0"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul littéral",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "développement et réduction",
+        "double distributivité",
+        "identité remarquable (a + b)²",
+        "factorisation par un facteur commun",
+        "réduction d'une expression du premier degré"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations de droites",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "coefficient directeur d'une droite",
+        "tracer une droite à partir d'un point et de son coefficient directeur",
+        "calcul du coefficient directeur à partir de deux points"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations et inéquations",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "équation du premier degré",
+        "inéquation du premier degré",
+        "ensemble des solutions",
+        "équation du second degré de la forme x² = a",
+        "produit nul"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Conversions",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "conversions d'unités de durée (secondes, minutes)",
+        "conversions d'unités de longueur (kilomètres, mètres)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fractions",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "addition de fractions",
+        "fraction irréductible",
+        "proportion sous forme de fraction",
+        "comparaison de fractions",
+        "encadrement d'une fraction par deux entiers consécutifs",
+        "produit d'un entier par une fraction",
+        "priorités opératoires"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Écritures d'un nombre",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "puissances de 10",
+        "produit de puissances de même base",
+        "exposant négatif",
+        "écriture décimale d'un nombre écrit avec une puissance de 10"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "2de"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche d'automatismes de 37 questions sur 4 pages, sans réponses : le corrigé est renvoyé à un QR Code (corrige_page null). Les notions viennent du collège et de la 2de, ce qui en fait une révision d'entrée en 1re. Le texte extrait ne contient pas les courbes : les questions 10, 11, 14 à 18 et 23 s'appuient sur des figures qu'il faut voir dans le PDF. Les fractions et conversions relèvent du soutien, les fonctions et le calcul littéral du niveau de classe. Le catalogue le classe en soutien pour les 2de et 1re.",
+  "indexe_le": "2026-12-08"
+}

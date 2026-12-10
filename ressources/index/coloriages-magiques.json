@@ -1,0 +1,64 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calcul fractionnaire : sommes, produits, quotients et parenthèses",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "fraction simplifiée (irréductible)",
+        "addition et soustraction de fractions (dénominateur commun)",
+        "multiplication et division de fractions",
+        "priorités et parenthèses dans un calcul fractionnaire",
+        "simplifier une fraction (diviser numérateur et dénominateur par un même nombre)",
+        "passer d'une écriture décimale à une fraction (0,5 ; 50 %)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fractions et puissances de 10 : calculs mélangés",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "calcul fractionnaire avec simplification du résultat",
+        "puissance de 10 à exposant entier, positif ou négatif (10^n)",
+        "règles sur les puissances (produit, quotient, puissance d'une puissance)",
+        "puissance d'un produit ou d'un quotient",
+        "écriture scientifique (a × 10^n, avec 1 ≤ a < 10)",
+        "priorités et parenthèses dans un calcul mêlant fractions et puissances"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Écriture décimale et écriture scientifique",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "passer de l'écriture décimale à l'écriture scientifique et inversement",
+        "puissances de 10 négatives (10^-3, 10^-5)",
+        "multiplier ou diviser par une puissance de 10 (décaler la virgule)",
+        "vocabulaire de la numération : milliers, millions, milliards, dixièmes, centièmes, millièmes, millionièmes",
+        "calculs sur des puissances de 10 (produit, quotient, puissance)",
+        "calcul avec des nombres en écriture scientifique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Trois pages, toutes avec un exercice autocorrectif : les calculs sont dans les tableaux et les formes des pages 1 à 3 (images), le texte extrait ne donne que les consignes, le titre (« Coloriages numériques ») et les mentions de l'auteur. L'index a donc été fait sur les images des pages, pas sur le texte seul. Pas de corrigé séparé : l'autocorrection est dans la couleur. Page 1, la légende donne la valeur de chaque couleur (marron 1, vert 2, jaune 1/2, bleu foncé 1/5, orange 7, rose 1/3, noir 1/4) ; pages 2 et 3, chaque couleur mène à une lettre ou à un ensemble de calculs. Ce qui manque : un corrigé écrit (les valeurs par couleur ne suffisent pas pour vérifier un calcul précis), et une évaluation des niveaux par classe (CM1 et CM2 ne figurent pas dans les chapitres : les fractions de la page 1 dépassent le CM2 sauf les plus simples). Les calculs de la page 1 vont de la 6e à la 4e, ceux des pages 2 et 3 de la 4e à la 3e. Mentions : auteur Yvan Monka, académie de Strasbourg (maths-et-tiques.fr) ; la page 3 interdit la reproduction hors de la classe, à citer en source dans les fiches.",
+  "indexe_le": "2026-12-08"
+}

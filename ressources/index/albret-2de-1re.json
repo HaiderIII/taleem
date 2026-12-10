@@ -1,0 +1,289 @@
+{
+  "chapitres": [
+    {
+      "titre": "Ensembles de nombres, multiples et diviseurs",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "ensembles ℕ, ℤ, 𝔻, ℚ, ℝ et symboles ∈, ∉, ⊂",
+        "nombres premiers et décomposition en produit de facteurs premiers",
+        "multiples et diviseurs",
+        "critères de divisibilité par 2, 3, 5 et 9",
+        "nombres pairs et impairs",
+        "valeur absolue comme distance à 0"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fractions",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "fraction irréductible",
+        "égalité de fractions",
+        "addition et soustraction de fractions (dénominateur commun)",
+        "produit et quotient de fractions",
+        "inverse d'un nombre",
+        "prendre une fraction d'une quantité"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissances et écriture scientifique",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "puissance d'un nombre à exposant entier relatif",
+        "règles de calcul sur les puissances (produit, quotient, puissance de puissance)",
+        "puissance d'un quotient et d'un produit",
+        "priorités et parenthèses",
+        "écriture scientifique et ordre de grandeur"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Racines carrées",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "racine carrée d'un nombre positif, carré et racine",
+        "racine d'un produit et d'un quotient",
+        "simplifier une racine sous la forme a√b",
+        "quantité conjuguée et dénominateur sans racine",
+        "addition de racines (√a + b ≠ √a + √b)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul algébrique : développer, réduire, factoriser",
+      "debut": 6,
+      "fin": 8,
+      "notions": [
+        "expression algébrique, réduire une expression",
+        "simple et double distributivité",
+        "identités remarquables (a+b)², (a−b)², (a+b)(a−b)",
+        "factoriser par un facteur commun",
+        "factoriser avec une identité remarquable",
+        "mettre une expression sur une seule fraction",
+        "calcul d'images dans une expression rationnelle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Expressions littérales et problèmes",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "exprimer un périmètre ou une aire en fonction de x",
+        "exprimer une grandeur en fonction d'une inconnue",
+        "formule affine : prix selon le nombre d'entrées",
+        "comparer deux formules",
+        "aire d'un triangle en fonction de x"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions : image, antécédent, variations, signe, parité",
+      "debut": 10,
+      "fin": 12,
+      "notions": [
+        "image et antécédent (par expression, tableau ou courbe)",
+        "ensemble de définition",
+        "fonction croissante, décroissante, constante, monotone",
+        "maximum et minimum sur un intervalle",
+        "tableau de variations, lecture graphique",
+        "tableau de signes d'une fonction",
+        "résolution graphique de f(x) = k, f(x) = g(x), f(x) ≥ k",
+        "fonction paire, impaire et symétrie de la courbe",
+        "lecture graphique d'un coût, d'une recette, d'un bénéfice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations",
+      "debut": 13,
+      "fin": 14,
+      "notions": [
+        "équation du premier degré (ramener à ax + b = 0)",
+        "équation quotient : valeur interdite et produit nul",
+        "équation produit nul",
+        "équation x² = a et √x = a",
+        "équation |x − a| = r",
+        "forme canonique et identités remarquables pour x² + bx + c = 0"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Inéquations",
+      "debut": 15,
+      "fin": 16,
+      "notions": [
+        "tableau de signes d'une fonction affine",
+        "inéquation du premier degré",
+        "inéquation produit",
+        "inéquation quotient et valeurs interdites",
+        "inéquation |x − a| ≤ r",
+        "inéquation du second degré factorisée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pourcentages et évolutions",
+      "debut": 17,
+      "fin": 18,
+      "notions": [
+        "proportion et pourcentage",
+        "proportion d'une proportion (p = p1 × p2)",
+        "variation absolue et variation relative",
+        "taux d'évolution t et coefficient multiplicateur CM",
+        "augmentation et diminution de t %",
+        "évolutions successives et coefficient multiplicateur global",
+        "évolution réciproque (CMR)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Vecteurs et repérage",
+      "debut": 19,
+      "fin": 21,
+      "notions": [
+        "relation de Chasles",
+        "vecteurs égaux et vecteurs opposés",
+        "égalité du parallélogramme et milieu d'un segment",
+        "somme et différence de vecteurs, construction",
+        "colinéarité, alignement et parallélisme",
+        "base (i ; j) et repère (O ; i ; j)",
+        "coordonnées d'un vecteur, somme et produit par un réel",
+        "coordonnées du milieu, distance AB dans un repère orthonormé",
+        "déterminant pour tester la colinéarité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations de droites",
+      "debut": 22,
+      "fin": 23,
+      "notions": [
+        "équation cartésienne ax + by + c = 0",
+        "vecteur directeur",
+        "équation réduite y = mx + p, coefficient directeur (pente), ordonnée à l'origine",
+        "droite parallèle à l'axe des ordonnées : x = k",
+        "appartenance d'un point à une droite",
+        "droites parallèles (vecteurs colinéaires ou même coefficient directeur)",
+        "droites sécantes et point d'intersection"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Systèmes linéaires",
+      "debut": 23,
+      "fin": 23,
+      "notions": [
+        "système de deux équations à deux inconnues",
+        "méthode par substitution",
+        "méthode par combinaison (addition)",
+        "système avec coefficients fractionnaires"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 24,
+      "fin": 26,
+      "notions": [
+        "expérience aléatoire, issue, univers Ω",
+        "événement, événement élémentaire, événement certain, événement impossible",
+        "événement contraire",
+        "réunion et intersection d'événements, événements incompatibles",
+        "probabilité en situation d'équiprobabilité",
+        "propriétés : 0 ≤ P(A) ≤ 1, P(A) + P(Ā) = 1, P(A ∪ B) + P(A ∩ B) = P(A) + P(B)",
+        "arbre pondéré",
+        "tableau à double entrée",
+        "dénombrement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Statistiques",
+      "debut": 27,
+      "fin": 28,
+      "notions": [
+        "moyenne et moyenne pondérée",
+        "linéarité de la moyenne",
+        "effectif cumulé croissant, fréquence",
+        "médiane et interprétation",
+        "premier et troisième quartiles (N/4 et 3N/4)",
+        "étendue et écart interquartile",
+        "variance et écart-type"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Livret de 28 pages, sans corrigé : le corrigé est annoncé sur pearltrees ou sur le site du lycée fin août, donc corrige_page est null partout. La page 1 est un mot d'accueil, pas un chapitre. Les pages sont bien séparées (numéro de page en bas de chaque page), 28 pages au total. Ce qui manque dans le texte : les figures et graphiques (courbes des exercices 16, 17 et 18, figure des exercices 33 et 34, droites de l'exercice 39, graphe des questions 4 à 10 de l'exercice 40, tracés de l'exercice 41) ; les grilles des tableaux à compléter (exercices 30, 32, 48) ; le troisième système de l'exercice 43 est illisible. Mise en page abîmée sur les pages 2, 3, 5, 7, 10, 13, 19 et 22 (fractions, vecteurs, tableaux de signes) : à relire sur la photo ou le PDF. Coquilles et incohérences : exercice 17, question 5 b « Factoriser x³ − x² et −6x + 6 », probablement −6x ; exercice 27, la question 2 demande P > 91 mais la conclusion s'écrit (7 − x)(x − 13) ≥ 0, alors que l'inégalité stricte donne > 0 ; exercice 37 a deux questions numérotées 2. Exercices étoilés : * ex. 6, 10, 20, 21, 27, 28, 35 ; ** ex. 7, 11, 43 (à garder pour le niveau approfondi). Les chapitres « Racines carrées » et « Calcul algébrique » se recouvrent sur la page 6. Classes : les chapitres marqués 1re préparent la spécialité (fonctions, identités, forme canonique, vecteurs, probabilités) ; l'exercice 48 (tableau à double entrée) relève plutôt de la 1re.",
+  "indexe_le": "2026-12-08"
+}

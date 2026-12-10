@@ -1,0 +1,5487 @@
+{
+  "chapitres": [
+    {
+      "titre": "Métropole juin 1998 — ACC-ACA",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "nuage de points et point moyen",
+        "droite d'ajustement affine",
+        "fonction polynôme de degré 3 : dérivée et tableau de variations",
+        "signe de la dérivée",
+        "courbe représentative",
+        "coût, recette et bénéfice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 1998 — ACC-ACA",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "tableau d'effectifs et pourcentages",
+        "probabilité d'événements (union, intersection)",
+        "probabilité conditionnelle",
+        "fonction polynôme : dérivée et tableau de variations",
+        "modélisation d'un profit"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 1998 — ACC-ACA",
+      "debut": 7,
+      "fin": 9,
+      "notions": [
+        "tableau croisé et pourcentages",
+        "probabilité d'événements (union, intersection)",
+        "lecture graphique et tableau de variations",
+        "fonction rationnelle : dérivée et signe",
+        "suite géométrique : raison, terme général",
+        "intérêts composés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 1998 — ACC-ACA",
+      "debut": 10,
+      "fin": 11,
+      "notions": [
+        "dénombrement et probabilités (loterie)",
+        "probabilité conditionnelle",
+        "fonction polynôme de degré 3 : dérivée et tableau de variations",
+        "bénéfice maximal",
+        "lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry avril 1998 — CG-IG",
+      "debut": 12,
+      "fin": 13,
+      "notions": [
+        "programmation linéaire",
+        "système d'inéquations et zone des solutions",
+        "nuage de points et droite d'ajustement",
+        "fonction exponentielle : dérivée, limite, tableau de variations",
+        "tangente",
+        "primitive et intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 1998 — CG-IG",
+      "debut": 14,
+      "fin": 16,
+      "notions": [
+        "nuage de points et droite d'ajustement",
+        "point moyen et estimation",
+        "dénombrement et probabilités (loterie)",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "tangente",
+        "bénéfice maximal"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 1998 — CG-IG",
+      "debut": 17,
+      "fin": 20,
+      "notions": [
+        "programmation linéaire",
+        "taux d'évolution",
+        "nuage de points et droite d'ajustement",
+        "lecture graphique de f et f'",
+        "fonction logarithme : limite, dérivée, primitive",
+        "intégrale et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 1998 — CG-IG",
+      "debut": 21,
+      "fin": 22,
+      "notions": [
+        "équation du troisième degré et factorisation",
+        "équations avec logarithme et exponentielle",
+        "points moyens et droite d'ajustement",
+        "fonction exponentielle : limites et asymptote",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 1998 — CG-IG",
+      "debut": 23,
+      "fin": 24,
+      "notions": [
+        "tableau croisé et probabilités",
+        "lecture graphique, tableau de variations et tangente",
+        "fonction exponentielle : limites et asymptotes",
+        "dérivée et signe",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie décembre 1998 — CG-IG",
+      "debut": 25,
+      "fin": 27,
+      "notions": [
+        "points moyens et droite d'ajustement",
+        "probabilités et tirages sans remise",
+        "polynôme du second degré et exponentielle",
+        "fonction exponentielle : limites, dérivée, tableau de variations",
+        "position relative de deux courbes",
+        "aire entre deux courbes"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 1999 — ACC-ACA",
+      "debut": 30,
+      "fin": 32,
+      "notions": [
+        "tableau d'effectifs et pourcentages",
+        "probabilité d'événements",
+        "lecture graphique de coût et recette",
+        "fonction polynôme de degré 3 : dérivée et tableau de variations",
+        "bénéfice maximal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 1999 — ACC-ACA",
+      "debut": 33,
+      "fin": 34,
+      "notions": [
+        "moyenne et écart type",
+        "probabilité conditionnelle",
+        "lecture graphique de coût",
+        "fonction polynôme de degré 3 : dérivée et variations",
+        "bénéfice",
+        "intérêts composés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 1999 — ACC-ACA",
+      "debut": 35,
+      "fin": 38,
+      "notions": [
+        "tableau croisé, pourcentages et probabilités",
+        "probabilité conditionnelle",
+        "lecture graphique de coût et bénéfice",
+        "fonction rationnelle : dérivée et tableau de variations",
+        "coût total minimum"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry avril 1999 — CG-IG",
+      "debut": 39,
+      "fin": 41,
+      "notions": [
+        "tableau croisé et probabilités",
+        "programmation linéaire",
+        "lecture graphique de f et tangente",
+        "fonction logarithme : limite, dérivée, tableau de variations",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 1999 — CG-IG",
+      "debut": 42,
+      "fin": 44,
+      "notions": [
+        "programmation linéaire",
+        "probabilité et arbre (tirages sans remise)",
+        "lecture graphique de f",
+        "fonction logarithme : limite, dérivée, tangente",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 1999 — CG-IG",
+      "debut": 45,
+      "fin": 47,
+      "notions": [
+        "tableau croisé et pourcentages",
+        "probabilités",
+        "nuage de points et changement de variable",
+        "points moyens et droite d'ajustement",
+        "fonction logarithme : limites, dérivée, tableau de variations",
+        "primitive, intégrale et valeur moyenne"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 1999 — CG-IG",
+      "debut": 48,
+      "fin": 49,
+      "notions": [
+        "programmation linéaire",
+        "dénombrement et probabilités (tirages avec remise)",
+        "lecture graphique de g et signe",
+        "fonction logarithme : limites, dérivée, tableau de variations",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 1999 — CG-IG",
+      "debut": 50,
+      "fin": 52,
+      "notions": [
+        "dénombrement et probabilités (tirages sans remise)",
+        "nuage de points et droite d'ajustement",
+        "lecture graphique de F et f'",
+        "fonction exponentielle : limite, dérivée, tangente",
+        "primitive et intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 1999 — CG-IG",
+      "debut": 53,
+      "fin": 55,
+      "notions": [
+        "programmation linéaire",
+        "points moyens et droite d'ajustement",
+        "lecture graphique et équations de f(x)=0",
+        "fonction logarithme : limites, dérivée, tableau de variations",
+        "tangente",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Sportifs de haut niveau octobre 1999 — CG-IG",
+      "debut": 56,
+      "fin": 58,
+      "notions": [
+        "arbre et probabilités",
+        "équation du second degré",
+        "taux d'évolution successifs",
+        "lecture graphique, asymptote et tableau de variations",
+        "fonction exponentielle et logarithme : limites et dérivée",
+        "primitive et intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry mai 2000 — ACC-ACA",
+      "debut": 61,
+      "fin": 63,
+      "notions": [
+        "nuage de points et droite d'ajustement",
+        "pourcentages et taux d'évolution",
+        "fonction rationnelle : dérivée et tableau de variations",
+        "courbe représentative",
+        "lecture graphique et équation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2000 — ACC-ACA",
+      "debut": 64,
+      "fin": 66,
+      "notions": [
+        "lecture graphique de f et f'",
+        "tangente",
+        "nuage de points et points moyens",
+        "droite d'ajustement et estimation",
+        "tableau croisé et probabilités"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2000 — ACC-ACA",
+      "debut": 67,
+      "fin": 68,
+      "notions": [
+        "nuage de points et droites d'ajustement",
+        "suite géométrique : raison, terme général",
+        "taux d'évolution",
+        "fonction rationnelle : dérivée et tableau de variations",
+        "bénéfice maximal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2000 — ACC-ACA",
+      "debut": 69,
+      "fin": 70,
+      "notions": [
+        "droite d'ajustement et estimation",
+        "points moyens et équation de droite",
+        "fonction rationnelle : dérivée et tableau de variations",
+        "probabilité",
+        "tangente"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2000 — CG-IG",
+      "debut": 71,
+      "fin": 72,
+      "notions": [
+        "pourcentages et taux d'évolution",
+        "fonction rationnelle : dérivée et tableau de variations",
+        "courbe représentative",
+        "nuage de points et droite d'ajustement",
+        "estimation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 2000 — ACC-ACA",
+      "debut": 73,
+      "fin": 74,
+      "notions": [
+        "nuage de points et droite d'ajustement",
+        "taux d'évolution et suite géométrique",
+        "coût marginal et dérivée",
+        "fonction rationnelle : dérivée et tableau de variations",
+        "coût moyen"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie décembre 2000 — ACC-ACA",
+      "debut": 75,
+      "fin": 76,
+      "notions": [
+        "tableau croisé et probabilités",
+        "probabilité conditionnelle",
+        "fonction du second degré : coût et bénéfice",
+        "dérivée et signe",
+        "intérêts composés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry avril 2000 — CG-IG",
+      "debut": 77,
+      "fin": 79,
+      "notions": [
+        "tableau croisé et probabilités",
+        "programmation linéaire",
+        "fonction rationnelle : maximum et inéquation",
+        "fonction exponentielle : dérivée, sens de variation",
+        "tangente",
+        "primitive et intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2000 — CG-IG",
+      "debut": 80,
+      "fin": 82,
+      "notions": [
+        "arbre et probabilités",
+        "programmation linéaire",
+        "fonction exponentielle : limites et asymptote oblique",
+        "dérivée et tableau de variations",
+        "tangente",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2000 — CG-IG",
+      "debut": 83,
+      "fin": 84,
+      "notions": [
+        "arbre et probabilités",
+        "points moyens et droite d'ajustement",
+        "polynôme du second degré et signe",
+        "fonction exponentielle : limites, dérivée, tableau de variations",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2000 — CG-IG",
+      "debut": 85,
+      "fin": 87,
+      "notions": [
+        "nuage de points et points moyens",
+        "droite d'ajustement et estimation",
+        "dénombrement et probabilités",
+        "lecture graphique de f et f'",
+        "fonction exponentielle : limite, dérivée, variations",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2000 — CG-IG",
+      "debut": 88,
+      "fin": 90,
+      "notions": [
+        "nuage de points et droite d'ajustement",
+        "arbre et probabilité conditionnelle",
+        "fonction exponentielle : détermination de paramètres",
+        "limites, dérivée et tableau de variations",
+        "primitive et intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2000 — CG-IG (bis)",
+      "debut": 91,
+      "fin": 92,
+      "notions": [
+        "nuage de points et droite d'ajustement",
+        "tableau croisé et probabilité conditionnelle",
+        "fonction logarithme : limite, dérivée, tableau de variations",
+        "tangente",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2000 — CG-IG",
+      "debut": 93,
+      "fin": 95,
+      "notions": [
+        "arbre et probabilités",
+        "points moyens et droite d'ajustement",
+        "polynôme du second degré et signe",
+        "fonction exponentielle : limites, dérivée, tableau de variations",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion septembre 2000 — CG-IG",
+      "debut": 96,
+      "fin": 98,
+      "notions": [
+        "dénombrement et probabilités",
+        "programmation linéaire",
+        "lecture graphique de f, f' et asymptote",
+        "fonction exponentielle : dérivée et tableau de variations",
+        "primitive et intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 2000 — CG-IG",
+      "debut": 99,
+      "fin": 100,
+      "notions": [
+        "nuage de points et droite d'ajustement",
+        "tableau croisé et probabilités",
+        "fonction exponentielle : limites et asymptotes",
+        "dérivée et tableau de variations",
+        "tangente",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie décembre 2000 — CG-IG",
+      "debut": 101,
+      "fin": 103,
+      "notions": [
+        "nuage de points et droite d'ajustement",
+        "points moyens",
+        "programmation linéaire",
+        "fonction exponentielle : limite, dérivée, tableau de variations",
+        "asymptote oblique et position relative",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2001 — ACC-ACA",
+      "debut": 106,
+      "fin": 107,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "dénombrement et arbre",
+        "taux d'évolution et coefficient multiplicateur",
+        "fonction dérivée et tableau de variations",
+        "tangente à une courbe"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2001 — ACC-ACA",
+      "debut": 108,
+      "fin": 109,
+      "notions": [
+        "nuage de points et point moyen",
+        "droite d'ajustement et prévision",
+        "tableau d'effectifs et probabilités",
+        "fonction dérivée et tableau de variations",
+        "fonction inverse"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2001 — ACC-ACA",
+      "debut": 110,
+      "fin": 113,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "réunion et intersection d'événements",
+        "fonction dérivée et tableau de variations",
+        "étude de coût, bénéfice et minimum",
+        "second degré"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 2001 — ACC-ACA",
+      "debut": 114,
+      "fin": 116,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "taux d'évolution et suite géométrique",
+        "fonction polynôme de degré 3 et dérivée",
+        "tangente à une courbe",
+        "tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2001 — ACC-ACA",
+      "debut": 117,
+      "fin": 118,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "fonction dérivée et sens de variation",
+        "coût et bénéfice",
+        "second degré et factorisation",
+        "lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry mai 2001 — CG-IG",
+      "debut": 119,
+      "fin": 121,
+      "notions": [
+        "programmation linéaire",
+        "système d'inéquations et région du plan",
+        "nuage de points et point moyen",
+        "droite d'ajustement",
+        "fonction logarithme népérien : limites et dérivée",
+        "primitive et intégrale, aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2001 — CG-IG",
+      "debut": 122,
+      "fin": 123,
+      "notions": [
+        "nuage de points et droite d'ajustement",
+        "point moyen",
+        "tableau d'effectifs et probabilités",
+        "fonction exponentielle : limites et dérivée",
+        "tableau de variations",
+        "aire et intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2001 — CG-IG",
+      "debut": 124,
+      "fin": 127,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "programmation linéaire",
+        "fonction logarithme népérien : limites et asymptotes",
+        "fonction dérivée et tableau de variations",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2001 — CG-IG",
+      "debut": 128,
+      "fin": 131,
+      "notions": [
+        "programmation linéaire",
+        "système d'inéquations et droite de recette",
+        "tableau d'effectifs et probabilités",
+        "fonction exponentielle : limites et asymptote",
+        "sens de variation",
+        "primitive et intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2001 (sujet bis) — CG-IG",
+      "debut": 132,
+      "fin": 134,
+      "notions": [
+        "probabilités et événements contraires",
+        "programmation linéaire",
+        "droite de bénéfice",
+        "fonction logarithme népérien : limites et dérivée",
+        "tableau de variations et tangente",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2001 — CG-IG",
+      "debut": 135,
+      "fin": 137,
+      "notions": [
+        "nuage de points, point moyen et droite d'ajustement",
+        "taux d'évolution",
+        "tableau d'effectifs et probabilités",
+        "fonction exponentielle et asymptote oblique",
+        "tangente à une courbe",
+        "primitive et aire",
+        "coût et bénéfice"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry avril 2002 — ACC-ACA",
+      "debut": 140,
+      "fin": 141,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "fonction polynôme de degré 3 et dérivée",
+        "tableau de signes et de variations",
+        "coût, recette et bénéfice",
+        "lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2002 — ACC-ACA",
+      "debut": 142,
+      "fin": 144,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "nuage de points, point moyen et droite d'ajustement",
+        "indice et taux d'évolution",
+        "fonction exponentielle de type k a^x",
+        "valeurs approchées et prévision"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2002 — ACC-ACA",
+      "debut": 145,
+      "fin": 146,
+      "notions": [
+        "nuage de points et point moyen",
+        "droite d'ajustement et prévision",
+        "pourcentage d'augmentation",
+        "fonction second degré : dérivée et variations",
+        "recette, coût et bénéfice",
+        "lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2002 — ACC-ACA",
+      "debut": 147,
+      "fin": 148,
+      "notions": [
+        "suite arithmétique : raison, terme général, somme",
+        "suite géométrique : raison, terme général, somme",
+        "taux d'évolution",
+        "nuage de points et droite (G1G2)",
+        "fonction homographique : dérivée et variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2002 — ACC-ACA",
+      "debut": 149,
+      "fin": 150,
+      "notions": [
+        "nuage de points, point moyen et ajustement affine",
+        "pourcentage d'évolution",
+        "fonction coût moyen : dérivée et tableau de variations",
+        "coût et bénéfice",
+        "lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "France septembre 2002 — ACA-ACC",
+      "debut": 151,
+      "fin": 152,
+      "notions": [
+        "suite géométrique : raison, terme général, somme",
+        "taux d'évolution",
+        "fonctions affines et inéquation",
+        "pourcentage d'économie",
+        "fonction dérivée et sens de variation",
+        "représentation graphique"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2002 — ACA-ACC",
+      "debut": 153,
+      "fin": 155,
+      "notions": [
+        "nuage de points, points moyens et droite d'ajustement",
+        "pourcentage de variation",
+        "fonction dérivée et tableau de variations",
+        "fonction affine et lecture graphique",
+        "charges, recette et bénéfice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2002 — ACC-ACA",
+      "debut": 156,
+      "fin": 157,
+      "notions": [
+        "moyenne et nuage de points",
+        "équation de droite et ajustement affine",
+        "taux d'évolution successifs",
+        "tableau d'effectifs et probabilités",
+        "second degré : dérivée et variations",
+        "coût, recette et bénéfice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry mars 2002 — CG-IG",
+      "debut": 158,
+      "fin": 159,
+      "notions": [
+        "arbre et dénombrement",
+        "probabilité conditionnelle",
+        "programmation linéaire",
+        "fonction logarithme népérien : limites et dérivée",
+        "tangente à une courbe",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2002 — CG-IG",
+      "debut": 160,
+      "fin": 161,
+      "notions": [
+        "nuage de points, points moyens et droite d'ajustement",
+        "dénombrement et arbre",
+        "probabilité d'événements",
+        "fonction exponentielle et asymptote oblique",
+        "tableau de variations",
+        "primitive et aire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2002 — CG-IG",
+      "debut": 162,
+      "fin": 164,
+      "notions": [
+        "nuage de points et droite d'ajustement",
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "fonction logarithme népérien : limites et asymptotes",
+        "tableau de variations",
+        "intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2002 — CG-IG",
+      "debut": 165,
+      "fin": 166,
+      "notions": [
+        "taux d'évolution",
+        "nuage de points, points moyens et droite d'ajustement",
+        "tableau d'effectifs et probabilités",
+        "fonction exponentielle : limites et dérivée",
+        "tangente à une courbe",
+        "équation f(x)=0 et solution unique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2002 — CG-IG",
+      "debut": 167,
+      "fin": 170,
+      "notions": [
+        "histogramme et effectifs",
+        "probabilités d'événements",
+        "lecture graphique de coût et recette",
+        "second degré : bénéfice maximal",
+        "fonction exponentielle : limite et dérivée",
+        "tangente à une courbe",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2002 — CG-IG",
+      "debut": 171,
+      "fin": 173,
+      "notions": [
+        "nuage de points, point moyen et droite d'ajustement",
+        "tableau d'effectifs et probabilités",
+        "pourcentages",
+        "fonction logarithme népérien : limites et dérivée",
+        "asymptote oblique",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2002 — CG-IG",
+      "debut": 174,
+      "fin": 176,
+      "notions": [
+        "effectifs cumulés croissants et probabilités",
+        "programmation linéaire",
+        "droite de chiffre d'affaires",
+        "fonction logarithme népérien : dérivée et variations",
+        "lecture graphique",
+        "primitive et intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie décembre 2002 — CG-IG",
+      "debut": 177,
+      "fin": 178,
+      "notions": [
+        "changement de variable Y = ln N et ajustement affine",
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "fonction exponentielle : limites et asymptotes",
+        "dérivée et tableau de variations",
+        "primitive et aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry mars 2003 — CG-IG",
+      "debut": 205,
+      "fin": 208,
+      "notions": [
+        "programmation linéaire : système d'inéquations et droite d'objectif",
+        "dénombrement et arbre",
+        "probabilité",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "limites et asymptotes",
+        "primitive et calcul d'aire",
+        "fonction exponentielle : équations et inéquations"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry avril 2003 — ACA-ACC",
+      "debut": 181,
+      "fin": 182,
+      "notions": [
+        "tableau d'effectifs et probabilités (événement, intersection, réunion)",
+        "probabilité conditionnelle",
+        "taux d'évolution et pourcentages",
+        "nuage de points",
+        "fonction dérivée et tableau de variations",
+        "fonction polynôme de degré 3"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2003 — ACA-ACC",
+      "debut": 183,
+      "fin": 185,
+      "notions": [
+        "tableau d'effectifs et probabilités (événement, intersection, réunion)",
+        "probabilité conditionnelle",
+        "lecture graphique coût, recette, bénéfice",
+        "fonction dérivée et tableau de variations",
+        "fonction du second degré",
+        "suite géométrique : raison, terme général"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2003 — ACA-ACC",
+      "debut": 186,
+      "fin": 187,
+      "notions": [
+        "pourcentages et tableau d'effectifs",
+        "probabilité (événement, réunion, intersection)",
+        "nuage de points et point moyen",
+        "ajustement affine",
+        "fonction du second degré",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2003 — ACA-ACC",
+      "debut": 188,
+      "fin": 190,
+      "notions": [
+        "suite arithmétique : raison, terme général",
+        "suite géométrique : raison, terme général",
+        "pourcentage d'évolution",
+        "lecture graphique coût, recette, bénéfice",
+        "fonction dérivée et tableau de variations",
+        "suite géométrique et intérêts composés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2003 — ACA-ACC",
+      "debut": 191,
+      "fin": 193,
+      "notions": [
+        "suite arithmétique et suite géométrique : somme des termes",
+        "taux d'évolution",
+        "lecture graphique de fonctions",
+        "fonction dérivée et tableau de variations",
+        "fonction inverse et prix moyen",
+        "probabilité"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2003 — ACA-ACC",
+      "debut": 194,
+      "fin": 196,
+      "notions": [
+        "lecture de diagrammes et probabilités",
+        "tableau d'effectifs et pourcentages",
+        "nuage de points, point moyen et droite d'ajustement",
+        "erreur relative en pourcentage",
+        "fonction polynôme de degré 3 : dérivée et tableau de variations",
+        "résolution graphique d'inéquation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 2003 — ACA-ACC",
+      "debut": 197,
+      "fin": 199,
+      "notions": [
+        "tableau d'effectifs et probabilités (événement, intersection, réunion)",
+        "probabilité conditionnelle",
+        "suite arithmétique : raison, terme général",
+        "suite géométrique : raison, terme général",
+        "taux d'évolution",
+        "fonction polynôme de degré 3 : dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2003 — ACA-ACC",
+      "debut": 200,
+      "fin": 201,
+      "notions": [
+        "nuage de points et ajustement affine",
+        "point moyen et intersection de droites",
+        "probabilité (tableau d'effectifs, événement)",
+        "fonction dérivée et tableau de variations",
+        "fonction homographique",
+        "résolution graphique d'équation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2003 — ACA-ACC",
+      "debut": 202,
+      "fin": 204,
+      "notions": [
+        "pourcentages et tableau d'effectifs",
+        "probabilité (événement, réunion, probabilité conditionnelle)",
+        "suite géométrique : raison, terme général",
+        "lecture graphique coût, recette, bénéfice",
+        "fonction dérivée et tableau de variations",
+        "fonction polynôme de degré 3"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2003 — CG-IG",
+      "debut": 209,
+      "fin": 212,
+      "notions": [
+        "intégrale et calcul d'aire",
+        "primitive de fonction avec logarithme",
+        "probabilité avec deux dés (tableau)",
+        "suite géométrique : somme des termes",
+        "fonction exponentielle : limite, dérivée, tangente",
+        "tableau de variations"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2003 — CG-IG",
+      "debut": 213,
+      "fin": 214,
+      "notions": [
+        "tableau d'effectifs et probabilités (événement, réunion)",
+        "probabilité conditionnelle",
+        "nuage de points, points moyens et droite d'ajustement",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "limites et asymptote oblique",
+        "lecture graphique de bénéfice"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2003 — CG-IG",
+      "debut": 215,
+      "fin": 216,
+      "notions": [
+        "nuage de points, points moyens et droite d'ajustement",
+        "programmation linéaire : système d'inéquations et coût minimal",
+        "lecture graphique de fonction et tangentes",
+        "fonction logarithme népérien : limites et tableau de variations",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2003 — CG-IG",
+      "debut": 217,
+      "fin": 218,
+      "notions": [
+        "dénombrement et arbre",
+        "probabilité (événement, intersection, réunion)",
+        "programmation linéaire : système d'inéquations et dépense minimale",
+        "pourcentage d'augmentation",
+        "fonction exponentielle : limite, dérivée, tableau de variations",
+        "résolution graphique d'inéquation"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2003 — CG-IG",
+      "debut": 219,
+      "fin": 221,
+      "notions": [
+        "programmation linéaire : système d'inéquations et droite d'objectif",
+        "nuage de points, point moyen et droite d'ajustement",
+        "suite géométrique : terme général",
+        "fonction exponentielle : dérivée, limite, équation",
+        "tableau de variations"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 2003 — CG-IG",
+      "debut": 222,
+      "fin": 224,
+      "notions": [
+        "probabilité (événement, intersection, réunion)",
+        "probabilité conditionnelle",
+        "nuage de points, points moyens et droite d'ajustement",
+        "fonction exponentielle : limites, dérivée, tableau de variations",
+        "asymptote",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2003 — CG-IG",
+      "debut": 225,
+      "fin": 227,
+      "notions": [
+        "nuage de points, point moyen et droite d'ajustement",
+        "pourcentages et tableau d'effectifs",
+        "probabilité (événement, intersection, réunion)",
+        "lecture graphique de fonction et tangente",
+        "fonction logarithme népérien : limites, dérivée, tableau de variations",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2003 — CG-IG",
+      "debut": 228,
+      "fin": 231,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "programmation linéaire : système d'inéquations et droites",
+        "fonction exponentielle : limite, dérivée, asymptote",
+        "tangente à une courbe",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie mars 2004 — ACC-ACA",
+      "debut": 234,
+      "fin": 235,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "probabilité conditionnelle",
+        "fonction dérivée et tableau de variations",
+        "recette, coût et bénéfice maximum"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry avril 2004 — ACA-ACC",
+      "debut": 236,
+      "fin": 238,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "taux d'évolution et pourcentage",
+        "fonction dérivée et tableau de variations",
+        "recette, coût et bénéfice maximum"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2004 — ACC-ACA",
+      "debut": 239,
+      "fin": 240,
+      "notions": [
+        "moyenne d'une série par classes",
+        "probabilités et probabilité conditionnelle",
+        "nuage de points et point moyen",
+        "ajustement affine : équation de droite",
+        "fonction dérivée et tableau de variations",
+        "coût unitaire minimum"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2004 — ACC-ACA",
+      "debut": 241,
+      "fin": 243,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "lecture graphique d'une courbe",
+        "fonction dérivée et tableau de variations",
+        "coût, recette et bénéfice maximal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "France juin 2004 — ACC-ACA",
+      "debut": 244,
+      "fin": 245,
+      "notions": [
+        "nuage de points et ajustement affine",
+        "intérêts composés et suite géométrique",
+        "tableau d'effectifs et probabilités",
+        "fonction dérivée et tableau de variations",
+        "résolution graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2004 — ACA-ACC",
+      "debut": 246,
+      "fin": 248,
+      "notions": [
+        "fonction dérivée et tableau de variations",
+        "lecture graphique et coût minimum",
+        "tableau d'effectifs et probabilités",
+        "nuage de points et point moyen",
+        "ajustement affine : équation de droite et prévision"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2004 — ACC-ACA",
+      "debut": 249,
+      "fin": 251,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "coût moyen unitaire et fonction dérivée",
+        "tableau de variations",
+        "bénéfice maximum du second degré"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "France-La Réunion septembre 2004 — ACA-ACC",
+      "debut": 251,
+      "fin": 254,
+      "notions": [
+        "nuage de points et ajustement affine",
+        "ajustement par une fonction a - b/x",
+        "tableau d'effectifs et probabilités",
+        "recette, coût et bénéfice maximal",
+        "fonction dérivée et tableau de variations",
+        "intérêts composés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2004 — ACA-ACC",
+      "debut": 255,
+      "fin": 256,
+      "notions": [
+        "nuage de points, point moyen et ajustement affine",
+        "intersection de deux droites",
+        "tableau d'effectifs et probabilités",
+        "recette, coût et bénéfice",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2004 — ACC-ACA",
+      "debut": 257,
+      "fin": 258,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "probabilité conditionnelle",
+        "fonction dérivée et tableau de variations",
+        "recette, coût et bénéfice maximum"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry avril 2004 — CG-IG",
+      "debut": 259,
+      "fin": 262,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "moyenne et pourcentage d'évolution",
+        "nuage de points et ajustement affine",
+        "limite et fonction dérivée",
+        "fonction exponentielle",
+        "calcul d'intégrale et primitive"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2004 — CG-IG",
+      "debut": 263,
+      "fin": 265,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "nuage de points et ajustement affine avec logarithme",
+        "équation du second degré et signe",
+        "limites de la fonction exponentielle",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2004 — CG-IG",
+      "debut": 266,
+      "fin": 268,
+      "notions": [
+        "ajustement affine avec exponentielle",
+        "tableau d'effectifs et probabilités",
+        "fonction logarithme népérien : limites",
+        "fonction dérivée et tableau de variations",
+        "tangente à une courbe",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2004 — CG-IG",
+      "debut": 269,
+      "fin": 271,
+      "notions": [
+        "programmation linéaire",
+        "probabilité et arbre pondéré",
+        "fonction exponentielle : limites et asymptote",
+        "fonction dérivée et tableau de variations",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2004 — CG-IG",
+      "debut": 272,
+      "fin": 273,
+      "notions": [
+        "dénombrement et probabilités",
+        "réunion et intersection d'événements",
+        "nuage de points et ajustement affine",
+        "fonction logarithme népérien : limites et asymptotes",
+        "tangente et fonction dérivée",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2004 (2e sujet ACC-ACA, date à vérifier)",
+      "debut": 274,
+      "fin": 275,
+      "notions": [
+        "nuage de points et ajustement affine",
+        "intersection de deux droites",
+        "tableau d'effectifs et probabilités",
+        "fonction dérivée et sens de variation",
+        "résolution graphique d'équation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2004 — ACC-ACA",
+      "debut": 276,
+      "fin": 278,
+      "notions": [
+        "intérêts composés et suite géométrique",
+        "programmation linéaire",
+        "lecture graphique de coût et recette",
+        "fonction dérivée et tableau de variations",
+        "bénéfice du second degré"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "France septembre 2004 — CG-IG",
+      "debut": 279,
+      "fin": 280,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "nuage de points et ajustement affine avec logarithme",
+        "fonction logarithme népérien : limites et asymptotes",
+        "fonction dérivée et tableau de variations",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2004 — CG-IG",
+      "debut": 281,
+      "fin": 282,
+      "notions": [
+        "programmation linéaire",
+        "tableau d'effectifs et probabilités",
+        "fonction logarithme népérien : limites et asymptote oblique",
+        "fonction dérivée et tableau de variations",
+        "primitive et calcul d'intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion septembre 2004 — CG-IG",
+      "debut": 283,
+      "fin": 284,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "nuage de points et ajustement affine avec logarithme",
+        "fonction logarithme népérien : limites et asymptotes",
+        "fonction dérivée et tableau de variations",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2004 — CG-IG",
+      "debut": 285,
+      "fin": 289,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "programmation linéaire",
+        "lecture graphique et nombre dérivé",
+        "fonction exponentielle : limites",
+        "fonction dérivée et tableau de variations",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie mars 2005 — ACA-ACC",
+      "debut": 292,
+      "fin": 293,
+      "notions": [
+        "statistiques à deux variables : nuage de points, point moyen, droite d'ajustement",
+        "taux d'évolution",
+        "fonction dérivée et tableau de variations",
+        "fonction coût moyen",
+        "représentation graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 31 mars 2005 — ACA-ACC",
+      "debut": 294,
+      "fin": 295,
+      "notions": [
+        "tableau d'effectifs et pourcentages",
+        "probabilités élémentaires et réunion d'événements",
+        "probabilité conditionnelle",
+        "suite géométrique : raison, terme général",
+        "statistiques à deux variables : point moyen et droite d'ajustement",
+        "fonction dérivée et tableau de variations",
+        "chiffre d'affaires maximal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2005 — ACA-ACC",
+      "debut": 296,
+      "fin": 300,
+      "notions": [
+        "statistiques à deux variables : point moyen, droite d'ajustement par les moindres carrés",
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "fonction logarithme népérien : dérivée et variations",
+        "équation de tangente",
+        "résolution d'équation avec ln"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2005 — ACA-ACC",
+      "debut": 301,
+      "fin": 303,
+      "notions": [
+        "lecture graphique d'une fonction coût unitaire",
+        "fonction dérivée et tableau de variations",
+        "bénéfice maximal",
+        "tableau d'effectifs et probabilités",
+        "moyenne avec centres de classes",
+        "probabilité conditionnelle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2005 — ACA-ACC",
+      "debut": 304,
+      "fin": 306,
+      "notions": [
+        "moyenne et centres de classes",
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "suite arithmétique et suite géométrique",
+        "taux d'évolution",
+        "fonction dérivée et tableau de variations",
+        "résolution graphique d'équation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 10 juin 2005 — ACA-ACC",
+      "debut": 307,
+      "fin": 308,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "probabilité conditionnelle",
+        "fonction dérivée et tableau de variations",
+        "chiffre d'affaires maximal",
+        "coût, recette et bénéfice",
+        "représentation graphique de fonctions affines"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion septembre 2005 — ACA-ACC",
+      "debut": 309,
+      "fin": 310,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "fonction dérivée et tableau de variations",
+        "coût, recette et bénéfice",
+        "résolution graphique d'inéquation",
+        "fonction polynôme de degré 3"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2005 — ACA-ACC",
+      "debut": 311,
+      "fin": 312,
+      "notions": [
+        "intérêts composés et suite géométrique",
+        "arbre pondéré et probabilités",
+        "indépendance d'événements",
+        "tableau d'effectifs et pourcentages",
+        "fonction second degré : dérivée et tableau de variations",
+        "résolution graphique d'inéquation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2005 — ACA-ACC",
+      "debut": 313,
+      "fin": 315,
+      "notions": [
+        "statistiques à deux variables : nuage de points, point moyen, droite par deux points",
+        "prévision par ajustement affine",
+        "tableau d'effectifs et probabilités",
+        "fonction dérivée et tableau de variations",
+        "bénéfice maximal",
+        "questions vrai ou faux"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2005 — ACA-ACC",
+      "debut": 316,
+      "fin": 317,
+      "notions": [
+        "statistiques à deux variables : point moyen et droite d'ajustement",
+        "pourcentage d'erreur",
+        "fonction dérivée et tableau de variations",
+        "tableau de valeurs et courbe représentative",
+        "coût, recette et bénéfice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 31 mars 2005 — CG-IG",
+      "debut": 318,
+      "fin": 320,
+      "notions": [
+        "fonction logarithme népérien : propriétés et équations",
+        "intérêts composés et suite géométrique",
+        "tableau d'effectifs et probabilités",
+        "taux d'évolution",
+        "statistiques à deux variables : droite d'ajustement",
+        "fonction logistique : limite et dérivée",
+        "résolution graphique d'inéquation"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2005 — CG-IG",
+      "debut": 321,
+      "fin": 323,
+      "notions": [
+        "QCM : probabilités, taux d'évolution, suite géométrique, logarithme, tangente",
+        "tableau d'effectifs et probabilités",
+        "fonction exponentielle : limites et asymptotes",
+        "fonction dérivée et tableau de variations",
+        "primitive",
+        "calcul d'aire par intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2005 — CG-IG",
+      "debut": 324,
+      "fin": 327,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "programmation linéaire : système d'inéquations, droite de coût",
+        "fonction logarithme népérien : limites, dérivée, variations",
+        "primitive",
+        "calcul d'aire par intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2005 — CG-IG",
+      "debut": 328,
+      "fin": 329,
+      "notions": [
+        "dénombrement avec arbre",
+        "probabilité conditionnelle",
+        "programmation linéaire : contraintes, droite de dépense",
+        "fonction exponentielle : dérivée, limites, asymptote",
+        "tableau de variations",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 10 juin 2005 — CG-IG",
+      "debut": 330,
+      "fin": 333,
+      "notions": [
+        "statistiques à deux variables : changement de variable avec ln, droite d'ajustement",
+        "arbre pondéré et probabilités",
+        "événements incompatibles",
+        "fonction exponentielle : limites, dérivée, tangentes",
+        "lecture graphique",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2005 — CG-IG",
+      "debut": 334,
+      "fin": 335,
+      "notions": [
+        "statistiques à deux variables : point moyen, droite d'ajustement, prévision",
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "fonction exponentielle : limites, dérivée, variations",
+        "équation de tangente",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2005 — CG-IG",
+      "debut": 336,
+      "fin": 337,
+      "notions": [
+        "probabilités avec deux dés et tableau à double entrée",
+        "programmation linéaire : système d'inéquations, droite de dépense",
+        "fonction logarithme népérien : limites, asymptotes, dérivée",
+        "équation de tangente",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 3 avril 2006 — ACA-ACC",
+      "debut": 340,
+      "fin": 341,
+      "notions": [
+        "statistiques à deux variables : nuage de points, point moyen, droite d'ajustement",
+        "suite géométrique : taux d'évolution, terme général",
+        "fonction coût moyen : dérivée et tableau de variations",
+        "lecture graphique",
+        "coût, recette et bénéfice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 19 juin 2006 — ACA-ACC",
+      "debut": 342,
+      "fin": 344,
+      "notions": [
+        "lecture graphique d'équation et d'inéquation",
+        "fonction polynôme de degré 3 : dérivée et tableau de variations",
+        "statistiques à deux variables : point moyen, droite d'ajustement, prévision",
+        "suite géométrique : raison, terme général",
+        "résolution d'inéquation avec la calculatrice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2006 — ACA-ACC",
+      "debut": 345,
+      "fin": 346,
+      "notions": [
+        "fonction homographique : dérivée et tableau de variations",
+        "résolution d'inéquation",
+        "statistiques à deux variables : points moyens G1 et G2, droite d'ajustement",
+        "pourcentage",
+        "fonction exponentielle de base a",
+        "tableau de valeurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2006 — ACA-ACC",
+      "debut": 347,
+      "fin": 349,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion et intersection d'événements",
+        "probabilité conditionnelle",
+        "fonction polynôme de degré 3 : dérivée et tableau de variations",
+        "coût, recette et bénéfice maximal",
+        "résolution graphique d'inéquation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion septembre 2006 — ACA-ACC",
+      "debut": 350,
+      "fin": 352,
+      "notions": [
+        "pourcentages et tableau de données",
+        "statistiques à deux variables : nuage de points, droite par deux points, prévision",
+        "fonction polynôme de degré 3 : dérivée et variations",
+        "comparaison de deux tarifs",
+        "factorisation et tableau de signes",
+        "lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2006 — ACA-ACC",
+      "debut": 353,
+      "fin": 354,
+      "notions": [
+        "fonction second degré : forme factorisée, signe, tableau de variations",
+        "bénéfice maximal",
+        "coût, recette et droite de recette",
+        "suite arithmétique et suite géométrique : raison, terme général, somme",
+        "comparaison de deux formules de salaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2006 — ACA-ACC",
+      "debut": 355,
+      "fin": 356,
+      "notions": [
+        "tableau d'effectifs et pourcentages",
+        "probabilités élémentaires et réunion d'événements",
+        "probabilité conditionnelle",
+        "fonction coût : dérivée et tableau de variations",
+        "fonction coût moyen",
+        "représentation graphique et lecture de déficit"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 3 avril 2006 — CG-IG",
+      "debut": 357,
+      "fin": 360,
+      "notions": [
+        "statistiques à deux variables : point moyen, droite d'ajustement, prévision",
+        "QCM : exponentielle, suite géométrique, dérivée, probabilités",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "asymptote oblique",
+        "primitive et calcul d'intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 19 juin 2006 — CG-IG",
+      "debut": 361,
+      "fin": 362,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "événements incompatibles",
+        "statistiques à deux variables : points moyens G1 et G2, droite d'ajustement",
+        "fonction exponentielle : détermination de paramètres, limite, asymptote, variations",
+        "primitive et calcul d'intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2006 — CG-IG",
+      "debut": 363,
+      "fin": 364,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "réunion d'événements",
+        "statistiques à deux variables : points moyens, droite d'ajustement, prévision",
+        "fonction exponentielle : limites, dérivée, variations",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2006 — CG-IG",
+      "debut": 365,
+      "fin": 368,
+      "notions": [
+        "QCM : pourcentages, probabilités, taux d'évolution",
+        "programmation linéaire : système d'inéquations, droite de salaire",
+        "fonction logarithme népérien : limites, dérivée, variations",
+        "encadrement de solution",
+        "primitive et calcul d'aire",
+        "valeur moyenne"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion septembre 2006 — CG-IG",
+      "debut": 369,
+      "fin": 371,
+      "notions": [
+        "statistiques à deux variables : points moyens G1 et G2, droite d'ajustement",
+        "tableau d'effectifs et probabilités",
+        "probabilité conditionnelle",
+        "fonction logarithme népérien : limite, dérivée, variations, tangente",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2006 — CG-IG",
+      "debut": 372,
+      "fin": 375,
+      "notions": [
+        "dénombrement avec arbre",
+        "probabilités et événements",
+        "statistiques à deux variables : points moyens G1 et G2, droite d'ajustement",
+        "fonction exponentielle : limites, asymptote, dérivée, variations",
+        "lecture graphique et tangente",
+        "primitive et calcul d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 12 avril 2007 — CGRH",
+      "debut": 378,
+      "fin": 380,
+      "notions": [
+        "probabilité conditionnelle et tableau d'effectifs",
+        "suite géométrique : raison, terme général, somme",
+        "suite arithmétique et formulaire de somme",
+        "tableur : formule recopiée vers le bas",
+        "fonction dérivée et tableau de variations",
+        "second degré : forme factorisée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2007 — CGRH",
+      "debut": 381,
+      "fin": 383,
+      "notions": [
+        "lecture graphique et tangente",
+        "fonction dérivée et tableau de variations",
+        "taux d'évolution et taux moyen",
+        "ajustement affine : droite de régression",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2007 — CGRH",
+      "debut": 384,
+      "fin": 387,
+      "notions": [
+        "intérêts composés et capital",
+        "tableur : formules de cellules",
+        "QCM probabilités : événements indépendants et incompatibles",
+        "taux d'évolution annuel moyen",
+        "ajustement affine : droite des moindres carrés",
+        "fonction dérivée et signe de la dérivée"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2007 — CGRH",
+      "debut": 388,
+      "fin": 391,
+      "notions": [
+        "taux d'évolution, indice et taux réciproque",
+        "intérêts simples et intérêts composés",
+        "suite arithmétique et suite géométrique",
+        "tableur : formules recopiées",
+        "bénéfice : fonction du second degré et dérivée",
+        "lecture graphique de coût et de recette"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2007 — CGRH",
+      "debut": 392,
+      "fin": 395,
+      "notions": [
+        "QCM : taux d'évolution et probabilité conditionnelle",
+        "tableur : taux d'évolution",
+        "suite géométrique : raison, terme général",
+        "bénéfice : fonction du second degré et dérivée",
+        "tableau de variations",
+        "lecture graphique de coût et de recette"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2007 — CGRH",
+      "debut": 396,
+      "fin": 399,
+      "notions": [
+        "arbre de probabilité et probabilité conditionnelle",
+        "ajustement affine : prévision",
+        "taux d'évolution global et taux annuel moyen",
+        "suite géométrique : modélisation",
+        "tableur : formules et comparaison d'offres",
+        "fonctions affines : intersection de droites et lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion septembre 2007 — CGRH",
+      "debut": 400,
+      "fin": 403,
+      "notions": [
+        "suite géométrique : raison, terme général",
+        "suite arithmétique : raison, terme général",
+        "tableur : formules et recopie vers le bas",
+        "QCM probabilités : arbre pondéré, probabilité conditionnelle",
+        "fonction dérivée et tableau de variations",
+        "coût moyen minimal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2007 — CGRH",
+      "debut": 404,
+      "fin": 406,
+      "notions": [
+        "taux d'évolution et valeur décimale",
+        "ajustement affine : point moyen et prévision",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction dérivée et tableau de variations",
+        "tableur : formule recopiée",
+        "bénéfice maximal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2007 — CGRH",
+      "debut": 407,
+      "fin": 409,
+      "notions": [
+        "QCM : pourcentages et évolution",
+        "arbre pondéré et tableau de probabilités",
+        "événements indépendants",
+        "probabilité conditionnelle",
+        "fonction dérivée et variations",
+        "courbe et droite : résolution graphique d'inéquation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 12 avril 2007 — Mercatique",
+      "debut": 410,
+      "fin": 415,
+      "notions": [
+        "fonction exponentielle et logarithme népérien",
+        "dérivée d'un produit avec exponentielle",
+        "taux d'évolution annuel moyen",
+        "tableur : taux d'évolution et ajustement affine",
+        "probabilité conditionnelle et arbre pondéré",
+        "lecture graphique de f et de sa dérivée"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2007 — Mercatique, CFE, GSI",
+      "debut": 416,
+      "fin": 419,
+      "notions": [
+        "ajustement affine : droite des moindres carrés",
+        "suite arithmétique et suite géométrique",
+        "tableur : formules de suites",
+        "probabilité conditionnelle et tableau d'effectifs",
+        "fonction exponentielle : dérivée, tableau de variations",
+        "position relative d'une courbe et d'une droite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2007 — Mercatique",
+      "debut": 420,
+      "fin": 424,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "taux d'évolution global et annuel moyen",
+        "ajustement affine : droite des moindres carrés",
+        "fonction exponentielle : dérivée, QCM",
+        "tableur : prix d'équilibre"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2007 — Mercatique",
+      "debut": 425,
+      "fin": 427,
+      "notions": [
+        "taux d'évolution et solde",
+        "coût moyen : dérivée et tableau de variations",
+        "suite géométrique : intérêts composés",
+        "tableur : formules de capital",
+        "probabilité conditionnelle et arbre pondéré",
+        "comparaison de placements"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole juin 2007 — Mercatique",
+      "debut": 428,
+      "fin": 432,
+      "notions": [
+        "QCM : taux d'évolution, indice, taux moyen",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "ajustement affine : droite des moindres carrés",
+        "fonction exponentielle : tableau de valeurs et courbe",
+        "suite géométrique : somme des termes",
+        "tableur"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2007 (sujet de remplacement) — Mercatique",
+      "debut": 433,
+      "fin": 436,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "QCM : suite géométrique, somme, taux d'évolution",
+        "fonction logarithme népérien : dérivée et variations",
+        "tableur : recopie de formule",
+        "bénéfice maximal : lecture graphique",
+        "taux annuel et taux mensuel équivalent"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2007 (sujet dévoilé) — Mercatique",
+      "debut": 437,
+      "fin": 441,
+      "notions": [
+        "emprunt et annuité constante",
+        "indice et taux d'évolution annuel moyen",
+        "tableau de probabilités et probabilité conditionnelle",
+        "lecture graphique de coût et de recette",
+        "tableur : formule de coût",
+        "dérivée d'un polynôme de degré 3 et tableau de variations",
+        "bénéfice maximal"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2007 — Mercatique",
+      "debut": 442,
+      "fin": 445,
+      "notions": [
+        "QCM : probabilité, inéquation de demi-plan, diagramme en boîte",
+        "ajustement affine et ajustement exponentiel",
+        "inéquation exponentielle et logarithme",
+        "suite géométrique : raison, terme général, somme",
+        "tableur : formule recopiée",
+        "lecture d'un tableau de variations et tangente"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 2007 — Mercatique",
+      "debut": 446,
+      "fin": 451,
+      "notions": [
+        "ajustement affine : point moyen et prévision",
+        "QCM : dérivée, logarithme népérien, lecture graphique de dérivée",
+        "suite arithmétique : raison, terme général, somme",
+        "inéquations du premier degré et système",
+        "programmation linéaire",
+        "tableur : coût minimal"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2007 — Mercatique",
+      "debut": 452,
+      "fin": 456,
+      "notions": [
+        "taux d'évolution global et taux annuel moyen",
+        "tableau d'effectifs et probabilité conditionnelle",
+        "signe et variations de fonctions : lecture graphique",
+        "dérivée d'un polynôme et tableau de variations",
+        "emprunt, annuité, amortissement",
+        "suite géométrique : raison, somme",
+        "tableur : formules d'amortissement"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 23 juin 2008 — CGRH",
+      "debut": 459,
+      "fin": 462,
+      "notions": [
+        "taux d'évolution global et taux annuel moyen",
+        "intérêts composés",
+        "indice des prix et inflation",
+        "fonction dérivée et tableau de variations",
+        "probabilité conditionnelle",
+        "tableur : formules recopiées",
+        "droite de régression",
+        "suite arithmétique : raison, terme général"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2008 — CGRH",
+      "debut": 463,
+      "fin": 466,
+      "notions": [
+        "taux d'évolution et taux moyen",
+        "droite de régression et ajustement affine",
+        "tableur : formules recopiées",
+        "fonction du second degré : dérivée et variations",
+        "offre, demande et prix d'équilibre",
+        "arbre pondéré et probabilité conditionnelle",
+        "événements indépendants"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 5 septembre 2008 — CGRH",
+      "debut": 467,
+      "fin": 471,
+      "notions": [
+        "arbre pondéré et probabilité conditionnelle",
+        "probabilité totale",
+        "indices et taux d'évolution moyen",
+        "tableur : formules recopiées",
+        "droite d'ajustement par les moindres carrés",
+        "lecture du tableau de variations",
+        "équation de tangente"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2008 — CGRH",
+      "debut": 472,
+      "fin": 475,
+      "notions": [
+        "lecture graphique de f et de sa dérivée",
+        "nombre dérivé et tangente",
+        "taux d'évolution global et taux moyen annuel",
+        "droite de régression",
+        "suite arithmétique et suite géométrique : raison, terme général, somme",
+        "tableur : formules recopiées"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2008 — CGRH",
+      "debut": 476,
+      "fin": 480,
+      "notions": [
+        "taux d'évolution global et taux moyen",
+        "probabilités élémentaires et équiprobabilité",
+        "droite d'ajustement et estimation graphique",
+        "suite arithmétique : raison, terme général",
+        "fonction polynôme de degré 3 : dérivée, tableau de signes et de variations",
+        "résolution d'équation et intersection de courbes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 15 avril 2008 — Mercatique",
+      "debut": 481,
+      "fin": 485,
+      "notions": [
+        "probabilité et arbre pondéré",
+        "intérêts composés et tableur",
+        "équation avec exponentielle",
+        "droite de régression et point moyen",
+        "programmation linéaire : système d'inéquations et chiffre d'affaires maximum",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "coût, recette et bénéfice"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane juin 2008 — Mercatique",
+      "debut": 486,
+      "fin": 490,
+      "notions": [
+        "propriétés de l'exponentielle",
+        "taux mensuel et taux annuel équivalents",
+        "probabilité conditionnelle (tableau d'effectifs)",
+        "droite d'ajustement et ajustement exponentiel",
+        "fonction logarithme : dérivée, signe et tableau de variations, bénéfice maximal",
+        "suite géométrique : raison, terme général, somme",
+        "indices, taux d'évolution global et moyen, tableur"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion juin 2008 — Mercatique",
+      "debut": 491,
+      "fin": 495,
+      "notions": [
+        "droite d'ajustement et ajustement par une parabole",
+        "indices et taux d'évolution moyen annuel",
+        "tableur : formules recopiées",
+        "probabilité conditionnelle et événements indépendants (tableau d'effectifs)",
+        "fonction logarithme : dérivée et variations",
+        "offre, demande et prix d'équilibre"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 23 juin 2008 — Mercatique",
+      "debut": 496,
+      "fin": 500,
+      "notions": [
+        "lecture du tableau de variations",
+        "équation avec exponentielle",
+        "dérivée du logarithme",
+        "arbre pondéré et probabilité conditionnelle",
+        "indices et taux d'évolution moyen annuel",
+        "droite d'ajustement et prévision",
+        "suite géométrique : raison, terme général",
+        "tableur : formules recopiées"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2008 — Mercatique",
+      "debut": 501,
+      "fin": 505,
+      "notions": [
+        "taux d'évolution et évolutions successives",
+        "indice et taux d'évolution",
+        "programmation linéaire : système d'inéquations et recette maximale",
+        "suite arithmétique et suite géométrique : raison, terme général",
+        "tableur : formules recopiées",
+        "fonction exponentielle : dérivée et tableau de variations",
+        "coût, recette et bénéfice"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2008 — Mercatique",
+      "debut": 506,
+      "fin": 508,
+      "notions": [
+        "suite géométrique : raison, terme général",
+        "taux mensuel moyen équivalent",
+        "dérivée de fonctions avec logarithme",
+        "probabilité conditionnelle et événements indépendants",
+        "droite d'ajustement et point moyen",
+        "fonction exponentielle : variations",
+        "coût moyen minimal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion septembre 2008 — Mercatique",
+      "debut": 509,
+      "fin": 514,
+      "notions": [
+        "programmation linéaire : contraintes, recette maximale",
+        "fonction logarithme : quotient, dérivée et tableau de variations",
+        "lecture graphique et variations",
+        "proportionnalité et droite d'ajustement",
+        "suite arithmétique et suite géométrique : raison, somme",
+        "tableur : formules recopiées"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2008 — Mercatique",
+      "debut": 515,
+      "fin": 518,
+      "notions": [
+        "indices et taux d'évolution moyen annuel",
+        "tableur : formules recopiées",
+        "arbre pondéré et probabilité conditionnelle",
+        "événements indépendants",
+        "droite d'ajustement et point moyen",
+        "fonction exponentielle : dérivée et tableau de variations",
+        "comparaison de deux ajustements"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion juin 2009 — CGRH",
+      "debut": 521,
+      "fin": 523,
+      "notions": [
+        "QCM : pourcentages et suites",
+        "statistiques à deux variables et ajustement affine",
+        "suite arithmétique : raison, terme général, somme",
+        "fonction dérivée et tableau de variations",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2009 — CGRH",
+      "debut": 524,
+      "fin": 527,
+      "notions": [
+        "suite géométrique : raison, terme général, somme",
+        "taux d'évolution",
+        "fonction dérivée et tableau de variations",
+        "fonction coût, recette et bénéfice",
+        "probabilités et tableau d'effectifs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2009 — CGRH",
+      "debut": 528,
+      "fin": 531,
+      "notions": [
+        "suite arithmétique et suite géométrique",
+        "taux d'évolution",
+        "tableau d'effectifs et fréquences",
+        "probabilités",
+        "tableur",
+        "pourcentages et évolution d'une activité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 2009 — CGRH",
+      "debut": 532,
+      "fin": 534,
+      "notions": [
+        "statistiques à deux variables et ajustement affine",
+        "pourcentages et fréquences",
+        "fonction exponentielle et dérivée",
+        "tableur",
+        "suite et taux d'évolution"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2009 — CGRH",
+      "debut": 535,
+      "fin": 537,
+      "notions": [
+        "emprunt et suite géométrique",
+        "taux d'évolution",
+        "pourcentages et évolution",
+        "tableau d'effectifs et probabilités",
+        "fréquences conditionnelles"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2009 — CGRH",
+      "debut": 538,
+      "fin": 542,
+      "notions": [
+        "taux d'évolution et indices",
+        "ajustement affine",
+        "suite géométrique : raison, terme général, somme",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction exponentielle et dérivée",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 16 avril 2009 — Mercatique",
+      "debut": 543,
+      "fin": 545,
+      "notions": [
+        "QCM",
+        "suite arithmétique et suite géométrique : terme général",
+        "tableur",
+        "fonction dérivée et logarithme népérien",
+        "tableau de variations",
+        "probabilité conditionnelle et arbre pondéré"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion 23 juin 2009 — Mercatique",
+      "debut": 546,
+      "fin": 551,
+      "notions": [
+        "taux d'évolution",
+        "suite géométrique : raison, terme général",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction dérivée et produit",
+        "tableau de variations",
+        "pourcentages"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 23 juin 2009 — Mercatique",
+      "debut": 552,
+      "fin": 556,
+      "notions": [
+        "QCM",
+        "ajustement affine et droite de régression",
+        "intérêts composés et suite géométrique",
+        "fonction exponentielle et dérivée",
+        "tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2009 — Mercatique",
+      "debut": 557,
+      "fin": 559,
+      "notions": [
+        "QCM",
+        "pourcentages et taux d'évolution",
+        "programmation linéaire",
+        "représentation graphique de fonction",
+        "lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion septembre 2009 — Mercatique",
+      "debut": 560,
+      "fin": 564,
+      "notions": [
+        "QCM",
+        "tableau de variations et pourcentages",
+        "statistiques et ajustement affine",
+        "taux d'évolution et indices",
+        "programmation linéaire",
+        "probabilités"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2009 — Mercatique",
+      "debut": 565,
+      "fin": 568,
+      "notions": [
+        "sondage et intervalle de fluctuation",
+        "suite arithmétique et suite géométrique : somme",
+        "fonction logarithme népérien et dérivée",
+        "tableau de variations",
+        "programmation linéaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2009 — Mercatique",
+      "debut": 569,
+      "fin": 574,
+      "notions": [
+        "QCM",
+        "taux d'évolution",
+        "statistiques et ajustement affine",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction exponentielle : offre et demande",
+        "tableau de variations"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 17 juin 2010 — CGRH",
+      "debut": 577,
+      "fin": 579,
+      "notions": [
+        "taux d'évolution et indices",
+        "fonction dérivée et lecture graphique",
+        "tableau de variations",
+        "pourcentages et tableau d'effectifs",
+        "probabilités"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 22 juin 2010 — CGRH",
+      "debut": 580,
+      "fin": 584,
+      "notions": [
+        "QCM",
+        "fonction dérivée et tableau de variations",
+        "prix de revient unitaire moyen",
+        "tableur",
+        "taux d'évolution",
+        "suite géométrique : raison, terme général"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2010 — CGRH",
+      "debut": 585,
+      "fin": 587,
+      "notions": [
+        "taux d'évolution et taux d'inflation",
+        "QCM",
+        "emprunt et suite arithmétique",
+        "suite géométrique : raison, somme",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 2010 — CGRH",
+      "debut": 588,
+      "fin": 593,
+      "notions": [
+        "QCM",
+        "ajustement affine et droite de régression",
+        "taux d'évolution",
+        "suite géométrique : raison, terme général",
+        "fonction dérivée et tableau de variations",
+        "probabilités"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2010 — CGRH",
+      "debut": 594,
+      "fin": 596,
+      "notions": [
+        "tableau d'effectifs et probabilités",
+        "ajustement affine et tableur",
+        "taux d'évolution",
+        "fonction coût et dérivée",
+        "tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2010 — CGRH",
+      "debut": 597,
+      "fin": 600,
+      "notions": [
+        "QCM",
+        "ajustement affine et statistiques",
+        "suite arithmétique et suite géométrique",
+        "fonction coût, recette et bénéfice",
+        "fonction dérivée et tableau de variations",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 21 avril 2010 — Mercatique",
+      "debut": 601,
+      "fin": 605,
+      "notions": [
+        "statistiques et ajustement affine",
+        "probabilités et tableau d'effectifs",
+        "programmation linéaire",
+        "fonction dérivée et tableau de variations",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 17 juin 2010 — Mercatique, CFE, GSI",
+      "debut": 606,
+      "fin": 609,
+      "notions": [
+        "QCM",
+        "probabilité conditionnelle et arbre pondéré",
+        "programmation linéaire",
+        "taux d'évolution et pourcentages",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers juin 2010 — Mercatique",
+      "debut": 610,
+      "fin": 614,
+      "notions": [
+        "suite et taux d'évolution",
+        "pourcentages et tableau de données",
+        "QCM",
+        "suite arithmétique : raison, terme général, somme",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion 23 juin 2010 — Mercatique",
+      "debut": 615,
+      "fin": 620,
+      "notions": [
+        "QCM",
+        "probabilité conditionnelle et arbre pondéré",
+        "suites et pourcentages",
+        "fonction dérivée et tableau de variations",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "France 22 juin 2010 — Mercatique",
+      "debut": 621,
+      "fin": 626,
+      "notions": [
+        "indice et taux d'évolution",
+        "QCM",
+        "statistiques et ajustement affine",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2010 — Mercatique",
+      "debut": 627,
+      "fin": 630,
+      "notions": [
+        "QCM",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction offre et demande",
+        "tableau de variations",
+        "suite et ajustement affine"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole septembre 2010 — Mercatique",
+      "debut": 631,
+      "fin": 636,
+      "notions": [
+        "QCM",
+        "suite arithmétique et suite géométrique",
+        "programmation linéaire",
+        "tableur",
+        "taux d'évolution",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie novembre 2010 — Mercatique",
+      "debut": 637,
+      "fin": 640,
+      "notions": [
+        "QCM",
+        "tableur et taux d'évolution",
+        "probabilités et pourcentages",
+        "fonction dérivée et tableau de variations",
+        "fonction bénéfice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 20 juin 2011 — CGRH",
+      "debut": 643,
+      "fin": 645,
+      "notions": [
+        "fonction du second degré : factorisation, dérivée, tangente",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "suite arithmétique : terme général, somme",
+        "suite géométrique : raison, terme général, somme",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 21 juin 2011 — CGRH",
+      "debut": 646,
+      "fin": 650,
+      "notions": [
+        "suite géométrique : raison, terme général",
+        "suite arithmétique et tableur",
+        "taux d'évolution et indice",
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution global et taux annuel moyen",
+        "ajustement affine par les moindres carrés",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 10 juin 2011 — CGRH",
+      "debut": 651,
+      "fin": 655,
+      "notions": [
+        "taux d'évolution global et taux annuel moyen",
+        "proportions et pourcentages",
+        "ajustement affine par les moindres carrés",
+        "lecture graphique : coût, recette, bénéfice",
+        "fonction dérivée et tableau de variations",
+        "suite géométrique : intérêts composés",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2011 — CGRH",
+      "debut": 656,
+      "fin": 659,
+      "notions": [
+        "taux d'évolution global et taux annuel moyen",
+        "ajustement affine par les moindres carrés",
+        "fonction dérivée et tableau de variations",
+        "coût moyen et bénéfice maximal",
+        "probabilité : tableau d'effectifs et probabilité conditionnelle",
+        "réunion et intersection d'événements",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 15 septembre 2011 — CGRH",
+      "debut": 660,
+      "fin": 663,
+      "notions": [
+        "intérêts composés et tableur",
+        "taux d'évolution successifs et taux moyen",
+        "suite géométrique : terme général",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "ajustement affine par les moindres carrés",
+        "dérivée de l'inverse et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2011 — CGRH",
+      "debut": 664,
+      "fin": 666,
+      "notions": [
+        "probabilité conditionnelle (tableau à double entrée)",
+        "suite arithmétique et suite géométrique",
+        "taux annuel moyen d'évolution",
+        "tableur",
+        "lecture graphique d'une fonction",
+        "fonction dérivée et tableau de variations",
+        "second degré : fonction polynôme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 10 novembre 2011 — CGRH",
+      "debut": 667,
+      "fin": 669,
+      "notions": [
+        "intérêts composés et taux annuel moyen",
+        "tableur",
+        "ajustement affine par les moindres carrés",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction dérivée et tableau de variations",
+        "coût, recette et bénéfice maximal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 13 avril 2011 — Mercatique",
+      "debut": 670,
+      "fin": 673,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "suite arithmétique : terme général, somme",
+        "suite géométrique : raison, somme",
+        "taux d'évolution global et taux annuel moyen",
+        "tableur",
+        "ajustement affine par les moindres carrés",
+        "ajustement exponentiel",
+        "fonction logarithme népérien : dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 20 juin 2011 — Mercatique",
+      "debut": 674,
+      "fin": 677,
+      "notions": [
+        "taux d'évolution global et taux annuel moyen",
+        "ajustement affine par les moindres carrés",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "suite géométrique et suite arithmétique",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La Réunion 21 juin 2011 — Mercatique",
+      "debut": 678,
+      "fin": 682,
+      "notions": [
+        "fonction logarithme népérien et exponentielle : dérivée, tangente",
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution et indice",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "ajustement affine par les moindres carrés",
+        "fonction exponentielle : modèle de croissance"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 21 juin 2011 — Mercatique",
+      "debut": 683,
+      "fin": 687,
+      "notions": [
+        "fonction logarithme népérien : propriétés et dérivée",
+        "équation exponentielle",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "ajustement affine par les moindres carrés",
+        "taux d'évolution global et taux annuel moyen"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 10 juin 2011 — Mercatique",
+      "debut": 688,
+      "fin": 692,
+      "notions": [
+        "fonction exponentielle : dérivée et lecture graphique",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "taux d'évolution global et taux annuel moyen",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "programmation linéaire : système d'inéquations, droite d'objectif"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2011 — Mercatique",
+      "debut": 693,
+      "fin": 696,
+      "notions": [
+        "suite : intérêts composés et tableur",
+        "taux d'évolution global et taux annuel moyen",
+        "ajustement affine par les moindres carrés et point moyen",
+        "probabilité conditionnelle et arbre pondéré",
+        "coût unitaire : dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 15 septembre 2011 — Mercatique",
+      "debut": 697,
+      "fin": 701,
+      "notions": [
+        "point moyen et droite d'ajustement affine",
+        "taux d'évolution global et taux annuel moyen",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction exponentielle : dérivée et tableau de variations",
+        "offre, demande et prix d'équilibre"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie septembre 2011 — Mercatique",
+      "debut": 702,
+      "fin": 705,
+      "notions": [
+        "taux moyen et taux d'évolution successifs",
+        "fonction exponentielle : dérivée, tableau de variations",
+        "probabilité conditionnelle et arbre pondéré",
+        "ajustement affine par les moindres carrés",
+        "taux annuel moyen d'évolution",
+        "programmation linéaire : système d'inéquations, droite d'objectif"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 10 novembre 2011 — Mercatique",
+      "debut": 706,
+      "fin": 711,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "programmation linéaire : système d'inéquations, coût minimal",
+        "tableur",
+        "indice et taux d'évolution",
+        "ajustement affine après changement de variable (logarithme)",
+        "fonction exponentielle : dérivée et tableau de variations",
+        "coût de production et bénéfice"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie mars 2012 — Mercatique",
+      "debut": 712,
+      "fin": 715,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "suite arithmétique et suite géométrique",
+        "taux d'évolution",
+        "tableur",
+        "ajustement affine par les moindres carrés et point moyen",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "coût moyen minimal"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 20 juin 2012 — CGRH",
+      "debut": 718,
+      "fin": 720,
+      "notions": [
+        "fonction dérivée et tableau de variations",
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution",
+        "nuage de points et droite d'ajustement",
+        "suite arithmétique et suite géométrique : raison, terme général",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion juin 2012 — CGRH",
+      "debut": 721,
+      "fin": 724,
+      "notions": [
+        "droite d'ajustement affine",
+        "taux d'évolution, taux global et taux moyen",
+        "suite géométrique : raison, terme général",
+        "fonction dérivée et tableau de variations",
+        "probabilité conditionnelle et arbre pondéré",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 6 juin 2012 — CGRH",
+      "debut": 725,
+      "fin": 727,
+      "notions": [
+        "fonction dérivée et lecture graphique",
+        "droite d'ajustement affine",
+        "taux d'évolution et taux moyen",
+        "probabilités et tableau d'effectifs",
+        "probabilité conditionnelle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 13 septembre 2012 — CGRH",
+      "debut": 731,
+      "fin": 735,
+      "notions": [
+        "probabilités : union, intersection et probabilité conditionnelle",
+        "fonction dérivée et tableau de variations",
+        "bénéfice maximal : second degré",
+        "taux d'évolution global et taux moyen",
+        "droite d'ajustement affine",
+        "suite géométrique : raison, terme général",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 13 septembre 2012 — CGRH",
+      "debut": 736,
+      "fin": 739,
+      "notions": [
+        "taux d'évolution global et taux moyen",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "fonction dérivée et tableau de variations",
+        "lecture graphique de coût et de bénéfice",
+        "probabilité conditionnelle et arbre pondéré"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 15 novembre 2012 — CGRH",
+      "debut": 740,
+      "fin": 744,
+      "notions": [
+        "fonction dérivée et tangente",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "droite d'ajustement et point moyen",
+        "taux moyen d'évolution",
+        "suite géométrique",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 17 avril 2012 — Mercatique",
+      "debut": 745,
+      "fin": 749,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "droite d'ajustement affine",
+        "fonction exponentielle : dérivée et variations",
+        "suites arithmétique et géométrique : somme des termes",
+        "tableur",
+        "programmation linéaire : inéquations et région admissible"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 20 juin 2012 — Mercatique",
+      "debut": 750,
+      "fin": 753,
+      "notions": [
+        "taux d'évolution global, réciproque et moyen",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction exponentielle : dérivée et variations",
+        "bénéfice et lecture graphique",
+        "suite arithmétique et suite géométrique : intérêts composés",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 21 juin 2012 — Mercatique",
+      "debut": 754,
+      "fin": 758,
+      "notions": [
+        "fonction exponentielle et logarithme népérien",
+        "lecture graphique de fonction dérivée",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "suite géométrique : raison, terme général, somme",
+        "tableur",
+        "droite d'ajustement affine",
+        "indice, taux d'évolution global et moyen"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 8 juin 2012 — Mercatique",
+      "debut": 759,
+      "fin": 763,
+      "notions": [
+        "logarithme népérien",
+        "suite arithmétique et suite géométrique",
+        "droite d'ajustement affine",
+        "taux d'évolution global et moyen",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction exponentielle : dérivée et variations",
+        "coût, recette et bénéfice"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 13 septembre 2012 — Mercatique",
+      "debut": 764,
+      "fin": 767,
+      "notions": [
+        "taux d'évolution global, réciproque et moyen",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction exponentielle : dérivée et variations",
+        "suite arithmétique et suite géométrique : intérêts composés",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 13 septembre 2012 — Mercatique",
+      "debut": 768,
+      "fin": 772,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "droite d'ajustement affine",
+        "fonction exponentielle : dérivée et variations",
+        "taux d'évolution global, moyen et indice",
+        "suite arithmétique et suite géométrique",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 13 septembre 2012 — Mercatique",
+      "debut": 773,
+      "fin": 776,
+      "notions": [
+        "taux d'évolution et indice",
+        "probabilité conditionnelle et arbre pondéré",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "droite de régression",
+        "fonction dérivée : logarithme et exponentielle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 15 novembre 2012 — Mercatique",
+      "debut": 777,
+      "fin": 782,
+      "notions": [
+        "taux d'évolution, indice et taux moyen",
+        "tableur",
+        "probabilité conditionnelle et arbre pondéré",
+        "programmation linéaire : inéquations et région admissible",
+        "fonction exponentielle : dérivée et variations",
+        "offre, demande et prix d'équilibre",
+        "équation produit"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 19 juin 2013 — CGRH",
+      "debut": 785,
+      "fin": 789,
+      "notions": [
+        "fonction dérivée et tableau de variations",
+        "bénéfice maximal : coût, recette, lecture graphique",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "taux d'évolution global et annuel moyen",
+        "suite géométrique : raison, terme général",
+        "tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 20 juin 2013 — CGRH",
+      "debut": 790,
+      "fin": 794,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "ajustement affine : droite des moindres carrés",
+        "taux d'évolution global et annuel moyen",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "fonction dérivée et tableau de variations",
+        "bénéfice maximal : coût, recette, lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie juin 2013 — CGRH",
+      "debut": 795,
+      "fin": 797,
+      "notions": [
+        "taux d'évolution : coefficient multiplicateur, taux réciproque, taux moyen",
+        "suite arithmétique et suite géométrique",
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants, réunion d'événements",
+        "fonction dérivée et tableau de variations",
+        "coût moyen minimal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 13 septembre 2013 — CGRH",
+      "debut": 797,
+      "fin": 800,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "événements indépendants",
+        "lecture graphique de f, f' et tangente",
+        "taux d'évolution global et annuel moyen",
+        "nuage de points, point moyen et droite d'ajustement",
+        "prévision par ajustement affine"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 12 septembre 2013 — CGRH",
+      "debut": 801,
+      "fin": 803,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "tableur",
+        "ajustement affine : droite des moindres carrés",
+        "suite géométrique : raison, terme général",
+        "taux d'évolution annuel moyen",
+        "lecture graphique de f et f' (QCM)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 5 septembre 2013 — CGRH",
+      "debut": 804,
+      "fin": 807,
+      "notions": [
+        "taux d'évolution et taux annuel moyen",
+        "tableur",
+        "ajustement affine : droite des moindres carrés",
+        "coût total, recette, bénéfice",
+        "fonction dérivée et tableau de variations (polynôme de degré 3)",
+        "probabilité conditionnelle et arbre pondéré"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 14 novembre 2013 — CGRH",
+      "debut": 808,
+      "fin": 811,
+      "notions": [
+        "taux d'évolution global et moyen",
+        "suite arithmétique : raison, somme",
+        "suite géométrique : raison, terme général",
+        "équation de droite",
+        "tableau d'effectifs et probabilité conditionnelle",
+        "bénéfice maximal : fonction du second degré et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 15 avril 2013 — Mercatique",
+      "debut": 812,
+      "fin": 817,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution global et annuel moyen",
+        "ajustement affine : droite des moindres carrés",
+        "offre, demande et prix d'équilibre",
+        "fonction exponentielle : dérivée et sens de variation",
+        "tableur",
+        "programmation linéaire : contraintes et coût minimal"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 20 juin 2013 — Mercatique",
+      "debut": 818,
+      "fin": 822,
+      "notions": [
+        "probabilité d'une réunion, intersection et conditionnelle (QCM)",
+        "ajustement affine, ajustement inverse et taux moyen",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "coût unitaire minimal"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 20 juin 2013 — Mercatique",
+      "debut": 823,
+      "fin": 827,
+      "notions": [
+        "équation avec logarithme et dérivée de l'exponentielle (QCM)",
+        "taux d'évolution global et annuel moyen, indice",
+        "tableur",
+        "probabilité conditionnelle et arbre pondéré",
+        "ajustement affine : droite des moindres carrés",
+        "suite géométrique : raison, terme général"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 13 septembre 2013 — Mercatique",
+      "debut": 828,
+      "fin": 832,
+      "notions": [
+        "suite géométrique et intérêts composés",
+        "tableur",
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution global et annuel moyen",
+        "ajustement affine : droite des moindres carrés",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "bénéfice maximal"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 12 septembre 2013 — Mercatique",
+      "debut": 833,
+      "fin": 836,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "suite arithmétique et suite géométrique : raison, terme général, somme",
+        "tableur",
+        "fonction exponentielle : dérivée, tangente et tableau de variations",
+        "taux d'évolution global et annuel moyen",
+        "ajustement affine : droite des moindres carrés (QCM)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 14 novembre 2013 — Mercatique",
+      "debut": 837,
+      "fin": 842,
+      "notions": [
+        "suite arithmétique et suite géométrique : raison, terme général",
+        "tableur",
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution global et moyen",
+        "ajustement affine et ajustement exponentiel",
+        "fonction logarithme népérien : dérivée et tableau de variations",
+        "bénéfice maximal : coût, recette, lecture graphique"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 8 avril 2014 — STG",
+      "debut": 845,
+      "fin": 850,
+      "notions": [
+        "droite d'ajustement affine et moindres carrés",
+        "suite géométrique : raison, terme général",
+        "tableur et taux d'évolution",
+        "indice base 100 et taux d'évolution moyen",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi binomiale",
+        "intervalle de fluctuation",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers 17 juin 2014 — STMG",
+      "debut": 851,
+      "fin": 854,
+      "notions": [
+        "lecture graphique, nombre dérivé et tangente",
+        "droite d'ajustement affine et moindres carrés",
+        "tableur, indice et taux d'évolution",
+        "suite géométrique : raison, terme général",
+        "algorithme (boucle Tant que)",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 17 juin 2014 — STMG",
+      "debut": 855,
+      "fin": 859,
+      "notions": [
+        "taux d'évolution et coefficient multiplicateur",
+        "taux d'évolution moyen",
+        "algorithme sur une suite",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi binomiale",
+        "loi normale",
+        "droite d'ajustement affine et moindres carrés",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 18 juin 2014 — STMG",
+      "debut": 860,
+      "fin": 864,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "droite d'ajustement affine et moindres carrés",
+        "taux d'évolution global et moyen",
+        "fonction dérivée et tableau de variations",
+        "second degré : fonction polynôme",
+        "suite arithmétique et suite géométrique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 17 juin 2014 — STMG",
+      "debut": 865,
+      "fin": 868,
+      "notions": [
+        "lecture graphique et taux d'évolution",
+        "fonction dérivée et extremum",
+        "tableur : formules",
+        "suite géométrique : raison, terme général",
+        "suite arithmétique",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "intervalle de confiance"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 12 septembre 2014 — STMG",
+      "debut": 869,
+      "fin": 872,
+      "notions": [
+        "taux d'évolution global et moyen, indice",
+        "droite d'ajustement affine et moindres carrés",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi binomiale",
+        "loi normale",
+        "fonction dérivée et tableau de variations",
+        "tableur",
+        "bénéfice, recette et coût"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 11 septembre 2014 — STMG",
+      "debut": 873,
+      "fin": 875,
+      "notions": [
+        "pourcentages et taux d'évolution moyen",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "suite arithmétique : raison, terme général",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 12 septembre 2014 — STMG",
+      "debut": 876,
+      "fin": 879,
+      "notions": [
+        "fonction dérivée d'un quotient et tableau de variations",
+        "équation et lecture graphique",
+        "suite arithmétique : raison, terme général",
+        "taux d'évolution global et moyen",
+        "algorithme",
+        "loi normale",
+        "droite d'ajustement affine et moindres carrés",
+        "probabilité conditionnelle et arbre pondéré"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 14 novembre 2014 — STMG",
+      "debut": 880,
+      "fin": 884,
+      "notions": [
+        "droite d'ajustement affine",
+        "taux d'évolution global et moyen",
+        "suite géométrique : raison, terme général, somme",
+        "algorithme",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "intervalle de fluctuation",
+        "fonction dérivée et tableau de variations",
+        "tableur"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 17 avril 2015 — STG",
+      "debut": 887,
+      "fin": 891,
+      "notions": [
+        "taux d'évolution et taux annuel moyen",
+        "tableur",
+        "droite d'ajustement affine et moindres carrés",
+        "suite arithmétique et suite géométrique",
+        "algorithme",
+        "fonction dérivée et tableau de variations",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers 11 juin 2015 — STMG",
+      "debut": 892,
+      "fin": 896,
+      "notions": [
+        "loi normale",
+        "intervalle de confiance",
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution et taux annuel moyen",
+        "tableur",
+        "suite : évolution et versements réguliers",
+        "droite d'ajustement affine et moindres carrés",
+        "fonction dérivée et tableau de variations",
+        "coût moyen et bénéfice"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 15 juin 2015 — STMG",
+      "debut": 897,
+      "fin": 901,
+      "notions": [
+        "fonction dérivée et tableau de variations",
+        "bénéfice maximal",
+        "lecture graphique",
+        "droite d'ajustement affine et moindres carrés",
+        "taux d'évolution et coefficient multiplicateur",
+        "tableur",
+        "probabilité conditionnelle et arbre pondéré",
+        "intervalle de fluctuation et algorithme",
+        "suite arithmétique et suite géométrique : somme"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 18 juin 2015 — STMG",
+      "debut": 902,
+      "fin": 905,
+      "notions": [
+        "pourcentage et prix avant remise",
+        "loi binomiale",
+        "dérivée d'un quotient et tangente",
+        "droite d'ajustement affine et moindres carrés",
+        "taux d'évolution global et moyen",
+        "suite géométrique : raison, terme général",
+        "tableur",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 18 juin 2015 — STMG",
+      "debut": 906,
+      "fin": 912,
+      "notions": [
+        "taux d'évolution global et moyen",
+        "tableur",
+        "droite d'ajustement affine et moindres carrés",
+        "algorithme et suite géométrique",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "intervalle de confiance",
+        "lecture graphique de dérivée et tangente",
+        "fonction dérivée et extremum"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane septembre 2015 — STMG",
+      "debut": 913,
+      "fin": 916,
+      "notions": [
+        "fonction dérivée et tableau de variations",
+        "ajustement affine non pertinent",
+        "taux d'évolution global et moyen",
+        "droite d'ajustement affine",
+        "suite arithmétique et suite géométrique",
+        "tableur",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi binomiale",
+        "loi normale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 7 septembre 2015 — STMG",
+      "debut": 917,
+      "fin": 919,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "loi binomiale : espérance",
+        "pourcentage, TVA et taux d'évolution moyen",
+        "suite géométrique : raison, terme général",
+        "droite d'ajustement affine et moindres carrés",
+        "fonction dérivée et tableau de variations",
+        "recette maximale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 11 septembre 2015 — STMG",
+      "debut": 920,
+      "fin": 924,
+      "notions": [
+        "taux d'évolution global",
+        "loi binomiale",
+        "lecture graphique de dérivée",
+        "probabilité conditionnelle et arbre pondéré",
+        "intervalle de fluctuation",
+        "loi normale",
+        "taux d'évolution annuel moyen et indice",
+        "suite géométrique et algorithme",
+        "droite d'ajustement affine et moindres carrés",
+        "dérivée d'un quotient et sens de variation"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 22 avril 2016 — STMG",
+      "debut": 928,
+      "fin": 932,
+      "notions": [
+        "ajustement affine : droite des moindres carrés",
+        "taux d'évolution global et taux moyen",
+        "suite géométrique : raison, terme général",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi binomiale",
+        "intervalle de confiance",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers 8 juin 2016 — STMG",
+      "debut": 933,
+      "fin": 938,
+      "notions": [
+        "nombre dérivé et tangente",
+        "fonction dérivée d'un polynôme",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi binomiale",
+        "loi normale",
+        "suite géométrique : raison, terme général",
+        "algorithme",
+        "tableur et taux d'évolution",
+        "ajustement affine : droite des moindres carrés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 7 juin 2016 — STMG",
+      "debut": 939,
+      "fin": 944,
+      "notions": [
+        "ajustement affine : droite des moindres carrés",
+        "taux d'évolution global et taux moyen",
+        "suite géométrique : raison, terme général",
+        "fonction dérivée et tableau de variations",
+        "tableur",
+        "loi normale",
+        "intervalle de fluctuation",
+        "probabilité conditionnelle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 15 juin 2016 — STMG",
+      "debut": 945,
+      "fin": 951,
+      "notions": [
+        "taux d'évolution, taux moyen et indice",
+        "ajustement affine : droite des moindres carrés",
+        "fonction dérivée, tangente et tableau de variations",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "suite géométrique : raison, terme général",
+        "tableur et algorithme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 16 juin 2016 — STMG",
+      "debut": 952,
+      "fin": 957,
+      "notions": [
+        "tableau de variations et tangente",
+        "loi normale",
+        "suite arithmétique et suite géométrique",
+        "algorithme",
+        "ajustement affine : droite des moindres carrés",
+        "taux d'évolution global et taux moyen",
+        "fonction dérivée d'un quotient et variations",
+        "probabilité conditionnelle et arbre pondéré",
+        "intervalle de fluctuation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 8 septembre 2016 — STMG",
+      "debut": 958,
+      "fin": 962,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "intervalle de fluctuation",
+        "loi normale",
+        "suite géométrique : raison, terme général",
+        "intérêts simples et composés",
+        "tableur et taux d'évolution",
+        "ajustement affine : droite des moindres carrés",
+        "fonction dérivée d'un quotient et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 16 novembre 2016 — STMG",
+      "debut": 963,
+      "fin": 967,
+      "notions": [
+        "tableur et taux d'évolution",
+        "taux global et taux moyen",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "fonction dérivée d'un polynôme de degré 3",
+        "équation du second degré",
+        "tableau de variations",
+        "suite géométrique : raison, terme général",
+        "algorithme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 26 avril 2017 — STMG",
+      "debut": 971,
+      "fin": 975,
+      "notions": [
+        "ajustement affine : droite des moindres carrés",
+        "suite géométrique : raison, terme général",
+        "tableur et algorithme",
+        "fonction dérivée d'un polynôme de degré 3 et tableau de variations",
+        "taux d'évolution global et taux moyen",
+        "probabilité conditionnelle et arbre pondéré",
+        "intervalle de fluctuation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 13 juin 2017 — STMG",
+      "debut": 976,
+      "fin": 980,
+      "notions": [
+        "ajustement affine : droite des moindres carrés",
+        "intervalle de confiance",
+        "probabilité conditionnelle et arbre pondéré",
+        "suite géométrique : raison, terme général",
+        "taux d'évolution et taux moyen",
+        "fonction dérivée d'un polynôme de degré 3 et signe",
+        "algorithme"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers 14 juin 2017 — STMG",
+      "debut": 981,
+      "fin": 985,
+      "notions": [
+        "lecture graphique et inéquation du second degré",
+        "fonction dérivée et tangente",
+        "tableur et taux d'évolution",
+        "taux global et taux moyen",
+        "ajustement affine : droite des moindres carrés",
+        "probabilité conditionnelle et arbre pondéré",
+        "intervalle de fluctuation",
+        "suite et algorithme",
+        "loi normale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 16 juin 2017 — STMG",
+      "debut": 986,
+      "fin": 992,
+      "notions": [
+        "suite géométrique : raison, terme général",
+        "algorithme",
+        "taux global et taux moyen",
+        "ajustement affine : droite des moindres carrés",
+        "probabilité conditionnelle et arbre pondéré",
+        "tableur",
+        "fonction dérivée et tableau de variations",
+        "intervalle de confiance et intervalle de fluctuation",
+        "loi normale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 16 juin 2017 — STMG",
+      "debut": 993,
+      "fin": 997,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "tableur et taux d'évolution",
+        "taux global et taux moyen",
+        "loi normale",
+        "fonction dérivée d'un polynôme de degré 3 et tableau de variations",
+        "ajustement affine : droite des moindres carrés",
+        "suite géométrique : raison, terme général",
+        "algorithme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 4 septembre 2017 — STMG",
+      "debut": 998,
+      "fin": 1001,
+      "notions": [
+        "taux d'évolution moyen et taux réciproque",
+        "tableau de variations et nombre dérivé",
+        "intervalle de fluctuation",
+        "ajustement affine : droite des moindres carrés",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "suite géométrique : raison, terme général",
+        "algorithme",
+        "fonction dérivée d'un quotient"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 7 septembre 2017 — STMG",
+      "debut": 1002,
+      "fin": 1007,
+      "notions": [
+        "tableur et taux d'évolution",
+        "suite géométrique : raison, terme général",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi binomiale",
+        "intervalle de fluctuation",
+        "ajustement affine : droite des moindres carrés",
+        "fonction dérivée d'un polynôme de degré 3 et tableau de variations",
+        "tangente",
+        "suite arithmétique",
+        "loi normale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 7 septembre 2017 — STMG",
+      "debut": 1008,
+      "fin": 1013,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "intervalle de fluctuation",
+        "ajustement affine : droite des moindres carrés",
+        "taux d'évolution global et taux moyen",
+        "fonction dérivée d'un polynôme de degré 3 et bénéfice",
+        "suite arithmétique et suite géométrique",
+        "tableur et algorithme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 28 novembre 2017 — STMG",
+      "debut": 1014,
+      "fin": 1019,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "tableur et taux d'évolution",
+        "ajustement affine : droite des moindres carrés",
+        "taux global et taux moyen",
+        "suite géométrique : raison, terme général",
+        "algorithme",
+        "fonction dérivée, tangente et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pondichéry 7 mai 2018 — STMG",
+      "debut": 1023,
+      "fin": 1027,
+      "notions": [
+        "droite d'ajustement et méthode des moindres carrés",
+        "suite géométrique : raison, terme général, algorithme de seuil",
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution, indice et tableur",
+        "loi normale",
+        "intervalle de fluctuation",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers 11 juin 2018 — STMG",
+      "debut": 1028,
+      "fin": 1033,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "intervalle de fluctuation",
+        "droite d'ajustement et méthode des moindres carrés",
+        "taux d'évolution global et moyen",
+        "suite géométrique : raison, terme général, algorithme de seuil",
+        "coût moyen et coût marginal : lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 19 juin 2018 — STMG",
+      "debut": 1034,
+      "fin": 1038,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "QCM : taux d'évolution, loi normale, nombre dérivé et tangente",
+        "fonction dérivée et minimum d'une fonction polynôme",
+        "droite d'ajustement et méthode des moindres carrés",
+        "tableur et taux d'évolution annuel",
+        "suite géométrique : raison, terme général, algorithme de seuil"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 19 juin 2018 — STMG",
+      "debut": 1039,
+      "fin": 1043,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "tableur, taux d'évolution global et annuel moyen",
+        "intervalle de fluctuation",
+        "droite d'ajustement et méthode des moindres carrés",
+        "suite géométrique : raison, terme général, algorithme de seuil",
+        "fonction dérivée, variations et maximum d'un trinôme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 20 juin 2018 — STMG",
+      "debut": 1044,
+      "fin": 1048,
+      "notions": [
+        "QCM : suite géométrique et tableur",
+        "loi normale : espérance et écart type",
+        "droite d'ajustement et méthode des moindres carrés",
+        "taux d'évolution annuel moyen",
+        "probabilité et arbre pondéré",
+        "fonction dérivée d'un quotient et tableau de variations",
+        "algorithme de seuil"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 4 septembre 2018 — STMG",
+      "debut": 1049,
+      "fin": 1053,
+      "notions": [
+        "indice, taux d'évolution et tableur",
+        "fonction dérivée d'un quotient et sens de variation",
+        "algorithme de seuil",
+        "loi normale",
+        "probabilité conditionnelle et arbre pondéré",
+        "droite d'ajustement et méthode des moindres carrés",
+        "suite géométrique : raison, terme général"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 6 septembre 2018 — STMG",
+      "debut": 1054,
+      "fin": 1058,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "lecture graphique : coût, chiffre d'affaires, bénéfice",
+        "fonction dérivée et tableau de variations (polynôme de degré 3)",
+        "droite d'ajustement et méthode des moindres carrés",
+        "taux d'évolution global et annuel moyen",
+        "suite géométrique : raison, terme général, algorithme de seuil"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 6 septembre 2018 — STMG",
+      "debut": 1059,
+      "fin": 1064,
+      "notions": [
+        "loi normale : QCM",
+        "droite d'ajustement et méthode des moindres carrés",
+        "taux d'évolution global et annuel moyen",
+        "suite géométrique : terme général et algorithme de seuil",
+        "probabilité conditionnelle et arbre pondéré",
+        "tableur",
+        "fonction dérivée et variations d'un trinôme : maximum"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 27 novembre 2018 — STMG",
+      "debut": 1065,
+      "fin": 1069,
+      "notions": [
+        "QCM : taux d'évolution global et annuel moyen, tableur",
+        "fonction dérivée, signe et tableau de variations (bénéfice)",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi normale",
+        "intervalle de fluctuation",
+        "droite d'ajustement et méthode des moindres carrés",
+        "suite géométrique : raison, terme général, algorithme de seuil"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers 13 juin 2019 — STMG",
+      "debut": 1073,
+      "fin": 1077,
+      "notions": [
+        "taux d'évolution annuel et algorithme de seuil",
+        "loi normale et probabilité",
+        "probabilité conditionnelle et arbre pondéré",
+        "tableur et taux d'évolution annuel moyen",
+        "droite d'ajustement et estimation",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 18 juin 2019 — STMG",
+      "debut": 1078,
+      "fin": 1083,
+      "notions": [
+        "loi normale : espérance, écart type, symétrie",
+        "lecture graphique et fonction dérivée",
+        "probabilité conditionnelle et arbre pondéré",
+        "intervalle de fluctuation",
+        "tableur, indice et taux d'évolution",
+        "droite d'ajustement",
+        "suite géométrique : raison, terme général, algorithme de seuil"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole–La Réunion 18 juin 2019 — STMG",
+      "debut": 1084,
+      "fin": 1089,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution global et annuel moyen",
+        "suite géométrique : raison, terme général",
+        "algorithme de seuil",
+        "loi normale et courbe de densité",
+        "droite d'ajustement et estimation",
+        "pourcentage et part d'une valeur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 18 juin 2019 — STMG",
+      "debut": 1090,
+      "fin": 1094,
+      "notions": [
+        "loi normale",
+        "intervalle de confiance",
+        "suite géométrique et suite arithmétique",
+        "algorithme de seuil",
+        "probabilité conditionnelle et arbre pondéré",
+        "loi binomiale",
+        "fonction dérivée, signe du trinôme et tableau de variations",
+        "droite d'ajustement",
+        "taux d'évolution global et moyen"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 3 septembre 2019 — STMG",
+      "debut": 1095,
+      "fin": 1099,
+      "notions": [
+        "loi normale",
+        "probabilité conditionnelle et arbre pondéré",
+        "suite géométrique et algorithme de seuil",
+        "taux d'évolution global et moyen",
+        "droite d'ajustement",
+        "second degré : équation et trinôme",
+        "fonction dérivée, tableau de variations et tangente",
+        "intervalle de confiance"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 10 septembre 2019 — STMG",
+      "debut": 1100,
+      "fin": 1104,
+      "notions": [
+        "tableur, taux d'évolution et indice",
+        "loi normale et courbe de densité",
+        "probabilité conditionnelle et arbre pondéré",
+        "intervalle de confiance",
+        "fonction du second degré : dérivée, variations, maximum",
+        "taux d'évolution annuel moyen et algorithme de seuil",
+        "droite d'ajustement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole-La Réunion 10 septembre 2019 — STMG",
+      "debut": 1105,
+      "fin": 1110,
+      "notions": [
+        "taux d'évolution global et moyen",
+        "droite d'ajustement",
+        "suite géométrique et algorithme de seuil",
+        "tableur",
+        "loi normale : espérance, écart type",
+        "probabilité conditionnelle et arbre pondéré",
+        "fonction dérivée et tangente, lecture graphique (vrai-faux)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 26 novembre 2019 — STMG",
+      "debut": 1111,
+      "fin": 1116,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "intervalle de fluctuation",
+        "lecture graphique : coût, recette, bénéfice",
+        "fonction dérivée et tableau de variations",
+        "tableur et taux d'évolution annuel moyen",
+        "droite d'ajustement",
+        "suite géométrique et algorithme de seuil",
+        "loi normale, indice et pourcentage"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 1er septembre 2020 — STMG",
+      "debut": 1118,
+      "fin": 1122,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "droite d'ajustement et lecture graphique",
+        "taux d'évolution global et annuel moyen",
+        "suite géométrique : raison, terme général, algorithme de seuil",
+        "lecture graphique de fonctions et tangente",
+        "fonction dérivée et tableau de variations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Antilles-Guyane 4 septembre 2020 — STMG",
+      "debut": 1123,
+      "fin": 1126,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "taux d'évolution global et annuel moyen",
+        "droite d'ajustement et estimation",
+        "fonction dérivée et tableau de variations",
+        "loi normale et courbe de densité",
+        "suite géométrique : terme général, algorithme de seuil"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole-La Réunion 8 septembre 2020 — STMG",
+      "debut": 1127,
+      "fin": 1132,
+      "notions": [
+        "lecture graphique de fonction",
+        "loi normale : espérance, écart type, courbe de densité",
+        "probabilité conditionnelle et arbre pondéré",
+        "droite d'ajustement et estimation",
+        "taux d'évolution global et annuel moyen",
+        "suite géométrique et algorithme de seuil"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie 27 novembre 2020 — STMG",
+      "debut": 1133,
+      "fin": 1137,
+      "notions": [
+        "probabilité conditionnelle et arbre pondéré",
+        "droite d'ajustement et estimation",
+        "loi normale",
+        "taux d'évolution global et annuel moyen",
+        "suite géométrique : raison, terme général, algorithme de seuil",
+        "fonction du second degré : équation, dérivée, variations, maximum",
+        "lecture graphique : coût, recette, bénéfice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle",
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte : 1137 pages, lu en quinze tranches par année (sommaires et pages d'index écartés). Un chapitre = un sujet (année, centre ou série, épreuve). Aucun corrigé dans le texte : corrige_page est null partout. Les notions sont déduites des énoncés lus ; elles restent indicatives pour le lot 2009-2010, où l'agent a signalé une lecture incomplète des sujets. Le sujet « Polynésie CGRH 6 juin 2012 » est imprimé deux fois (p. 725-727 et p. 728-730) : indexé une seule fois, à la première page. En 2004, deux sujets « Polynésie ACC-ACA » (p. 249 et p. 274) : la date du second est à vérifier. Certaines pages portent la fin d'un sujet et le début du suivant (p. 251, p. 797) : les bornes se recouvrent alors d'une page. Les en-têtes ne sont pas toujours fiables : certains titres suivent les en-têtes plutôt que les sommaires, dont les dates diffèrent parfois (2016-2017). Texte OCR : fractions, intégrales, systèmes et annexes graphiques souvent cassés ou absents, ce qui limite les notions relevées sur les questions à figures. Les sujets de 1998 à 2002 relèvent de l'ancienne série STT ; à partir de 2007 les intitulés passent à CGRH et Mercatique (STG) puis STMG.",
+  "indexe_le": "2026-12-08"
+}

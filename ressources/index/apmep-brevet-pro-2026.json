@@ -1,0 +1,298 @@
+{
+  "chapitres": [
+    {
+      "titre": "Automatismes : diviseurs d'un nombre",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "diviseurs d'un nombre",
+        "tables de multiplication",
+        "vérifier qu'un nombre divise un autre"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : périmètre d'un carré",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "périmètre",
+        "addition répétée et multiplication",
+        "côtés égaux d'un carré"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : nom des solides",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "solides de l'espace (pavé, cube, cylindre, cône, pyramide, sphère)",
+        "vocabulaire géométrique"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : fraction et pourcentage",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "fraction",
+        "pourcentage",
+        "passer d'une fraction à un pourcentage (fraction de 100)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : durées (heures et minutes)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "conversion heures-minutes",
+        "système sexagésimal"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : proportionnalité et représentations graphiques",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "situation de proportionnalité",
+        "droite passant par l'origine",
+        "lecture d'un graphique",
+        "repère (abscisses, ordonnées)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : médiane d'une série",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "médiane",
+        "ranger une série dans l'ordre croissant",
+        "statistiques"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : équation du premier degré",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "équation à une inconnue",
+        "opérations inverses",
+        "résoudre une équation du type ax + b = c"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Automatismes : repérage sur quadrillage et programme de déplacement",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "repérage lettre-chiffre sur quadrillage",
+        "programme de déplacement",
+        "rotation de 90°",
+        "répétition d'instructions"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 1 : diagramme circulaire et effectifs (zoo)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "lecture d'un diagramme circulaire",
+        "effectifs et total",
+        "somme et différence",
+        "pourcentage d'une quantité",
+        "proportionnalité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2 : hauteur d'eau et volume du cylindre (bassin)",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "calcul avec des décimaux",
+        "volume d'un cylindre V = π × R² × h",
+        "arrondi à l'unité",
+        "unités de volume (m³)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2 : un cinquième d'une quantité (vidange)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "fraction d'une quantité",
+        "calcul d'un cinquième",
+        "proportionnalité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 2 : fonction affine, débit et lecture graphique",
+      "debut": 6,
+      "fin": 9,
+      "notions": [
+        "fonction",
+        "image et antécédent",
+        "lecture graphique",
+        "fonction affine (ordonnée à l'origine et coefficient)",
+        "débit = vitesse de remplissage",
+        "tableau de valeurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 3 : théorème de Thalès et longueurs",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "théorème de Thalès",
+        "parallélisme de deux droites",
+        "rapport de longueurs",
+        "calcul de longueur avec un produit en croix"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 3 : périmètres (cercle, demi-cercle, enclos)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "périmètre d'un cercle P = π × D",
+        "périmètre d'un demi-cercle",
+        "addition de longueurs",
+        "arrondi à l'unité",
+        "π"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 3 : nature d'un quadrilatère",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "losange",
+        "parallélogramme",
+        "trapèze",
+        "propriétés des quadrilatères"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 3 : grillage, rouleaux et budget",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "division et arrondi à l'entier supérieur",
+        "nombre de rouleaux",
+        "multiplication de prix",
+        "comparaison avec un budget",
+        "problème de la vie courante"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 4 : probabilités et effectifs d'oiseaux",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "probabilité d'un événement (cas d'équiprobabilité)",
+        "effectif total",
+        "addition d'effectifs",
+        "écriture décimale d'une probabilité",
+        "fraction"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul : aucun corrigé dans le PDF, donc corrige_page est null partout. Les figures ne sont pas dans le texte extrait : la grille du vélo (Q9, p.4), le solide (Q3, p.2), les quatre graphiques de Q6 (p.2), le diagramme circulaire (Ex1, p.5), le bassin et l'enclos (Ex2 et Ex3), et surtout la courbe de l'annexe (p.9) n'apparaissent qu'à travers leurs légendes ; à vérifier sur le PDF. Dans l'Ex1, les valeurs 300, 402, 546 et 96 sont placées sur le diagramme sans que le texte dise à quel secteur elles correspondent (546 = oiseaux, vérifié par Q3) ; il faut lire le schéma pour les autres. Les consignes de la partie 1 sont répétées deux fois p.1. La page 4 est la feuille de restitution de la partie 1 (à remplir). L'Ex2 Q4-Q5 s'appuie sur l'annexe p.9 : le chapitre va donc de la p.6 à la p.9. Partie 1 : 6 points, 20 min ; partie 2 : 14 points, 1 h 40. Aucune indication de niveau ou de classe dans le sujet, les classes sont déduites des notions.",
+  "indexe_le": "2026-12-08"
+}

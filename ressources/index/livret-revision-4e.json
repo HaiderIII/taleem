@@ -1,0 +1,218 @@
+{
+  "chapitres": [
+    {
+      "titre": "Nombres décimaux relatifs : produits et quotients",
+      "debut": 5,
+      "fin": 8,
+      "notions": [
+        "produit de nombres relatifs",
+        "règle des signes pour un produit",
+        "produit de plusieurs facteurs : nombre de facteurs négatifs pair ou impair",
+        "quotient de nombres relatifs (diviseur non nul)",
+        "règle des signes pour un quotient",
+        "calcul de produits et quotients avec des décimaux",
+        "expressions avec parenthèses et priorités opératoires"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fractions",
+      "debut": 9,
+      "fin": 13,
+      "notions": [
+        "nombres premiers inférieurs à 100",
+        "décomposition en produit de facteurs premiers",
+        "fractions égales",
+        "simplification d'une fraction",
+        "produit de deux fractions",
+        "quotient de deux fractions (inverse)",
+        "nombres rationnels : multiplication et division"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissances",
+      "debut": 14,
+      "fin": 17,
+      "notions": [
+        "puissances de 10 (exposants entiers relatifs)",
+        "puissance d'un nombre, exposant",
+        "écriture scientifique",
+        "passage entre écriture décimale et notation scientifique",
+        "simplification d'écritures de produits de puissances",
+        "ordres de grandeur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Proportionnalité",
+      "debut": 18,
+      "fin": 22,
+      "notions": [
+        "reconnaître une situation de proportionnalité (quotients égaux)",
+        "coefficient de proportionnalité",
+        "tableau de proportionnalité",
+        "quatrième proportionnelle",
+        "passage à l'unité",
+        "propriétés de la proportionnalité (additivité, multiplication)",
+        "échelle d'une carte ou d'un plan"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Théorème de Pythagore",
+      "debut": 23,
+      "fin": 26,
+      "notions": [
+        "théorème de Pythagore : calculer la longueur d'un côté d'un triangle rectangle",
+        "hypoténuse",
+        "réciproque du théorème de Pythagore : démontrer qu'un triangle est rectangle",
+        "carré et racine carrée d'un nombre positif",
+        "valeur exacte et valeur approchée au mm près"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Agrandissement et réduction. Théorème de Thalès",
+      "debut": 27,
+      "fin": 32,
+      "notions": [
+        "agrandissement et réduction d'une figure",
+        "coefficient d'agrandissement et coefficient de réduction",
+        "théorème de Thalès (droites parallèles)",
+        "tableau de proportionnalité des longueurs d'un triangle",
+        "calcul d'une longueur avec Thalès",
+        "construction d'un triangle agrandi ou réduit"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul littéral",
+      "debut": 33,
+      "fin": 38,
+      "notions": [
+        "règles d'écriture d'une expression littérale (3x, x², 2x × 5x)",
+        "valeur numérique d'une expression littérale",
+        "distributivité simple : développer",
+        "factoriser avec un facteur commun",
+        "réduire une expression (termes semblables)",
+        "suppression de parenthèses précédées d'un signe moins",
+        "produire une expression littérale à partir d'un programme de calcul",
+        "variable et inconnue"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations",
+      "debut": 39,
+      "fin": 42,
+      "notions": [
+        "solution d'une équation : tester si un nombre est solution",
+        "mise en équation d'un problème",
+        "résolution d'une équation du premier degré",
+        "règles de résolution : ajouter, soustraire, multiplier, diviser les deux membres",
+        "lecture d'une formule de tableur pour une expression"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Statistiques : médiane",
+      "debut": 43,
+      "fin": 45,
+      "notions": [
+        "médiane d'une série statistique ordonnée",
+        "effectif d'une série, moitié des données",
+        "médiane d'une série à effectif pair (moyenne des deux valeurs centrales)",
+        "interprétation de la médiane",
+        "moyenne d'une série (comparaison avec la médiane)",
+        "lecture de graphiques de répartition"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 46,
+      "fin": 49,
+      "notions": [
+        "expérience aléatoire, issues",
+        "événement, événement certain, événement impossible",
+        "événement contraire",
+        "probabilité entre 0 et 1, échelle des probabilités",
+        "équiprobabilité",
+        "probabilité d'un événement : somme des probabilités des issues",
+        "calcul de probabilités sous forme fractionnaire, décimale, pourcentage",
+        "fréquence et probabilité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Algorithmique et programmation",
+      "debut": 50,
+      "fin": 55,
+      "notions": [
+        "comprendre, expliquer, exécuter, modifier ou écrire un programme (Scratch)",
+        "instructions de déplacement et de tracé (stylo)",
+        "boucle : bloc « répéter »",
+        "instruction conditionnelle (si)",
+        "variables",
+        "listes et tirage au hasard",
+        "programme à partir d'une figure et figure à partir d'un programme",
+        "expression littérale associée à un programme de calcul"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Livret de 55 pages, 11 fiches thématiques, pages vérifiées sur les sauts de page du texte extrait (la page 1 est la couverture vide, le sommaire est en page 4). Chaque fiche suit le même plan : objectifs, QCM « Je me mets en route » avec auto-correction en bas de page, rappels de cours (« Je réactive mes connaissances »), exercices « Je m'exerce », défis « Je cherche, je raisonne » (approfondi), « Je me teste » et « Je me corrige » sur Tactiléo, vidéos ou QR codes. Les corrigés ne sont PAS dans le PDF : ils sont derrière des liens ou QR codes, donc corrige_page est null partout. Les réponses des QCM (auto-correction) sont imprimées dans le livret. Le niveau est « classe » pour toutes les fiches ; les défis « Je cherche, je raisonne » relèvent de l'approfondi. Le livret indique lui-même qu'il ne couvre pas toutes les notions de 4e : le reste se revoit avec les cahiers de leçons. Les exercices qui reposent sur une figure (charpente de Thalès, figures de Scratch, triangles de la fiche relatifs, pyramide des puissances) ne sont lisibles que par l'image : le texte extrait ne les reproduit pas.",
+  "indexe_le": "2026-12-08"
+}

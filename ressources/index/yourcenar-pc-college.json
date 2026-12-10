@@ -1,0 +1,217 @@
+{
+  "chapitres": [
+    {
+      "titre": "États de l'eau et changements d'état",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "les trois états de l'eau et des exemples de chaque",
+        "différence entre un solide et un liquide",
+        "surface libre d'un liquide",
+        "vaporisation, liquéfaction, fusion, solidification",
+        "unité et appareil de mesure de la température",
+        "ébullition : l'eau pure ne bout pas toujours à 100 °C et pourquoi",
+        "sulfate de cuivre anhydre : formule et reconnaissance de l'eau"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Volume, masse et poids",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "volume : définition, unités, appareil de mesure",
+        "masse d'un litre d'eau et phrase correcte pour l'indiquer",
+        "différence entre poids et masse",
+        "gravitation, poids, masse : définitions",
+        "appareil de mesure du poids (dynamomètre)",
+        "unités du poids, de la masse et de l'intensité de la pesanteur",
+        "relation entre le poids et la masse"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Mélanges, solutions et séparation",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "mélange homogène et mélange hétérogène : définitions et exemples",
+        "liquides miscibles et liquides non miscibles : exemples",
+        "décantation, filtration, évaporation, distillation, chromatographie",
+        "solution aqueuse, soluté, solvant"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Air, gaz et effet de serre",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "composition de l'air",
+        "gaz de l'air nécessaire à la vie humaine (dioxygène)",
+        "identifier le dioxyde de carbone",
+        "effet de serre : causes et conséquences",
+        "pression atmosphérique : définition et appareil de mesure",
+        "pression d'un gaz enfermé : appareil de mesure",
+        "unités de la pression"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Atomes et molécules",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "différence entre un atome et une molécule",
+        "formules chimiques des atomes : carbone, oxygène, hydrogène",
+        "formules chimiques des molécules : dioxygène, dioxyde de carbone, eau, méthane",
+        "dessiner un atome et justifier le schéma",
+        "propriétés du noyau, des électrons et de l'atome"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ions et courant électrique",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "ion : ce que c'est et comment il se forme",
+        "différence entre un atome et un ion",
+        "écrire et ajuster la formule d'une solution ionique",
+        "nature du courant électrique dans un métal et sens de déplacement",
+        "nature du courant dans une solution ionique et sens de déplacement de chaque type d'ions"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Transformations chimiques et combustions",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "combustion, transformation chimique, réactif, produit : définitions",
+        "combustion complète et combustion incomplète",
+        "monoxyde de carbone : caractéristiques",
+        "bilan d'une transformation chimique",
+        "écrire et ajuster l'équation d'une transformation chimique",
+        "conservation de la masse pendant une transformation chimique",
+        "différence entre mélange, changement d'état et transformation chimique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Acidité, pH et acide chlorhydrique",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "pH : à quoi il est lié et comment le mesurer",
+        "valeurs du pH acide, basique, neutre",
+        "exemples de solutions acides, basiques et neutres",
+        "acide chlorhydrique : orthographe et formule"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Énergie",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "énergie cinétique, énergie potentielle, énergie mécanique : définitions et unités",
+        "relation qui unit énergie cinétique, énergie potentielle et énergie mécanique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Mouvement : vitesse et conversions",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "vitesse moyenne et vitesse instantanée : définitions et unités",
+        "convertir une vitesse de m/s en km/h et inversement",
+        "pourquoi la Terre tourne autour du Soleil (gravitation)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Lumière : propagation rectiligne",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "comment se déplace la lumière",
+        "sens des mots « propagation » et « rectiligne »"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Méthode de travail et façon de répondre aux exercices et contrôles",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "notes de cours claires et ordonnées ; reprendre le cours et les exercices à la maison",
+        "apprendre régulièrement, analyser ses erreurs, refaire les exercices sur une feuille blanche",
+        "travailler en temps limité dans les conditions d'un contrôle",
+        "anticiper les questions probables du professeur ; se rappeler le cours avant de dormir",
+        "lire l'énoncé, répartir son temps, repérer les questions indépendantes",
+        "réponses courtes, claires et précises, avec le vocabulaire scientifique et des explications",
+        "résultat avec le bon nombre de chiffres significatifs, la bonne unité et l'écriture scientifique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche de 2 pages, texte propre et complet (extraction sans erreur). Page 1 : une liste de 53 points « à savoir » (questions de cours, sans exercices ni énoncés chiffrés). Page 2 : méthode de travail et conseils pour les contrôles. Pas de corrigé. Les classes sont déduites des thèmes (la fiche indique seulement « collège ») : à vérifier avec le programme. Ce qui manque : aucun exercice, aucune donnée chiffrée à travailler (masses volumiques, conversions, équations à ajuster), donc les exercices des fiches devront venir d'autres PDF de la bibliothèque. Coquilles dans le texte source (« carbone,. Oxygène », « Connaitre », « énergie de potentielle ») ; l'index ne les reprend pas.",
+  "indexe_le": "2026-12-08"
+}

@@ -1,0 +1,120 @@
+{
+  "chapitres": [
+    {
+      "titre": "Texte littéraire : lecture et découpage (Madame Bovary)",
+      "debut": 2,
+      "fin": 4,
+      "notions": [
+        "lire un texte littéraire et en suivre la progression",
+        "repérer les parties d'un récit et les délimiter",
+        "identifier le narrateur et son point de vue",
+        "comprendre le vocabulaire d'un texte du XIXe siècle à l'aide du contexte",
+        "les notes de bas de page (vocabulaire, sources)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Compréhension et interprétation du texte (questions 1 à 5)",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "repérer des informations explicites dans un texte",
+        "expliquer un sentiment (l'embarras) en s'appuyant sur le texte",
+        "décrire des attitudes et les interpréter",
+        "justifier une réponse par des citations ou des références précises aux lignes",
+        "expliquer une comparaison et ce qu'elle révèle du regard du narrateur",
+        "interpréter la réaction d'un groupe (la classe) et argumenter"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Texte et image : mettre en relation (question 6)",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "lire une image : personnage, cadrage, place dans l'espace, couleurs, éclairage",
+        "comparer deux supports (texte et image) sur un même thème",
+        "rédiger une réponse argumentée avec quatre éléments développés",
+        "thème de l'isolement d'un élève"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonction sujet et temps des verbes (question 7)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "identifier la fonction sujet et la distinguer du COD",
+        "repérer les verbes conjugués d'une phrase",
+        "reconnaître le temps des verbes (futur simple, présent)",
+        "pronom complément « l' » et son antécédent"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Proposition subordonnée de but et manipulations (question 8)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "proposition subordonnée conjonctive",
+        "complément circonstanciel de but",
+        "manipulations : effacement, déplacement, remplacement pour trouver une fonction",
+        "subjonctif imparfait (« se mît »)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Formation des mots et sens en contexte (question 9)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "dérivation par suffixe (« jaune » + « -âtre »)",
+        "sens d'un mot en contexte à partir de sa formation",
+        "constituer une famille de mots formés de la même manière"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Réécriture : accords au pluriel (question 10)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "accord du verbe avec son sujet au pluriel",
+        "accord de l'adjectif et du participe passé",
+        "déterminants et pronoms au pluriel",
+        "réécrire un passage en gardant la cohérence du texte"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Le PDF ne contient que le sujet, sans corrigé ni barème détaillé : corrige_page est null partout. Page 1 = page de garde et consignes (aucun chapitre). Les pages ont été délimitées grâce aux pieds de page « Page agrandie n/7 ». Le texte de l'image (B, Les Quatre cents coups, 1959) n'est pas dans le fichier : seule la légende figure, donc l'image est à regarder sur le PDF. Les questions 1 à 5 reposent sur des lignes numérotées du texte A (lignes 8 à 33). Le texte est un extrait de Madame Bovary (Flaubert, 1857). Bons supports pour la grammaire : questions 7 à 10, qui couvrent fonctions, temps, subordonnée, dérivation et accords. Manque : pas de barème détaillé ni de corrigé, donc les réponses attendues doivent être construites à partir du texte.",
+  "indexe_le": "2026-12-08"
+}

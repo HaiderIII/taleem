@@ -1,0 +1,303 @@
+{
+  "chapitres": [
+    {
+      "titre": "Nombres entiers",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "écrire un grand nombre en chiffres et en lettres",
+        "supprimer les zéros inutiles et séparer les classes (milliers, millions)",
+        "valeur d'un chiffre selon sa position (dizaines de millions, centaines, milliers, unités)",
+        "graduations d'une droite graduée (lire l'abscisse d'un point)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 25
+    },
+    {
+      "titre": "Fractions",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "fraction comme partage d'une unité (fraction d'un disque, d'un segment)",
+        "placer une fraction sur une droite graduée",
+        "écrire une fraction supérieure à 1 comme la somme d'un nombre entier et d'une fraction inférieure à 1"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 25
+    },
+    {
+      "titre": "Nombres décimaux",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "écriture décimale d'une fraction décimale (dixièmes, centièmes, millièmes)",
+        "écrire un nombre décimal en lettres",
+        "lire les graduations d'un point sous forme décimale",
+        "chiffre des dixièmes, centièmes, millièmes ; partie décimale ; nombre de centaines",
+        "décomposer un nombre décimal (somme de fractions décimales)",
+        "comparer deux nombres décimaux avec <, > ou ="
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 26
+    },
+    {
+      "titre": "Addition et soustraction",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "poser et effectuer une addition ou une soustraction de grands nombres",
+        "addition et soustraction de nombres décimaux (retenues, alignement de la virgule)",
+        "problèmes à une ou plusieurs étapes (perte de points, reste, total)",
+        "calcul d'un âge à partir d'une date de naissance",
+        "monnaie : euros et centimes, rendre la monnaie"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 27
+    },
+    {
+      "titre": "Multiplication",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "poser une multiplication de deux nombres entiers à plusieurs chiffres",
+        "multiplication de décimaux (virgule, nombre de chiffres après la virgule)",
+        "problèmes de multiplication (paquets identiques, prix au kilo pour une masse donnée)",
+        "conversion gramme/kilogramme dans un calcul de prix"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 28
+    },
+    {
+      "titre": "Division",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "poser une division euclidienne (quotient, reste)",
+        "partage équitable : nombre par personne et reste",
+        "problèmes de division (regrouper par lots, nombre de lots et articles non distribués)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 28
+    },
+    {
+      "titre": "Tableaux et graphiques",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "lire et construire un tableau ou un graphique (exercices 1 à 3 seulement en images)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 29
+    },
+    {
+      "titre": "Droites perpendiculaires et parallèles",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "droites sécantes, parallèles, perpendiculaires",
+        "tracer une perpendiculaire à une droite passant par un point, à l'équerre",
+        "tracer une parallèle à une droite passant par un point",
+        "points alignés, intersection de deux droites ou de deux segments"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 30
+    },
+    {
+      "titre": "Cercle et longueurs",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "vocabulaire du cercle : centre, rayon, diamètre, corde",
+        "tracer un cercle au compas de centre et de rayon donnés, ou passant par un point",
+        "reconnaître rayon, diamètre et corde sur une figure",
+        "reproduire une figure en vraie grandeur (milieux, rectangle de 8 cm sur 4 cm)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 30
+    },
+    {
+      "titre": "Triangles",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "construire un triangle au compas à partir des longueurs de ses trois côtés",
+        "tracer un triangle en vraie grandeur après une figure à main levée",
+        "reproduire une figure à partir d'un programme de construction (triangle équilatéral, milieu, perpendiculaire)",
+        "triangles isocèles, équilatéraux, rectangles"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 31
+    },
+    {
+      "titre": "Quadrilatères",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "nommer un quadrilatère et donner sa nature (carré, rectangle, losange, parallélogramme)",
+        "propriétés des côtés et des angles de ces quadrilatères",
+        "construire un rectangle, un carré ou un losange à partir de longueurs de côtés"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 31
+    },
+    {
+      "titre": "Symétrie axiale",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "reconnaître une figure symétrique par rapport à un axe",
+        "tracer le symétrique d'une figure par rapport à une droite (d), point par point",
+        "compléter une figure pour qu'elle admette un axe de symétrie"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 31
+    },
+    {
+      "titre": "Longueurs et périmètres",
+      "debut": 14,
+      "fin": 14,
+      "notions": [
+        "unités de longueur (km, hm, dam, m, dm, cm, mm) et tableau de conversion",
+        "convertir une longueur d'une unité à l'autre (multiplier ou diviser par 10, 100, 1 000)",
+        "calculer le périmètre d'une figure en unités de longueur",
+        "comparer et classer des périmètres"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 32
+    },
+    {
+      "titre": "Aires",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "aire d'une figure en unités d'aire (carreau, carré de référence)",
+        "comparer les aires de deux figures par dénombrement de carreaux"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 32
+    },
+    {
+      "titre": "Durées",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "lire un horaire et calculer une durée (heures et minutes)",
+        "compléter un programme de télévision : heure de début, heure de fin, durée",
+        "problème de durée : temps de marche entre une heure de départ et une heure de retour",
+        "convertir des heures en minutes et des minutes en heures et minutes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": 33
+    },
+    {
+      "titre": "Algorithmique et programmation (Scratch)",
+      "debut": 16,
+      "fin": 17,
+      "notions": [
+        "faire avancer un lutin et le faire parler (blocs de déplacement, bulles)",
+        "tracer un carré à côtés de couleurs différentes (boucle, stylo)",
+        "tracer une ligne polygonale en créneaux, un triangle à trois couleurs (boucle, angles)",
+        "écrire un script à partir d'un objectif (démarrer sur Scratch, catégorie blanche)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 34
+    },
+    {
+      "titre": "Test d'entrée en 6e (hors ligne)",
+      "debut": 18,
+      "fin": 20,
+      "notions": [
+        "comparer des nombres avec <, > ou =",
+        "valeur d'un chiffre selon sa position dans un nombre",
+        "décomposer un nombre (somme de dizaines, centaines, milliers et unités)",
+        "lire l'abscisse d'un point sur une droite graduée",
+        "proportionnalité (prix pour un nombre d'objets, quantités d'une recette pour 4 ou 8 personnes)",
+        "reconnaître une figure (triangle isocèle, équilatéral, rectangle, losange)",
+        "lire un programme de construction et identifier la figure",
+        "droites parallèles et perpendiculaires sur une figure",
+        "volume d'un pavé droit en cubes de 1 cm³",
+        "conversion de masses (kg en g) et de longueurs ou de masses dans un tableau",
+        "aire et périmètre sur une figure ou un jardin",
+        "vitesse et proportionnalité (distance en fonction de la consommation ou du temps)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 35
+    },
+    {
+      "titre": "Jeux et casse-tête",
+      "debut": 21,
+      "fin": 24,
+      "notions": [
+        "logique : sudoku (classique, irrégulier, killer, niveaux 2 et 3), somme dans une zone",
+        "calcul mental et raisonnement arithmétique (Mathador, addition à trous, carrés parfaits)",
+        "géométrie ludique : symétrie, patrons et cubes, origami, figure à construire",
+        "logique et ordre : ordre des crêpes, tétraèdre à sommets et arêtes, bridge et échecs (ressources en ligne)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 36
+    }
+  ],
+  "remarques": "Cahier complet pour une fin de CM2 vers la 6e : numération, fractions, décimaux, les quatre opérations, géométrie (droites, cercles, triangles, quadrilatères, symétrie), grandeurs (longueurs, aires, durées), algorithmique, un test d'entrée en 6e et 18 jeux. Les corrigés sont en fin de cahier (p. 25 à 37). Points faibles : (1) la couche texte est abîmée sur de nombreuses consignes (police décalée, par ex. « 3DUFHTXHWXHVHQ9$&$1&(6 » pour « Parce que tu es en VACANCES », et des phrases coupées p. 3, 4, 5, 6, 8, 9, 12, 13, 15, 18, 20, 21, 23, 24, 31, 36, 37) : lire ces pages en image avant de s'y fier. (2) Beaucoup d'exercices dépendent d'une figure, d'une grille ou d'un graphique qui n'est pas dans le texte : tableaux et graphiques (p. 7, corrigé p. 29), constructions de géométrie (p. 8 à 13), Scratch (p. 16 et 17), grilles de sudoku et figures des jeux (p. 21 à 24), questions 9, 11, 12 et 13 du test (p. 19). (3) Les corrigés de géométrie, de Scratch et des tableaux renvoient à des vidéos ou à des figures ; le texte n'en donne que la première réponse. Certains corrigés de jeux (1, 5, 7, 8, 9, 13, 18, 19) sont des grilles en image. (4) Le sommaire numérote « IV » deux fois (quadrilatères et symétrie axiale), et la partie « Grandeurs et mesures » porte deux titres différents entre l'énoncé et le corrigé. (5) Les liens QR et « Correction animée » sont du texte de navigation, pas des exercices : ne pas les reprendre dans les fiches. (6) Les pages 1 (couverture) et 37 (« Tu as fini le cahier ? » et « Pour aller plus loin ») n'ont pas de chapitre : la 1 est vide en texte (image seule), la 37 ne propose que des liens. Les niveaux « classe » et « approfondi » sont une estimation à partir de l'énoncé ; le cahier n'indique ni niveau ni filière.",
+  "indexe_le": "2026-12-08"
+}

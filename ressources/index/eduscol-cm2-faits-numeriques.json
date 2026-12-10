@@ -1,0 +1,142 @@
+{
+  "chapitres": [
+    {
+      "titre": "Attendus de fin de CE2 et objectifs de la fiche",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "résoudre des problèmes du champ additif et/ou multiplicatif en une, deux ou trois étapes",
+        "modéliser un problème à l'aide de schémas ou d'écritures mathématiques",
+        "connaître le sens des signes –, +, x et :",
+        "résoudre des problèmes de partage et de groupement",
+        "résoudre des problèmes nécessitant l'exploration d'un tableau ou d'un graphique"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Problèmes à une étape (exercices 2 et 16 des évaluations)",
+      "debut": 2,
+      "fin": 4,
+      "notions": [
+        "problème additif parties-tout : composer deux parties pour trouver le tout",
+        "problème additif de recherche d'un état initial ou d'une transformation (75 billes → 92 billes)",
+        "problème additif de comparaison : de plus, de moins",
+        "problème multiplicatif de recherche du nombre de parts (5 × ? = 35, partage)",
+        "lecture de données dans un histogramme et addition de deux états"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Problèmes à plusieurs étapes (exercices 2 et 16 des évaluations)",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "problème à deux étapes mixtes, additif et multiplicatif",
+        "problème à deux étapes : retrouver la troisième partie quand le tout et deux parties sont connus",
+        "problème à deux étapes : augmentation puis diminution d'un état initial, recherche de l'état final",
+        "choisir les données utiles et enchaîner les sous-problèmes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cibler les types de difficultés : catégories d'erreurs",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "diagnostic des erreurs en résolution de problèmes : compréhension du sens global de l'énoncé, maîtrise du sens des opérations et de la modélisation, maîtrise de la technique opératoire ou du calcul mental",
+        "reconnaître une erreur d'étape intermédiaire ou un calcul mécanique avec les données"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Compréhension fragile du sens global de l'énoncé et de ses données",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "lire l'énoncé à voix haute et expliciter le vocabulaire, lever les implicites (« jour », « de plus que », « fois plus que »)",
+        "comprendre les questions, les placer en début d'énoncé si besoin",
+        "lire un graphique (histogramme) et l'associer à la question posée",
+        "verbaliser le raisonnement : ce qu'on cherche, ce qu'on sait, la nature de ce qu'on cherche",
+        "cohérence locale et globale d'un énoncé, données utiles et inutiles",
+        "représenter l'énoncé par un schéma en barres pour comprendre le sens des données chiffrées"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Maîtrise fragile du sens des opérations et de la modélisation",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "donner du sens aux opérations : savoir quelle opération convient à une situation",
+        "faire des analogies avec un problème type vu en classe, modèle en schéma à barres",
+        "convertir des données racontées en problème mathématique, établir une stratégie",
+        "représentations diverses : dessin, schéma, tableau"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Maîtrise fragile de la technique opératoire et du calcul mental",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "addition posée : retenues, alignement des unités, tableau de numération",
+        "aspect décimal de la numération : groupements (100 unités = 10 dizaines = 1 centaine), décomposition des nombres",
+        "calcul en ligne par décomposition et recomposition, appui sur schéma en barres",
+        "tables d'addition"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pistes pour les problèmes à plusieurs étapes et ressources",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "éviter de réduire la résolution de problèmes à « trouver LA bonne opération »",
+        "faire apparaître les étapes intermédiaires et verbaliser la stratégie de chacune",
+        "combiner deux schémas (au plus simple) pour trouver la réponse",
+        "transférer les stratégies des problèmes à une étape vers les problèmes à étapes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Le titre du catalogue (« mémoriser des faits numériques ») ne correspond pas au contenu du texte : c'est la fiche « Résoudre des problèmes » (évaluations nationales de début de CM1, séquences 2 et 4, exercices 2 et 16, Septembre 2025). Vérifier le PDF et l'URL de l'entrée avant de s'en servir ; l'index suit le texte réel. Fiche d'intervention pour l'enseignant, pas une feuille d'exercices : les énoncés des problèmes P1 à P9 sont dans des images et n'apparaissent pas dans le texte extrait (on lit seulement leur description et leur réponse). Il n'y a pas de corrigé séparé ; les réponses attendues figurent dans la fiche (p. 3, 4 et 7). Les guides cités (Pour enseigner les nombres… au CP ; Résolution de problèmes, Cours moyen) ne sont pas dans la bibliothèque.",
+  "indexe_le": "2026-12-08"
+}

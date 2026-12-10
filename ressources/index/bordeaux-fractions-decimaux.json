@@ -1,0 +1,186 @@
+{
+  "chapitres": [
+    {
+      "titre": "Fractions simples et changement d'unité (réglettes Cuisenaire)",
+      "debut": 6,
+      "fin": 13,
+      "notions": [
+        "fraction simple",
+        "unité (la réglette choisie comme unité, qui change d'une question à l'autre)",
+        "changement d'unité",
+        "un demi, un tiers, un cinquième, un dixième, un neuvième (vocabulaire « la moitié de l'unité », pas « 1 sur 2 »)",
+        "égalités entre fractions (5 réglettes blanches = 1 réglette jaune)",
+        "fraction supérieure à 1, numérateur et dénominateur",
+        "reconstruire l'unité",
+        "fractions sur la demi-droite graduée"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 8
+    },
+    {
+      "titre": "Fractions décimales : plaques, lignes et petits cubes",
+      "debut": 14,
+      "fin": 16,
+      "notions": [
+        "fraction décimale",
+        "dixième, centième, millième",
+        "10 dixièmes = 1 unité ; 10 centièmes = 1 dixième ; 100 centièmes = 1 unité",
+        "décomposer un nombre décimal : entier + fractions décimales (4 + 5/10 + 6/100)",
+        "lien entre fraction décimale et écriture à virgule"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 15
+    },
+    {
+      "titre": "La course aux dixièmes (jeu évolutif, séances 2 à 4)",
+      "debut": 17,
+      "fin": 22,
+      "notions": [
+        "fraction décimale (dixièmes et centièmes)",
+        "fraction-partage puis fraction-mesure",
+        "demi-droite graduée (graduée en unités et dixièmes seulement)",
+        "écriture décimale d'une fraction décimale",
+        "addition de dixièmes et de centièmes",
+        "écriture à virgule et fraction décimale"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Écriture décimale et fractions décimales (approche historique)",
+      "debut": 24,
+      "fin": 25,
+      "notions": [
+        "nombre décimal et écriture à virgule",
+        "lecture d'un décimal (5,6 se lit « 5 unités et 6 dixièmes » ou « 56 dixièmes », pas « 5 virgule 6 »)",
+        "désignations multiples d'un même nombre (6 unités 38 centièmes = 63 dixièmes 8 centièmes = 638 centièmes)",
+        "tableau de numération"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 24
+    },
+    {
+      "titre": "Décomposer un nombre décimal (jeu du marchand)",
+      "debut": 27,
+      "fin": 29,
+      "notions": [
+        "décomposition d'un nombre décimal de plusieurs façons",
+        "dixième, centième (liens entre les unités)",
+        "nombre décimal avec contrainte (uniquement des centièmes)",
+        "écriture décimale et fractions décimales"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Multiplier et diviser par 10, 100, 1000 (glisse-nombre, QCM, jeu de rapidité)",
+      "debut": 30,
+      "fin": 33,
+      "notions": [
+        "multiplier et diviser par 10, 100, 1000",
+        "chaque chiffre change de rang (valeur 100 fois plus petite ou plus grande)",
+        "zéros marquant l'absence d'unité ou de dixièmes",
+        "relations entre les nombres (8,9 × ? = 890 ; ? ÷ 10 = 0,53)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nombres speed : différentes représentations des décimaux",
+      "debut": 34,
+      "fin": 35,
+      "notions": [
+        "différentes représentations d'un même nombre décimal (fractions décimales, écriture à virgule, décompositions)",
+        "reconnaître deux écritures égales",
+        "nombres décimaux jusqu'au centième et au millième"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Le chiffroscope : numération décimale de position",
+      "debut": 36,
+      "fin": 39,
+      "notions": [
+        "numération décimale de position (principe de position et principe décimal)",
+        "tableau de numération et unités de numération",
+        "conversions entre unités (40 dizaines = 400 unités = 4 centaines)",
+        "utiliser des zéros pour écrire le nombre",
+        "nombres entiers jusqu'au milliard et nombres décimaux jusqu'au millième"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La fleur des nombres (numération décimale de position)",
+      "debut": 40,
+      "fin": 43,
+      "notions": [
+        "numération décimale de position",
+        "écrire un nombre décimal sous différentes formes (4,5 ; 3,04 ; 240,007)",
+        "décomposition en unités, dixièmes, centièmes, millièmes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": 41
+    },
+    {
+      "titre": "Petit test : évaluer ses progrès en numération décimale",
+      "debut": 44,
+      "fin": 44,
+      "notions": [
+        "écrire un nombre en chiffres (trois dixièmes, sept millièmes, quinze dixièmes)",
+        "fraction décimale sous forme décimale",
+        "dixièmes, centièmes et millièmes dans une unité",
+        "écriture de plusieurs façons (42,347)",
+        "placer un décimal sur une demi-droite graduée (4,35)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Document complet et utilisable : 44 pages, une session de soutien en 7 séances (fractions simples, fractions décimales, écriture à virgule, décomposition, multiplication et division par 10/100, numération de position, évaluation), avec pour chaque séance une page professeur et une page élève. Les sources sont citées (APMEP, IREM de Lille, Sesamath, Nice). Limites : le texte extrait est partiel. Les fractions sont souvent cassées (« !# », « $ » au lieu de 1/2, 3/4…), donc à relire sur le PDF avant de s'appuyer sur une formule. Les réglettes, plaques, cubes, cartes, plateaux et multi-bandes (pages 7-11, 15-16, 20-22, 36-39, 43-44) sont des images absentes du texte. Pas de corrigé séparé : les réponses sont données dans les pages professeur (8-11, 15-16, 24, 31-32, 41), et le petit test (p. 44) n'en a pas, ni la fleur des nombres ni le jeu du marchand. La page 19 (élève, fractions décimales) est comprise dans le chapitre de la course aux dixièmes (17-22) faute de pouvoir la rattacher aux plaques sans chevauchement. La page 42 (consigne du test, prof) est aussi dans le chapitre de la fleur des nombres. Le sommaire numérote deux fois « IX » (séances 5 et 6). Plusieurs activités renvoient à des liens externes (Dropbox, Mathix, Calculoscope, vidéo IREM) qui ne sont pas dans le PDF.",
+  "indexe_le": "2026-12-08"
+}

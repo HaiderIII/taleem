@@ -1,0 +1,209 @@
+{
+  "chapitres": [
+    {
+      "titre": "Cadre : attendus de fin de CM1 pour la conjugaison",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "classes de mots qui varient : nom, verbe, déterminant",
+        "accord du verbe avec son sujet",
+        "reconnaître le verbe conjugué dans une phrase",
+        "les trois groupes de verbes",
+        "marques de temps et de personne aux temps simples",
+        "présent, imparfait, futur et passé composé de être, avoir, des verbes du 1er et du 2e groupe, et des verbes irréguliers du 3e groupe (faire, aller, dire, venir, pouvoir, voir, vouloir, prendre)",
+        "temps simples et temps composés",
+        "marques de temps de l'imparfait et du futur de l'indicatif"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercice 13 : écrire le verbe au temps et à la personne demandés",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "conjugaison au présent, à l'imparfait, au futur et au passé composé",
+        "verbes du 1er et du 2e groupe, être, avoir, verbes irréguliers du 3e groupe",
+        "terminaison du verbe selon la personne (je, tu, il, nous, elle, ils)",
+        "passé composé : auxiliaire au présent + participe passé",
+        "transposition et lecture : situer un récit dans le temps"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 3
+    },
+    {
+      "titre": "Repérer les types d'erreurs de conjugaison",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "forme sonore orale correcte ou non",
+        "temps demandé et temps produit (imparfait, futur, passé composé, présent)",
+        "radical du verbe et son orthographe",
+        "terminaison selon la personne",
+        "participe passé avec être, accord au féminin et au masculin",
+        "relecture de sa réponse"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cas 1 : l'élève ne répond pas",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "compréhension de la consigne",
+        "confiance en soi : peur de se tromper",
+        "entretien individuel pour comprendre l'absence de réponse"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cas 2 : forme sonore fausse, code graphophonologique",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "correspondances graphophonologiques (graphème, phonème)",
+        "oralisation du phonème, compositions syllabiques, écriture cursive du graphème",
+        "lecture de syllabes, de pseudo-mots, de mots, puis de phrases",
+        "dictée de syllabes, de mots, puis de phrases",
+        "déroulé de séance : objectif, prérequis, mise en réussite, bilan",
+        "entraînements réguliers : grilles de fluence, lotos, dobbles, pendus, 7 familles, cartons-éclairs"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2",
+        "CE2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Élèves qui maîtrisent mal le français : atelier guidé sur les tableaux de conjugaison",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "langue orale pour valider une réponse",
+        "lecture d'un tableau de conjugaison : régularités par personne et par temps",
+        "conjugaison de verbes du 1er groupe aux quatre temps",
+        "production orale ou écrite d'une phrase avec le verbe conjugué",
+        "validation immédiate par le professeur",
+        "dictée d'une dizaine de verbes conjugués à la personne et au temps demandés"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cas 3 : l'élève ne se relit pas",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "relecture de sa copie",
+        "échange de copies en binôme et accord sur une réponse commune",
+        "justification de ses choix"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cas 4 : règles de formation des temps (radical, terminaisons, auxiliaire)",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "radical : infinitif moins er (1er groupe), ir (2e groupe), ir, oir, dre, tre (3e groupe)",
+        "présent : terminaisons par groupe (e, es, e, ons, ez, ent ; is, is, it, issons, issez, issent ; s, s, t, ons, ez, ent)",
+        "imparfait : radical + ais, ais, ait, ions, iez, aient",
+        "futur : infinitif + ai, as, a, ons, ez, ont (terminaisons du présent de avoir)",
+        "passé composé : auxiliaire avoir ou être au présent + participe passé (é, i, u)",
+        "distinguer imparfait et passé simple, passé composé et plus-que-parfait",
+        "temps simples et temps composés",
+        "oralisation pour vérifier le temps d'une forme verbale, avec un connecteur si besoin"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cas 5 : bon radical et mauvaise terminaison, exercices chronométrés",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "conjugaison au présent, au futur et à l'imparfait, personne par personne",
+        "verbes du 1er, 2e et 3e groupe",
+        "automatisation des terminaisons par un exercice chronométré de 3 minutes",
+        "grilles de fluence : d'abord un temps ciblé, puis deux, trois, quatre temps mélangés",
+        "suivi quotidien du score (nombre de verbes correctement conjugués)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cas 6 : difficultés de mémorisation des conjugaisons",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "régularités des terminaisons aux différents temps, affichées sur un référentiel simplifié avec couleurs",
+        "tableau de référence pour les élèves en difficulté mnésique",
+        "mémorisation progressive de poèmes ou de répliques (vers par vers, deux vers par deux vers, strophe par strophe)",
+        "dictée flash : modèle montré un court instant, puis écrit de mémoire",
+        "copie retournée ou caviardée",
+        "jogging d'écriture : phrases courtes avec un verbe du 1er groupe à un temps et une personne donnés"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Être et avoir : radicaux irréguliers et formes très fréquentes",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "conjugaison de être et avoir au présent, à l'imparfait et au futur",
+        "radical régulier de être et avoir à l'imparfait et au futur (ét…, av…)",
+        "mémorisation des formes du présent : je suis, il est, nous sommes, vous êtes, ils sont, elles ont"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche d'intervention des évaluations nationales de début de CM2 (septembre 2024), 9 pages. Qualité : très bonne pour le diagnostic et la remédiation ; c'est un document pour le professeur, pas un jeu d'exercices. Il ne contient qu'un seul exercice à l'élève (exercice 13, 4 questions, p. 2) : sa correction est le tableau « réponse attendue » de la page 3, d'où corrige_page 3. Les pages 4 à 9 proposent des pistes pédagogiques (cas 1 à 6) et une dizaine d'exercices d'entraînement sans corrigé (exercice chronométré p. 7, grilles de fluence p. 8). Manque : pas de série d'exercices supplémentaires, pas de corrigé pour les exercices d'entraînement, et les attendus de fin de CM2 (p. 4) n'ont pas de chapitre propre, faute de section dédiée. Les chapitres se chevauchent aux changements de page (p. 4, 5, 6, 7, 8, 9) car une même page traite souvent deux cas. Les ressources citées en fin de document (guides « La grammaire du français ») ne sont pas dans le PDF et n'ont pas été indexées.",
+  "indexe_le": "2026-12-08"
+}

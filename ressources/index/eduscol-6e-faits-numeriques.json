@@ -1,0 +1,134 @@
+{
+  "chapitres": [
+    {
+      "titre": "Phase 1 : maîtriser les tables de multiplication (séances 1 et 2)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "tables de multiplication",
+        "faits numériques de la multiplication",
+        "fiches « Je me teste » et remédiation « J’apprends », « Je me muscle »"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Construire le nombre entier : compléments à 10, 100 et à la dizaine ou centaine supérieure (séance 3)",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "numération décimale : unité, dizaine, centaine",
+        "compléments à 10 ou 100",
+        "compléments à la dizaine supérieure ou à la centaine supérieure",
+        "additionner et soustraire des nombres entiers à 2, 3 ou 4 chiffres sans retenue"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Compléments et calcul sans retenue, groupes « à besoins » et « fragile » (séance 4)",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "compléments à 10 ou 100",
+        "compléments à 100 ou 1 000",
+        "compléments à la dizaine ou à la centaine supérieure",
+        "compléments à la centaine ou au millier supérieur",
+        "ajouter et soustraire des nombres entiers à 2, 3 ou 4 chiffres sans retenue"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Additions et soustractions avec retenue(s) (séances 4 et 5)",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "ajouter et soustraire des nombres entiers à 2 ou 3 chiffres avec retenue(s)",
+        "ajouter et soustraire des nombres entiers à 2, 3 ou 4 chiffres avec retenue(s) (groupe « fragile »)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ajouter et soustraire 9, 19, 29… (séance 5)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "ajouter 9, 19, 29… à un nombre entier à 2, 3 ou 4 chiffres",
+        "soustraire 9, 19, 29… à un nombre entier à 2, 3 ou 4 chiffres"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Doubles et moitiés (séance 6)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "calculer le double d’un nombre entier à 2 ou 3 chiffres (avec retenues)",
+        "calculer la moitié d’un nombre entier, pair ou impair, à 2 ou 3 chiffres"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Multiplier et diviser par 10, 100 ou 1 000 (séance 7)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "multiplier par 10, 100 ou 1 000 un nombre entier",
+        "diviser par 10, 100 ou 1 000 un nombre entier",
+        "multiplier par 10, 100 ou 1 000 un nombre décimal",
+        "diviser par 10, 100 ou 1 000 un nombre décimal"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Bilan, autoévaluation et ressources",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "tableau d’autoévaluation « En calcul, je sais… » (compléments, additions et soustractions, 9 et 19, doubles et moitiés, puissances de 10)",
+        "connaître les tables de multiplication de 4 à 9, 11 et 12",
+        "bilan des élèves sur les progrès"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte bien extrait et propre, pages exactes (le pied de page « Page n sur 5 » sert de repère). Pas de corrigé dans le PDF (corrige_page à null partout). Le PDF donne seulement des listes de calculs par groupe (« à besoins » / « fragile »), qui servent d’exercices, mais pas les fiches « Je me teste » ni les fiches de remédiation : elles sont renvoyées à une page Eduscol externe. Les images de matériel de numération (p. 2) ne sont pas dans le texte. Le tableau d’autoévaluation est en partie sous forme de cases (oui / presque / non), peu lisible à l’extraction. Les attendus de fin de CM2 et les repères de progression sont renvoyés par des liens, non inclus. Les classes indiquées (CM2, 6e) suivent les notes du document ; le document est pensé pour la 6e, en soutien.",
+  "indexe_le": "2026-12-08"
+}

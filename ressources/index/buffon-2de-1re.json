@@ -1,0 +1,192 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calcul algébrique, équations",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "identités remarquables pour factoriser et développer",
+        "développer, factoriser une expression",
+        "équation du premier degré",
+        "équation produit nul",
+        "équation du second degré par factorisation",
+        "inéquation du premier degré",
+        "démontrer une égalité pour tout réel x"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions, étude graphique",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "image et antécédent d'un réel par une fonction, lecture graphique",
+        "résolution graphique d'équations et d'inéquations",
+        "tableau de signes d'une fonction d'après sa courbe",
+        "tableau de variations d'une fonction d'après sa courbe",
+        "exploiter un tableau de variations (minimum, maximum, antécédents)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions usuelles",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "fonction affine, tracé de sa droite représentative",
+        "fonctions carré, cube, inverse, racine carrée : courbes et variations",
+        "fonction croissante, décroissante (définition)",
+        "parité d'une fonction et interprétation graphique",
+        "calcul d'images, expression f(n+1) − f(n) pour une fonction affine",
+        "monotonie d'une fonction affine sur des entiers"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Étude de signe, inéquations",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "inéquation du premier degré",
+        "tableau de signes d'une fonction affine",
+        "tableau de signes d'un produit et d'un quotient de fonctions affines",
+        "valeur interdite d'un quotient"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Droites, système d'équations",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "coefficient directeur et ordonnée à l'origine d'une droite, lecture graphique",
+        "équation réduite d'une droite",
+        "calcul du coefficient directeur à partir de deux points",
+        "équation cartésienne d'une droite",
+        "résolution d'un système par substitution ou par combinaison linéaire",
+        "droites parallèles, droite passant par l'origine"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Géométrie analytique, vecteurs",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "relation de Chasles",
+        "milieu d'un segment (coordonnées)",
+        "coordonnées d'un vecteur, somme de vecteurs",
+        "colinéarité de deux vecteurs",
+        "vecteur directeur d'une droite",
+        "distance dans un repère orthonormé",
+        "nature d'un triangle, parallélogramme",
+        "égalité de vecteurs et parallélisme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités (et fréquences, moyenne)",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "arbre de dénombrement des issues",
+        "tableau à double entrée pour calculer des probabilités",
+        "équiprobabilité, loi de probabilité (tableau)",
+        "événements contraires, union A ∪ B, intersection A ∩ B",
+        "probabilité d'un événement",
+        "fréquences, effectifs et moyenne d'une série statistique (exercice 28)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissances, calcul sur les exposants",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "puissances d'exposant entier relatif",
+        "règles de calcul sur les puissances (produit, quotient, puissance d'un produit)",
+        "calcul de fractions sans calculatrice"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pythagore, trigonométrie, radians",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "théorème de Pythagore et sa réciproque (triangle rectangle)",
+        "cosinus, sinus dans un triangle rectangle",
+        "mesure d'angle en radians, conversion degrés et radians",
+        "cercle trigonométrique, valeurs remarquables (π/6, π/3, π/4)",
+        "angles associés et déterminations modulo 2π"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Algorithmique et Python",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "variables, affectation (langage naturel)",
+        "boucle Pour (for) et suite de calculs",
+        "instructions Python : input, print, random, if/else",
+        "comparaison en Python (==, !=)",
+        "boucle conditionnelle Tant que (while) et compteur",
+        "fonction Python définie par def, boucle for range"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte extrait propre sur les pages 2 à 12 (cover page 1 sans texte utile), mais les formules sont souvent mal restituées (exposants, fractions, racines, symboles) : « x 2 » pour x², « p » pour √. Les questions qui s'appuient sur une figure (ex. 5, 6, 12, 15, 22, 30, 31 et les repères) ont besoin de l'image de la page (option --image) ; le texte seul ne suffit pas. Le PDF ne contient pas de corrigé : le document renvoie au site du lycée Buffon, non lu ici, donc corrige_page est null partout. Les exercices sont tous à niveau classe ; les marques * et ** indiquent seulement le parcours selon la spécialité. L'exercice 28 (statistiques) est rangé dans « Probabilités » faute de chapitre statistique dans le document. Le chapitre « Divers, algorithmique » a été découpé en trois thèmes (puissances, Pythagore/trigonométrie/radians, algorithmique) pour respecter un chapitre par thème. Pas de chapitre pour le second degré (forme canonique, discriminant) : seules les identités remarquables et l'équation produit sont couvertes.",
+  "indexe_le": "2026-12-08"
+}

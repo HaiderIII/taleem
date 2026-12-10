@@ -1,0 +1,140 @@
+{
+  "chapitres": [
+    {
+      "titre": "Évaluation de début de CM1 : exercices 4, 5 et 19 (calcul posé)",
+      "debut": 1,
+      "fin": 3,
+      "notions": [
+        "addition posée en colonnes",
+        "soustraction posée en colonnes",
+        "multiplication posée de deux nombres entiers",
+        "calcul posé à 1 min 30 par calcul",
+        "score par opération"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cibler les difficultés en calcul posé (tableau des signes indicateurs)",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "se repérer sur la page : carreaux, barre horizontale, signe de l'opération",
+        "sens de lecture vertical de droite à gauche",
+        "aspect positionnel de la numération décimale",
+        "gestion de la retenue",
+        "faits numériques mobilisés (tableau des difficultés, tableau 1)",
+        "groupes de besoins et interventions ciblées"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Objectifs de calcul posé au CM1 et techniques de soustraction (cassage, compensation)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "addition et soustraction de nombres décimaux posées en colonnes",
+        "multiplication de deux nombres entiers posée",
+        "multiplication d'un nombre décimal par un entier inférieur à 10",
+        "division euclidienne posée avec un diviseur à un chiffre",
+        "soustraction par cassage de l'unité de numération supérieure",
+        "soustraction par compensation (+1 à la colonne suivante)",
+        "ritualiser l'algorithme : mêmes formes, mêmes mots, de CE1 à CM2"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repérer les colonnes : valeur positionnelle et sens de lecture",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "ordonner les chiffres en colonnes (unités sous unités, dizaines sous dizaines)",
+        "valeur positionnelle des chiffres",
+        "décomposition et recomposition des nombres (38 + 154)",
+        "soustraction lue de droite à gauche (54 - 38)",
+        "distinguer le plus grand nombre du plus petit (surlignage, commutativité)",
+        "tableau de numération comme outil temporaire"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Gérer la retenue : addition, soustraction et multiplication posées",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "retenue en lien avec les groupements (10 unités = 1 dizaine, 10 dizaines = 1 centaine)",
+        "matériel de numération : plaques, barres, cubes",
+        "échanges par groupements (455 unités = 4 c 5 d 5 u)",
+        "justifier la compensation par conservation des écarts (75 - 29)",
+        "multiplication par un nombre à un chiffre, retenues à verbaliser",
+        "règle des 0 pour multiplier par un nombre à plusieurs chiffres",
+        "distributivité de la multiplication sur l'addition (37 × 14)",
+        "multiplication par 10, 100, 1000 (glisse-nombre)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contrôler la vraisemblance : ordre de grandeur et opération inverse",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "ordre de grandeur par arrondi (124 - 88 ≈ 30)",
+        "choisir le bon calcul en justifiant sa réponse",
+        "vérifier une soustraction par l'addition (opération inverse)",
+        "analyser des productions erronées (visualiseur)",
+        "attendus de fin de CE2 pour l'addition, la soustraction et la multiplication posées"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Annexe : faits numériques mobilisés dans le calcul posé (tableaux 2 par opération)",
+      "debut": 10,
+      "fin": 11,
+      "notions": [
+        "nombre suivant et nombre précédent (+ 1, - 1)",
+        "doubles, presque doubles et moitiés",
+        "surcomptage et décomptage, passage par 10 (7 + 4 = 7 + 3 + 1)",
+        "commutativité de l'addition et de la multiplication",
+        "écart entre deux nombres proches",
+        "tables de multiplication (6 × 5, 3 × 6, 4 × 3)",
+        "addition finale d'une multiplication posée"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte bien extrait, 11 pages, pages de séparation « n sur 11 » claires. Pages 2 et 3 : les énoncés des exercices 4, 5 et 19 sont des images, sans texte : l'index ne peut pas les décrire, et il faut les voir pour fabriquer des exercices semblables. Pas de corrigé dans le PDF, seulement des réponses attendues ponctuelles (tableau 1, page 5) et un exemple de réponse (page 9). C'est une fiche pour l'enseignant (diagnostic et pistes), pas une série d'exercices à donner : pour les exercices, il faut une autre ressource de la bibliothèque. Petites coquilles : page 5 et page 11 mentionnent « exercice 17 » et « Exercice 19 Exercice 5 » à la place de 19 et 5.",
+  "indexe_le": "2026-12-08"
+}

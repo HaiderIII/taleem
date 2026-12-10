@@ -1,0 +1,129 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calcul numérique",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "calculer avec des fractions (fiche 1)",
+        "calculer avec des puissances (fiche 2)",
+        "calculer avec des racines carrées (fiche 3)",
+        "valeur absolue d'un réel (fiche valeur absolue, sans numéro)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul littéral",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "développer : distributivité simple et double",
+        "développer avec les identités remarquables (fiche 4)",
+        "factoriser avec un facteur commun (fiche 5)",
+        "factoriser avec les identités remarquables (fiche 5)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations et inéquations",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "résoudre une inéquation du premier degré (fiche 6)",
+        "résoudre une équation du premier degré (fiche 7)",
+        "résoudre une équation produit nul (fiche 7)",
+        "résoudre une équation de la forme x² = a (fiche 7)",
+        "résoudre une équation quotient",
+        "résoudre une inéquation produit avec un tableau de signes (fiche 8)",
+        "résoudre une inéquation quotient avec un tableau de signes (fiche 9)",
+        "valeur absolue dans une équation ou une inéquation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "formes d'une fonction, image et antécédent d'un nombre (fiche 10)",
+        "lire un point sur une courbe (fiche 11)",
+        "ensemble de définition d'une fonction, lecture graphique (fiche 12)",
+        "résoudre graphiquement f(x) = k et f(x) = g(x) (fiche 13)",
+        "résoudre graphiquement f(x) < k et f(x) < g(x), tableau de signes d'une fonction (fiche 14)",
+        "tableau de variations d'une fonction (fiche 15)",
+        "fonctions affines : bases, problèmes, signe (fiche 16)",
+        "fonctions de référence : carré, cube, inverse, racine carrée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "calculer une probabilité dans une expérience à une épreuve (fiche 24)",
+        "calculer une probabilité dans une expérience à deux épreuves (fiche 25)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Statistiques : proportions et évolutions",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "calculer avec des proportions : écriture en fraction, décimal et pourcentage (fiche 26, bases)",
+        "pourcentage de pourcentage (fiche 26)",
+        "taux d'évolution (fiche 27)",
+        "taux global d'évolution (fiche 27)",
+        "taux réciproque d'évolution (fiche 27)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Statistiques : caractères d'une série statistique",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "déterminer les caractères d'une série statistique (le PDF n'en détaille aucun)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "3 pages, texte extrait proprement dans l'ensemble : titres, numéros de fiches et rubriques lisibles. Il s'agit d'un sommaire, pas d'un recueil d'exercices : les fiches (1 à 27) et leurs corrigés ne sont pas dans le PDF, seulement leurs intitulés et des renvois. Conséquences : (1) les « Corrigé n » ne sont pas dans le document, donc corrige_page vaut null partout ; (2) les « Lien 1 » à « Lien 13 » (vidéos d'Yvan Monka) et les intitulés en lien vers jaicompris.com ne donnent pas leurs adresses à l'extraction : les cibles sont à lire dans le PDF lui-même ou à reprendre de sources.md ; (3) les exercices à faire sont indiqués en italique, mais l'italique n'apparaît pas dans le texte extrait : la consigne « au moins l'ex 1 a.b.c. » (fiche 9) et « Exercices 1, 2 et 3 » (fiche 1, fiche 13) sont les seules indications conservées. Numérotation : les fiches 17 à 23 n'existent pas dans ce document (on passe de la fiche 16 à la fiche 24) ; à signaler si un renvoi les cherche. Les titres de chapitres suivent le PDF (calcul numérique et littéral, fonctions, probabilités, statistiques) : « calcul numérique » et « calcul littéral » ont été séparés, ainsi que « statistiques » en deux chapitres, pour que chaque notion pointe une page. La rubrique « Statistiques » est en bas de la page 2 ; son contenu est en page 3. Le chapitre « caractères d'une série statistique » ne contient que son intitulé : aucune notion détaillée (moyenne, médiane, étendue, etc.) ne vient du PDF. Niveau : « soutien » pour les proportions seulement, le reste en « classe ». Ligatures mal extraites (« conDennent », « fonc-on », « me8re ») : le sens reste clair, mais ne pas recopier le texte brut dans une fiche. Notions non couvertes : vecteurs, trigonométrie, géométrie, suites et second degré ne figurent pas dans ce PDF.",
+  "indexe_le": "2026-12-08"
+}

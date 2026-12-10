@@ -1,0 +1,110 @@
+{
+  "chapitres": [
+    {
+      "titre": "Pourcentages",
+      "debut": 3,
+      "fin": 6,
+      "notions": [
+        "taux d'évolution",
+        "coefficient multiplicateur",
+        "évolutions successives",
+        "taux d'évolution global",
+        "taux d'évolution réciproque",
+        "pourcentage de diminution et d'augmentation",
+        "taux arrondi au dixième",
+        "problème de pourcentage (population, cantine, baril, subvention)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Suites",
+      "debut": 7,
+      "fin": 12,
+      "notions": [
+        "suite définie explicitement et par récurrence",
+        "calcul des premiers termes",
+        "suite arithmétique, raison, terme général",
+        "suite géométrique, raison, terme général",
+        "sens de variation d'une suite (signe de u(n+1) - u(n))",
+        "modélisation par une suite arithmétique ou géométrique",
+        "intérêts composés",
+        "seuil à atteindre (résolution d'inéquation sur une suite)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Dérivation",
+      "debut": 13,
+      "fin": 17,
+      "notions": [
+        "taux d'accroissement",
+        "nombre dérivé, lecture graphique",
+        "tangente à une courbe et son équation",
+        "dérivées des fonctions usuelles",
+        "dérivée d'une somme, d'un produit, d'un quotient",
+        "sens de variation d'une fonction par le signe de la dérivée",
+        "tableau de variations",
+        "optimisation (maximum d'une fonction de bénéfice sur un intervalle)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Statistiques",
+      "debut": 18,
+      "fin": 23,
+      "notions": [
+        "médiane, quartiles Q1 et Q3",
+        "diagramme en boîte (min, Q1, médiane, Q3, max)",
+        "moyenne pondérée par les effectifs",
+        "variance et écart-type",
+        "étendue et écart interquartile",
+        "comparaison de deux séries (position et dispersion)",
+        "statistique sur des données regroupées en classes (centre de classe)",
+        "lecture critique d'affirmations statistiques"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Loi binomiale",
+      "debut": 23,
+      "fin": 29,
+      "notions": [
+        "épreuve de Bernoulli, succès et probabilité p",
+        "schéma de Bernoulli",
+        "loi binomiale B(n ; p)",
+        "probabilités P(X = k) et P(X ≥ k) à la calculatrice",
+        "espérance d'une loi binomiale (E(X) = np)",
+        "coefficients binomiaux à la calculatrice",
+        "reconnaître ou non une situation binomiale (tirages avec ou sans remise, indépendance)",
+        "espérance d'une expérience aléatoire (jeu de dés, de cartes)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Livret d'entrée sans corrigé : aucune page de solutions dans le PDF, donc corrige_page est null partout ; les lignes de réponse sont vides. Le texte extrait perd les signes moins, les exposants et les indices (ex. Ex. 24, p.16-17 : B(x) ; Ex. 18, p.14 : f'(4) ; Ex. 36, p.26 : P(X ≥ 10)) : à vérifier sur l'image de la page avant de publier une fiche. Figures absentes du texte : graphique de la fonction f (Ex. 18, p.13) ; tableau d'Ex. 28 (p.20) où la France est en gras et l'Allemagne en italique ; boîtes à tracer (Ex. 25, 28, 30). Le sommaire annonce 5 parties mais le texte numérote « Partie 4 » deux fois (Statistiques p.18, Loi binomiale p.23 : la seconde devrait être la partie 5). Les chapitres Statistiques et Loi binomiale se partagent la page 23 (fin des réponses d'Ex. 30). Incohérences à corriger avant usage : Ex. 12 écrit « Elisa » puis « Elsa » ; Ex. 4 parle d'élèves de « TES » et Ex. 37-38 de « BAC ES » (ancien vocabulaire) ; les données sont datées (2004 à 2015). Beaucoup d'exercices sont des exercices de type BAC (Ex. 9, 17, 37, 38), utiles pour la Tle. Niveaux et classes sont une appréciation de l'indexeur, à relire.",
+  "indexe_le": "2026-12-08"
+}
