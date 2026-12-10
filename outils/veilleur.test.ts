@@ -126,3 +126,18 @@ describe('estLaSeance', () => {
     expect(estLaSeance(new Date(2026, 11, 14, 14, 0), seance)).toBe(false)
   })
 })
+
+// @ts-expect-error module JavaScript sans types
+import { mesuresDe } from './veilleur.mjs'
+
+describe('mesuresDe (statistiques)', () => {
+  it('lit tours, jetons et coût dans l’événement final de claude -p', () => {
+    expect(mesuresDe({
+      type: 'result', num_turns: 14, total_cost_usd: 0.42,
+      usage: { input_tokens: 30, cache_creation_input_tokens: 8000, cache_read_input_tokens: 120000, output_tokens: 6500 },
+    })).toEqual({ tours: 14, jetons_entree: 8030, jetons_sortie: 6500, jetons_cache: 120000, cout_usd: 0.42 })
+  })
+  it('laisse vide ce qui manque', () => {
+    expect(mesuresDe({})).toEqual({ tours: null, jetons_entree: null, jetons_sortie: null, jetons_cache: null, cout_usd: null })
+  })
+})

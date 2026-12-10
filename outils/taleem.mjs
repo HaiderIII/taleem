@@ -28,6 +28,9 @@
  *                                                          enregistre ce que Claude a lu sur une copie
  *   node outils/taleem.mjs fiche-statut <fiche> faite|archivee
  *   node outils/taleem.mjs pouls ["ce que fait le Mac"]
+ *   node outils/taleem.mjs stats [--jours 7|30|90|0] [--json]
+ *                                                          combien de fiches, en combien de temps, ce que
+ *                                                          Claude a consommé (0 : depuis le début)
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, openAsBlob } from 'node:fs'
 import { join, dirname, basename } from 'node:path'
@@ -118,6 +121,48 @@ function sourcesDe(fichier) {
     return { id: r.id, titre: r.titre, url: r.url, pages: String(s.pages ?? ''), exercices: String(s.exercices ?? ''),
       format: String(s.format ?? ''), contexte: String(s.contexte ?? '') }
   })
+}
+
+/** « 45 s », « 3 min 20 », « 2 h 05 » (comme dureeCourte dans shared/stats.ts). */
+export function duree(s) {
+  if (s == null) return 'pas mesuré'
+  if (s < 60) return `${Math.round(s)} s`
+  if (s < 3600) { const m = Math.floor(s / 60), r = Math.round(s % 60); return r ? `${m} min ${String(r).padStart(2, '0')}` : `${m} min` }
+  const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60)
+  return m ? `${h} h ${String(m).padStart(2, '0')}` : `${h} h`
+}
+
+const GENRES = { demande: 'fiches demandées', reserve: 'réserve', reprise: 'cours repris sans Claude', copies: 'copies', index: 'bibliothèque' }
+
+/** Les statistiques du site (GET /stats), en texte lisible. */
+export function statsEnTexte(st) {
+  const periode = st.periode ? `les ${st.periode} derniers jours` : 'depuis le début'
+  const f = st.fiches, t = st.temps, cl = st.claude
+  const l = [
+    `Taleem, ${periode}`,
+    '',
+    `Fiches : ${f.total} (${f.demandees} demandées, ${f.reserve} d’avance), ${f.imprimees} imprimées. ${f.depuis_toujours} depuis le début.`,
+    `  par type : ${f.par_type.map(x => `${x.cle} ${x.n}`).join(', ') || 'aucune'}`,
+    `  par matière : ${f.par_matiere.map(x => `${x.cle} ${x.n}`).join(', ') || 'aucune'}`,
+    `Demandes : ${st.demandes.total} (${st.demandes.faites} prêtes, ${st.demandes.echecs} en échec, ${st.demandes.annulees} annulées, ${st.demandes.en_attente} en attente)`,
+    '',
+    'Temps (médianes) :',
+    `  attente dans la file : ${duree(t.attente_s)}`,
+    `  fabrication jusqu’à l’énoncé : ${duree(t.enonce_s)}`,
+    `  jusqu’au corrigé : ${duree(t.corrige_s)}`,
+    `  de la demande à l’énoncé : ${duree(t.total_s)}`,
+  ]
+  if (t.par_type.length) l.push('  par type (énoncé / passage complet) :', ...t.par_type.map(x => `    ${x.cle} (${x.n}) : ${duree(x.enonce_s)} / ${duree(x.duree_s)}`))
+  if (t.etapes.length) l.push('  étapes (début, depuis le lancement) : ' + t.etapes.map(x => `${x.etape} ${duree(x.s)}`).join(', '))
+  l.push('', `Claude : ${duree(cl.total_s)} de travail${cl.quota ? `, ${cl.quota} arrêt${cl.quota > 1 ? 's' : ''} par la limite` : ''}, ` +
+    `équivalent API ${cl.cout_usd.toFixed(2)} $ (indicatif, l’abonnement est forfaitaire)`)
+  for (const g of cl.par_genre) {
+    l.push(`  ${GENRES[g.cle] ?? g.cle} : ${g.n} passage${g.n > 1 ? 's' : ''}${g.echecs ? ` dont ${g.echecs} raté${g.echecs > 1 ? 's' : ''}` : ''}, ` +
+      `${duree(g.duree_s)} en médiane, ${g.tours ?? '?'} tours, ${Math.round(g.jetons_sortie / 1000)} k jetons écrits, ${g.cout_usd.toFixed(2)} $`)
+  }
+  if (cl.par_modele.length) l.push('  modèles : ' + cl.par_modele.map(m => `${m.cle} ${m.n} (${m.cout_usd.toFixed(2)} $)`).join(', '))
+  if (!st.mesures_depuis) l.push('  (pas encore de mesure détaillée : le veilleur les note depuis cette version)')
+  return l.join('\n')
 }
 
 const commandes = {
@@ -247,6 +292,12 @@ const commandes = {
   async 'fiche-statut'(o) { afficher(await appel(`/fiches/${o._[0]}`, json('PATCH', { statut: o._[1] }))) },
 
   async pouls(o) { afficher(await appel('/agent/pouls', json('POST', { travail: o._.join(' ') }))) },
+
+  async stats(o) {
+    const st = await appel(`/stats?jours=${o.jours ?? 30}`)
+    if (o.json) afficher(st)
+    else console.log(statsEnTexte(st))
+  },
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
