@@ -24,7 +24,9 @@ cookie signé (`shared/session.ts`).
 
 - `outils/taleem.mjs` : l'outil de Claude pour parler au site (jeton `TALEEM_AGENT_TOKEN`,
   fichier `.env.agent`). `node outils/taleem.mjs` sans argument affiche l'aide.
-- `outils/veilleur.mjs` : tourne en fond sur le Mac (launchd, `outils/installer-veilleur.sh`),
+- `outils/veilleur.mjs` : tourne en fond sur le Mac, en service système depuis le 2026-12-11
+  (`/Library/LaunchDaemons/fr.taleem.veilleur.plist`, démarre à l'allumage ; ne plus lancer
+  `outils/installer-veilleur.sh`, qui recréerait un doublon en agent utilisateur),
   traite la file de demandes, lit les copies, garde 2 fiches d'avance par élève, en
   lançant `claude -p` dans ce dépôt. Jusqu'à 3 demandes à la fois (`TALEEM_EN_MEME_TEMPS`,
   `FICHES_EN_MEME_TEMPS` côté site), jamais deux pour le même élève. Une tâche de fond
@@ -108,5 +110,5 @@ données d'élève dans git, dans un message de commit ou hors du site.
 - Claude peut fusionner dans `main` et déployer une fois `npm run verify` vert (accord de
   Faiz du 2026-12-10). Après la fusion, vérifier que Workers Builds a
   réussi (check Cloudflare sur le commit), sinon `npm run deploy`. Relancer ensuite le
-  veilleur : `launchctl kickstart -k user/$(id -u)/fr.taleem.veilleur` (s'il ne prépare
-  pas de fiche).
+  veilleur, s'il ne prépare pas de fiche : `pkill -f "node .*veilleur.mjs"` (le service le
+  relance seul en 30 s, sans sudo).
