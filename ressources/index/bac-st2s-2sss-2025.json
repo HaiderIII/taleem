@@ -1,0 +1,214 @@
+{
+  "chapitres": [
+    {
+      "titre": "Partie 1 : l'offre de soins et les modes d'intervention en santé",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "offre de soins",
+        "modes d'intervention en santé",
+        "prévention",
+        "soins",
+        "promotion de la santé",
+        "éducation pour la santé"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "La baisse de la natalité en France : chiffres et tendances",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "natalité",
+        "nombre de naissances",
+        "pic de l'après-guerre",
+        "évolution démographique",
+        "tendance à la baisse",
+        "lecture de données chiffrées"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fertilité et fécondité : définitions et différences",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "fertilité",
+        "fécondité",
+        "natalité",
+        "démographie",
+        "déterminants de la fécondité",
+        "conditions de vie"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Assistance médicale à la procréation (AMP) : prise en charge et droits des salariés",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "assistance médicale à la procréation",
+        "assurance maladie",
+        "prise en charge financière",
+        "protection sociale",
+        "droit du travail",
+        "congés",
+        "ancienneté"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L'âge et la fertilité",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "âge de la mère",
+        "âge du père",
+        "fertilité masculine et féminine",
+        "ovocytes",
+        "spermatozoïdes",
+        "fausses couches",
+        "anomalies congénitales",
+        "risques pour l'enfant",
+        "vieillissement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Tabac et cannabis : effets sur la fonction reproductive",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "tabagisme",
+        "consommation de substances",
+        "addictions",
+        "perturbateurs endocriniens",
+        "hormones",
+        "qualité du sperme",
+        "réserve ovarienne",
+        "santé reproductive"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Mode de vie, alimentation et polluants",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "obésité",
+        "sédentarité",
+        "anorexie mentale",
+        "troubles de l'ovulation",
+        "alimentation",
+        "pesticides",
+        "additifs",
+        "polluants",
+        "environnement et santé",
+        "effets transgénérationnels"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Autres causes de l'infertilité : facteurs sociaux et causes médicales",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "déterminants sociaux",
+        "travail féminin",
+        "contraception",
+        "désir d'enfant",
+        "conciliation vie familiale et vie professionnelle",
+        "crise économique",
+        "endométriose",
+        "syndrome des ovaires polykystiques",
+        "causes endocriniennes",
+        "limites de l'AMP",
+        "esprit critique sur les techniques médicales"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Politiques natalistes : objectifs collectifs et individuels",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "politiques familiales",
+        "natalisme",
+        "politique de santé",
+        "politique sociale",
+        "prestations en nature",
+        "prestations en espèces",
+        "allocations familiales",
+        "mesures fiscales",
+        "mortalité infantile",
+        "infrastructures sanitaires",
+        "contraception",
+        "IVG",
+        "garde d'enfants",
+        "protection sociale",
+        "renouvellement des générations"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Recommandations pour prévenir l'infertilité : information, consultations, formation, recherche",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "prévention",
+        "éducation à la santé",
+        "information du public",
+        "consultation pré-conceptionnelle",
+        "consultation fertilité",
+        "formation des professionnels de santé",
+        "recherche",
+        "coordination des acteurs",
+        "politique de santé publique",
+        "santé sexuelle"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle ST2S"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul, 8 pages, sans corrigé ni barème détaillé par question (seulement la répartition 6 points partie 1, 14 points partie 2). Texte extrait propre, pieds de page « Page n/8 » fiables pour les pages. Bruit à ignorer : codes « EN_NDT… » en tête de page 3 à 8, références bibliographiques répétées en bas des annexes. Les coupures « […] » et « [...] » indiquent des passages retirés par le concepteur. Le sujet ne contient ni tableau ni graphique repérable dans le texte : si des figures existent, elles ne sont pas dans le texte extrait (à vérifier sur l'image des pages). Pas de consignes de questions de la partie 2 au-delà de Q1 (déterminants, 7 points) et Q2 (complémentarité des politiques, 7 points). Les chapitres se recouvrent sur une même page quand deux thèmes y figurent (p. 2, 4, 6) ; les pages sont exactes. Manque pour un usage en classe : un corrigé et les repères du barème.",
+  "indexe_le": "2026-12-08"
+}

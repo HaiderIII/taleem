@@ -1,0 +1,186 @@
+{
+  "chapitres": [
+    {
+      "titre": "Introduction et production comme activité socialement organisée",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "science économique : choix face à la rareté des ressources",
+        "production et activité productive",
+        "activité domestique et production",
+        "convention de la comptabilité nationale : ce qui est compté dans la production",
+        "travail au noir et production au sens économique"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Biens, services et production marchande / non marchande",
+      "debut": 4,
+      "fin": 7,
+      "notions": [
+        "bien (produit matériel, stockable) et service (produit immatériel, non stockable)",
+        "production simultanée à la consommation pour un service",
+        "production marchande : vendue à un prix significatif",
+        "production non marchande : gratuite ou quasi gratuite, financée par les prélèvements obligatoires",
+        "convention : tous les biens sont marchands",
+        "services marchands, non marchands, ou tantôt l'un tantôt l'autre (santé)",
+        "producteurs de services non marchands : administrations publiques ou privées"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Facteurs de production et consommations intermédiaires",
+      "debut": 7,
+      "fin": 10,
+      "notions": [
+        "facteurs de production : travail et capital (machines, bâtiments)",
+        "facteur de production (non détruit) et consommation intermédiaire (détruite à la production)",
+        "ressources naturelles renouvelables et non renouvelables",
+        "technologie et progrès technique",
+        "combinaison des facteurs pour produire un bien ou un service",
+        "définition de la production (synthèse de la première partie)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Méthode statistique : écart absolu et taux de variation",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "écart absolu entre deux valeurs",
+        "taux de variation : écart rapporté à la valeur de départ",
+        "variation absolue et variation relative",
+        "lire une variation forte ou faible selon la valeur de base"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Entreprises, administrations et économie sociale et solidaire",
+      "debut": 13,
+      "fin": 14,
+      "notions": [
+        "diversité des organisations productives",
+        "entreprises privées (avec but lucratif) et entreprises publiques",
+        "entreprises de l'économie sociale (mutuelles, coopératives, sans but lucratif)",
+        "ISBLSM : associations caritatives, ONG, syndicats",
+        "administrations publiques",
+        "critères de classement des organisations productives"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Valeur ajoutée, chiffre d'affaires et bénéfice",
+      "debut": 15,
+      "fin": 16,
+      "notions": [
+        "coût de production, coût total et coût moyen (coût unitaire)",
+        "consommations intermédiaires d'une entreprise",
+        "chiffre d'affaires = prix de vente × quantité vendue",
+        "valeur ajoutée = valeur de la production − consommations intermédiaires",
+        "bénéfice = chiffre d'affaires − coût total",
+        "répartition de la valeur ajoutée : salaires, bénéfices, intérêts, dividendes, impôts",
+        "prix de vente supérieur au coût pour réaliser un profit"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "PIB : somme des valeurs ajoutées",
+      "debut": 17,
+      "fin": 18,
+      "notions": [
+        "produit intérieur brut (PIB) = somme des valeurs ajoutées",
+        "richesse produite sur une année, sur un territoire",
+        "production non marchande prise en compte dans le PIB (route, éducation)",
+        "PIB et territoire : production réalisée sur le sol français",
+        "organisme qui mesure le PIB de la France (Insee)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Croissance économique et taux de croissance",
+      "debut": 18,
+      "fin": 21,
+      "notions": [
+        "croissance économique = variation du PIB (en volume)",
+        "taux de croissance du PIB",
+        "PIB par habitant et PIB en dollars constants",
+        "coefficient multiplicateur (Cm) : PIB final ÷ PIB initial",
+        "croissance mondiale sur plusieurs siècles",
+        "révolution industrielle et 30 Glorieuses",
+        "croissance mondiale entre 2 et 4,5 % par an, fortes inégalités entre pays",
+        "lecture comparée de graphiques par région du monde"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Limites du PIB : inégalités, activités non comptées et activités nuisibles",
+      "debut": 21,
+      "fin": 22,
+      "notions": [
+        "PIB, indicateur global qui ne mesure pas la répartition des richesses",
+        "inégalités de revenus et niveau de vie moyen",
+        "activités domestiques et non rémunérées non comptées",
+        "activités non déclarées et économie souterraine (marché noir, trafics)",
+        "activités enregistrées par le PIB alors qu'elles sont nocives (pollution, tabac, accidents, catastrophes)",
+        "PIB et comparaisons dans le temps et dans l'espace"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Limites écologiques de la croissance",
+      "debut": 22,
+      "fin": 23,
+      "notions": [
+        "prélèvements de ressources naturelles pour la production",
+        "ressources non renouvelables et épuisement",
+        "ressources renouvelables qui doivent se reconstituer (ex. ressources halieutiques)",
+        "émissions de gaz à effet de serre et réchauffement climatique",
+        "dégâts écologiques : biodiversité, désertification, événements climatiques extrêmes, élévation du niveau de la mer",
+        "croissance soutenable et croissance insoutenable"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Version élève de 23 pages, sans corrigé : corrige_page est null partout. Les numéros de page en pied de page correspondent aux pages 1 à 23 du PDF ; la page 1 est l'en-tête, les objectifs officiels et le plan, pas un chapitre. Les pages se recouvrent à trois endroits, parce que des sections commencent au milieu d'une page : la page 7 (fin des services, début des facteurs de production), la page 18 (fin du PIB et début de la croissance) et la page 22 (fin des limites du PIB et début des limites écologiques). La page 10 (tableau bien/service/marchand et schéma récapitulatif) est rattachée aux facteurs de production comme bilan de la première partie. Le texte à trous est là, mais les réponses n'y sont pas : aucun corrigé dans le document. Ce qui manque dans le texte extrait : les tableaux et schémas, qui sont à lire sur le PDF (doc 1, doc 2 et son tableau, doc 7 et son tableau des organisations, doc 11 avec les frais mensuels de la pizzeria, doc 14, doc 15 et doc 16 avec les graphiques du PIB, tableau p. 10, tableau p. 14, tableau des pizzas p. 15). Incohérences à corriger avant une fiche : p. 12, le salaire de 2018 est donné à 1 500 € dans le texte puis à 1 800 € dans les données ; p. 9, la production marchande est définie comme « un prix couvrant plus de la moitié des coûts », p. 5 comme « à peu près ses coûts de production » et p. 6 comme « un prix supérieur aux coûts de production » : trois critères différents, à harmoniser avant de faire réciter aux élèves. P. 16, l'illustration des jouets calcule un chiffre d'affaires (100 000 €) et un bénéfice (45 000 €) sans passer par la valeur ajoutée : une fiche peut la compléter. Le document nomme un enseignant dans un tableau (p. 10) : ne pas reprendre ce passage. Points bien couverts par le texte : définitions, valeur ajoutée, PIB, croissance, limites ; les notions de répartition de la valeur ajoutée et des critères de classement des organisations (p. 14) sont à peine esquissées.",
+  "indexe_le": "2026-12-09"
+}

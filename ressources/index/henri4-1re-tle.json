@@ -1,0 +1,134 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calculs, (in)équations",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "développer et réduire un polynôme (identités remarquables)",
+        "factoriser : identité remarquable, groupement de termes, racine évidente",
+        "simplifier une écriture numérique : fractions, racines carrées, quotient conjugué pour ôter la racine du dénominateur",
+        "simplifier une expression algébrique et la mettre sous une seule fraction",
+        "tableau de signes d'un quotient, d'un produit, d'un trinôme du second degré",
+        "trinôme du second degré : discriminant, racines, signe",
+        "équation du second degré avec paramètre m (discriminant, somme et produit des racines)",
+        "polynôme du second degré défini par ses valeurs en trois points",
+        "somme des termes d'une suite géométrique (1 + x + … + x⁷ = 0)",
+        "raisonnement par récurrence (inégalité cⁿ > aⁿ + bⁿ)",
+        "équations trigonométriques : cos x = cos α, sin x = sin α, solutions dans un intervalle",
+        "inéquations trigonométriques : tableau de signes sur un intervalle, cercle trigonométrique",
+        "formule sin 2x = 2 sin x cos x",
+        "cosinus, sinus et théorème de Pythagore dans un triangle rectangle",
+        "problèmes qui se mettent en équations (partage d'une somme, âges, système de trois équations)",
+        "raisonnement sur des pourcentages : cohérence d'un sondage"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": 12
+    },
+    {
+      "titre": "Suites",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "suite arithmétique : terme général, raison, somme des premiers termes",
+        "suite géométrique : terme général, raison, somme des premiers termes",
+        "suite définie par une relation de récurrence un+1 = f(un) : calculer les premiers termes",
+        "suite auxiliaire (vn = un + a, vn = un − 5, vn = un − 2 sur un + 2) pour trouver une suite géométrique",
+        "passage d'une suite arithmétique à une suite géométrique par l'exponentielle (vn = e^un)",
+        "suite de somme télescopique (u_k = √(k+1) − √k)",
+        "limite d'une suite géométrique de raison comprise entre −1 et 1, théorème des gendarmes",
+        "monotonie d'une suite : signe de un+1 − un",
+        "récurrence : initialisation, hérédité, conclusion (positivité, formule explicite)",
+        "suite croissante et majorée, convergence, limite obtenue en passant à la limite dans la relation de récurrence",
+        "suites couplées (un, vn) et suite wn = vn − un ou wn = un / vn",
+        "conjecture graphique sur une suite (escalier, droite y = x)",
+        "suite définie par une fraction (un+8)/(2un+1) : positivité par récurrence, suite auxiliaire vn = (un − 2)/(un + 2)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": 18
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "probabilité d'un événement, événement contraire, intersection",
+        "arbre pondéré, système complet d'événements",
+        "formule des probabilités totales",
+        "probabilité conditionnelle P(A|B) et lecture sur un arbre",
+        "tirages sans remise (clés) : probabilité de chaque branche de l'arbre",
+        "test de dépistage : probabilité d'être malade sachant le test positif ou négatif",
+        "probabilité d'un événement décrit par une liste d'issues",
+        "suite de probabilités : relation de récurrence xn+1 = a·xn + b·yn, système de deux suites",
+        "suite de probabilités géométrique et limite (quantité constante vn = 1)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": 22
+    },
+    {
+      "titre": "Fonctions",
+      "debut": 8,
+      "fin": 10,
+      "notions": [
+        "dérivée d'une somme, d'un produit, d'un quotient, d'une racine carrée, d'une fonction exponentielle",
+        "signe de la dérivée et sens de variation : tableau de variations",
+        "tableau de variations d'une fonction polynôme ou rationnelle",
+        "limites en +∞, −∞ et en un réel a : quotient, produit, forme indéterminée, croissances comparées",
+        "limite à gauche et à droite, forme conjuguée",
+        "asymptotes horizontales, verticales et obliques (division polynomiale)",
+        "limites de e^x en −∞ et +∞, croissances comparées (x·e^x → 0 en −∞)",
+        "fonction composée g ∘ f : variations sur un intervalle",
+        "nombre dérivé, tangente à une courbe en un point, tangente passant par l'origine",
+        "dérivée seconde et convexité (signe de f'')",
+        "prolongement par continuité en un point (limite du taux d'accroissement)",
+        "optimisation : minimiser une aire ou une longueur avec la dérivée",
+        "étude de fonction avec paramètre m",
+        "comparaison de fonctions : somme, produit, quotient de limites ; formes indéterminées"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": 23
+    },
+    {
+      "titre": "Repérage",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "coordonnées d'un vecteur, vecteurs colinéaires",
+        "repère orthonormé et repère (A ; AB, AD) : coordonnées de points",
+        "produit scalaire : définition avec la projection orthogonale, formule analytique",
+        "orthogonalité de deux droites ou de deux vecteurs (produit scalaire nul)",
+        "équation cartésienne d'une droite par un produit scalaire",
+        "médiatrice, cercle circonscrit : centre et rayon",
+        "hauteur, orthocentre ; médiane, centre de gravité ; alignement de points",
+        "symétrie axiale et image d'un point par rapport à une droite",
+        "théorème d'Al-Kashi et loi des sinus dans un triangle quelconque",
+        "somme des angles d'un triangle, triangle isocèle, triangle rectangle",
+        "formule cos(a+b) et calcul d'un angle au degré près"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": 29
+    }
+  ],
+  "remarques": "Livret de révisions de la classe de 1re vers la Tle spé, lycée Henri-IV (7 juillet 2024), 30 pages PDF : la couverture et la préface, puis 55 exercices sur 9 pages, puis les corrigés. Les exercices sont classés par chapitre (I à V) et ont un pictogramme de difficulté en étoiles (★✩ à ★★), mais celui-ci est mal extrait : les étoiles sont confondues dans le texte, donc le niveau par chapitre est indicatif. Le livret corrige quasiment tous les exercices (Ex 1 à 55, avec des corrigés détaillés pour certains et des réponses courtes ou tronquées pour d'autres : Ex 17 donne un résultat brut, Ex 36 et Ex 53 sont peu détaillés). Côté texte, l'extraction est bruitée : fractions, racines, exposants et tableaux de signes et de variations sont éclatés en colonnes, et plusieurs énoncés sont mêlés à leur voisin (Ex 1–3, Ex 13–14, Ex 23–27, Ex 39–40). Les énoncés et les formules doivent être relus sur le PDF avant d'en tirer une fiche. Les chapitres se recoupent (Suites et Probabilités mêlent des récurrences et des suites de probabilités ; Fonctions contient des optimisations). Les pages de corrigés sont indiquées par leur premier numéro ; un chapitre peut se poursuivre sur la page suivante.",
+  "indexe_le": "2026-12-08"
+}

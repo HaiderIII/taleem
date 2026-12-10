@@ -1653,6 +1653,20 @@
       "corrige": "non",
       "origine": "Académie de Nice",
       "ajoute_le": "2026-12-08"
+    },
+    {
+      "id": "eduscol-tectonique-risques",
+      "titre": "Tectonique des plaques et risques (Eduscol)",
+      "url": "https://eduscol.education.fr/document/17650/download",
+      "matiere": "svt",
+      "classes": [
+        "4e"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Autre",
+      "ajoute_le": "2026-12-08"
     }
   ]
 }

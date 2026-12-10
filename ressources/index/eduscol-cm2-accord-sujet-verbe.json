@@ -1,0 +1,189 @@
+{
+  "chapitres": [
+    {
+      "titre": "Présentation de l'exercice 12 et attendus de fin de CM1",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "accord sujet-verbe",
+        "conjugaison du présent, de l'imparfait et du futur",
+        "être et avoir",
+        "verbes du 1er groupe",
+        "verbes irréguliers du 3e groupe : faire, aller, dire, venir, pouvoir, voir, vouloir, prendre",
+        "marques de temps de l'imparfait et du futur",
+        "troisième personne du pluriel"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cibler les difficultés : dialogue avec l'élève et causes possibles",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "décodage et lecture fluide",
+        "compréhension du vocabulaire et de la consigne",
+        "repérer le verbe conjugué",
+        "repérer le sujet du verbe",
+        "désinence selon la personne et le nombre du pronom",
+        "pronom personnel sujet",
+        "doubles marques (temps et personne)",
+        "marques du pluriel des noms et des verbes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Erreurs fréquentes à l'exercice 12 (tableau des réponses attendues)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "marques du pluriel (volez, voles, venez)",
+        "non-prise en compte du pluriel (vole)",
+        "erreur de temps (plaisantez, aurait, ont)",
+        "désinences incorrectes mais phonétiquement cohérentes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": 4
+    },
+    {
+      "titre": "Attendus de fin de CM2 : accord sujet-verbe",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "variation des marques de genre et de nombre",
+        "identifier le sujet, y compris inversé",
+        "classes grammaticales et règle d'accord",
+        "participe passé employé avec être",
+        "passé composé et plus-que-parfait de l'indicatif",
+        "passé simple et plus-que-parfait pour être, avoir, 1er et 2e groupes, verbes irréguliers",
+        "radical, marques de temps et marques de personne"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Donner du sens à l'accord : étonnement, corpus, tri en séance d'étude de la langue",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "étude de la langue au service du dire-lire-écrire",
+        "constitution d'un corpus de marques grammaticales",
+        "régularités et catégorisation",
+        "terminaisons de personne du pluriel (ons, ez, nt)",
+        "institutionnaliser, automatiser, réinvestir",
+        "anaphore : reprise d'un groupe nominal par un pronom"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Accord à l'oral : décodage, langue orale, motivation et relecture",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "correspondances graphophonologiques (décodage et encodage)",
+        "lecture en voie directe",
+        "langue orale et tableaux de conjugaison",
+        "chaîne anaphorique et désinence du singulier",
+        "relecture en binômes"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Accord à l'écrit : identifier sujet et verbe, lien orthographique, radical",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "identifier le sujet et le verbe",
+        "lien orthographique entre verbe et sujet",
+        "terminaisons selon le temps, la personne et le nombre",
+        "accord avec un groupe nominal sujet",
+        "radical et marques terminales du verbe"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Mémoriser les terminaisons : temps, personne et nombre",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "terminaisons stables : tu -s, nous -ons, vous -ez, ils/elles -nt",
+        "1re et 3e personnes du singulier (-e des verbes du 1er groupe)",
+        "radical stable (chanter, courir)",
+        "variations du radical (je peux, nous pouvons)",
+        "copies différées, dictées, jeux de conjugaison"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Accord avec un groupe nominal sujet : pronominaliser",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "pronom personnel sujet (il, elle, ils, elles)",
+        "remplacer un groupe nominal par un pronom",
+        "nombre du groupe nominal et terminaison du verbe",
+        "modifier le nombre d'un groupe nominal sujet"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ressources pour aller plus loin",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "terminologie grammaticale",
+        "reconnaître le verbe, son fonctionnement et sa morphologie",
+        "identification des verbes conjugués dans des phrases simples ou complexes"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche d'intervention Éduscol (novembre 2024), pédagogique et bien construite : diagnostic, erreurs types, pistes par besoin, exemples d'activités. Elle ne contient pas d'exercices à imprimer : seulement des exemples (labyrinthe, jeu d'étiquettes, memory, classements, devinettes, dictée à l'oral de GN). Le corrigé de l'exercice 12 est seulement le tableau de la page 4 (4 réponses : volent, viennent, plaisantaient, auront). L'énoncé de l'exercice 12 (page 2) est une image, absente du texte extrait : la page 2 n'a presque que son titre. Plusieurs renvois à des fiches absentes de la bibliothèque : fluence, compréhension en lecture, constituants d'une phrase, « La copie », dictées, guides de grammaire. Coquilles mineures dans le texte (« ce fait de langue »). Pour les fiches Taleem, les exemples sont utilisables tels quels comme idées, mais il faudra écrire les exercices à partir de ces idées (la fiche ne donne pas de liste d'items).",
+  "indexe_le": "2026-12-08"
+}

@@ -1,0 +1,182 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calcul et automatismes",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "priorités des opérations (calcul sans calculatrice)",
+        "calcul sur les nombres décimaux et les fractions simples (addition de fractions)",
+        "puissances (10²)",
+        "pourcentage d'une part (140 filles, 60 garçons) et augmentation de 20 % d'un prix",
+        "développer 2(x + 3) et réduire 4x + 7 + 7x − 3",
+        "valeur numérique d'une expression littérale (4x² − x pour x = 3)",
+        "volume d'un pavé droit et unités de volume (m³)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Algorithmique et programmation (Python)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "variables et affectation (c = b − a après a = 1, b = 2 + 3a)",
+        "définir une fonction (def, return) et calculer une valeur (cube(10))",
+        "instruction conditionnelle if / else avec un seuil",
+        "fonction aléatoire randint pour simuler un dé",
+        "reconnaître ce que calcule une fonction (aire d'une figure usuelle)",
+        "écrire une fonction qui calcule un prix après augmentation de 10 %"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Statistiques",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "lire un diagramme circulaire (répartition, part en % d'un disque)",
+        "fréquence d'une modalité (200 lycéens sur 1000)",
+        "augmentation de 5 % et proportionnalité appliquée à un effectif",
+        "moyenne d'une série de notes",
+        "indicateurs de dispersion : étendue, médiane, variance, écart-type ; régularité d'une série (plus l'écart-type est petit, plus la série est régulière)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "probabilité d'un événement en situation d'équiprobabilité (tirer une boule bleue dans une urne de 6 rouges et 3 bleues)",
+        "calculer une probabilité comme fraction du nombre de cas favorables sur le nombre de cas possibles"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Expressions littérales",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "traduire un problème de prix par une expression littérale (x adultes à 8 €, y enfants à 5 €)",
+        "distinguer une expression correcte d'expressions fausses"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations et inéquations du premier degré",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "résoudre algébriquement une équation du premier degré (−2x + 3 = 0)",
+        "résoudre graphiquement une équation et une inéquation (−2x + 3 < 0) sur un graphique tracé",
+        "résoudre 5x + 3 = 38 (sur la page 2 des automatismes)",
+        "justifier la démarche et laisser les traces sur le graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Proportionnalité",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "tableau de proportionnalité (tarte de 500 g avec 320 g de fruits, tarte de 150 g)",
+        "calcul de la quatrième proportionnelle et détail du calcul",
+        "coefficient de proportionnalité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions affines et lecture graphique",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "lecture graphique du coût d'un voyage selon le nombre d'élèves (fonction affine représentée par une droite)",
+        "retrouver le nombre de participants à partir d'un coût donné (lecture graphique inverse)",
+        "reconnaître une fonction affine ou linéaire (f(x) = 4x − 3)",
+        "calculer une image f(5) et vérifier par un calcul qu'un point appartient à la courbe (A(1 ; 7))",
+        "forme graphique d'une fonction affine (droite, passant ou non par l'origine)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Variations d'une fonction",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "lire sur une courbe les variations d'une fonction (croissante, décroissante)",
+        "compléter un tableau de variations (valeurs de x et sens de variation)",
+        "antécédents et images lus sur le graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions de référence (fonction carré)",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "reconnaître la fonction carré f(x) = x² et son expression à partir de la courbe (parabole)",
+        "sens de variation de x ↦ x² sur [1 ; 3] (croissante)",
+        "nom de la courbe de la fonction carré (parabole, à distinguer de la droite et de l'hyperbole)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Volumes : pyramide et cône",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "volume d'une pyramide : aire de la base × hauteur / 3",
+        "volume d'un cône de révolution : π × R² × hauteur / 3",
+        "comparer deux volumes à partir des dimensions (cornet carré de 12 cm et cornet conique de 11 cm de diamètre, hauteur 13 cm)",
+        "argumenter une réponse par écrit (communiquer le raisonnement)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re bac pro"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte bien extrait sur les 8 pages (quelques lignes de tableaux et de sous-titres mélangées, à relire). Pas de corrigé dans le PDF : la page 8 est la grille de bilan à remplir par le professeur (compétences S'approprier, Analyser-Raisonner, Réaliser, Valider, Communiquer, de 0 à 3), donc corrige_page est null partout. Les figures ne sont pas dans le texte : graphiques de l'exercice 5 (p. 4), de l'exercice 7 (p. 5) et de l'exercice 10 (p. 6), diagramme circulaire de l'exercice 1 (p. 3) ; l'exercice 11 (p. 7) a été vérifié sur l'image (parabole f(x) = x²). Les pages 1 et 8 (consignes et bilan) ne donnent pas de chapitre. Les automatismes de la page 2 sont de niveau collège, d'où soutien ; le reste est en classe. Les niveaux et les notions sont à relire par un enseignant de maths : ils viennent du libellé des exercices et des domaines imprimés (Statistiques, Probabilités, Algèbre-analyse, Fonctions de référence, Géométrie).",
+  "indexe_le": "2026-12-08"
+}

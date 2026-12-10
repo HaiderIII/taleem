@@ -1,0 +1,473 @@
+{
+  "chapitres": [
+    {
+      "titre": "G1 - La phrase, les types de phrases",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "reconnaître une phrase (majuscule, verbe conjugué, ponctuation finale) et distinguer un groupe de mots qui n'en est pas une",
+        "les types de phrases : déclarative, interrogative, injonctive, exclamative",
+        "identifier le type de phrase d'après la ponctuation et la forme (inversion du sujet, est-ce que, verbe à l'impératif)",
+        "transformer une phrase déclarative en phrase interrogative et l'inverse",
+        "ponctuer une phrase : point d'interrogation, point d'exclamation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "G2 - Les formes de phrases",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "forme affirmative et forme négative d'une phrase",
+        "les négations : ne ... pas, ne ... jamais, ne ... plus, ne ... rien, ne ... ni ... ni, ne ... guère, ne ... point",
+        "passer de la forme affirmative à la forme négative et inversement",
+        "phrase exclamative et émotion exprimée : joie, dégoût, admiration, peur, colère"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "G3 - Le groupe nominal",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "le nom noyau, chef du groupe nominal",
+        "repérer l'adjectif qualificatif dans un groupe nominal et dans une phrase",
+        "accorder l'adjectif avec le nom en genre et en nombre",
+        "compléter un groupe nominal avec un déterminant, un nom ou un adjectif",
+        "le complément du nom (le mystère de la chambre jaune)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "G4 - La nature des mots : les déterminants",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "les articles définis (le, la, les, l') et indéfinis (un, une, des)",
+        "les articles contractés (au, du, aux, des) et l'élision",
+        "les déterminants possessifs (mon, ma, son, sa, ses, notre, leur) et démonstratifs (ce, cette, ces)",
+        "mettre un groupe nominal au pluriel et accorder le déterminant",
+        "choisir le déterminant qui convient selon le nom qui suit"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "G5 - La nature des mots : les pronoms",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "les pronoms personnels sujets (je, tu, il, elle, nous, vous, ils, elles)",
+        "remplacer un groupe nominal ou un nom par un pronom personnel",
+        "reprendre un nom dans la phrase suivante (pronom de reprise)",
+        "les pronoms personnels compléments (le, la, les, lui, leur, en)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "G6 - Les conjonctions de coordination et les adverbes",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "les conjonctions de coordination : mais, ou, et, donc, or, ni, car",
+        "choisir la conjonction de coordination qui relie deux phrases selon le sens",
+        "reconnaître un adverbe et son rôle dans la phrase",
+        "former un adverbe en -ment à partir d'un adjectif",
+        "classer les adverbes : de lieu, de temps, de négation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "G7 - Les fonctions dans la phrase : le verbe et le sujet",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "reconnaître le verbe conjugué et le distinguer des autres mots (infinitif, noms de la même famille)",
+        "identifier le sujet du verbe, y compris quand il est placé après le verbe",
+        "la nature du sujet : nom propre, groupe nominal, pronom",
+        "accord du verbe avec son sujet"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "G8 - Les fonctions dans la phrase : le COD et le COI",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "le complément d'objet direct (COD) : complément du verbe sans préposition",
+        "le complément d'objet indirect (COI) : complément du verbe introduit par à ou de",
+        "distinguer COD et COI selon la préposition",
+        "compléter une phrase avec un COD ou un COI"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "G9 - Les fonctions dans la phrase : les compléments circonstanciels",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "le complément circonstanciel (CC) : il indique où, quand, pourquoi, comment l'action se déroule",
+        "déplacer un CC dans la phrase et vérifier que la phrase reste correcte",
+        "supprimer un CC sans changer le sens de la phrase principale",
+        "les CC de lieu, de temps, de cause",
+        "compléter une phrase avec un CC de lieu ou de temps"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "C1 - Le verbe : infinitif, groupe, temps",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "le verbe à l'infinitif et le verbe conjugué",
+        "les trois groupes de verbes (1er groupe en -er, 2e groupe en -ir avec -issons, 3e groupe)",
+        "trouver l'infinitif et le groupe d'un verbe conjugué",
+        "identifier le temps d'un verbe : passé, présent, futur",
+        "classer des verbes à l'infinitif selon leur groupe"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "C2 - Les régularités en conjugaison",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "reconnaître les terminaisons régulières d'un verbe (-ais, -ait, -ons, -ez, -ent, -es)",
+        "associer un pronom sujet à une terminaison de verbe",
+        "conjuguer les verbes réguliers du 1er groupe (-e, -es, -e, -ons, -ez, -ent)",
+        "choisir la forme conjuguée qui convient au sujet"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "C3 - Le présent 1",
+      "debut": 14,
+      "fin": 14,
+      "notions": [
+        "conjuguer au présent les verbes du 1er groupe",
+        "verbes du 1er groupe à changement orthographique : nager (nous nageons), avancer (nous avançons), peler (il pèle), jeter (tu jettes)",
+        "conjuguer au présent les verbes du 2e groupe (-issons, -issez, -issent)",
+        "conjuguer au présent en accordant le verbe avec son sujet"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "C4 - Le présent 2",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "conjuguer au présent les verbes irréguliers être, avoir, aller, faire",
+        "conjuguer au présent les verbes irréguliers prendre, dire, vouloir, voir, venir, pouvoir",
+        "employer avoir ou être au présent dans une phrase",
+        "réécrire un texte en remplaçant le sujet (elle devient nous)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "C5 - Le futur 1",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "former le futur simple des verbes du 1er et du 2e groupe (radical de l'infinitif + -ai, -as, -a, -ons, -ez, -ont)",
+        "verbes du 1er groupe à changement orthographique au futur (payer : ils paieront, remuer : tu remueras)",
+        "reconnaître un verbe conjugué au futur dans une phrase",
+        "remplacer le sujet d'une phrase au futur et accorder le verbe"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "C6 - Le futur 2",
+      "debut": 17,
+      "fin": 17,
+      "notions": [
+        "conjuguer au futur les verbes irréguliers être, avoir, aller, faire, voir, venir",
+        "conjuguer au futur les verbes irréguliers prendre, dire, vouloir, pouvoir",
+        "employer être ou avoir au futur dans une phrase",
+        "employer faire ou aller au futur dans une phrase"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "C7 - L'imparfait 1",
+      "debut": 18,
+      "fin": 18,
+      "notions": [
+        "former l'imparfait : radical de la 1re personne du pluriel du présent + -ais, -ait, -ions, -iez, -aient",
+        "conjuguer à l'imparfait les verbes du 1er groupe et les verbes en -ir (finir, réagir, avertir, choisir)",
+        "reconnaître un verbe conjugué à l'imparfait",
+        "transformer un texte en remplaçant le sujet (nous devient je)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "C8 - L'imparfait 2",
+      "debut": 19,
+      "fin": 19,
+      "notions": [
+        "conjuguer à l'imparfait les verbes irréguliers être, avoir, faire, aller, dire, voir, venir",
+        "conjuguer à l'imparfait les verbes pouvoir, vouloir, prendre",
+        "choisir la forme conjuguée à l'imparfait qui convient au sujet",
+        "employer être, avoir, faire ou aller à l'imparfait dans une phrase"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "C9 - Le passé composé",
+      "debut": 20,
+      "fin": 20,
+      "notions": [
+        "former le passé composé : auxiliaire avoir ou être au présent + participe passé",
+        "trouver le participe passé des verbes des 3 groupes (chanté, choisi, allé, perdu, pris, fait, entendu)",
+        "les verbes conjugués avec être au passé composé (aller, venir, partir, entrer, devenir, rester, sortir)",
+        "accorder le participe passé avec le sujet quand on emploie être"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "O1 - Les accords",
+      "debut": 21,
+      "fin": 21,
+      "notions": [
+        "accorder le déterminant et le nom au pluriel",
+        "accorder l'adjectif avec le nom au pluriel et au féminin (blanc, blanche, blancs, blanches)",
+        "accorder le verbe avec son sujet au pluriel",
+        "accorder les mots dans un groupe nominal (le petit chat, les petits chats)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "O2 - Le féminin des noms et des adjectifs",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "former le féminin des noms (un apprenti, une apprentie ; un ami, une amie ; un lion, une lionne)",
+        "former le féminin des adjectifs (grand, grande ; long, longue ; bavard, bavarde)",
+        "accorder l'adjectif au féminin avec un nom féminin",
+        "mettre une phrase au féminin ou au masculin en accordant les mots qui changent"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "O3 - Le pluriel des noms et des adjectifs",
+      "debut": 23,
+      "fin": 23,
+      "notions": [
+        "le pluriel en -s (règle générale) et les noms qui prennent -x (bijou, caillou, chou, genou, hibou)",
+        "le pluriel des noms en -eau, -eu, -au (-x) et des noms en -ail, -al",
+        "le pluriel des noms et adjectifs composés",
+        "accorder le déterminant et l'adjectif au pluriel"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "O4 - Orthographe lexicale 1",
+      "debut": 24,
+      "fin": 24,
+      "notions": [
+        "lettre finale muette : la retrouver grâce à un mot de la même famille (renardeau, renard ; cliente, client ; profond, profonde)",
+        "les terminaisons -é et -ée (participe passé, nom féminin en -té ou -ée)",
+        "former un nom en -té à partir d'un adjectif (facile, facilité)",
+        "écrire des noms féminins en -ée et -é (la dictée, la clé, la pureté)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "O5 - Orthographe lexicale 2",
+      "debut": 25,
+      "fin": 25,
+      "notions": [
+        "les terminaisons -il et -ille (travail, volaille, portefeuille, millefeuille)",
+        "les terminaisons -oir et -oire (noms et adjectifs, arrosoir, baignoire, mémoire)",
+        "les terminaisons -eur et -eure (professeur, heure, meilleure)",
+        "trouver un nom à partir d'un verbe (parler, parleur ; arroser, arrosoir)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L1 - Le dictionnaire, la polysémie, le sens propre et le sens figuré",
+      "debut": 26,
+      "fin": 26,
+      "notions": [
+        "classer des mots dans l'ordre alphabétique (deuxième et troisième lettres)",
+        "lire un article de dictionnaire : nature du mot, nombre de sens, synonymes, contraires",
+        "la polysémie : un mot qui a plusieurs sens (carreau, valet)",
+        "distinguer le sens propre et le sens figuré (tomber, couver, dévorer, escargot)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L2 - Les familles de mots",
+      "debut": 27,
+      "fin": 27,
+      "notions": [
+        "reconnaître les mots d'une même famille grâce au radical commun (jardiner, jardin, jardinier)",
+        "distinguer deux familles de mots mélangées (place, plat, compte, conte)",
+        "compléter une phrase avec un mot de la famille donnée (sucre, dent)",
+        "trouver des mots de la même famille à partir d'un mot donné (vent, chant, pot, histoire)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L3 - Les préfixes et les suffixes",
+      "debut": 28,
+      "fin": 28,
+      "notions": [
+        "séparer le préfixe et le radical d'un mot (re-froidir, mal-adroit, sur-élever, il-légal)",
+        "séparer le suffixe et le radical (class-ement, cerise-ier, peur-eux)",
+        "former le contraire d'un mot ou d'un verbe avec les préfixes dé-, dés-, dis-, in-, im-, il-, ir-, mal-, non-",
+        "former des noms dérivés avec les suffixes -age, -ure, -tion et des noms de métiers avec -ier, -eur, -iste",
+        "former un mot qui désigne quelque chose de plus petit avec un suffixe (cloche, clochette)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "L4 - Les homonymes, les synonymes et les antonymes",
+      "debut": 29,
+      "fin": 29,
+      "notions": [
+        "repérer l'intrus dans une liste de synonymes",
+        "trouver un synonyme et former des paires de synonymes",
+        "trouver l'antonyme d'un mot, avec ou sans préfixe (possible, impossible ; poli, impoli)",
+        "former des paires d'antonymes (grossièreté, politesse ; lâcheté, courage)",
+        "distinguer des homonymes selon le sens (ancre, encre ; plaine, pleine ; amande, amende)",
+        "remplacer un verbe par un verbe de sens proche (mettre : poser, ranger, enfiler)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Qualité : bonne, les 27 thèmes du sommaire sont présents, un chapitre par page (pages 3 à 29 du PDF ; la page 1 est la couverture, la page 2 le sommaire, et les numéros imprimés sont décalés d'une page). Aucun corrigé dans le PDF (29 pages, exercices seulement) : corrige_page est null partout, les réponses sont à fabriquer ou à trouver ailleurs. Les soulignements, mots en gras, couleurs et tableaux ne passent pas bien à l'extraction : G5 ex. 5 à 7 (groupe ou pronom souligné), G7 ex. 6 (sujet souligné), G8 ex. 1, 2 et 5 (COD et COI soulignés ou colorés), C2 ex. 2 (terminaisons en gras), C3 ex. 10, C5 ex. 8, C7 ex. 10, C8 ex. 10, O1 ex. 9 (verbes ou noms soulignés), à vérifier sur l'image avant de fabriquer une fiche. L1 ex. 4 et 5 renvoient à un article de dictionnaire qui n'est pas dans le texte (image seulement) ; G7 ex. 5 (relier les sujets aux groupes verbaux) est un schéma à relier, inutilisable en texte seul. Erreurs à corriger avant usage : C9 ex. 10 demande de passer à l'imparfait dans un chapitre sur le passé composé, sans verbes soulignés (les verbes sont entre parenthèses) ; O2 ex. 7 « Cet femme » ; O5 ex. 10 « arrrosoir » ; G2 ex. 5 « té réveiller » ; L4 ex. 6 « synonyme des mots suivants.s ». Présence de « 4 » parasites (OCR) à retirer : surtout O3, O4, O5, L1 à L4 (ex. « ajoutant4un »), et de flèches « → » à nettoyer. Niveaux : la plupart des exercices sont au niveau classe ; il n'y a pas de version de soutien ni de version approfondie séparée, donc pour un élève en difficulté il faut alléger (moins d'items, consignes simplifiées). Les classes sont une estimation selon le programme (CE2 à CM2), à ajuster.",
+  "indexe_le": "2026-12-08"
+}

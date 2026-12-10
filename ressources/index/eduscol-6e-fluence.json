@@ -1,0 +1,127 @@
+{
+  "chapitres": [
+    {
+      "titre": "Repères, profils de lecteurs et attendus de fin de CM2",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "fluence (déchiffrer correctement les mots)",
+        "fluidité (respect des groupes de mots, de la ponctuation, du phrasé, expressivité)",
+        "profils de lecteurs (faibles compreneurs, dyslexiques, faibles lecteurs)",
+        "compréhension de l'écrit",
+        "lecture à voix haute après préparation d'un texte long",
+        "lire en moyenne 120 mots par minute en fin de CM2",
+        "respecter la ponctuation et le rythme des groupes syntaxiques"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Parcours 1 : très faibles décodeurs (score de fluence inférieur à 60), graphèmes et automatisation du déchiffrage",
+      "debut": 3,
+      "fin": 7,
+      "notions": [
+        "correspondances graphème-phonème",
+        "graphèmes complexes : digrammes (ch, ph, ou, oi, on, an, en, ai, au, gn) et trigrammes (ail, eil, ouil, ien, oin, eau)",
+        "valeurs des lettres s, c, g selon leur position dans le mot",
+        "lecture de mots, puis de phrases contenant le graphème étudié",
+        "encodage (écrire un mot lettre à lettre)",
+        "lecture à voix haute : ponctuation, intonation, liaisons, articulation",
+        "fluence : mots correctement lus en une minute (MCLM)",
+        "rédaction de phrases contenant le graphème étudié",
+        "jeux d'identification rapide de mots"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Parcours 2 : faibles décodeurs (score de fluence inférieur à 80), lecture d'un texte support",
+      "debut": 8,
+      "fin": 10,
+      "notions": [
+        "correspondances graphème-phonème (décodage)",
+        "automatisation de la reconnaissance des syllabes et des mots",
+        "compréhension globale d'un texte (vocabulaire : termite, termitière, jumelles, interpréter)",
+        "lecture silencieuse individuelle, lecture à voix haute, lecture à l'unisson",
+        "graphèmes non automatisés (in/im, -euil-, ille, t devant -ion)",
+        "lecture de syllabes, de mots, de pseudo-mots (logatomes)",
+        "syllabogramme",
+        "écriture pour automatiser la lecture",
+        "chuchoteur"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Besoins particuliers : dyslexie, élèves allophones (EANA)",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "dyslexie et correspondances graphème-phonème",
+        "troubles spécifiques du langage ou des apprentissages",
+        "lecture à deux (une phrase ou un paragraphe chacun)",
+        "élèves allophones (EANA), discrimination auditive",
+        "phonèmes absents de la langue d'origine (voyelles nasales, distinction [b] / [v])",
+        "lecture hachée et interférence avec la langue d'origine"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Articulation avec le cours en classe entière et ressources",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "lecture à haute voix en classe entière",
+        "lecture en petit groupe dirigé",
+        "préparation d'un texte pour une analyse détaillée en groupe classe",
+        "fluence de lecture",
+        "apprentissage de la lecture et de la compréhension (CP, CE1)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Annexe : grille de fluence (exemple avec le graphème gn)",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "grille de fluence de mots contenant un graphème",
+        "les 135 graphèmes de la langue française"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte bien extrait, 12 pages, pas de corrigé (exercices de lecture à voix haute, pas de réponses attendues). Pages 4 et 12 sans texte : la grille de fluence de la lettre S (p. 4) et l'annexe (p. 12, grille gn) sont probablement des images, à vérifier sur le PDF avant d'en tirer des mots. Les pages 3 à 7 couvrent le parcours 1 (très faibles décodeurs, score < 60) ; le parcours 2 (score < 80) commence à la page 8 et sa fin (temps 6 et 7) tient sur la page 10, qui contient aussi la partie « Besoins particuliers » : d'où le chevauchement p. 10. Le texte support (p. 8, extrait de L'incroyable destin de Jane Goodall, Bayard 2023) sert à la lecture, pas à une évaluation de compréhension. Les liens externes en notes (synbox, pia.ac-paris.fr) ne sont pas vérifiés et ne servent qu'à trouver des grilles et des jeux. Le document ne donne pas d'exercices à corriger : les fiches Taleem devront s'appuyer sur les grilles de mots (p. 5 à 7) et le texte de la p. 8, pas sur des exercices du PDF.",
+  "indexe_le": "2026-12-08"
+}

@@ -1,0 +1,164 @@
+{
+  "chapitres": [
+    {
+      "titre": "I. Calcul fractionnaire",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "calculer une somme, une différence, un produit et un quotient de fractions",
+        "écrire le résultat sous forme de fraction irréductible",
+        "priorités des opérations sur des fractions",
+        "équation simple à coefficients fractionnaires (Ex 6)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 11
+    },
+    {
+      "titre": "II. Puissances",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "puissances d'exposant entier relatif",
+        "règles de calcul sur les puissances (produit, quotient, puissance d'une puissance, puissance d'un produit)",
+        "écrire un nombre sous la forme 3^n, a^n, 2^n × 5^m",
+        "puissances de nombres décimaux et de fractions",
+        "calcul de puissances sur des lettres (a^n × b^m)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 11
+    },
+    {
+      "titre": "III. Entiers : divisibilité, nombres premiers, PGCD et PPCM, algorithmes",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "critères de divisibilité (2, 3, 5, 9, 11, 15)",
+        "chiffres manquants dans un nombre pour qu'il soit divisible",
+        "décomposition en facteurs premiers",
+        "PGCD et PPCM",
+        "nombre de diviseurs d'un entier",
+        "nombre de zéros terminant un produit",
+        "simplification de fractions grâce aux facteurs premiers",
+        "organigramme : exécuter un algorithme pas à pas et remonter à l'entrée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 11
+    },
+    {
+      "titre": "IV. Calcul littéral : développer, factoriser, identités remarquables",
+      "debut": 4,
+      "fin": 6,
+      "notions": [
+        "distributivité simple et double",
+        "réduction d'expressions littérales",
+        "identités remarquables (développer et factoriser)",
+        "facteur commun et factorisation",
+        "regroupement de termes",
+        "identités enchaînées (produit de facteurs conjugués)",
+        "expressions à deux variables avec sommes et inverses (X + Y, 1/X + 1/Y)",
+        "décomposition en facteurs premiers (Ex 31)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 12
+    },
+    {
+      "titre": "V. Équations et inéquations",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "équations du premier degré avec parenthèses et fractions",
+        "équation produit A × B = 0",
+        "mise en équation d'un problème (âges, périmètre, aire d'un trapèze, rectangle, losange)",
+        "équations x² = a et (x − a)² = b",
+        "inéquations du premier degré et représentation sur une droite graduée",
+        "système d'inéquations"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 13
+    },
+    {
+      "titre": "VI. Géométrie : Pythagore, Thalès, trigonométrie, aires et cercles",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "théorème de Pythagore et sa réciproque",
+        "trigonométrie dans le triangle rectangle (sinus, cosinus, tangente)",
+        "théorème de Thalès et sa réciproque (droites parallèles)",
+        "aires de triangles, de losanges, de rectangles, de disques",
+        "hauteurs d'un triangle isocèle ou équilatéral",
+        "cercle circonscrit, diamètre et angle inscrit",
+        "tangente à un cercle et rayon perpendiculaire",
+        "agrandissement et aires"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 14
+    },
+    {
+      "titre": "VII. Fonctions : fonctions affines et linéaires, programmes de calcul",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "programme de calcul et expression algébrique",
+        "image et antécédent d'un nombre par une fonction",
+        "fonction affine et fonction linéaire (droite, coefficient directeur, ordonnée à l'origine)",
+        "lecture graphique des abscisses des points d'intersection avec l'axe des abscisses",
+        "déterminer une fonction affine à partir de deux images",
+        "résoudre f(x) = g(x)",
+        "tableau de valeurs d'une expression en x et encadrement d'une solution",
+        "fonctions définies par une condition fonctionnelle f(x + y) = f(x) f(y)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 15
+    },
+    {
+      "titre": "VIII. Raisonnements, probabilités et logique",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "raisonnement par disjonction de cas (triangles à côtés entiers)",
+        "inégalité triangulaire et triangle aplati",
+        "énumérer tous les cas (tableau de possibilités)",
+        "probabilité d'un événement en situation d'équiprobabilité (deux dés, tirages)",
+        "nombres premiers",
+        "raisonnement logique (vrai, faux, jours de la semaine)",
+        "PPCM et retour à la position initiale (trains, dé qui roule)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 16
+    }
+  ],
+  "remarques": "Qualité : bonne. 74 exercices de fin de 3e, notés ★✩ ou ★★ dans le livret, avec des corrigés regroupés en pages 11 à 16. Les pages sont les numéros imprimés (vérifiés sur la page 11). Limites : les corrigés donnent souvent seulement la réponse finale, sans étapes (la préface dit « une solution non détaillée »), donc ils servent à vérifier, pas à expliquer. Les figures de géométrie (Ex 44 à 60) et les graphiques (Ex 62, Ex 64) sont à peine lisibles dans le texte extrait : une fiche qui les reprend doit les refaire. Manque : statistiques, pourcentages, proportionnalité et écriture scientifique n'apparaissent pas. Pas d'exercices de soutien : les ★✩ restent de niveau classe, donc le livret ne sert pas à reprendre les bases en difficulté. Niveau attribué par chapitre selon la majorité des ★ (★★ majoritaire = approfondi). Chapitres IV à VII : intervalles de pages larges, le corrigé de chaque chapitre n'est pas toujours sur la même page que ses exercices.",
+  "indexe_le": "2026-12-08"
+}

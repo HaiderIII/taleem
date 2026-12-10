@@ -1,0 +1,141 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calcul numérique",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "priorités des opérations",
+        "simplifier une fraction pour la rendre irréductible",
+        "calculer avec les fractions (addition, soustraction, multiplication, division)",
+        "calculer avec les puissances (produit, quotient, puissance d'une puissance, exposant négatif)",
+        "écriture décimale et écriture scientifique d'un nombre",
+        "suite de rebonds : multiplier par le même coefficient (3/4) à chaque étape"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 13
+    },
+    {
+      "titre": "Calcul littéral",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "développer (simple et double distributivité)",
+        "réduire une expression algébrique",
+        "factoriser en mettant un facteur commun en évidence",
+        "factoriser avec l'identité a² − b²",
+        "traduire une phrase en expression algébrique",
+        "reconnaître une somme et un produit, distinguer les expressions égales"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 14
+    },
+    {
+      "titre": "Équations, calculs",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "vérifier qu'un nombre est solution d'une équation",
+        "résoudre une équation du premier degré (regrouper les x, diviser par le coefficient)",
+        "équation produit : un produit de facteurs est nul si l'un des facteurs est nul",
+        "résoudre x² = a (équation du type x² = 9)",
+        "égalité de quotients et produits en croix",
+        "mettre un problème en équation (fractions d'un salaire, entiers consécutifs)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 15
+    },
+    {
+      "titre": "Autour des fonctions",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "image d'un nombre par une fonction",
+        "antécédent d'un nombre par une fonction",
+        "lecture graphique d'images et d'antécédents sur une courbe représentative",
+        "tableau de valeurs et tracé de la courbe d'une fonction",
+        "vérifier par le calcul qu'un point appartient à la courbe",
+        "fonction définie par un programme de calcul, puis par une formule",
+        "changer d'unités (km/h en m/s) avant d'appliquer une formule"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 16
+    },
+    {
+      "titre": "Fonctions affines, droites",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "reconnaître une fonction affine f(x) = ax + b (après développement et réduction)",
+        "fonction linéaire (cas b = 0)",
+        "calculer l'image d'un nombre par une fonction affine",
+        "déterminer algébriquement l'antécédent d'un nombre par une fonction affine",
+        "coefficient a et ordonnée à l'origine b, lus sur le tracé ou dans l'expression",
+        "représenter graphiquement une droite (tracé à partir de deux points)",
+        "résolution graphique de f(x) = g(x) avec traits de lecture"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 18
+    },
+    {
+      "titre": "Proportion, pourcentages",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "proportion écrite sous forme de fraction, de décimal et de pourcentage",
+        "ramener une fraction à un dénominateur 100 pour obtenir un pourcentage",
+        "calculer une part : pourcentage d'une quantité",
+        "calculer une évolution en pourcentage (hausse, baisse) avec un coefficient multiplicateur"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 20
+    },
+    {
+      "titre": "Géométrie",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "quadrilatères particuliers : carré, rectangle, losange, parallélogramme, trapèze (propriétés des diagonales et des côtés)",
+        "aire d'un triangle, d'un rectangle, d'un disque",
+        "théorème de Pythagore (sens direct) pour calculer une longueur",
+        "réciproque et contraposée du théorème de Pythagore pour montrer qu'un triangle est (ou n'est pas) rectangle",
+        "théorème de Thalès (sens direct) et réciproque pour montrer que deux droites sont parallèles",
+        "rapport d'agrandissement et effet sur les aires",
+        "cosinus d'un angle dans un triangle rectangle, puis mesure en degrés",
+        "triangle isocèle, somme des angles d'un triangle, angles supplémentaires"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 20
+    }
+  ],
+  "remarques": "21 pages, texte extrait proprement : titres, énoncés et corrigés complets, sauf les points suivants. (1) Figures et graphiques absents du texte : ch. 4 ex. 1 (courbe de f), ch. 5 ex. 3 q. 4 (droite d), ch. 5 ex. 4 (repère à construire), ch. 7 ex. 3 (figure FSE) ; à regarder en image (`page buffon-2de <n> --image`). (2) Fractions et exposants mal rendus à l'extraction : « x2 » peut être x/2 ou x², « 57 » peut être 5/7 ou 7/5. Deux cas à vérifier sur le PDF : ch. 5 ex. 1 h(x) = x/4 + 5 (le corrigé dit « non affine », ce qui n'est vrai que si c'est x⁴) ; ch. 5 ex. 4 g(x) = −5/7 x + 4 dans l'énoncé mais −7/5 x dans le corrigé (les réponses −3 et 1,4 supposent −7/5). (3) Erreurs dans les corrigés : ch. 4 ex. 4 q. 1, « 500 000 J » alors que 500 × 10² = 50 000 J ; ch. 7 ex. 2, « 2² + 3⁴ = 4 + 9 = 16 » alors que 4 + 9 = 13 (la conclusion, « pas rectangle », reste juste) ; ch. 5 ex. 1 q. 2, « −2(3 − x) + 6 » (le +6 est une coquille). (4) Ch. 1 ex. 3 c : formule et corrigé 0,0032 illisibles à l'extraction, à vérifier. (5) Les « Liens » (pages 3 et ch. 1 à 7) pointent vers des vidéos dont les adresses ne sont que dans le texte de la page 3 (maths-et-tiques.fr, chingatome.fr, jaicompris.com) ; les mots roses ne donnent pas leur cible à l'extraction. (6) Pas d'exercices sur les statistiques, les probabilités, les racines carrées (sauf √ dans un corrigé), sinus et tangente (cités en rappel, non exercés), ni les vecteurs. Les pages 1 (couverture) à 3 (sommaire, introduction) ne sont pas indexées comme chapitres. Niveau : « soutien » pour les pourcentages seulement, le reste en « classe ».",
+  "indexe_le": "2026-12-08"
+}

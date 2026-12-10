@@ -1,0 +1,168 @@
+{
+  "chapitres": [
+    {
+      "titre": "Fonctions polynômes du second degré",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "factorisation d'un trinôme (forme factorisée, racines)",
+        "résolution d'une équation du second degré",
+        "signe d'un trinôme du second degré",
+        "résolution d'une inéquation du second degré",
+        "détermination d'une expression à partir de racines et d'un point (forme factorisée)",
+        "variations d'un trinôme (forme canonique, tableau de variations)",
+        "comparaison de deux fonctions polynômes (intersection avec l'axe des abscisses, position relative)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Étude de fonctions",
+      "debut": 2,
+      "fin": 4,
+      "notions": [
+        "lecture d'un tableau de variations et de signes",
+        "tableau de signes de la dérivée et sens de variation",
+        "nombre dérivé et taux d'accroissement",
+        "fonction dérivée (somme, produit, quotient, fonction inverse, racine carrée, puissance)",
+        "équation de la tangente en un point",
+        "position relative de deux courbes (étude du signe d'une différence)",
+        "tracé de la tangente sur une figure donnée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonction exponentielle",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "propriétés algébriques de l'exponentielle (produit, quotient, puissance, e^(-x))",
+        "simplification d'expressions avec e^x",
+        "identités avec e^x (développement, factorisation)",
+        "équations avec l'exponentielle (mise en facteur, produit nul)",
+        "inéquations avec l'exponentielle (comparaison d'exposants, stricte ou large)",
+        "dérivée de la fonction exponentielle et de e^(u(x))",
+        "tableau de variations d'une fonction contenant e^x"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Suites numériques",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "calcul des premiers termes d'une suite (définie par récurrence ou explicitement)",
+        "conjecture du sens de variation et du terme général à la calculatrice ou à la main",
+        "étude du sens de variation via le signe de u(n+1) - u(n)",
+        "suite arithmétique (raison, premier terme, relation entre deux termes, forme explicite)",
+        "suite géométrique (raison, forme explicite, rang d'un terme donné, équation en exposant)",
+        "somme des termes d'une suite géométrique et conjecture de limite",
+        "modélisation d'une situation par une suite (pourcentage de baisse, suite géométrique)",
+        "aire et suite géométrique (somme de termes, conjecture)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions trigonométriques",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "valeurs remarquables de sinus et cosinus (π/6, π/4, π/3, π/2)",
+        "cercle trigonométrique et angles associés (x+2π, -x, π-x, π+x)",
+        "parité et périodicité de sinus et cosinus",
+        "encadrement de cosinus et sinus sur un intervalle",
+        "équation trigonométrique sur [0 ; 2π[ puis sur R (solutions périodiques)",
+        "étude du signe d'une fonction construite à partir de cosinus",
+        "parité d'une fonction trigonométrique et conséquence graphique (symétrie de la courbe)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Produit scalaire",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "définition du produit scalaire (avec la norme et l'angle, ou avec les coordonnées)",
+        "calcul de longueurs avec le produit scalaire",
+        "mesure d'un angle géométrique à partir du produit scalaire",
+        "décomposition de vecteurs et relation de Chasles pour le produit scalaire",
+        "démonstration d'orthogonalité (produit scalaire nul)",
+        "formule d'Al-Kashi (théorème d'Al-Kashi) dans un triangle",
+        "calcul de longueurs et d'angles dans un triangle (loi des cosinus)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations de droite et de cercle",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "équation cartésienne d'une droite à partir d'un vecteur normal et d'un point",
+        "vecteur normal et vecteur directeur d'une droite donnée par son équation",
+        "équation de la perpendiculaire à une droite passant par un point",
+        "projeté orthogonal d'un point sur une droite (coordonnées du point H)",
+        "équation cartésienne d'un cercle (centre et rayon)",
+        "intersection d'un cercle avec les axes du repère"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités et variables aléatoires",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "lecture d'un arbre pondéré, probabilité conditionnelle (lecture directe et calcul)",
+        "probabilité d'une intersection (produit sur une branche)",
+        "arbre incomplet et calcul de probabilités (formule des probabilités totales)",
+        "partition de l'univers et formule des probabilités totales",
+        "événements contraires et probabilité de l'événement contraire",
+        "probabilité conditionnelle inverse (probabilité d'une cause sachant un résultat, arrondi au millième)",
+        "indépendance de deux épreuves (tirages avec remise)",
+        "loi de probabilité d'une variable aléatoire et espérance (interprétation)",
+        "espérance d'une variable aléatoire et interprétation d'un coût moyen"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Aucun corrigé dans le PDF : corrige_page est null partout. Le titre annonce « 36 exercices par chapitre », mais il y en a 36 au total (2 à 7 par chapitre). Le pied de page dit « Entrée en Terminale » : le document vise les élèves qui passent de 1re en Tle. Plusieurs exercices renvoient à des figures absentes du texte extrait : ex 6 (courbe de f), ex 7 (six courbes à associer), ex 9 (courbe et rectangle), ex 20 (deux carrés), ex 25 et ex 28 (figures), ex 33 (arbre incomplet, branches en « ... »). Ces exercices demandent le PDF ou une figure refaite. Le texte extrait est correct, mais les exposants et indices sont souvent séparés (e−2x, x 2), donc à relire avant de reprendre un énoncé. Coquilles relevées : « suposant » (ex 19), « Justifer » (ex 30), « le loi » (ex 36), « G » et « E » désignent le même événement (ex 36), « Po » pour le test positif (ex 34). Les chapitres ne couvrent ni vecteurs ni géométrie repérée hors droites, cercles et produit scalaire.",
+  "indexe_le": "2026-12-08"
+}

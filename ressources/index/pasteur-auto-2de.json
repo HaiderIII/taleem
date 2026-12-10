@@ -1,0 +1,428 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calculs avec les nombres relatifs",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "additionner et soustraire des relatifs de même signe et de signes différents",
+        "règle des signes pour multiplier et diviser",
+        "calcul mental avec des nombres relatifs",
+        "priorités des opérations et parenthèses",
+        "calcul avec des nombres relatifs dans un programme de calcul"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": 45
+    },
+    {
+      "titre": "Calculs avec les fractions",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "fraction irréductible, simplifier une fraction avec un facteur commun",
+        "additionner et soustraire des fractions (même dénominateur, puis dénominateurs différents)",
+        "multiplier des fractions",
+        "diviser par une fraction : multiplier par l'inverse",
+        "expressions fractionnaires avec parenthèses et priorités"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": 45
+    },
+    {
+      "titre": "Calculs avec les puissances",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "puissances à exposant positif et négatif",
+        "convention a^0 = 1 et a^1 = a",
+        "puissances de 10 et écriture décimale",
+        "notation scientifique",
+        "règles de calcul sur les puissances (produit, quotient, puissance de puissance)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 47
+    },
+    {
+      "titre": "Calcul littéral : utiliser et réduire une expression",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "supprimer le signe × devant une lettre ou une parenthèse",
+        "réduire une somme : regrouper les termes de même famille (x, x², nombres constants)",
+        "réduire un produit de facteurs",
+        "calculer la valeur d'une expression littérale pour une valeur donnée"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": 47
+    },
+    {
+      "titre": "Calcul littéral : développer",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "simple distributivité k(a + b)",
+        "double distributivité (a + b)(c + d)",
+        "supprimer des parenthèses précédées de + ou de -",
+        "développer et réduire une expression complexe"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": 48
+    },
+    {
+      "titre": "Calcul littéral : factoriser",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "factoriser avec un facteur commun (méthode : souligner, isoler, réduire)",
+        "identité remarquable a² - b² = (a - b)(a + b)",
+        "reconnaître a² et b² dans une expression sans facteur commun"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": 48
+    },
+    {
+      "titre": "Résoudre une équation",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "résoudre une équation du type ax + b = c (opérations inverses, regrouper les termes en x)",
+        "résoudre une équation du type ax + b = cx + d",
+        "équation produit nul (un facteur est nul)",
+        "équation x² = a : deux, une ou aucune solution selon le signe de a"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 49
+    },
+    {
+      "titre": "Arithmétique : multiples, diviseurs, nombres premiers",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "multiple et diviseur d'un entier",
+        "critères de divisibilité par 2, 3, 4, 5, 9 et 10",
+        "nombre premier",
+        "décomposition en produit de facteurs premiers (divisions successives)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": 50
+    },
+    {
+      "titre": "Proportionnalité",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "coefficient multiplicateur (valeur d'arrivée / valeur de départ)",
+        "tableau de proportionnalité et calcul d'une valeur manquante",
+        "vérifier la proportionnalité : tous les quotients sont égaux",
+        "quatrième proportionnelle (produit en croix)",
+        "représentation graphique : points alignés sur une droite passant par l'origine"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": 51
+    },
+    {
+      "titre": "Proportions et pourcentages",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "proportion (quantité / quantité totale), écrite sous forme décimale puis en pourcentage",
+        "appliquer un pourcentage à une quantité (a % de)",
+        "prendre une fraction d'une quantité",
+        "pourcentage d'un sous-ensemble dans un effectif (tableau à double entrée)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": 51
+    },
+    {
+      "titre": "Notion de fonction",
+      "debut": 17,
+      "fin": 17,
+      "notions": [
+        "image et antécédent : vocabulaire et notation f(x)",
+        "calculer une image avec l'expression de la fonction",
+        "lecture graphique d'images et d'antécédents",
+        "fonction donnée par une expression avec un dénominateur (valeur interdite)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 52
+    },
+    {
+      "titre": "Fonctions affines, linéaires et constantes",
+      "debut": 18,
+      "fin": 18,
+      "notions": [
+        "coefficient directeur et ordonnée à l'origine de f(x) = ax + b",
+        "fonction linéaire (droite passant par l'origine) et fonction constante (droite horizontale)",
+        "antécédent par le calcul : résoudre f(x) = nombre",
+        "tracer la représentation graphique d'une fonction affine",
+        "calcul d'images avec un tableur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 52
+    },
+    {
+      "titre": "Statistiques",
+      "debut": 19,
+      "fin": 19,
+      "notions": [
+        "moyenne : somme des valeurs divisée par l'effectif total",
+        "médiane d'une série ordonnée (effectif pair et effectif impair)",
+        "étendue : valeur maximale moins valeur minimale",
+        "diagrammes en bâtons, circulaires et semi-circulaires (angle proportionnel à l'effectif)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 53
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 20,
+      "fin": 20,
+      "notions": [
+        "expérience aléatoire, issues, évènement",
+        "probabilité comprise entre 0 et 1, évènement certain, impossible, contraire",
+        "calcul de probabilité en situation d'équiprobabilité (cartes, dés, urnes)",
+        "expérience à deux épreuves : tableau à double entrée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 53
+    },
+    {
+      "titre": "Théorème de Pythagore",
+      "debut": 23,
+      "fin": 23,
+      "notions": [
+        "égalité de Pythagore : calculer l'hypoténuse",
+        "égalité de Pythagore : calculer la longueur d'un côté de l'angle droit",
+        "réciproque : montrer qu'un triangle est rectangle",
+        "contraposée : montrer qu'un triangle n'est pas rectangle",
+        "racine carrée et valeurs arrondies"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 54
+    },
+    {
+      "titre": "Translation",
+      "debut": 24,
+      "fin": 24,
+      "notions": [
+        "translation : direction, sens et longueur, représentés par un vecteur",
+        "image d'un point par une translation (sur quadrillage, à l'équerre et au compas, au compas seul)",
+        "translation et parallélogramme",
+        "pavage et translations successives"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": 54
+    },
+    {
+      "titre": "Trigonométrie dans le triangle rectangle",
+      "debut": 25,
+      "fin": 25,
+      "notions": [
+        "cosinus, sinus et tangente dans un triangle rectangle (CAH, SOH, TOA)",
+        "calculer une longueur avec cosinus, sinus ou tangente",
+        "calculer la mesure d'un angle à la calculatrice (fonctions inverses)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 54
+    },
+    {
+      "titre": "Mémo : droites remarquables dans un triangle",
+      "debut": 26,
+      "fin": 26,
+      "notions": [
+        "médiatrice d'un côté et centre du cercle circonscrit",
+        "hauteur et orthocentre",
+        "médiane et centre de gravité",
+        "bissectrice et centre du cercle inscrit"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Mémo : quadrilatères particuliers",
+      "debut": 27,
+      "fin": 27,
+      "notions": [
+        "parallélogramme (côtés opposés parallèles, diagonales qui se coupent en leur milieu)",
+        "losange, rectangle et carré : propriétés et caractérisations",
+        "trapèze",
+        "classement des quadrilatères (schéma d'inclusion)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Grandeurs et mesures : aires, volumes, conversions",
+      "debut": 31,
+      "fin": 31,
+      "notions": [
+        "aires et périmètres usuels (carré, rectangle, parallélogramme, triangle, disque)",
+        "volumes usuels (boule, cube, pavé droit, pyramide, cône, cylindre, prisme droit)",
+        "conversions d'unités de longueur, d'aire et de volume",
+        "conversions de contenances (L, dL, cL, mL)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Algorithmique sans ordinateur",
+      "debut": 35,
+      "fin": 37,
+      "notions": [
+        "lire un programme Scratch et prévoir le résultat (variables, opérations)",
+        "écrire un programme de calcul en fonction de x et réduire l'expression obtenue",
+        "boucle « répéter » et coordonnées du point de départ d'un tracé",
+        "résoudre une équation issue d'un programme (nombre de départ à trouver)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 56
+    },
+    {
+      "titre": "Algorithmique avec ordinateur (de Scratch vers Python)",
+      "debut": 38,
+      "fin": 38,
+      "notions": [
+        "programmer un carré dont la longueur du côté est paramétrable",
+        "programmer une fonction affine à partir d'une saisie au clavier",
+        "tracer une courbe et afficher les coordonnées des points",
+        "boucle et test pour un petit jeu de questions-réponses"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Test de positionnement 2de",
+      "debut": 39,
+      "fin": 41,
+      "notions": [
+        "proportionnalité et tableaux de proportionnalité",
+        "pourcentages et lecture de diagrammes",
+        "comparaison de nombres relatifs et de décimaux",
+        "lecture de graphique (évolution d'une vitesse)",
+        "équations simples et calcul littéral",
+        "multiples, diviseurs, nombres pairs et impairs",
+        "triangle rectangle et parallélisme, perpendicularité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 59
+    },
+    {
+      "titre": "Jeux et défis de logique",
+      "debut": 42,
+      "fin": 44,
+      "notions": [
+        "logique et raisonnement (sudoku, sudoku killer, sudoku irrégulier)",
+        "calcul mental et opérations (Mathador, carré masqué, roue de nombres)",
+        "numération : écart entre nombres formés des mêmes chiffres",
+        "géométrie dans l'espace (cubes, polycubes, flexaèdre)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": 60
+    }
+  ],
+  "remarques": "Cahier de 61 pages, lu page par page via l'outil (texte extrait). Structure : pages 1 à 11 nombres et calculs (exercices gradués, mémos clairs, corrigés en 45 à 50) ; 15 à 20 proportionnalité, pourcentages, fonctions, statistiques, probabilités ; 23 à 27 géométrie ; 31 grandeurs (mémo sans exercice) ; 35 à 38 algorithmique ; 39 à 44 test de positionnement et jeux ; 45 à 60 corrigés ; 61 fin. Points forts : exercices progressifs, corrigés détaillés pour la plupart des chapitres. Manques : pages 12 à 14, 21, 22, 28 à 30 et 32 à 34 sans texte extrait (images ou pages vides, à vérifier sur le PDF) ; beaucoup d'exercices reposent sur une figure, un graphique, un labyrinthe ou une capture Scratch qui n'est pas dans le texte (labyrinthes p. 3, 5, 10 ; graphiques p. 17, 18, 52 ; figures p. 24, 25 ; programmes p. 35 à 38) : l'index ne retient que l'énoncé écrit. Corrigés absents ou en image : labyrinthes, exercice 5 de puissances (p. 47), programmes Scratch (p. 57 et 58), animations de la partie ordinateur (p. 38). Erreurs à vérifier dans les corrigés : puissances exercice 1 a, « 5³ = 75 » alors que 5³ = 125 (p. 47) ; statistiques exercice 1, moyenne ≈ 2,22 alors que 43 / 22 ≈ 1,95 (p. 53) ; statistiques exercice 2, médiane donnée 22,5 et moyenne ≈ 19 alors que la médiane vaut 17,5 et la moyenne ≈ 18,4 (p. 53). Le cahier renvoie aussi à des vidéos et à des applications en ligne par QR code, non indexables ici.",
+  "indexe_le": "2026-12-08"
+}

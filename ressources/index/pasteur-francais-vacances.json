@@ -1,0 +1,74 @@
+{
+  "chapitres": [
+    {
+      "titre": "Sites pour réviser grammaire, orthographe et vocabulaire (afterclasse, schoolmouv)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "grammaire",
+        "orthographe",
+        "vocabulaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Dictées audio avec correction écrite (bescherelle)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "dictée",
+        "orthographe"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exercices ludiques de langue (gratumstudium, ortholud, logicieleducatif)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "exercices de langue variés (notions non précisées dans le document)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Concours Le Plumier d'or (4e, obligatoire) et Défi mots (facultatif)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "orthographe",
+        "vocabulaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "6e",
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Ce n'est pas un recueil d'exercices : la page (1/1) ne contient que des adresses de sites, sans énoncé ni corrigé. Les exercices, dictées et annales sont sur des sites externes (afterclasse et schoolmouv demandent une inscription ; les annales du Plumier d'or et de Défi mots, sur langue-francaise.org et defimots.org, peuvent être anciennes). Aucun corrigé dans le PDF ; corrige_page reste null. Les niveaux de difficulté ne sont pas indiqués. Les notions de littérature (figures de style, genres, registres, mouvements) ne sont citées que comme disponibles sur schoolmouv, sans contenu dans le document. Pour les fiches, ce PDF ne peut pas fournir d'exercices : il sert seulement d'orientation, et les adresses doivent être vérifiées avant d'être mises dans src/data/ressources.ts.",
+  "indexe_le": "2026-12-08"
+}

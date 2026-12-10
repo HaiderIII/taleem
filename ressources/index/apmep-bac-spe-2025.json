@@ -1,0 +1,1278 @@
+{
+  "chapitres": [
+    {
+      "titre": "Amérique du Nord J1 (21 mai) – Ex. 1 : probabilités, arbre et loi binomiale",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "arbre pondéré à compléter, probabilités conditionnelles",
+        "probabilité d'une intersection (connexion via un serveur et stable)",
+        "loi binomiale : paramètres, P(X ≤ k), plus petit n avec 1 − 0,855ⁿ ≥ 0,99",
+        "fréquence, espérance et variance de F_n",
+        "inégalité de Bienaymé-Tchebychev"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord J1 (21 mai) – Ex. 2 : suite homographique et récurrence",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "suite définie par une fraction (u_{n+1} = (2u_n + 1)/(u_n + 2))",
+        "suite auxiliaire a_n = u_n/(u_n − 1) géométrique ou arithmétique",
+        "démonstration par récurrence (minoration par 3ⁿ − 1)",
+        "limite d'une suite, limite par passage à la limite",
+        "algorithme Python avec while et seuil p"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord J1 (21 mai) – Ex. 3 : droites, plans et angles dans l'espace (vrai ou faux)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "représentation paramétrique de droite",
+        "droites non coplanaires",
+        "plan orthogonal à une droite, équation cartésienne du plan",
+        "angle géométrique entre deux vecteurs",
+        "projeté orthogonal d'un point sur un plan, distance"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord J1 (21 mai) – Ex. 4 : étude de fonction, équation différentielle et aire",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "équation différentielle y + y' = f(x) et solutions de l'équation sans second membre",
+        "solution particulière, forme générale des solutions",
+        "dérivée, tangente en un point, convexité et point d'inflexion",
+        "limites et tableau de variations de la fonction exponentielle",
+        "primitive et calcul d'aire sous une courbe"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord J2 (22 mai) – Ex. 1 : loi binomiale, espérance et Bienaymé-Tchebychev (basket)",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "loi binomiale : paramètres, P(X = k)",
+        "nombre de points T en fonction de N, espérance d'une variable affine",
+        "moyenne d'échantillon M_n : espérance et variance",
+        "inégalité de Bienaymé-Tchebychev pour un intervalle autour de l'espérance",
+        "affirmation à justifier : existence d'un n avec P(|M_n − 22| ≥ 3) < 0,01"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord J2 (22 mai) – Ex. 2 : logarithme, suites et algorithme de Briggs",
+      "debut": 10,
+      "fin": 11,
+      "notions": [
+        "suite u_{n+1} = √u_n : conjecture, récurrence d'encadrement, convergence",
+        "résoudre √x = x sur [0 ; +∞[",
+        "suite v_n = ln(u_n) géométrique de raison 1/2, expression en n",
+        "approximation affine de ln(x) près de 1 (tangente y = x − 1)",
+        "compléter un algorithme Python (racines carrées successives)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord J2 (22 mai) – Ex. 3 : cube, vecteurs et plans (vrai ou faux)",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "relation de Chasles entre vecteurs dans un cube",
+        "base de l'espace formée de trois vecteurs non coplanaires",
+        "produit scalaire de deux vecteurs (IB · LM)",
+        "plan parallèle à une droite, vecteur normal à un plan",
+        "distance d'un point à un plan"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord J2 (22 mai) – Ex. 4 : fonctions exponentielle et sinus, convexité et aire",
+      "debut": 12,
+      "fin": 13,
+      "notions": [
+        "dérivée de e^x sin(x), signe de la dérivée sur [0 ; π]",
+        "tangente à une courbe en un point, convexité",
+        "point d'inflexion",
+        "intégration par parties deux fois pour calculer une intégrale",
+        "aire entre deux courbes, valeur exacte"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord secours (22 mai) – Ex. 1 : fonction x e^(−x) + 2x − 1, convexité et aire",
+      "debut": 14,
+      "fin": 15,
+      "notions": [
+        "limites de fonctions en −∞ et +∞",
+        "dérivées première et seconde, convexité",
+        "tableau de variations de f', théorème de la bijection, unique solution de f(α) = 0",
+        "position relative d'une courbe et d'une droite",
+        "intégration par parties, aire et limite de l'aire d'un domaine"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord secours (22 mai) – Ex. 2 : droites et plans de l'espace (vrai ou faux)",
+      "debut": 15,
+      "fin": 15,
+      "notions": [
+        "droites parallèles et droites sécantes",
+        "droite orthogonale à un plan (vecteur directeur normal)",
+        "projeté orthogonal d'un point sur un plan",
+        "plan parallèle à une droite, condition sur un paramètre"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord secours (22 mai) – Ex. 3 : probabilités conditionnelles et loi binomiale (contamination)",
+      "debut": 15,
+      "fin": 16,
+      "notions": [
+        "arbre pondéré, probabilité conditionnelle P_V(C)",
+        "probabilité d'une intersection et probabilité d'un contraire",
+        "tirages avec remise, loi binomiale B(20 ; 0,02)",
+        "probabilité P(X = 4) avec la formule du cours"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord secours (22 mai) – Ex. 4 : suite à deux termes, suite auxiliaire et limite",
+      "debut": 16,
+      "fin": 17,
+      "notions": [
+        "suite définie par u_{n+2} = u_{n+1} − u_n/4",
+        "suite auxiliaire w_n = u_{n+1} − u_n/2 géométrique",
+        "expression de u_n en fonction de n, démonstration par récurrence",
+        "suite décroissante à partir d'un rang, convergence",
+        "limite d'une suite à partir de l'équation ℓ = ℓ − ℓ/4"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie J1 (11 juin) – Ex. 1 : droites et plans de l'espace, sphère (vrai ou faux)",
+      "debut": 18,
+      "fin": 18,
+      "notions": [
+        "points alignés et plan défini par trois points",
+        "vecteur normal à un plan",
+        "angle de vecteurs (angle géométrique OAB)",
+        "projeté orthogonal d'un point sur une droite",
+        "sphère et intersection avec une droite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie J1 (11 juin) – Ex. 2 : probabilités conditionnelles, loi binomiale et Bienaymé-Tchebychev (jouets)",
+      "debut": 18,
+      "fin": 19,
+      "notions": [
+        "arbre pondéré à partir de probabilités de réussite",
+        "probabilité d'une intersection et probabilité conditionnelle P_S(F)",
+        "loi binomiale : espérance et variance de S_n",
+        "probabilité P(S = k) et P(S ≥ 0,94 n) avec arrondi",
+        "inégalité de Bienaymé-Tchebychev pour la fréquence F_n"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie J1 (11 juin) – Ex. 3 : suite de dosage de médicament, récurrence et seuil",
+      "debut": 19,
+      "fin": 20,
+      "notions": [
+        "suite u_{n+1} = 2 + 0,8 u_n, premiers termes",
+        "démonstration par récurrence de la formule explicite 10 − 8 × 0,8^(n−1)",
+        "limite d'une suite géométrique et interprétation",
+        "résoudre une inéquation pour trouver le seuil de prises",
+        "moyenne de suite S_n, lecture d'un algorithme Python (fonction mystere)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie J1 (11 juin) – Ex. 4 : fonction racine carrée, exponentielle, variations et convexité",
+      "debut": 21,
+      "fin": 21,
+      "notions": [
+        "dérivée de √x et de e^(√x), primitive",
+        "limites en 0 et en +∞, interprétation graphique (asymptote verticale)",
+        "tableau de variations, théorème de la bijection sur [1 ; +∞[",
+        "intégrale et interprétation graphique",
+        "dérivée seconde et convexité"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie J2 (12 juin) – Ex. 1 : test de dépistage, probabilités conditionnelles et loi binomiale",
+      "debut": 22,
+      "fin": 23,
+      "notions": [
+        "arbre pondéré, probabilités P_M(T) et P_M̄(T̄)",
+        "probabilité d'une intersection et formule des probabilités totales",
+        "fiabilité d'un test : probabilité conditionnelle P_T(M)",
+        "fonction de p et inéquation sur une fraction",
+        "loi binomiale : plus petit n tel que P(X ≥ 1) ≥ 0,99"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie J2 (12 juin) – Ex. 2 : suites géométriques, algorithme Python et convergence",
+      "debut": 23,
+      "fin": 24,
+      "notions": [
+        "suite géométrique de raison 1/2, expression de v_n puis de u_n",
+        "limite d'une suite géométrique",
+        "suite w_n définie par récurrence, démonstration par récurrence de la formule explicite",
+        "correction d'un programme Python (boucle for, indices)",
+        "convergence d'une suite par encadrement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie J2 (12 juin) – Ex. 3 : espace, plans, projeté orthogonal et distances",
+      "debut": 24,
+      "fin": 24,
+      "notions": [
+        "coordonnées de points dans un repère orthonormé",
+        "droite perpendiculaire à un plan, vecteur directeur",
+        "intersection d'une droite et d'un plan",
+        "projeté orthogonal d'un point sur une droite",
+        "plan parallèle, distance"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie J2 (12 juin) – Ex. 4 : température d'une réaction, équation différentielle et intégrale",
+      "debut": 24,
+      "fin": 26,
+      "notions": [
+        "lecture graphique d'une courbe de température",
+        "solution d'une équation différentielle y' + 0,5y = f(t), détermination des constantes a et b",
+        "dérivée d'un produit, signe de la dérivée, tableau de variations",
+        "théorème de la bijection et unique solution de f(t) = 40",
+        "valeur moyenne d'une fonction, intégration par parties"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers J1 (12 juin) – Ex. 1 : caisses automatiques, probabilité de Bayes et loi binomiale",
+      "debut": 27,
+      "fin": 28,
+      "notions": [
+        "arbre pondéré, probabilités d'intersection et probabilité d'une erreur",
+        "formule des probabilités totales",
+        "probabilité conditionnelle inverse (Bayes) : contrôle total sachant une erreur",
+        "loi binomiale B(15 ; 0,165) : P(X = 5), P(X ≥ 1), nombre de contrôles",
+        "espérance, variance et inégalité de Bienaymé-Tchebychev sur une somme de lois binomiales"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers J1 (12 juin) – Ex. 2 : questionnaire à choix multiple, droites, plans et angles",
+      "debut": 28,
+      "fin": 29,
+      "notions": [
+        "positions relatives de deux droites (parallèles, perpendiculaires, non coplanaires)",
+        "position d'une droite par rapport à un plan",
+        "position relative de deux plans (sécants, perpendiculaires, parallèles)",
+        "angle géométrique entre deux vecteurs (produit scalaire)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers J1 (12 juin) – Ex. 3 : fonction logarithme, bijection et algorithme de dichotomie",
+      "debut": 29,
+      "fin": 30,
+      "notions": [
+        "dérivée de ln(x + 1) et de x², tableau de variations",
+        "théorème de la bijection, unicité d'une solution de h(x) = 0",
+        "lecture d'un algorithme Python (boucle while, pas de 10⁻ⁿ)",
+        "suite récurrente u_{n+1} = f(u_n) : encadrement par récurrence et convergence",
+        "identification de la limite comme solution de l'équation f(x) = x"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers J1 (12 juin) – Ex. 4 : équation différentielle linéaire et modèle de croissance",
+      "debut": 30,
+      "fin": 31,
+      "notions": [
+        "solution constante d'une équation différentielle y' + ay = b",
+        "solutions de l'équation homogène y' + ay = 0 sous la forme K e^(−at)",
+        "équation logistique y = 1/p et changement de fonction",
+        "condition initiale et détermination de K",
+        "limite d'une fonction en +∞ et interprétation dans un contexte biologique"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers J2 (13 juin) – Ex. 1 : suites géométriques et récurrente, comparaison de deux populations",
+      "debut": 32,
+      "fin": 33,
+      "notions": [
+        "suite géométrique (u_n) de raison 0,93 : expression en n et limite",
+        "suite récurrente v_{n+1} = f(v_n) avec f(x) = −0,05x² + 1,1x, monotonie de f",
+        "démonstration par récurrence d'un encadrement 2 ≤ v_{n+1} ≤ v_n ≤ 6",
+        "limite ℓ solution de f(ℓ) = ℓ",
+        "inéquation pour trouver une année, programme Python while pour comparer deux suites"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers J2 (13 juin) – Ex. 2 : fonction logistique, tangente, primitive et valeur moyenne",
+      "debut": 33,
+      "fin": 34,
+      "notions": [
+        "fonction f(x) = 1/(a + e^(−bx)), limite en +∞ et interprétation",
+        "coefficient directeur d'une droite et tangente en un point",
+        "dérivée d'une fonction de la forme 1/u, variations de f",
+        "théorème de la bijection, encadrement par deux entiers consécutifs",
+        "primitive et valeur moyenne d'une fonction sur un intervalle"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers J2 (13 juin) – Ex. 3 : dénombrement (base64), loi binomiale et somme de variables",
+      "debut": 34,
+      "fin": 35,
+      "notions": [
+        "p-uplets avec et sans répétition, nombre de séquences de 4 caractères",
+        "principe de la somme et complémentaire (au moins une lettre A)",
+        "loi binomiale B(250 ; 0,01) : paramètres, probabilité P(X = 0)",
+        "espérance et variance d'une somme de variables indépendantes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers J2 (13 juin) – Ex. 4 : points non alignés, vecteur normal et plan",
+      "debut": 35,
+      "fin": 35,
+      "notions": [
+        "points alignés ou non alignés (vecteurs colinéaires)",
+        "vecteur normal à un plan, équation cartésienne d'un plan à partir de trois points",
+        "plan et droite : intersection, droite incluse dans un plan",
+        "position de trois plans dans l'espace"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole J1 (17 juin) – Ex. 1 : groupes sanguins, probabilités totales et loi binomiale",
+      "debut": 36,
+      "fin": 37,
+      "notions": [
+        "arbre pondéré à compléter, probabilités d'intersections",
+        "probabilité d'un événement contraire et probabilités totales",
+        "probabilité conditionnelle P_O(R) et probabilité d'un donneur universel",
+        "loi binomiale B(100 ; p) : paramètres, P(X ≤ 7) avec arrondi",
+        "espérance et variance de la moyenne M_N d'un échantillon, inégalité de Bienaymé-Tchebychev"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole J1 (17 juin) – Ex. 2 : fonction logarithme au carré, lectures graphiques et aire",
+      "debut": 37,
+      "fin": 39,
+      "notions": [
+        "lecture graphique : nombre dérivé, signe de f'' et nombre de solutions de f'(x) = 0",
+        "équation du second degré en ln(x), limite de f en +∞",
+        "dérivées première et seconde, convexité, point d'inflexion",
+        "équation de tangente, position d'une courbe par rapport à sa tangente",
+        "primitive et intégration par parties, aire entre une courbe et une tangente"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole J1 (17 juin) – Ex. 3 : droites et plans de l'espace (vrai ou faux)",
+      "debut": 39,
+      "fin": 40,
+      "notions": [
+        "représentation paramétrique d'une droite passant par deux points",
+        "vecteur normal d'un plan et plan contenant un point",
+        "droites non coplanaires",
+        "distance d'un point à un plan, formule et calcul"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole J1 (17 juin) – Ex. 4 : modèle discret et continu de la posidonie (suite et équation différentielle)",
+      "debut": 40,
+      "fin": 41,
+      "notions": [
+        "suite récurrente u_{n+1} = h(u_n), monotonie et démonstration par récurrence",
+        "convergence d'une suite et limite par passage à la limite",
+        "algorithme Python avec while pour trouver un seuil",
+        "équation différentielle y' = 0,02 y (15 − y) et changement de fonction g = 1/f",
+        "solution d'une équation linéaire du premier ordre, détermination de la fonction f"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie J1 (17 juin) – Ex. 1 : allergies, probabilités et loi binomiale, moyenne d'échantillon",
+      "debut": 42,
+      "fin": 43,
+      "notions": [
+        "arbre de probabilités, probabilité d'une intersection et probabilité conditionnelle",
+        "loi binomiale B(100 ; p) : justification et P(X ≥ 10)",
+        "espérance et variance d'une moyenne M_20 de variables indépendantes",
+        "inégalité de concentration pour encadrer une moyenne"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie J1 (17 juin) – Ex. 2 : droites, plans et distances dans l'espace (trajectoires d'avions)",
+      "debut": 43,
+      "fin": 44,
+      "notions": [
+        "projeté d'un point sur le plan Oxy (point d'intersection avec le sol)",
+        "représentation paramétrique d'une droite et vecteur directeur",
+        "plan orthogonal à une droite passant par un point, équation cartésienne",
+        "intersection d'une droite et d'un plan, distance entre deux points",
+        "conversion d'unités (milles nautiques, mètres)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie J1 (17 juin) – Ex. 3 : fonctions x^n e^(−x), intégrales et suite de convergence",
+      "debut": 44,
+      "fin": 45,
+      "notions": [
+        "dérivée de x^n e^(−x), tableau de variations sur [0 ; +∞[",
+        "suite d'intégrales I_n, monotonie et encadrement par comparaison de fonctions",
+        "convergence d'une suite et démonstration par l'absurde de la limite",
+        "intégration par parties pour relier I_(n+1) et I_n",
+        "lecture d'un algorithme Python (liste de termes)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie J1 (17 juin) – Ex. 4 : vrai ou faux (EDO, dénombrement, suite, produit scalaire, convexité)",
+      "debut": 45,
+      "fin": 46,
+      "notions": [
+        "solutions d'une équation différentielle y' = ay + b",
+        "combinaisons et dénombrement de groupes",
+        "suite avec cosinus, divergence vers +∞",
+        "produit scalaire et mesure d'un angle géométrique",
+        "convexité d'une fonction à partir du signe de la dérivée seconde"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole J2 (18 juin) – Ex. 1 : centre de roller, arbre pondéré, loi binomiale et Bienaymé-Tchebychev",
+      "debut": 48,
+      "fin": 49,
+      "notions": [
+        "arbre pondéré et probabilité d'une intersection",
+        "formule des probabilités totales",
+        "probabilité conditionnelle de l'événement contraire",
+        "loi binomiale : paramètres et espérance",
+        "somme de variables indépendantes (espérance et variance), inégalité de Bienaymé-Tchebychev"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole J2 (18 juin) – Ex. 2 : droites sécantes, plan (ABC) et point projeté",
+      "debut": 49,
+      "fin": 50,
+      "notions": [
+        "droites sécantes en un point (système d'équations paramétriques)",
+        "vecteur normal à un plan, équation cartésienne d'un plan",
+        "points coplanaires",
+        "projeté orthogonal d'un point sur un plan et distance d'un point à un plan",
+        "vecteurs colinéaires, égalité de vecteurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole J2 (18 juin) – Ex. 3 : suites, lecture graphique de convexité et inégalité logarithmique",
+      "debut": 50,
+      "fin": 51,
+      "notions": [
+        "limite d'une suite rationnelle en n",
+        "suite w_n définie par récurrence linéaire, démonstration par récurrence d'une minoration",
+        "lecture graphique : tangente horizontale, convexité, rôle de la tangente",
+        "inégalité ln(x) − x + 1 ≤ 0 et étude de fonction"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole J2 (18 juin) – Ex. 4 : freinage d'un chariot, équation différentielle et distance parcourue",
+      "debut": 51,
+      "fin": 53,
+      "notions": [
+        "lecture graphique d'une distance, tangente, asymptote et vitesse",
+        "solutions d'une équation différentielle y' + 0,6y = e^(−0,6t)",
+        "solution particulière t·e^(−0,6t) et vérification d'une solution",
+        "dérivée d'un produit, tableau de variations, limite en +∞",
+        "primitive par intégration par parties pour calculer une distance"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie J2 (18 juin) – Ex. 1 : donnée binaire, probabilités de transmission, arbre et récurrence",
+      "debut": 54,
+      "fin": 55,
+      "notions": [
+        "arbre de probabilités sur plusieurs étapes, probabilité d'un événement V_3",
+        "probabilité conditionnelle P_(V3)(V2)",
+        "suite p_(n+1) = 0,8 p_n + 0,1 et formule explicite par récurrence",
+        "limite d'une suite géométrique et interprétation",
+        "algorithme Python de simulation avec rand()"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie J2 (18 juin) – Ex. 2 : fonction x ln(x − 2), étude complète et tangente",
+      "debut": 55,
+      "fin": 56,
+      "notions": [
+        "limite à droite en 2 et asymptote verticale, lecture graphique",
+        "équation f(x) = 0 avec un logarithme",
+        "dérivée d'un produit avec un logarithme, dérivée de la dérivée (variations de g)",
+        "signe de g sur ]2 ; +∞[ et sens de variation de f",
+        "convexité, point d'inflexion et nombre de tangentes de coefficient donné"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie J2 (18 juin) – Ex. 3 : plan (ABC), triangle rectangle, projeté et volume de tétraèdre",
+      "debut": 56,
+      "fin": 57,
+      "notions": [
+        "triangle rectangle : produit scalaire nul",
+        "vecteur normal et équation cartésienne d'un plan",
+        "droite orthogonale à un plan et projeté orthogonal d'un point",
+        "distance et volume d'un tétraèdre (1/3 × aire de base × hauteur)",
+        "position relative d'une droite et d'un plan (sécants ou parallèles)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie J2 (18 juin) – Ex. 4 : vrai ou faux (dénombrement, intégrale, EDO, suite)",
+      "debut": 57,
+      "fin": 58,
+      "notions": [
+        "arrangements et combinaisons (3-uplets d'éléments distincts)",
+        "intégration par parties pour ∫ x ln x dx",
+        "vérification d'une solution d'une équation différentielle y' = 2y − e^x",
+        "suite u_n = (x − 1)e^n + cos(n) et limite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 2 septembre – Ex. 1 : permis de conduire, probabilités totales, loi binomiale et Bienaymé-Tchebychev",
+      "debut": 59,
+      "fin": 60,
+      "notions": [
+        "arbre de probabilités et formule des probabilités totales",
+        "probabilité conditionnelle et formule de Bayes",
+        "loi binomiale B(10 ; 0,747) : P(X ≥ 6), espérance et variance",
+        "somme de variables aléatoires indépendantes (Z = X + Y)",
+        "inégalité de Bienaymé-Tchebychev pour encadrer un nombre de réussites"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 2 septembre – Ex. 2 : modèles d'évolution d'une population (EDO, logistique)",
+      "debut": 60,
+      "fin": 61,
+      "notions": [
+        "équation différentielle linéaire y' = 0,05y − 0,5 avec condition initiale",
+        "comparaison d'un modèle avec des données de tableau",
+        "fonction logistique f(x) = 800/(1 + 15e^(−0,05x)), limite en +∞",
+        "dérivées première et seconde d'une fonction exponentielle composée, convexité et point d'inflexion",
+        "résolution d'une inéquation avec logarithme (x ≤ 20 ln 15)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 2 septembre – Ex. 3 : suite u_(n+1) = 2 + ln(u_n² − 3), monotonie et convergence (Python)",
+      "debut": 61,
+      "fin": 63,
+      "notions": [
+        "suite récurrente, lecture et écriture de programme Python (boucle for, liste)",
+        "conjecture de monotonie et de convergence à partir de sorties de programme",
+        "monotonie de g et démonstration par récurrence d'un encadrement",
+        "théorème de la bijection, deux solutions de f(x) = 0 avec tableau de variations donné",
+        "limite ℓ solution de f(ℓ) = 0"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie 2 septembre – Ex. 4 : vrai ou faux (intégrale, coefficients binomiaux, plans et droites)",
+      "debut": 63,
+      "fin": 64,
+      "notions": [
+        "primitive et intégrale de x ln x",
+        "égalité de coefficients binomiaux",
+        "intersection de deux droites paramétrées et point d'une droite",
+        "plan médiateur d'un segment : milieu et vecteur normal",
+        "distance d'un point à un plan"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie 5 septembre – Ex. 1 : fonction x e^(−2x), dérivée, EDO, convexité et aire (vrai ou faux)",
+      "debut": 65,
+      "fin": 65,
+      "notions": [
+        "dérivée d'un produit avec une exponentielle",
+        "vérification d'une solution d'une équation différentielle y' + 2y = e^(−2x)",
+        "convexité sur un intervalle à partir de la dérivée seconde",
+        "unicité d'une solution d'une équation f(x) = −1 (tableau de variations)",
+        "intégrale et aire d'un domaine"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie 5 septembre – Ex. 2 : droite d'Euler d'un triangle dans un cube (repérage, plan, cercle circonscrit)",
+      "debut": 65,
+      "fin": 66,
+      "notions": [
+        "repère orthonormé dans un cube, coordonnées de points milieux",
+        "représentation paramétrique de droites sécantes et point d'intersection",
+        "vecteur normal et équation cartésienne du plan (ABG)",
+        "triangle rectangle et produit scalaire",
+        "centre du cercle circonscrit, centre de gravité, orthocentre et alignement"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie 5 septembre – Ex. 3 : QCM au hasard, loi binomiale et transformation affine",
+      "debut": 66,
+      "fin": 67,
+      "notions": [
+        "loi binomiale B(10 ; 1/4) : paramètres, P(X = 5) et espérance",
+        "interprétation de l'espérance dans un contexte de réponses au hasard",
+        "Y = 1,5X − 5 : transformation affine d'une variable aléatoire",
+        "espérance d'une variable affine"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie 5 septembre – Ex. 4 : chaîne de deux états, suite géométrique et limite",
+      "debut": 67,
+      "fin": 68,
+      "notions": [
+        "arbre pondéré et probabilité d'un événement à partir d'une probabilité initiale",
+        "suite p_(n+1) = −0,4 p_n + 0,7, suite auxiliaire géométrique u_n = p_n − 0,5",
+        "expression explicite de p_n et limite",
+        "démonstration par récurrence de la formule générale (1 − 2x)^(n−1)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 9 septembre – Ex. 1 : équation différentielle, glycémie et intégrale moyenne",
+      "debut": 69,
+      "fin": 70,
+      "notions": [
+        "équation différentielle y' + 0,4y = e^(−0,4t) : solution particulière, solutions générales",
+        "dérivée d'un produit et tableau de variations sur [0 ; 6]",
+        "théorème de la bijection et unicité de la solution de f(t) = 0,7",
+        "intégration par parties et valeur moyenne d'une fonction",
+        "interprétation d'une solution d'EDO pour calculer une intégrale"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 9 septembre – Ex. 2 : cube, orthogonalité, plan et volume de pyramide",
+      "debut": 70,
+      "fin": 71,
+      "notions": [
+        "vecteurs orthogonaux dans un cube, triangle rectangle",
+        "coplanarité de quatre points et vecteur normal à un plan",
+        "projeté orthogonal d'un point sur un plan (J milieu d'une face)",
+        "volume d'une pyramide ou d'un tétraèdre (1/3 × aire × hauteur)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 9 septembre – Ex. 3 : deux suites convergeant vers la même limite (racine et homographie)",
+      "debut": 71,
+      "fin": 72,
+      "notions": [
+        "fonction racine carrée, tableau de variations de f(x) = √(3x − 2)",
+        "suite u_(n+1) = f(u_n), récurrence d'encadrement et convergence",
+        "suite v_(n+1) = 3 − 2/v_n et suite géométrique w_n = (v_n − 1)/(v_n − 2)",
+        "expression explicite de v_n et limite",
+        "algorithme Python (boucle while avec seuil), inéquation pour un rang n"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 9 septembre – Ex. 4 : codes à 4 chiffres, probabilités, loi binomiale et espérance (vrai ou faux)",
+      "debut": 72,
+      "fin": 73,
+      "notions": [
+        "dénombrement de codes sans répétition, premier chiffre non nul",
+        "probabilité conditionnelle et probabilité d'un événement contraire",
+        "loi binomiale B(12 ; p) : P(X = 6)",
+        "loi de probabilité d'une variable discrète et espérance"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 10 septembre – Ex. 1 : El Niño, loi binomiale et suite d'un modèle de Markov",
+      "debut": 74,
+      "fin": 75,
+      "notions": [
+        "loi binomiale B(10 ; 0,4) : justification et P(X = 2), P(X ≤ 2)",
+        "arbre pondéré et probabilités conditionnelles pour une suite d'années",
+        "suite p_(n+1) = 0,2 p_n + 0,3, conjecture de monotonie et de limite",
+        "démonstration par récurrence d'un majorant et de la monotonie",
+        "suite auxiliaire géométrique u_n = p_n − 3/8 et limite"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 10 septembre – Ex. 2 : dénombrement, fonction trigonométrique, primitive et EDO (vrai ou faux)",
+      "debut": 75,
+      "fin": 75,
+      "notions": [
+        "combinaisons : groupes de quatre élèves avec deux filles et deux garçons",
+        "dérivée d'une fonction sinus et équation de tangente",
+        "vérification d'une primitive",
+        "vérification d'une solution d'EDO et condition initiale",
+        "convexité d'une solution d'une équation différentielle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 10 septembre – Ex. 3 : fonction logarithme, aire d'un rectangle et algorithme de seuil",
+      "debut": 76,
+      "fin": 77,
+      "notions": [
+        "résolution d'une inéquation du second degré et signe d'une fonction logarithme",
+        "aire d'un rectangle défini par une courbe, maximum d'une fonction",
+        "dérivée d'une fonction composée (log et polynôme)",
+        "lecture et complétion d'un algorithme Python (boucle while, incrément de 0,1)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole 10 septembre – Ex. 4 : plans médiateurs, intersection de plans et point équidistant",
+      "debut": 78,
+      "fin": 78,
+      "notions": [
+        "points alignés ou non alignés, équation cartésienne d'un plan (ABC)",
+        "plan médiateur d'un segment : milieu et vecteur normal",
+        "intersection de deux plans et représentation paramétrique d'une droite",
+        "point équidistant de quatre points non coplanaires"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud J1 (13 novembre) – Ex. 1 : restaurant universitaire, chaîne de Markov à deux états",
+      "debut": 79,
+      "fin": 80,
+      "notions": [
+        "arbre pondéré et probabilités conditionnelles (végétarien, non végétarien)",
+        "formule des probabilités totales appliquée à p_3",
+        "suite p_(n+1) = 0,2 p_n + 0,7, justification par un arbre",
+        "lecture d'un programme Python (boucles for, liste des termes)",
+        "démonstration par récurrence de la formule explicite p_n = 0,125 × 0,2^(n−1) + 0,875 et limite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud J1 (13 novembre) – Ex. 2 : dénombrement et probabilités (vrai ou faux)",
+      "debut": 80,
+      "fin": 80,
+      "notions": [
+        "combinaisons : poignées de mains et podiums",
+        "somme de deux variables aléatoires indépendantes, loi de la somme",
+        "loi binomiale et probabilité conditionnelle (au moins 18 réussites sachant au moins 15)",
+        "justification d'une affirmation numérique sur une loi binomiale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud J1 (13 novembre) – Ex. 3 : concentration d'un médicament, EDO et valeur moyenne",
+      "debut": 80,
+      "fin": 82,
+      "notions": [
+        "lecture graphique : maximum, inéquation f(t) ≥ 1 et convexité",
+        "équation différentielle y' + y = 5e^(−t), solutions de l'équation homogène",
+        "solution de la forme at e^(−t) et détermination de la constante a",
+        "théorème de la bijection et résolution de f(t) = 1 par encadrement",
+        "valeur moyenne d'une fonction sur un intervalle, intégration par parties"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud J1 (13 novembre) – Ex. 4 : vecteurs, plan (ABC) et aire d'un triangle dans l'espace",
+      "debut": 82,
+      "fin": 82,
+      "notions": [
+        "représentation paramétrique d'une droite et points d'une droite",
+        "vecteur normal d'un plan et équation cartésienne du plan (ABC)",
+        "orthogonalité d'une droite et d'un plan (droite (OH))",
+        "produit scalaire et aire d'un triangle dans l'espace"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud J2 (14 novembre) – Ex. 1 : tennis, probabilités conditionnelles, loi binomiale et Bienaymé-Tchebychev",
+      "debut": 83,
+      "fin": 84,
+      "notions": [
+        "arbre pondéré et formule des probabilités totales",
+        "probabilité d'une intersection et probabilité conditionnelle",
+        "loi binomiale B(20 ; 0,85) : P(X ≤ 18), probabilité de l'événement contraire",
+        "espérance de la moyenne M_n et inégalité de Bienaymé-Tchebychev",
+        "événements indépendants"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud J2 (14 novembre) – Ex. 2 : QCM dans l'espace (droites, plans, coplanarité)",
+      "debut": 84,
+      "fin": 84,
+      "notions": [
+        "droites parallèles, orthogonales ou sécantes à partir de vecteurs directeurs",
+        "position d'une droite par rapport à un plan (incluse, parallèle, sécante)",
+        "points coplanaires et colinéarité de vecteurs",
+        "plans sécants et droite intersection"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud J2 (14 novembre) – Ex. 3 : suite de logarithmes, suite géométrique et algorithme de seuil",
+      "debut": 85,
+      "fin": 85,
+      "notions": [
+        "suite v_(n+1) = ln(−1 + 2e^(v_n)), premier terme et lecture d'un tableur",
+        "conjecture de monotonie et démonstration par récurrence",
+        "suite géométrique w_n = −1 + e^(v_n) et expression v_n = ln(1 + 3 × 2ⁿ)",
+        "limite d'une suite à partir de son expression explicite",
+        "algorithme Python (boucle while avec seuil S)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud J2 (14 novembre) – Ex. 4 : dénombrement, équation différentielle et étude de fonction",
+      "debut": 86,
+      "fin": 87,
+      "notions": [
+        "couples d'entiers relatifs sans remise et discriminant d'une équation du second degré",
+        "probabilité d'un événement et contraire",
+        "solutions de l'équation homogène y' + 10y = 0 et solution particulière",
+        "limite en −∞, tangentes horizontales et tableau de variations",
+        "primitive et intégrale définie d'une fonction exponentielle composée"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie J1 (20 novembre) – Ex. 1 : urnes et billets, probabilités totales, espérance et variance",
+      "debut": 88,
+      "fin": 89,
+      "notions": [
+        "arbre pondéré à compléter et formule des probabilités totales",
+        "probabilité conditionnelle (probabilité qu'une boule soit B sachant un billet de 10 €)",
+        "espérance et variance d'une variable discrète (gain)",
+        "somme de variables indépendantes et variance de Y = X_1 + X_2",
+        "inégalité de Bienaymé-Tchebychev pour une somme de 100 variables"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie J1 (20 novembre) – Ex. 2 : tétraèdre, triangle rectangle, distance et volume",
+      "debut": 89,
+      "fin": 89,
+      "notions": [
+        "triangle rectangle dans l'espace, produit scalaire nul",
+        "équation cartésienne d'un plan à partir de trois points",
+        "projeté orthogonal d'un point sur un plan et distance",
+        "volume d'une pyramide (1/3 × aire de base × hauteur)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie J1 (20 novembre) – Ex. 3 : suites d'intégrales, convergence et algorithme Python",
+      "debut": 90,
+      "fin": 91,
+      "notions": [
+        "fonction f_n(x) = x^n e^(1−x) sur [0 ; 1], dérivée et tableau de variations",
+        "suite d'intégrales u_n : encadrement, monotonie et convergence",
+        "intégration par parties et relation u_(n+1) = (n + 1) u_n − 1",
+        "majoration u_n ≤ e/(n+1) et limite par encadrement",
+        "complétion d'un script Python (boucle for, initialisation)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie J1 (20 novembre) – Ex. 4 : vrai ou faux (limite, EDO, suite décroissante, convexité, anagrammes)",
+      "debut": 91,
+      "fin": 91,
+      "notions": [
+        "limite de ln(x) − x² en +∞",
+        "vérification d'une solution d'une équation différentielle",
+        "suite définie par u_(n+1) = g(u_n) et sens de variation",
+        "convexité d'une fonction polynomiale à partir de la dérivée seconde",
+        "permutations et anagrammes d'un mot"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie J2 (21 novembre) – Ex. 1 : cube, point d'intersection, orthogonalité et vrai ou faux",
+      "debut": 92,
+      "fin": 92,
+      "notions": [
+        "repère (A ; AB, AD, AE) dans un cube et coordonnées de points",
+        "triangle rectangle et produit scalaire",
+        "droites sécantes ou non coplanaires",
+        "vecteurs normaux et plans (FAC)",
+        "dénombrement des segments joignant deux sommets (combinaisons)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie J2 (21 novembre) – Ex. 2 : aires, probabilités, espérance, variance et somme de gains",
+      "debut": 93,
+      "fin": 93,
+      "notions": [
+        "aires de zones délimitées par des droites et une parabole (intégrale)",
+        "arbre pondéré et formule des probabilités totales",
+        "espérance et variance d'une variable discrète de gain",
+        "somme de variables indépendantes, espérance et variance de Y"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie J2 (21 novembre) – Ex. 3 : suite récurrente f(u_n), monotonie, convergence et équation logarithmique",
+      "debut": 94,
+      "fin": 94,
+      "notions": [
+        "fonction f(x) = ln(e^(x/2) + 2) : sens de variation",
+        "démonstration par récurrence d'un encadrement 2 ln 2 ≤ u_(n+1) ≤ u_n",
+        "résolution d'une équation exponentielle du second degré (changement de variable X = e^(x/2))",
+        "limite de la suite à partir des points fixes de f",
+        "vérification d'une équation f(x) = x"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie J2 (21 novembre) – Ex. 4 : fonction ln(x)/x² + 1, variations, asymptotes et distance à une courbe",
+      "debut": 95,
+      "fin": 95,
+      "notions": [
+        "limites en 0 et en +∞, asymptote verticale et horizontale",
+        "dérivée d'un quotient avec logarithme, tableau de variations",
+        "théorème de la bijection et encadrement d'un réel à 0,01 près",
+        "distance d'un point à l'origine et minimum d'une fonction de x",
+        "optimisation d'une distance à une courbe"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Le texte ne contient que les sujets : aucun corrigé n'est extrait, alors que le titre annonce « sujets et corrigés ». Les corrigés sont peut-être derrière les liens bleus de la table des matières ; à vérifier sur l'image des pages ou via le PDF d'origine. Donc corrige_page est null partout. Les formules sont souvent abîmées dans le texte (exposants, fractions, signes × et ÷, indices). Les figures (arbres à compléter, courbes, cubes, tableaux de variations, algorithmes sous forme de figure) ne sont pas dans le texte : pour les exercices « arbre à compléter » et « courbe à lire », revoir l'image de la page. Les pages 96 et 97 sont l'index des notions du cahier, non indexées. Le coupage des sessions suit les pieds de page (« Amérique du Nord 4 », etc.). La table des matières contient quelques coquilles (« Asie – 5 septembre juin 2025 »), sans effet sur les pages. Une note de bas de page (p. 60, Polynésie 2 septembre, ex. 1) signale un énoncé différent du corrigé (« moins de 20 et plus de 40 » au lieu de 21 et 39). Les niveaux sont une estimation : approfondi pour les récurrences, EDO, intégrales, Bienaymé-Tchebychev et les questions de démonstration, classe pour les probabilités simples, les vrai-faux géométriques et le dénombrement de base. Un chapitre = un exercice d'un sujet : les pages sont celles de l'exercice, qui peut en partager une avec le suivant.",
+  "indexe_le": "2026-12-08"
+}

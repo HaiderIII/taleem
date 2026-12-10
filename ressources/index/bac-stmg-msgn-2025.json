@@ -1,0 +1,240 @@
+{
+  "chapitres": [
+    {
+      "titre": "Contexte de l'entreprise et enjeux du dirigeant",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "Stratégie d'entreprise",
+        "Diagnostic stratégique",
+        "Transformation numérique",
+        "Conduite du changement",
+        "Qualité de vie au travail"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Historique et identité de l'entreprise",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "Histoire de l'entreprise",
+        "Transmission d'entreprise",
+        "Patrimoine et labels",
+        "Savoir-faire et compétences",
+        "Culture d'entreprise"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Marché de la reliure et de la restauration : taille, concurrence, clients publics",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "Marché",
+        "Marché de niche",
+        "Concurrence et structure de l'offre",
+        "Positionnement concurrentiel",
+        "Environnement de l'entreprise",
+        "Demande publique et commande publique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ressources humaines, savoir-faire et qualité du travail",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "Ressources et compétences",
+        "Analyse interne",
+        "Formation",
+        "Contrôle qualité",
+        "Climat social",
+        "Rotation du personnel",
+        "Management intergénérationnel"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Stratégie de développement et internationalisation",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "Options stratégiques",
+        "Stratégie de croissance",
+        "Développement international",
+        "Diversification de l'activité",
+        "Pertinence d'une stratégie"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Financement de l'investissement",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "Investissement",
+        "Financement de l'investissement",
+        "Subvention d'investissement",
+        "Augmentation de capital",
+        "Autofinancement",
+        "Modalités de financement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Performance commerciale : chiffre d'affaires et part de marché",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "Chiffre d'affaires",
+        "Taux d'évolution",
+        "Part de marché",
+        "Performance commerciale",
+        "Éléments du marketing"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Seuil de rentabilité et décision d'investissement",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "Charges fixes et charges variables",
+        "Taux de marge sur coût variable",
+        "Seuil de rentabilité en valeur",
+        "Seuil de rentabilité en quantité",
+        "Point mort",
+        "Rentabilité d'un investissement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Performance financière : résultat et équilibre financier",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "Résultat",
+        "Taux de profitabilité",
+        "Analyse fonctionnelle du bilan",
+        "Fonds de roulement net global",
+        "Besoin en fonds de roulement",
+        "Trésorerie nette",
+        "Taux d'endettement",
+        "Capitaux propres"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Risques professionnels et prévention des TMS",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "Risques professionnels",
+        "Troubles musculosquelettiques",
+        "Prévention",
+        "Ergonomie",
+        "Performance sociale",
+        "Absentéisme",
+        "Engagement de la direction"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Motivation et facteurs de mobilisation des salariés",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "Motivation",
+        "Sens du travail",
+        "Implication",
+        "Fédérer les acteurs",
+        "Facteurs externes de motivation",
+        "Relations intergénérationnelles"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Qualité de vie au travail (QVT) et performance globale",
+      "debut": 14,
+      "fin": 14,
+      "notions": [
+        "Qualité de vie au travail",
+        "Stress au travail",
+        "Performance sociale",
+        "Retour sur investissement",
+        "Équilibre vie professionnelle et personnelle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Organisation du travail et outil numérique partagé de planification",
+      "debut": 14,
+      "fin": 14,
+      "notions": [
+        "Organisation du travail",
+        "Planification des tâches",
+        "Coordination",
+        "Contrôle et suivi de l'avancement",
+        "Outil numérique partagé",
+        "Digitalisation des processus",
+        "Limites de l'outil numérique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fichier : sujet seul, 14 pages, sans corrigé (corrige_page à null partout ; le corrigé est sans doute un PDF à part, à indexer séparément). Texte bien extrait : tableaux et chiffres des documents 4 et 6 présents. Points faibles : le camembert « Marché français de la restauration et de la reliure en 2024 » (doc 4, p. 10) n'a pas de texte, donc ses données sont inconnues ; dans le doc 6 (p. 11), les valeurs du graphique de résultat ne sont pas rattachées explicitement aux années dans le texte. Incohérences à signaler aux élèves : CFA créé en 2023 (p. 3) ou en 2022 (p. 7 et p. 9). L'en-tête indique « Lundi 15 2021 », une date erronée pour une session 2025. Les pages 8, 9, 10 et 14 portent plusieurs thèmes, d'où des chapitres qui se recouvrent sur une même page. Le doc 7 est coupé (« [...] ») : le texte est un extrait. Dossier 1 (questions p. 4, docs p. 7 à 9), dossier 2 (questions p. 5, docs p. 10 à 11), dossier 3 (questions p. 6, docs p. 12 à 14).",
+  "indexe_le": "2026-12-08"
+}

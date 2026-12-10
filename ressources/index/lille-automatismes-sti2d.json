@@ -1,0 +1,212 @@
+{
+  "chapitres": [
+    {
+      "titre": "Pourquoi travailler les automatismes (section 1)",
+      "debut": 3,
+      "fin": 4,
+      "notions": [],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Caractéristiques : progression dans l'année (fil rouge, réactivation)",
+      "debut": 5,
+      "fin": 7,
+      "notions": [
+        "suites géométriques (taux d'évolution)",
+        "dérivation (lecture graphique)",
+        "équations de droites (lecture graphique)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Caractéristiques : conception de la banque d'automatismes",
+      "debut": 8,
+      "fin": 9,
+      "notions": [],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Caractéristiques : temporalité (hebdomadaire, 3 à 5 minutes, début ou fin de séance)",
+      "debut": 10,
+      "fin": 10,
+      "notions": [],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Caractéristiques : exemples d'usage en séance",
+      "debut": 11,
+      "fin": 11,
+      "notions": [],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Caractéristiques : supports de présentation et formes des activités",
+      "debut": 12,
+      "fin": 13,
+      "notions": [],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exemple 1 : ritualisation en début de séance (automatismes projetés)",
+      "debut": 14,
+      "fin": 18,
+      "notions": [
+        "loi d'Ohm (U = R × I, isoler R)",
+        "calcul d'un prix après une baisse de 25 %",
+        "équation produit nul, (x − 3)(2x − 1) = 0",
+        "augmenter de 2 % : coefficient multiplicateur 1,02",
+        "suite v_n = 5n − 10, calcul d'un terme",
+        "algorithme Python avec if/else (fonction mystere)",
+        "équation 2x² + 1 = 33",
+        "pourcentage : 20 % de 54 €",
+        "tableau de signes d'une fonction du second degré (lecture graphique)",
+        "parabole : forme factorisée g(x) = −(x − 2)(x + 1)",
+        "calcul numérique avec une formule (puissance P = ½ A ρ v³)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exemple 2 : outils en ligne (Wooclap, Quizlet)",
+      "debut": 19,
+      "fin": 20,
+      "notions": [],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exemple 3 : préparation à la course aux nombres (calcul mental, 9 minutes)",
+      "debut": 21,
+      "fin": 22,
+      "notions": [
+        "fractions : écriture décimale de 1 − 23/100",
+        "multiplication décimale : 3 × 0,8",
+        "factorisation x² − 2x",
+        "fraction d'un nombre : trois quarts de 60",
+        "priorités des opérations : 12 − 2 × 8",
+        "proportionnalité : 4 m coûtent 4,40 €, prix de 6 m",
+        "pourcentage : 20 % de 42",
+        "puissances de 10 : 10³ + 10⁻¹",
+        "fonction f(a) = a × a − 10 (script Python), calcul de calcul(4)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Caractéristiques : restitutions des élèves (orales, ardoise, cahier, numériques)",
+      "debut": 23,
+      "fin": 23,
+      "notions": [],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Évaluation : comment évaluer les automatismes (professeur et auto-évaluation)",
+      "debut": 24,
+      "fin": 25,
+      "notions": [],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exemple de début d'évaluation : DS n°6 de 1re STI2D, polynômes de degré 2",
+      "debut": 26,
+      "fin": 26,
+      "notions": [
+        "équation x² = 3 dans ℝ",
+        "vérifier si 3 est racine de 2x² − 5x − 6",
+        "racines d'un polynôme factorisé −2(x + 5)(x − 1)",
+        "axe de symétrie d'une parabole, forme factorisée y = 5(x − 2)(x + 4)",
+        "développer et réduire −3(x − 3)(x + 2)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exemple d'interrogation flash de fin de semaine (mini-interro 1re STI2D)",
+      "debut": 27,
+      "fin": 27,
+      "notions": [
+        "addition de fractions, forme irréductible : 1/4 + 5/3",
+        "pourcentage : 20 % de 35 €",
+        "développer et réduire (x + 3)(x − 7)",
+        "antécédents par lecture graphique",
+        "image d'un nombre par g(x) = 2x² − 4"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Exemple d'auto-évaluation en début de séquence : TD11 suites géométriques",
+      "debut": 28,
+      "fin": 28,
+      "notions": [
+        "proportions : 30 % de 20, 25 % de 60, 50 % de 11,5, 1 % de 12, 75 % de 600, 62 % de 200",
+        "coefficient multiplicateur : augmenter de 11 %, diminuer de 34 %, augmenter de 1,5 %, diminuer de 8 %",
+        "taux d'évolution (suites géométriques)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Document de formation des enseignants (méthode), pas un recueil d'exercices. La moitié des pages est de la méthode : elles ont peu de notions à reprendre dans une fiche, d'où les listes vides. Les exercices utilisables sont presque tous en image (diapos p15-18, sujet p22, DS p26, interro p27, TD11 p28) ; leurs notions ont été lues sur les images, pas sur le texte. Les diagrammes p6, 8, 10, 12, 13 et 23 ont été lus en image, sans texte utile. Aucun corrigé dans le PDF (corrige_page à null partout) : les réponses des exercices sont à faire ou à vérifier avant publication. Pages 1 (couverture) et 2 (sommaire) non indexées. Les classes sont 1re STI2D, Techno et Tle en général ; les exemples viennent de 1re STI2D et 1re Techno.",
+  "indexe_le": "2026-12-08"
+}

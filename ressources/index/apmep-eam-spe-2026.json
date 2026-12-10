@@ -1,0 +1,195 @@
+{
+  "chapitres": [
+    {
+      "titre": "Pourcentages et proportionnalité",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "pourcentage d'augmentation : coefficient multiplicateur (hausse de 15 %)",
+        "retrouver un total à partir d'une partie (75 % des élèves)",
+        "tableau de proportionnalité, quotient (images par seconde)",
+        "conversion d'unités de durée (minute, seconde)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul littéral : développement et identités remarquables",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "développer (a − b)² : identité remarquable",
+        "forme développée d'une expression"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions affines : équation d'une droite",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "équation réduite y = ax + b",
+        "coefficient directeur, lecture graphique dans un repère (O, I, J)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Puissances de 10 et ordres de grandeur",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "puissances de 10, exposants négatifs",
+        "règles de calcul sur les puissances (produit, quotient, puissance d'une puissance)",
+        "ordre de grandeur d'un quotient",
+        "écriture scientifique"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonction du second degré : forme canonique et courbe",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "forme canonique a(x − α)² + β",
+        "sommet d'une parabole",
+        "appartenance d'un point à une courbe (remplacer x et vérifier y)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités conditionnelles et arbres pondérés",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "arbre pondéré : compléter les pointillés",
+        "événements contraires",
+        "probabilité d'une intersection, P(T ∩ A) = P(T) × P_T(A)",
+        "probabilité conditionnelle P_B(A) = P(A ∩ B) / P(B)",
+        "probabilité d'un événement par lecture de l'énoncé",
+        "réponse sous forme de fraction irréductible"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équation du second degré et discriminant (avec paramètre)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "équation du second degré ax² + bx + c = 0",
+        "discriminant Δ et nombre de solutions",
+        "paramètre dans une équation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Suites géométriques",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "suite géométrique, raison",
+        "reconnaître une suite géométrique par le quotient u(n+1)/u(n) constant",
+        "expression explicite d'une suite géométrique (puissances)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Dérivation, tangente et fonction exponentielle",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "équation de la tangente en a : y = f'(a)(x − a) + f(a)",
+        "nombre dérivé",
+        "fonction exponentielle, e⁰ = 1",
+        "appartenance d'un point à une droite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Repérage et vecteurs dans le plan",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "coordonnées d'un vecteur (KP = P − K)",
+        "norme d'un vecteur dans un repère orthonormé",
+        "lecture de coordonnées sur une figure"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Produit scalaire et angle",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "produit scalaire dans un repère (coordonnées)",
+        "produit scalaire et angle : KP · KM = KP × KM × cos(angle)",
+        "angle de π/3 et valeur du cosinus"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équation avec racine carrée et vérification d'une solution",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "équation avec racine carrée",
+        "identités remarquables (a + b)²",
+        "vérifier qu'un nombre est solution d'une équation (valeur exacte avec √3)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul, 5 pages, sans corrigé : le corrigé est un PDF à part (apmep-eam-spe-2026-corrige), à indexer séparément ; corrige_page reste null ici. Texte bien extrait, mais l'extraction perd les barres : la question 4 (p. 3) écrit P(T ∩ A) = 0,05 alors que le résultat attendu est P(T̄ ∩ A) = 0,05 (bicyclette électrique). À vérifier sur l'image de la page avant toute fiche. Figures sans texte : arbre à compléter (p. 3), repère avec la droite (Δ) (p. 2), repère de l'exercice 3 (p. 5) : utiliser `page --image` pour les voir. La partie QCM (p. 1-2) ne demande pas de justification : bonne pour les automatismes, moins pour la rédaction. Le chapitre « Dérivation, tangente et fonction exponentielle » (p. 4) est à signaler : la fonction exponentielle n'est pas un thème de 1re dans tous les programmes ; à garder pour un élève à l'aise. Pas de notion de logique ou de récurrence dans ce sujet.",
+  "indexe_le": "2026-12-08"
+}

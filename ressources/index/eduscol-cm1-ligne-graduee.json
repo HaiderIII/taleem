@@ -1,0 +1,143 @@
+{
+  "chapitres": [
+    {
+      "titre": "Objectifs de la séquence et enjeux de la droite graduée",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "droite graduée",
+        "bornes, graduations, valeur de l'intervalle",
+        "ordinalité et cardinalité des nombres",
+        "linéarité et espace des nombres",
+        "additionner ou soustraire comme se déplacer vers la droite ou la gauche",
+        "variables didactiques : valeurs des bornes, empan, valeur de l'intervalle, place de la réponse"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Placer un nombre sur une droite graduée : exercices 3 et 17 (droites 1 à 14)",
+      "debut": 2,
+      "fin": 6,
+      "notions": [
+        "placer un nombre sur une demi-droite graduée",
+        "lire les bornes et l'empan pour trouver la valeur de l'intervalle",
+        "intervalles de 1, 10, 100 et 1 000",
+        "surcomptage et décomptage de 1 en 1, 10 en 10, 100 en 100, 1 000 en 1 000",
+        "place de la réponse : proche d'une borne, médiane, éloignée",
+        "nombres jusqu'à 10 000"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cibler les difficultés : variables didactiques, droites 2, 4 et 14",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "bornes et graduations pour définir la valeur de l'intervalle",
+        "division de l'empan par le nombre d'intervalles",
+        "comptage, surcomptage et décomptage à partir d'un nombre donné",
+        "ordre de grandeur et vraisemblance de la réponse",
+        "méthode essai-erreur",
+        "numération des milliers"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Objectifs de CM1 et repérage sur la droite graduée : vocabulaire et activités ritualisées",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "vocabulaire : graduations, bornes, intervalles réguliers",
+        "repères spatiaux : lecture de gauche à droite, début, milieu, fin",
+        "placer une fraction ou un entier suivi d'une fraction inférieure à un",
+        "placer un nombre décimal écrit à virgule sur une demi-droite graduée",
+        "repérer un point par un nombre décimal",
+        "compléter une droite graduée : valeurs des bornes ou placement des graduations",
+        "activités ritualisées et retour de l'enseignant"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Stratégies (essai-erreur) et compétences numériques : comptines et écriture chiffrée",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "méthode essai-erreur et engagement dans la tâche",
+        "faire varier le nombre de graduations pour changer la valeur de l'intervalle",
+        "petite et grande comptine",
+        "furet de 10 en 10 à partir d'un nombre qui n'est pas une dizaine",
+        "écriture chiffrée des nombres",
+        "encadrer un nombre à la dizaine ou à la centaine près",
+        "corde à linge bornée"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Numération de 0 à 10 000 et procédures de comptage (fin de CE2)",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "écritures en chiffres, en lettres et à l'oral",
+        "décomposition en milliers, centaines, dizaines et unités",
+        "unités de numération et produit (7 × 1 000 + 4 × 100 + ...)",
+        "nombre qui précède et nombre qui suit",
+        "donner les 15 nombres qui suivent ou qui précèdent",
+        "frise numérique et demi-droite graduée incomplète",
+        "surcomptage, décomptage, ordre de grandeur",
+        "vraisemblance d'un résultat, opérations à comparer sans calcul précis"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calcul mental sur la droite : compléments, sommes, soustractions et rôle du professeur",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "compléments à 10, 100 et 1 000",
+        "tables d'addition et de soustraction",
+        "sommes mentales sans retenue",
+        "ajouter 9 ou 19 à un nombre",
+        "soustraire des dizaines, centaines ou milliers entiers",
+        "additions et soustractions comme déplacements sur la droite",
+        "feedback et régularité des séances ritualisées"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche Éduscol très structurée : 14 droites graduées avec la réponse attendue et le taux de réussite, les variables didactiques (bornes, empan, valeur de l'intervalle, place de la réponse), des pistes de remédiation et des activités ritualisées. Limites pour une fiche élève : le texte extrait ne contient pas les dessins des droites (graduations, flèches), donc leur mise en page n'a pas pu être vérifiée ; seules les bornes et les réponses sont lisibles. Pas de corrigé séparé : les « réponses attendues » sont écrites sur les pages 2 à 6, à côté des droites, donc à masquer avant impression pour les élèves (corrige_page laissé à null pour cette raison). Les pages 1 et 7 à 11 sont destinées au professeur (analyse, pistes, objectifs), pas aux élèves. À relever : sur la droite 1, le document note lui-même qu'il n'y a que 7 graduations entre 920 et 928 pour 8 intervalles ; à garder en tête si on reprend ce modèle. Ce qui manque : pas d'entraînement hors évaluation, pas de droites vierges à compléter ; les ressources pour aller plus loin renvoient vers des sites externes (académie de Toulouse, Mathigon) et une note du CSEN, non reproduits dans le PDF.",
+  "indexe_le": "2026-12-08"
+}

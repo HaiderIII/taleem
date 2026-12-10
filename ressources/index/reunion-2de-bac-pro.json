@@ -1,0 +1,149 @@
+{
+  "chapitres": [
+    {
+      "titre": "Présentation du test de positionnement",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "test de positionnement en début de 2de bac pro (DEPP, depuis 2018)",
+        "test spécifique d'automatismes : 18 items, sans calculatrice",
+        "test sur les domaines : 39 items, calculatrice disponible",
+        "questions fermées à correction automatisée, réponses mélangées, clic uniquement",
+        "durée de passation : 50 min",
+        "repères de début de scolarité, pas une évaluation complète de la classe de seconde"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Compétences mathématiques visées",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "résolution de problèmes issus de situations professionnelles ou de la vie courante",
+        "s'approprier : rechercher, extraire et organiser l'information ; traduire des codages",
+        "analyser/raisonner : émettre des conjectures, proposer une méthode, choisir un modèle, élaborer un algorithme, évaluer des ordres de grandeur",
+        "réaliser : mettre en œuvre les étapes d'une démarche, changer de registre, calculer, faire une simulation, effectuer des procédures courantes",
+        "valider : exploiter et interpréter les résultats, valider ou invalider un modèle, contrôler la vraisemblance, critiquer un résultat et argumenter",
+        "communiquer (compétence sans indicateur détaillé dans le livret)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nombres et calculs",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "représentations d'un nombre : écriture décimale ou fractionnaire, notation scientifique, repérage sur une droite graduée",
+        "comparer, ranger, encadrer des nombres rationnels (décimaux, fractions, notation scientifique)",
+        "ordres de grandeur d'objets",
+        "calculs avec nombres relatifs, fractions, nombres décimaux",
+        "puissances, notation scientifique",
+        "divisibilité : problèmes (engrenages, conjonction de phénomènes)",
+        "calcul littéral : mettre un problème en équation, traduire un programme de calcul ou une aire par une expression algébrique",
+        "structure d'une expression (somme, produit), substitution dans une expression algébrique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Organisation et gestion de données, fonctions",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "lire et interpréter des données brutes, tableaux, diagrammes en bâtons, circulaires, histogrammes",
+        "effectifs, fréquences",
+        "moyenne, médiane, étendue",
+        "reconnaître une situation de proportionnalité ou de non-proportionnalité",
+        "calculer une quatrième proportionnelle, règle de trois",
+        "pourcentages, échelles, agrandissement et réduction",
+        "formule liant deux grandeurs dans une situation de proportionnalité",
+        "passer d'un mode de représentation d'une fonction à un autre (tableau, graphique, formule)",
+        "image d'un nombre et antécédent par une fonction",
+        "modéliser un phénomène continu par une fonction linéaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Espace et géométrie",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "repérer sur une droite graduée, dans le plan muni d'un repère orthogonal, dans un pavé droit, sur une sphère",
+        "reconnaître les solides : pavé droit, cube, prisme, cylindre, pyramide, cône, boule",
+        "grandeurs composées, calculs de périmètre, aire, volume, capacité",
+        "conversions d'unités (longueur, aire, volume, capacité)",
+        "vocabulaire des figures planes simples"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Types de questions : questions flash et tâches intermédiaires",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "questions flash : mémorisation et automatisation, environ 20 secondes",
+        "tâches intermédiaires : raisonnements de deux à trois étapes, 1 à 2 minutes",
+        "types de tâches du document d'accompagnement de cycle 4 (MEN, 2016)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Groupes de maîtrise : seuils de réponses correctes",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "trois groupes : « à besoins », « fragile », « satisfaisant »",
+        "automatismes (18 questions) : à besoins 3 ou moins, fragile 4 à 11, satisfaisant 12 ou plus",
+        "nombres et calculs (24 questions) : à besoins 7 ou moins, fragile 8 à 13, satisfaisant 14 ou plus",
+        "organisation et gestion de données, fonctions (17 questions) : à besoins 4 ou moins, fragile 5 à 10, satisfaisant 11 ou plus",
+        "espace et géométrie (16 questions) : à besoins 4 ou moins, fragile 5 à 9, satisfaisant 10 ou plus",
+        "descriptifs de ce que sait faire chaque groupe (fractions en multiplication, lecture graphique, solides, proportionnalité, mise en équation)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Restitutions de la DEPP",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "restitution globale d'établissement",
+        "restitution individuelle pour les élèves",
+        "restitution par classe pour les enseignants : groupes de maîtrise, réponses détaillées, fichier Excel, fiche de passation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Livret de synthèse pour les enseignants, pas un recueil d'exercices : le PDF ne contient ni les items du test, ni de corrigé, ni d'exemple de fiche. Utile pour savoir ce que le test évalue (domaines, sous-domaines, types de tâches) et à quels seuils de réponses correctes correspond chaque groupe de maîtrise. Pages 1 à 5 bien extraites en texte ; les tableaux de la page 3 sont en colonnes et le texte y est éclaté, à relire. Page 4 commence par un fragment isolé « Sous dom » (reste d'en-tête). Page 6 ne contient que des titres (restitutions) : les captures d'écran de restitutions ne sont pas dans le texte. Pas de corrigé : corrige_page null. Pour fabriquer des exercices, la source reste ailleurs.",
+  "indexe_le": "2026-12-08"
+}

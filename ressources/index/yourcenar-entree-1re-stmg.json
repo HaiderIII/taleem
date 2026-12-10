@@ -1,0 +1,106 @@
+{
+  "chapitres": [
+    {
+      "titre": "Pourcentages",
+      "debut": 3,
+      "fin": 6,
+      "notions": [
+        "taux d'évolution (Q2 − Q1) / Q1, en pourcentage",
+        "coefficient multiplicateur (1 ± t/100) pour augmenter ou diminuer une valeur",
+        "évolutions successives et taux d'évolution global",
+        "évolution réciproque : retrouver la valeur d'avant une baisse ou une hausse",
+        "taux fixe appliqué sur plusieurs années et taux moyen",
+        "lecture d'une série de pourcentages d'évolution annuelle (exercice type BAC)",
+        "arrondis imposés par l'énoncé"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Calculs",
+      "debut": 7,
+      "fin": 10,
+      "notions": [
+        "calcul sur les nombres relatifs (sommes et produits)",
+        "fractions : addition, multiplication, division, simplification",
+        "écriture scientifique et écriture décimale d'un nombre (puissances de 10)",
+        "règles de calcul sur les puissances (produit, quotient, puissance de puissance, exposant négatif)",
+        "racines carrées : simplifier et additionner",
+        "développer et réduire une expression littérale",
+        "identités remarquables (a + b)², (a − b)², (a − b)(a + b)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "3e",
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Fonctions",
+      "debut": 11,
+      "fin": 19,
+      "notions": [
+        "image et antécédent d'un nombre par une fonction",
+        "lecture graphique : résoudre f(x) = k, f(x) = g(x), inéquations du type f(x) ≤ k",
+        "tableau de variations : croissance, décroissance, maximum et minimum",
+        "tableau de signes d'une fonction",
+        "fonctions linéaires et affines : coefficient directeur, droite passant par deux points, point d'intersection de deux droites",
+        "lecture d'un maximum de bénéfice sur une représentation graphique",
+        "lecture d'une fonction polynomiale à partir de son tableau de variations et calculatrice (valeurs approchées)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Statistiques",
+      "debut": 20,
+      "fin": 25,
+      "notions": [
+        "médiane, premier et troisième quartiles, Min et Max",
+        "diagramme en boîte (construction et lecture)",
+        "étendue et écart interquartile",
+        "moyenne d'une série, moyenne d'un tableau d'effectifs",
+        "effectifs, fréquences et pourcentages d'une série qualitative ou quantitative",
+        "histogramme et effectifs cumulés croissants (lecture et tracé)",
+        "comparer deux séries : moyenne et médiane, dispersion, affirmations vraies ou fausses"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 26,
+      "fin": 30,
+      "notions": [
+        "expérience aléatoire, issues et univers",
+        "probabilité d'un événement en situation d'équiprobabilité (0 ≤ p ≤ 1)",
+        "événement contraire : p(Ā) = 1 − p(A)",
+        "réunion et intersection d'événements, p(A ∪ B) = p(A) + p(B) − p(A ∩ B)",
+        "tableau à double entrée et probabilités à partir d'effectifs",
+        "arbre pondéré : tirages successifs sans remise",
+        "lecture de probabilités sur un graphique (bonbons d'un sachet)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte extrait fiable pour les énoncés et la numérotation (30 pages, repères « 1ère STMG » et « P a g e N | 30 » bien placés ; pages 3 à 6 sans numéro de page dans le texte, découpées par les repères et vérifiées avec l'outil page). Aucun corrigé dans le PDF : corrige_page est null partout. Les figures ne passent pas dans le texte : graphiques des ex. 16, 17, 19, 22 et 33 (sachet de bonbons), tableau de variations de l'ex. 20, tableaux de données des ex. 21, 23, 25, 26, 27, 28 et 29 (une partie des chiffres seulement). Formules mal extraites (fractions, exposants, indices) : ex. 9 à 15, 18, 20, 21, 22 ; à relire sur le PDF avant toute fiche. Coquilles de mise en page : deux « A » à l'ex. 15, lettres E en double (ex. 13 et 14), deux « Partie 4 » (Statistiques et Probabilités). Les classes et niveaux sont déduits du contenu des exercices, pas du programme officiel. Le livret mélange révisions de collège (Calculs, pourcentages de base) et notions de 2de/1re.",
+  "indexe_le": "2026-12-08"
+}

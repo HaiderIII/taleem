@@ -1,0 +1,365 @@
+{
+  "chapitres": [
+    {
+      "titre": "Préambule : rôle des maths et de la physique-chimie en lycée professionnel",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "compétences communes : s'approprier, analyser-raisonner, réaliser, valider, communiquer",
+        "démarche scientifique",
+        "situations-problèmes issues de la vie courante ou professionnelle",
+        "travail expérimental avec ou sans outils numériques",
+        "trace écrite",
+        "développement durable et transition écologique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Baccalauréat professionnel : horaires et programmes",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "horaires minimums : maths 2 h en 2de, 2 h en 1re, 2,5 h en Tle ; physique-chimie 1,5 h",
+        "co-intervention",
+        "groupes à effectifs réduits en maths (au moins 15 % de l'horaire complémentaire pour français et maths)",
+        "programmes de maths et de physique-chimie 2de, 1re et Tle (arrêtés, non reproduits)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Ressources d'accompagnement (bac pro)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "maths : automatismes ; vocabulaire ensembliste et logique ; algorithmique et programmation ; outils de positionnement à mi-parcours",
+        "physique-chimie : variabilité de la mesure (télémètre d'un robot) ; mesures et incertitudes",
+        "physique-chimie : déploiement automatique de store ; allumage automatique des phares ; étude d'un capteur photographique",
+        "physique-chimie : combustion des hydrocarbures ; effet de serre atmosphérique ; stockage de l'énergie électrique ; matières plastiques ; dosages et extraction",
+        "physique-chimie : poussée d'Archimède ; relation de Pascal ; loi de Boyle-Mariotte ; absorption infrarouge",
+        "physique-chimie : moteur électrique continu ; moteurs asynchrones ; échelle de teinte par photométrie",
+        "ressources pour les groupes à effectif réduit et pour le parcours poursuite d'études (liens non reproduits)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "2de",
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Groupements de spécialités : maths et physique-chimie (bac pro)",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "groupement de mathématiques (B ou C) et de physique-chimie (1 à 6) selon la spécialité",
+        "première session et dernière session de chaque spécialité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Bac pro : évaluation en contrôle en cours de formation (CCF)",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "maths : 2 situations de 45 min notées sur 10, sondage probant sur capacités et connaissances",
+        "maths : questions avec outils numériques en présence de l'examinateur (simulation, algorithmes, conjectures, vraisemblance)",
+        "physique-chimie : 2 situations de 60 min max, protocole expérimental, matériel, sécurité",
+        "physique-chimie : précision des mesures, vocabulaire, symboles, grandeurs et unités, relations quantitatives",
+        "physique-chimie : interprétation et validation des résultats, fiche de résultats"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Bac pro : évaluation ponctuelle (maths et physique-chimie)",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "maths : 1 h, 2 ou 3 exercices à difficulté progressive, une question avec outils numériques (logiciels, calculatrice)",
+        "physique-chimie : 1 h, sujet à dominante expérimentale avec expériences éventuellement assistées par ordinateur",
+        "physique-chimie : restitution d'un protocole, observations, interprétation, ordre de grandeur, unités"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Bac pro : fiche individuelle d'évaluation",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "compétences : s'approprier, analyser-raisonner, réaliser, valider, communiquer",
+        "capacités détaillées par compétence (rechercher et organiser l'information, émettre des conjectures, choisir une méthode, contrôler la vraisemblance, expliquer une démarche)",
+        "appréciation du niveau d'acquisition ; note sur 20"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "1re",
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Bac pro : épreuve de contrôle (oral)",
+      "debut": 12,
+      "fin": 13,
+      "notions": [
+        "oral de 15 min noté sur 20 : préparation de 15 min, exposé de 5 min maximum, échange avec l'examinateur",
+        "calculatrice nécessaire pour maths ou physique-chimie",
+        "grille nationale : très insuffisant, insuffisant, satisfaisant, très satisfaisant"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "CAP : horaires, ressources et programmes",
+      "debut": 14,
+      "fin": 14,
+      "notions": [
+        "automatismes",
+        "déploiement automatique de stores (CAP)",
+        "co-intervention (horaires à vérifier : tableau peu lisible dans le document)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CAP 1re année",
+        "CAP 2e année"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "CAP : groupements de mathématiques par spécialité",
+      "debut": 15,
+      "fin": 17,
+      "notions": [
+        "groupement 1 ou 2 de mathématiques selon la spécialité de CAP",
+        "première et dernière session de chaque spécialité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CAP 1re année",
+        "CAP 2e année"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "CAP : évaluation en CCF et en ponctuel",
+      "debut": 18,
+      "fin": 19,
+      "notions": [
+        "maths : 12 points en CCF (45 min), problèmes en lien avec d'autres disciplines, outils numériques, question en présence de l'examinateur",
+        "physique-chimie : 8 points en CCF (45 min), situation expérimentale avec fiche d'observations",
+        "ponctuel : 1 h 30 pour 20 points ; maths 45 min sur 12 ; physique-chimie 45 min sur 8",
+        "physique-chimie ponctuel : restituer une expérience, exploiter des observations, ordre de grandeur, relations entre grandeurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CAP 2e année"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "CAP : fiche individuelle d'évaluation",
+      "debut": 20,
+      "fin": 20,
+      "notions": [
+        "compétences et capacités évaluées, note sur 20",
+        "appréciation du niveau d'acquisition par compétence"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "CAP 2e année"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "3e prépa-métiers : attendus de fin de cycle 4",
+      "debut": 21,
+      "fin": 21,
+      "notions": [
+        "mathématiques : 4,5 h par semaine dont 1 h de consolidation",
+        "attendus de fin de cycle 4 et repères annuels de progression",
+        "socle commun de connaissances, de compétences et de culture",
+        "enseignements de sciences et technologie : 3 h par semaine"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Diplôme national du brevet : épreuves de maths et de sciences",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "maths, coefficient 2, 2 h : partie 1 automatismes et applications directes (6 pts, 20 min, sans calculatrice) ; partie 2 raisonnement et résolution de problèmes (14 pts, 1 h 40, avec calculatrice)",
+        "sciences, coefficient 2, 1 h : deux disciplines sur trois (physique-chimie, SVT, technologie) ; partie physique-chimie 10 pts en 30 min",
+        "contrôle continu (40 %, moyennes annuelles de 3e) et épreuves terminales (60 %) ; diplôme à 10/20"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Brevet national des métiers d'art (rentrée 2026) : horaires et programmes",
+      "debut": 23,
+      "fin": 23,
+      "notions": [
+        "horaires : maths 2 h, 2 h et 2,5 h selon l'année ; physique-chimie 1,5 h",
+        "programmes identiques à ceux du baccalauréat professionnel"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "BNMA 1re année",
+        "BNMA 2e année",
+        "BNMA 3e année"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Brevet national des métiers d'art (rentrée 2026) : évaluation",
+      "debut": 23,
+      "fin": 25,
+      "notions": [
+        "maths : coefficient 2 ; compétences terminales ; CCF de 2 situations de 45 min notées sur 10 ; ponctuel de 1 h",
+        "physique-chimie : coefficient 2 ; CCF de 2 situations de 1 h max ; ponctuel de 1 h à dominante expérimentale",
+        "outils numériques, simulation, validation et interprétation des résultats, qualité de la communication"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "BNMA 3e année"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Brevet des métiers d'art (rentrée 2021) : programmes et compétences",
+      "debut": 26,
+      "fin": 26,
+      "notions": [
+        "compétences : s'approprier, analyser-raisonner, réaliser, valider, communiquer, avec leurs capacités détaillées",
+        "maths et physique-chimie : 140 h sur le cycle de 2 ans",
+        "évaluer des ordres de grandeur, critiquer un résultat (signe, ordre de grandeur, sources d'erreur)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "BMA 1re année",
+        "BMA 2e année"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Brevet des métiers d'art (rentrée 2021) : évaluation",
+      "debut": 27,
+      "fin": 29,
+      "notions": [
+        "coefficient 3 (1,5 maths, 1,5 physique-chimie) ; CCF de 2 situations de 45 min par discipline, notées sur 10",
+        "ponctuel de 1 h par discipline, notées sur 20, écrit et pratique",
+        "physique-chimie : protocole expérimental, matériel, sécurité, précision des mesures, interprétation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "BMA 2e année"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Brevet des métiers d'art : fiche individuelle d'évaluation",
+      "debut": 30,
+      "fin": 30,
+      "notions": [
+        "partie de l'épreuve (maths ou physique-chimie), situation d'évaluation, compétences et capacités, note sur 20"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "BMA 2e année"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Brevet professionnel : programmes et compétences",
+      "debut": 31,
+      "fin": 31,
+      "notions": [
+        "compétences : s'approprier, analyser-raisonner, réaliser, valider, communiquer, avec leurs capacités détaillées",
+        "modifier ou compléter un algorithme ; utiliser une simulation ; évaluer des ordres de grandeur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "BP (dernière année)"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Brevet professionnel : évaluation (CCF et ponctuel)",
+      "debut": 32,
+      "fin": 34,
+      "notions": [
+        "CCF : 2 situations de 45 min en maths et 2 situations de 1 h max en physique-chimie, notées sur 10 ; une situation au 2e semestre de la dernière année",
+        "ponctuel : 1 h, 20 points en maths ; 1 h, 20 points en physique-chimie, sujet expérimental",
+        "maths : exploiter et interpréter des résultats de façon critique, contrôler la vraisemblance d'une conjecture, outils numériques"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "BP (dernière année)"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Brevet professionnel : fiche individuelle d'évaluation",
+      "debut": 35,
+      "fin": 35,
+      "notions": [
+        "nom, séquence d'évaluation, liste des capacités et connaissances, compétences évaluées, note sur 20"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "BP (dernière année)"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Conservation des documents d'évaluation (CCF)",
+      "debut": 36,
+      "fin": 36,
+      "notions": [
+        "grilles d'évaluation, situations d'évaluation proposées, documents complétés par les élèves : à garder un an de plus que la durée de la formation"
+      ],
+      "niveau": "classe",
+      "classes": [],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Document administratif (vade-mecum d'évaluation et de programmes), pas de cours ni d'exercices : aucun énoncé ni corrigé, donc corrige_page est null partout. Les notions sont celles des titres des ressources d'accompagnement et des capacités évaluées, pas des chapitres de programme : les arrêtés de programmes ne sont que cités. Numérotation : les pages sont les pages physiques du PDF (1 = couverture, sans pied de page) ; les pieds de page imprimés (« n / 35 ») sont donc décalés d'une unité (pied 2/35 = page 3). Les PDF des ressources d'accompagnement, les liens (Eduscol, M@gistère, Brio, annales) et les référentiels ne sont pas inclus ; leurs titres sont donnés tels quels, sans vérification. Le tableau des horaires CAP (p. 14) est ambigu dans le texte extrait (mêmes chiffres sur deux lignes). Manque pour un usage en séance : le contenu des programmes 2de, 1re, Tle et des notions à travailler, donc les exercices viendraient d'autres PDF de la bibliothèque.",
+  "indexe_le": "2026-12-08"
+}

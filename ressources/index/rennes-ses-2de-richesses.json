@@ -1,0 +1,78 @@
+{
+  "chapitres": [
+    {
+      "titre": "Introduction : qu'est-ce que la production de richesses ?",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "producteurs (entreprises, administrations, économie sociale et solidaire)",
+        "production marchande et non marchande",
+        "création de richesses"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "I - Qu'est-ce que la production de richesses ? (activités, producteurs, facteurs)",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "création de richesses",
+        "producteurs (entreprises, administrations, économie sociale et solidaire)",
+        "production marchande et non marchande",
+        "combinaison de travail, de capital, de technologie et de ressources naturelles",
+        "facteurs de production"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "II - Comment la mesure-t-on ? (indicateurs de l'entreprise et de la nation)",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "chiffre d'affaires",
+        "valeur ajoutée",
+        "bénéfice",
+        "PIB",
+        "somme des valeurs ajoutées",
+        "production non marchande",
+        "taux de variation",
+        "coefficient multiplicateur",
+        "lecture de données statistiques"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "III - Brève histoire de la croissance et quelques limites",
+      "debut": 1,
+      "fin": 2,
+      "notions": [
+        "croissance économique",
+        "variation du PIB",
+        "tendances mondiales sur plusieurs siècles",
+        "inégalités de revenus",
+        "limites écologiques de la croissance",
+        "taux de variation",
+        "lecture de données statistiques"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Document de programme, pas une fiche d'exercices : aucun énoncé, aucun exercice, aucun corrigé (corrige_page à null). Les deux pages suivent le plan du document (introduction, I, II, III) sans saut de page entre les parties, donc chaque partie est indexée sur les pages 1 à 2. Utile comme feuille de route pour une séquence, pas pour donner un exercice tel quel. Les supports listés (Gapminder, calculateur d'empreinte écologique WWF, vidéos « Dessine-moi l'éco », vidéo ESS) sont des adresses externes non vérifiées ici. Les activités proposées (calcul d'empreinte écologique, étude des TIC dans les organisations, analyse d'un producteur, analyse de la croissance d'un pays choisi) pourraient servir de base à des fiches, mais sans données fournies. Manque : aucun jeu de données, aucun exemple chiffré de CA, VA ou PIB.",
+  "indexe_le": "2026-12-09"
+}

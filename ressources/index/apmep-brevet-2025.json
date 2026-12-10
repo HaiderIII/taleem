@@ -1,0 +1,1000 @@
+{
+  "chapitres": [
+    {
+      "titre": "Amérique du Nord (4 juin 2025) – Ex. 1 : cinq situations indépendantes",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "probabilités (issues équiprobables)",
+        "pourcentage : augmentation de 14 %",
+        "décomposition en produit de facteurs premiers",
+        "coefficient d'agrandissement et aires",
+        "moyenne et médiane d'une série à effectifs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord (4 juin 2025) – Ex. 2 : triangles rectangles, Thalès, trigonométrie",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "théorème de Pythagore",
+        "théorème de Thalès",
+        "réciproque : droites parallèles",
+        "trigonométrie dans un triangle rectangle (cosinus)",
+        "aire d'un triangle"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord (4 juin 2025) – Ex. 3 : programmes de calcul et équation",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "programme de calcul",
+        "expression littérale",
+        "développement et réduction",
+        "équation du premier degré",
+        "résolution d'une équation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord (4 juin 2025) – Ex. 4 : distance, temps et vitesse (graphique)",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "proportionnalité",
+        "lecture graphique",
+        "vitesse moyenne (km/h)",
+        "calcul d'une durée",
+        "comparaison de vitesses constantes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Nord (4 juin 2025) – Ex. 5 : Scratch, motifs et script aléatoire, probabilités",
+      "debut": 7,
+      "fin": 10,
+      "notions": [
+        "algorithmique et Scratch",
+        "boucle répéter",
+        "angles de rotation (tourner de … degrés)",
+        "instruction si … alors … sinon",
+        "nombre aléatoire et probabilité",
+        "fréquence d'un événement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie (9 juin 2025) – Ex. 1 : QCM (urne, pourcentage, statistiques, fonction affine)",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "probabilité (urne)",
+        "pourcentage : coefficient multiplicateur",
+        "étendue, médiane, moyenne",
+        "fonction affine : coefficient et ordonnée à l'origine"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie (9 juin 2025) – Ex. 2 : Pythagore, Thalès et aires (figure GCE)",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "théorème de Pythagore",
+        "théorème de Thalès",
+        "triangles semblables",
+        "rapport d'aires et coefficient d'agrandissement",
+        "aire d'un triangle"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie (9 juin 2025) – Ex. 3 : rectangle et carré, périmètres, tableur, équation",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "périmètre",
+        "expression littérale",
+        "formule dans un tableur",
+        "équation du premier degré",
+        "calcul littéral"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie (9 juin 2025) – Ex. 4 : Scratch, triangle équilatéral et hexagone",
+      "debut": 14,
+      "fin": 15,
+      "notions": [
+        "algorithmique et Scratch",
+        "boucle répéter",
+        "polygones réguliers (triangle équilatéral, hexagone)",
+        "angles de rotation (60° et 120°)",
+        "définir un bloc"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie (9 juin 2025) – Ex. 5 partie A : lots, facteurs premiers et PGCD",
+      "debut": 15,
+      "fin": 16,
+      "notions": [
+        "décomposition en produit de facteurs premiers",
+        "PGCD",
+        "diviseurs communs",
+        "partage en lots identiques"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Asie (9 juin 2025) – Ex. 5 partie B : volumes (aquarium, cylindre) et remise",
+      "debut": 16,
+      "fin": 16,
+      "notions": [
+        "volume d'un pavé droit",
+        "volume d'un cylindre",
+        "conversion dm³ et litre",
+        "pourcentage : remise de 15 %",
+        "lecture de formules"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers (16 juin 2025) – Ex. 1 : QCM (factorisation, tableur, homothétie, trigonométrie)",
+      "debut": 17,
+      "fin": 18,
+      "notions": [
+        "décomposition en produit de facteurs premiers",
+        "écriture factorisée (a² − b²)",
+        "formule dans un tableur",
+        "homothétie et rapport",
+        "trigonométrie dans un triangle rectangle"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers (16 juin 2025) – Ex. 2 partie 1 : moyenne, médiane, probabilité (colis)",
+      "debut": 18,
+      "fin": 18,
+      "notions": [
+        "moyenne",
+        "médiane et interprétation",
+        "probabilité (issues équiprobables)",
+        "lecture d'un tableau de données"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers (16 juin 2025) – Ex. 2 partie 2 : volume du pavé et masse volumique",
+      "debut": 18,
+      "fin": 19,
+      "notions": [
+        "volume d'un pavé droit",
+        "conversion d'unités de volume (m³)",
+        "masse volumique (formule et arrondi)",
+        "comparaison de grandeurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers (16 juin 2025) – Ex. 3 : programme de calcul et fonction affine",
+      "debut": 19,
+      "fin": 19,
+      "notions": [
+        "programme de calcul",
+        "expression littérale",
+        "équation du premier degré",
+        "fonction affine et représentation graphique",
+        "lecture graphique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers (16 juin 2025) – Ex. 4 partie A : Pythagore, Thalès et aire (champ)",
+      "debut": 19,
+      "fin": 20,
+      "notions": [
+        "théorème de Pythagore",
+        "théorème de Thalès",
+        "droites parallèles",
+        "aire d'un triangle",
+        "unités de longueur et d'aire (m, m²)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers (16 juin 2025) – Ex. 4 partie B : mélange de graines, proportions et budget",
+      "debut": 20,
+      "fin": 20,
+      "notions": [
+        "proportionnalité",
+        "ratio et répartition",
+        "pourcentage",
+        "prix au kilo et calcul de coût",
+        "multiplication de grandeurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Centres étrangers (16 juin 2025) – Ex. 5 : digicode (probabilités, nombres premiers, algorithme)",
+      "debut": 20,
+      "fin": 21,
+      "notions": [
+        "probabilité (issues équiprobables)",
+        "nombres premiers",
+        "calcul de durée",
+        "algorithme : si … alors … sinon",
+        "test d'égalité dans un programme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (26 juin 2025) – Ex. 1 : urnes, multiples et probabilités",
+      "debut": 22,
+      "fin": 22,
+      "notions": [
+        "probabilité (issues équiprobables)",
+        "nombres pairs et nombres premiers",
+        "multiples",
+        "comparaison de probabilités"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (26 juin 2025) – Ex. 2 partie A : aquathlon (Pythagore, Thalès, angle)",
+      "debut": 22,
+      "fin": 23,
+      "notions": [
+        "théorème de Pythagore",
+        "théorème de Thalès",
+        "réciproque : droites parallèles",
+        "trigonométrie (mesure d'un angle)",
+        "longueurs sur un parcours"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (26 juin 2025) – Ex. 2 partie B : temps de natation (médiane, vitesse)",
+      "debut": 23,
+      "fin": 23,
+      "notions": [
+        "médiane d'une série",
+        "conversion de temps (min, s)",
+        "vitesse moyenne et conversion en km/h",
+        "comparaison de vitesses"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (26 juin 2025) – Ex. 3 : QCM (proportionnalité, transformations, pourcentage, aires, volume)",
+      "debut": 23,
+      "fin": 25,
+      "notions": [
+        "proportionnalité",
+        "symétrie centrale et translation",
+        "pourcentage (augmentation)",
+        "aire d'un triangle rectangle",
+        "développement de (2x + 3)(x − 4)",
+        "volume d'une pyramide"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (26 juin 2025) – Ex. 4 : programmes de calcul (Zoé, Fred, Scratch)",
+      "debut": 25,
+      "fin": 26,
+      "notions": [
+        "programme de calcul",
+        "expression littérale",
+        "développement et réduction",
+        "résolution d'une équation",
+        "algorithme Scratch et variable"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (26 juin 2025) – Ex. 5 : achat ou location (tableur, fonctions, lecture graphique)",
+      "debut": 26,
+      "fin": 27,
+      "notions": [
+        "fonction affine",
+        "lecture graphique (antécédent, point d'intersection)",
+        "tableur : formule recopiée",
+        "calcul de dépenses en fonction de la durée",
+        "comparaison de coûts"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (26 juin 2025) – Ex. 1 : effectifs de l'escalade (tableur, moyenne, pourcentage)",
+      "debut": 28,
+      "fin": 28,
+      "notions": [
+        "tableur : formule somme",
+        "effectif total",
+        "moyenne d'une série à effectifs",
+        "fraction et pourcentage d'un effectif",
+        "augmentation de 10 %"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (26 juin 2025) – Ex. 2 : jardin botanique (Pythagore, trigonométrie, Thalès, vitesse)",
+      "debut": 29,
+      "fin": 29,
+      "notions": [
+        "théorème de Pythagore",
+        "sinus dans un triangle rectangle et angle en degrés",
+        "théorème de Thalès",
+        "droites parallèles",
+        "vitesse et durée (m/s)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (26 juin 2025) – Ex. 3 : QCM (puissances, décomposition, produit en croix, translation)",
+      "debut": 30,
+      "fin": 30,
+      "notions": [
+        "puissances",
+        "décomposition en produit de facteurs premiers",
+        "produit en croix (longueur d'un rectangle)",
+        "calcul littéral",
+        "translation"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (26 juin 2025) – Ex. 4 : programme de calcul, expression et fonction affine",
+      "debut": 31,
+      "fin": 31,
+      "notions": [
+        "programme de calcul",
+        "expression littérale et développement",
+        "fonction affine et représentation graphique",
+        "image et antécédent",
+        "équation"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (26 juin 2025) – Ex. 5 : dé à 12 faces (probabilités, simulation Scratch)",
+      "debut": 32,
+      "fin": 32,
+      "notions": [
+        "probabilité (issues équiprobables)",
+        "événements (nombre pair, multiple de 3)",
+        "nombre aléatoire (Scratch)",
+        "algorithme : si … alors … sinon"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (8 septembre 2025) – Ex. 1 : carrelage (fonctions affines, graphique, égalité de prix)",
+      "debut": 33,
+      "fin": 33,
+      "notions": [
+        "fonction linéaire et fonction affine",
+        "image et antécédent",
+        "représentation graphique",
+        "résolution d'une équation",
+        "tracé d'une droite"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (8 septembre 2025) – Ex. 2 : QCM (pointure, angle, vitesse, échelle, coordonnées)",
+      "debut": 33,
+      "fin": 34,
+      "notions": [
+        "formule et calcul numérique",
+        "trigonométrie dans un triangle rectangle",
+        "proportionnalité et échelle",
+        "vitesse moyenne",
+        "repérage (coordonnées)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (8 septembre 2025) – Ex. 3 partie 1 : pavage, symétries, rotations et translations",
+      "debut": 34,
+      "fin": 35,
+      "notions": [
+        "symétrie centrale",
+        "symétrie axiale",
+        "rotation",
+        "translation",
+        "losange et angles (60° et 120°)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (8 septembre 2025) – Ex. 3 partie 2 : Scratch, hexagone et rotation",
+      "debut": 35,
+      "fin": 36,
+      "notions": [
+        "algorithmique et Scratch",
+        "boucle répéter et angle de rotation",
+        "hexagone régulier",
+        "définir un bloc",
+        "échelle (1 cm pour 10 pas)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (8 septembre 2025) – Ex. 4 partie 1 : canons à neige (volumes, hectares, pourcentage, coût)",
+      "debut": 36,
+      "fin": 37,
+      "notions": [
+        "volume (V = S × h)",
+        "conversion d'unités (hectare, m²)",
+        "proportionnalité",
+        "prix au m³",
+        "pourcentage"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (8 septembre 2025) – Ex. 4 partie 2 : plan de ski (Pythagore, trigonométrie, Thalès)",
+      "debut": 37,
+      "fin": 37,
+      "notions": [
+        "théorème de Pythagore",
+        "trigonométrie (cosinus)",
+        "théorème de Thalès",
+        "droites parallèles",
+        "longueur d'un parcours"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (8 septembre 2025) – Ex. 5 Q1-2 : tee-shirts (pourcentage, tableur, probabilité, moyenne, médiane)",
+      "debut": 37,
+      "fin": 38,
+      "notions": [
+        "pourcentage d'une quantité",
+        "tableur : formule somme",
+        "probabilité (issues équiprobables)",
+        "moyenne d'une série",
+        "médiane d'une série"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Polynésie (8 septembre 2025) – Ex. 5 Q3 : lots de vêtements (PGCD, facteurs premiers)",
+      "debut": 38,
+      "fin": 38,
+      "notions": [
+        "décomposition en produit de facteurs premiers",
+        "PGCD",
+        "diviseurs communs",
+        "partage en lots identiques"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (10 septembre 2025) – Ex. 1 : chansons (moyenne, probabilités, nombres premiers)",
+      "debut": 40,
+      "fin": 40,
+      "notions": [
+        "moyenne et conversion de durée (min, s)",
+        "probabilité (issues équiprobables)",
+        "événement contraire",
+        "nombres premiers",
+        "comparaison d'une probabilité à une fraction"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (10 septembre 2025) – Ex. 2 : QCM (étendue, volumes, écriture scientifique, pourcentage, factorisation)",
+      "debut": 40,
+      "fin": 41,
+      "notions": [
+        "étendue d'une série",
+        "conversion de volumes (L, dm³)",
+        "écriture scientifique",
+        "proportionnalité (ratio 3 : 2)",
+        "pourcentage de réduction",
+        "factorisation (a² − b²)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (10 septembre 2025) – Ex. 3 : triangles et droites parallèles (Thalès, Pythagore, semblables)",
+      "debut": 41,
+      "fin": 41,
+      "notions": [
+        "théorème de Thalès",
+        "théorème de Pythagore",
+        "triangles semblables",
+        "trigonométrie (angle arrondi au degré)",
+        "calcul de longueurs"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (10 septembre 2025) – Ex. 4 : filtration de piscine (fonction affine, équation, énergie)",
+      "debut": 41,
+      "fin": 42,
+      "notions": [
+        "fonction affine et représentation graphique",
+        "lecture graphique",
+        "résolution d'une équation du premier degré",
+        "proportionnalité ou non",
+        "unités (kW, kWh) et calcul de dépense"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (10 septembre 2025) – Ex. 5 partie 1 : table (aires, pourcentage, transformation)",
+      "debut": 42,
+      "fin": 43,
+      "notions": [
+        "aire d'un rectangle et d'un carré",
+        "pourcentage (part d'un tout)",
+        "translation et rotation",
+        "calcul d'aire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Métropole (10 septembre 2025) – Ex. 5 partie 2 : Scratch, rectangle et programme",
+      "debut": 43,
+      "fin": 44,
+      "notions": [
+        "algorithmique et Scratch",
+        "boucle répéter",
+        "angle droit (tourner de 90°)",
+        "avancer de … pas",
+        "choisir le bon programme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud (27 novembre 2025) – Ex. 1 : cinq situations (facteurs premiers, trigonométrie, probabilités, fonction linéaire, identité)",
+      "debut": 45,
+      "fin": 45,
+      "notions": [
+        "décomposition en produit de facteurs premiers",
+        "trigonométrie (angle dans un triangle rectangle)",
+        "probabilité (issues équiprobables)",
+        "fonction linéaire et image",
+        "développement et vérification d'une égalité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud (27 novembre 2025) – Ex. 2 : réseaux sociaux (moyenne, étendue, pourcentage, tableur)",
+      "debut": 46,
+      "fin": 46,
+      "notions": [
+        "moyenne",
+        "étendue",
+        "pourcentage d'un effectif",
+        "tableur : formule recopiée",
+        "conversion de durées (min, h)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud (27 novembre 2025) – Ex. 3 : Scratch, bloc triangle équilatéral",
+      "debut": 46,
+      "fin": 47,
+      "notions": [
+        "algorithmique et Scratch",
+        "définir un bloc",
+        "triangle équilatéral",
+        "angle extérieur (tourner de 120°)",
+        "variable (côté) et calcul"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud (27 novembre 2025) – Ex. 4 : géométrie (parallèles, Pythagore, Thalès, aires)",
+      "debut": 48,
+      "fin": 48,
+      "notions": [
+        "droites parallèles",
+        "théorème de Pythagore",
+        "théorème de Thalès",
+        "aire d'un triangle et fraction d'aire"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud (27 novembre 2025) – Ex. 5 partie 1 : glaçons (volume du pavé, nombre d'objets)",
+      "debut": 48,
+      "fin": 48,
+      "notions": [
+        "volume d'un pavé droit",
+        "conversion cm³ et mL",
+        "calcul d'un volume total",
+        "arrondi et ordre de grandeur"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Amérique du Sud (27 novembre 2025) – Ex. 5 partie 2 : cocktail, verres (volume du cylindre, hauteur)",
+      "debut": 49,
+      "fin": 49,
+      "notions": [
+        "volume d'un cylindre (aire du disque)",
+        "conversion (cL, L, mL)",
+        "proportionnalité (nombre de verres)",
+        "hauteur de liquide dans un cylindre",
+        "arrondi au dixième"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie (11 décembre 2025) – Ex. 1 : QCM (nombre premier, aire, fonction affine, vitesse, pourcentage)",
+      "debut": 50,
+      "fin": 50,
+      "notions": [
+        "nombre premier",
+        "aire d'une figure composée",
+        "fonction affine (forme ax + b)",
+        "vitesse moyenne (km/h)",
+        "pourcentage d'une quantité"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie (11 décembre 2025) – Ex. 2 : cerf-volant (Pythagore, trigonométrie, altitude, vitesse)",
+      "debut": 51,
+      "fin": 51,
+      "notions": [
+        "théorème de Pythagore",
+        "trigonométrie (sinus, cosinus, tangente)",
+        "théorème de Thalès",
+        "conversion de vitesse (nœuds, m/s, km/h)",
+        "proportionnalité"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie (11 décembre 2025) – Ex. 3 : programmes de calcul, fonctions affines, équation",
+      "debut": 52,
+      "fin": 52,
+      "notions": [
+        "programme de calcul",
+        "expression littérale",
+        "fonction affine et antécédent",
+        "résolution d'une équation",
+        "égalité de deux expressions"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie (11 décembre 2025) – Ex. 4 : jeu de hasard (couples, probabilités)",
+      "debut": 52,
+      "fin": 52,
+      "notions": [
+        "probabilité (issues équiprobables)",
+        "univers et issues (couples)",
+        "tableau ou arbre des issues"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie (11 décembre 2025) – Ex. 5 : géométrie (Thalès, aire, construction)",
+      "debut": 53,
+      "fin": 53,
+      "notions": [
+        "théorème de Thalès",
+        "droites parallèles",
+        "aire d'un triangle",
+        "construction en vraie grandeur",
+        "arrondi"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie (11 décembre 2025) – Ex. 6 Q1 : scripts Scratch et figures",
+      "debut": 53,
+      "fin": 54,
+      "notions": [
+        "algorithmique et Scratch",
+        "boucle répéter",
+        "angles de rotation et polygones",
+        "associer un programme à une figure"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Nouvelle-Calédonie (11 décembre 2025) – Ex. 6 Q2 : script à compléter (variable longueur)",
+      "debut": 54,
+      "fin": 55,
+      "notions": [
+        "algorithmique et Scratch",
+        "variable (mettre … à …)",
+        "boucle répéter",
+        "ajouter une valeur à une variable"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Pas de corrigés dans le fichier : il ne contient que les sujets (p. 3 à 55) et l'index des notions (p. 56), alors que le titre annonce sujets et corrigés ; corrige_page est donc null partout (les deux pages d'annexes, p. 39 et p. 55, ne sont pas des corrigés et ne sont pas indiquées comme tels). Pagination vérifiée : l'index de la p. 56 renvoie aux bonnes pages (Scratch p. 7, 14, 21, 25, 32, 35, 43, 46 ; hexagone p. 14 ; homothétie p. 17). Texte extrait propre pour les énoncés, mais figures, graphiques, schémas Scratch et captures d'écran ne sont pas lisibles dans le texte : il faut le PDF pour les questions qui en dépendent (p. 4, 7-10, 12, 14-15, 22, 27, 34-36, 39, 43-44, 48-49, 51-55). Coquilles : en-tête p. 45 « 27 novembre 2024 » (pied de page et sommaire : 2025) ; sommaire p. 2 « Centres étrangers – 16 juin 2024 » (en-tête : 2025). Annexes à rendre avec la copie : p. 39 (Polynésie 8 sept., graphique et script) et p. 55 (Nouvelle-Calédonie). La construction demandée en annexe 1 (Nouvelle-Calédonie, Ex. 5 Q4, p. 55) n'est pas comptée dans le chapitre Ex. 5, qui s'arrête à la p. 53. Niveau et classes sont une estimation d'après les notions et la difficulté, à relire.",
+  "indexe_le": "2026-12-08"
+}

@@ -1,0 +1,326 @@
+{
+  "chapitres": [
+    {
+      "titre": "Décimaux, fractions et relatifs (QCM 1 et 2)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "écrire un décimal sous forme de fraction",
+        "addition de nombres relatifs de signes contraires"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Notation scientifique (QCM 6)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "notation scientifique",
+        "puissances de 10 à exposant négatif",
+        "ordre de grandeur d'un nombre décimal"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Proportionnalité (QCM 3)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "tableau de proportionnalité",
+        "coefficient de proportionnalité",
+        "calculer une valeur manquante avec un produit en croix"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Probabilités (QCM 4)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "probabilité d'un événement en situation d'équiprobabilité",
+        "probabilité comme fraction du nombre de cas favorables sur le nombre de cas possibles"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations du premier degré (QCM 5)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "résoudre une équation du premier degré à une inconnue",
+        "annuler une addition puis une multiplication"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Diagramme circulaire (QCM 7)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "lecture d'un diagramme circulaire",
+        "angle au centre et proportion d'un disque (360°)",
+        "retrouver un effectif à partir d'une proportion"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Périmètre d'une figure (QCM 8)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "périmètre d'une figure (somme des longueurs des côtés)",
+        "distinguer périmètre (mm) et aire (mm²)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Cosinus dans un triangle rectangle (QCM 9)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "cosinus d'un angle aigu dans un triangle rectangle (côté adjacent sur hypoténuse)",
+        "repérer l'hypoténuse et le côté adjacent à l'angle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Lecture d'un tableau et donnée manquante (exercice 1, questions 1 et 2)",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "lecture d'un tableau à double entrée",
+        "calculer une donnée manquante à partir d'une somme (colonne Total)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pourcentages (exercice 1, questions 3 et 5)",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "part d'un total exprimée en pourcentage",
+        "comparer une proportion à 20 %",
+        "pourcentage d'évolution entre deux valeurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Médiane d'une série (exercice 1, question 4)",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "médiane d'une série statistique (série rangée dans l'ordre croissant)",
+        "interpréter une médiane dans le contexte de l'énoncé"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Réciproque du théorème de Pythagore (exercice 2, question 1)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "réciproque du théorème de Pythagore pour montrer qu'un triangle est rectangle",
+        "calcul des carrés des longueurs"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Théorème de Thalès (exercice 2, question 2)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "théorème de Thalès dans une configuration « papillon »",
+        "calculer une longueur par proportionnalité avec des droites parallèles"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Angles et droites parallèles (exercice 2, question 3)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "angles correspondants avec des droites parallèles",
+        "montrer que deux angles sont égaux en rédigeant la démarche"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Triangles semblables (exercice 2, question 4)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "triangles semblables et côtés proportionnels",
+        "rapport de réduction"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Aire d'une figure composée (exercice 2, question 5)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "aire d'un triangle rectangle",
+        "aire d'une figure par différence de deux aires"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Lecture graphique d'une fonction (exercice 3, partie A)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "image d'un nombre par une fonction (lecture sur la courbe)",
+        "antécédent d'un nombre par une fonction (lecture sur la courbe)",
+        "courbe représentative d'une fonction"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Volume d'une boule (exercice 3, partie B, questions 1 et 2)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "formule du volume d'une boule (4/3 × π × R³)",
+        "puissances (R³) et valeur arrondie à l'unité",
+        "nombre maximal d'objets par division (quotient entier)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Masse volumique (exercice 3, partie B, question 3)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "masse volumique (masse = masse volumique × volume)",
+        "unités g/cm³ et cm³"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Divisibilité et diviseurs (exercice 4, question 1)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "diviseur d'un nombre (division exacte)",
+        "justifier qu'une répartition en sachets est possible ou non"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Décomposition en facteurs premiers et PGCD (exercice 4, questions 2 et 3)",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "décomposition en facteurs premiers",
+        "PGCD : nombre maximal de sachets identiques",
+        "quotients pour donner la composition de chaque sachet"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "5e",
+        "4e",
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul, 5 pages, sans corrigé : le corrigé est un PDF à part (apmep-brevet-2026-metropole-corrige), donc corrige_page est null. Texte propre pour les énoncés et les numéros de questions, mais les figures ne passent pas dans le texte : diagramme circulaire du QCM 7 (parts et angles absents), figures des QCM 8 et 9 (valeurs de côtés présentes, mais disposition à vérifier), figure de l'exercice 2 (angles non étiquetés), graphique de l'exercice 3 (graduations présentes, courbe absente). Pour ces questions, regarder l'image de la page (node outils/ressources.mjs page apmep-brevet-2026-metropole <n> --image <dossier>). Format annale de brevet : niveau 3e, chapitres souvent mêlés dans une même question (ex. Thalès et angles, pourcentages et statistiques), donc les pages peuvent porter plusieurs chapitres. Les pages 1 et 2 ne contiennent que des QCM courts, les pages 3 à 5 des exercices rédigés.",
+  "indexe_le": "2026-12-08"
+}

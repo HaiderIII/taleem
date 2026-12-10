@@ -1,0 +1,340 @@
+{
+  "chapitres": [
+    {
+      "titre": "Calcul fractionnaire",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "fractions : addition, soustraction, multiplication et division de fractions",
+        "priorités des opérations avec des fractions",
+        "fraction irréductible",
+        "calcul de la valeur d'une expression fractionnaire (substitution de a, b, c, x, y)",
+        "équation à inconnue dans une fraction (nombre à ajouter au numérateur et au dénominateur)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 14
+    },
+    {
+      "titre": "Puissances",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "puissances d'exposant entier relatif (négatif compris)",
+        "règles de calcul sur les puissances : produit, quotient, puissance d'une puissance",
+        "écriture d'un nombre sous la forme 3^n, a^n ou 2^n × 5^m",
+        "nombre de chiffres d'un produit de puissances",
+        "calculs avec des lettres : a^n × b^m"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 14
+    },
+    {
+      "titre": "Divisibilité et nombres entiers",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "critères de divisibilité par 2, 3, 5, 9, 11 et 15",
+        "chiffres manquants dans un nombre divisible",
+        "décomposition en facteurs premiers",
+        "PGCD et PPCM",
+        "nombre de diviseurs d'un entier",
+        "simplification de fractions avec les facteurs premiers",
+        "nombre de zéros à la fin d'un produit (facteurs 2 et 5)",
+        "organigramme : calcul à rebours"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 15
+    },
+    {
+      "titre": "Décomposition en facteurs premiers",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "décomposition d'un nombre en produit de facteurs premiers",
+        "identité a² − b² pour écrire un nombre comme produit",
+        "reconnaître un nombre premier"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 16
+    },
+    {
+      "titre": "Calcul littéral : développer et réduire",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "distributivité simple et double",
+        "développer et réduire une expression",
+        "identités remarquables : carré d'une somme, carré d'une différence, produit de la somme par la différence",
+        "calcul avec des puissances de lettres",
+        "expressions avec des fractions en lettres (a² + b² + c²)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 15
+    },
+    {
+      "titre": "Factorisation",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "facteur commun (mise en facteur)",
+        "factorisation avec une identité remarquable",
+        "regroupement de termes",
+        "factorisation complète",
+        "factorisation pour simplifier une somme (sommets d'un cube)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 16
+    },
+    {
+      "titre": "Équations du premier degré",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "résolution d'une équation du premier degré",
+        "réduire et développer avant de résoudre (parenthèses)",
+        "équation avec des fractions : produit en croix"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 17
+    },
+    {
+      "titre": "Mise en équation et problèmes",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "mise en équation d'un problème",
+        "problèmes d'âges (avant, après, il y a)",
+        "problèmes de périmètre et d'aire : rectangle, trapèze, losange",
+        "problèmes de géométrie avec une inconnue (triangle équilatéral, bambou brisé)",
+        "problèmes de vitesse et de distance (lièvre et tortue)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 17
+    },
+    {
+      "titre": "Équations produit nul et équations x² = a",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "équation produit nul : un produit est nul si un facteur est nul",
+        "factoriser pour résoudre une équation",
+        "équation x² = a (racine carrée, aucune solution si a est négatif)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 17
+    },
+    {
+      "titre": "Pythagore et réciproque",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "théorème de Pythagore : calcul d'un côté",
+        "réciproque du théorème de Pythagore (triangle rectangle ou non)",
+        "triangle inscrit dans un cercle de diamètre [AB]",
+        "hauteur et aire d'un triangle",
+        "tangente et rayon perpendiculaires, corde tangente",
+        "calcul de distances dans un rectangle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 17
+    },
+    {
+      "titre": "Trigonométrie dans le triangle rectangle",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "cosinus, sinus et tangente d'un angle aigu",
+        "calcul d'une longueur avec cosinus, sinus ou tangente",
+        "calcul d'un angle à partir d'un rapport de longueurs",
+        "valeurs approchées et arrondis",
+        "périmètre d'un triangle"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 18
+    },
+    {
+      "titre": "Aires de figures planes",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "aire du carré, du rectangle, du losange, du triangle, du disque",
+        "aire d'une figure obtenue par découpage ou assemblage",
+        "rapport des aires de deux disques",
+        "aire des lunules d'Hippocrate"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 17
+    },
+    {
+      "titre": "Théorème de Thalès et parallèles",
+      "debut": 9,
+      "fin": 10,
+      "notions": [
+        "théorème de Thalès : calcul de longueurs",
+        "réciproque du théorème de Thalès : montrer que deux droites sont parallèles",
+        "angles alternes-internes et parallélisme",
+        "triangles semblables",
+        "agrandissement : multiplier les longueurs, les aires",
+        "ombre portée (Thalès sur une figure simple)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 18
+    },
+    {
+      "titre": "Images et antécédents",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "fonction, image, antécédent",
+        "programme de calcul et expression de la fonction",
+        "notation f(x) = ...",
+        "calcul d'images et d'antécédents par calcul"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 19
+    },
+    {
+      "titre": "Fonctions affines et linéaires",
+      "debut": 11,
+      "fin": 12,
+      "notions": [
+        "fonction linéaire : représentation par une droite passant par l'origine",
+        "fonction affine : coefficient directeur et ordonnée à l'origine",
+        "lecture graphique d'images, d'antécédents et de coordonnées",
+        "résolution de f(x) = g(x) par le calcul",
+        "fonction affine déterminée par deux images"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 19
+    },
+    {
+      "titre": "Fonction de x : aire et volume",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "exprimer une aire ou un volume en fonction de x",
+        "volume d'un prisme droit",
+        "tableau de valeurs et encadrement d'une solution",
+        "trapèze et longueurs avec Thalès (fonction de x)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 19
+    },
+    {
+      "titre": "Propriétés des fonctions",
+      "debut": 12,
+      "fin": 12,
+      "notions": [
+        "fonction impaire : f(−h) à partir de f(h)",
+        "fonction affine à partir de deux images",
+        "équation fonctionnelle f(x + y) = f(x) × f(y)",
+        "puissances dans une expression de fonction"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": 19
+    },
+    {
+      "titre": "Raisonnement et dénombrement",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "raisonnement par disjonction de cas",
+        "inégalité triangulaire : triangles aplatis",
+        "décompositions d'un entier en somme de trois entiers",
+        "dénombrement de carrés dans un rectangle",
+        "suite de nombres : somme de deux consécutifs égale à un carré",
+        "optimisation : pavé d'aire totale minimale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 19
+    },
+    {
+      "titre": "Problèmes de la vie courante et de logique",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "proportionnalité et longueur d'une couture (ballon)",
+        "PPCM : deux trains qui se retrouvent",
+        "nombre de tours d'un dé qui roule",
+        "raisonnement logique : menteur et jours de la semaine"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 19
+    },
+    {
+      "titre": "Probabilités",
+      "debut": 13,
+      "fin": 13,
+      "notions": [
+        "probabilité dans une situation à issues équiprobables",
+        "dénombrement des issues (tirage de nombres, somme de deux dés)",
+        "nombres premiers et sommes de deux dés",
+        "probabilité d'un événement (nombre de cas favorables sur nombre de cas possibles)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": 20
+    }
+  ],
+  "remarques": "Pages = numéros du PDF tels que les donne ressources.mjs (page imprimée + 1) : couverture p. 1, préface p. 2, exercices p. 3 à 13, réponses p. 14 à 20. Texte bien extrait, numéros d'exercices et corrigés repérés. Mais la mise en page est sur deux colonnes : énoncés entrelacés, fractions et exposants souvent illisibles ou décalés (surtout p. 3, 4, 8, 9, 10, 12, 14 à 16 pour les exercices et les corrigés). Ex. 36 et 37 du texte sont à vérifier sur le PDF avant de publier un énoncé. Les corrigés donnent surtout les résultats, sans détail (la préface annonce des solutions non détaillées) ; plusieurs ne sont que des réponses finales. Un corrigé éclaté sur plusieurs pages n'est indiqué que par sa première page (ex. Calcul littéral : p. 15 et 16). L'exercice 52 (★★★★) et les exercices 65–66 dépassent la 3e. Manque au livret : racines carrées et nombres irrationnels (apparaissent dans les Ex. 41 et 47 sans chapitre), statistiques, proportionnalité et pourcentages, volumes (pavé, cube, prisme) hors Ex. 62 et 69, inéquations, et toute notion de 2de hors Ex. 65–66. Ex. 17 (décomposition de 111 111) est classé dans Divisibilité, Ex. 31 dans Décomposition en facteurs premiers.",
+  "indexe_le": "2026-12-08"
+}

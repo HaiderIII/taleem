@@ -1,0 +1,71 @@
+{
+  "chapitres": [
+    {
+      "titre": "Commentaire de texte : Mariette Navarro, Ultramarins (la baignade, sensations et lien aux autres)",
+      "debut": 2,
+      "fin": 3,
+      "notions": [
+        "commentaire de texte (problématique, axes, citations)",
+        "récit et description : point de vue, sensations du corps",
+        "figures de style : comparaisons, métaphores, personnification de la mer",
+        "registre lyrique et poétique (exaltation, transe, communion)",
+        "lecture expliquée d'un extrait de roman contemporain"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contraction et essai : Rabelais, Gargantua et Alain Corbin, Histoire du silence (être bien éduqué, se taire ?)",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "contraction de texte (idées principales, reformulation, nombre de mots imposé, repères tous les 50 mots)",
+        "essai argumenté : problématiser, organiser une réponse, s'appuyer sur des textes",
+        "littérature d'idées XVIe-XVIIIe : éducation, civilité, savoir-vivre",
+        "argumentation : thèse, exemples, contre-argument"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contraction et essai : La Bruyère, Les Caractères, et Colette Arnould, La Satire (peut-on peindre les hommes sans être blessant ?)",
+      "debut": 6,
+      "fin": 7,
+      "notions": [
+        "contraction de texte (idées principales, reformulation, nombre de mots imposé, repères tous les 50 mots)",
+        "essai argumenté : problématiser, organiser une réponse, s'appuyer sur des textes",
+        "satire, ironie et ridicule, moralistes (La Bruyère, Chamfort, Régnier)",
+        "littérature d'idées XVIe-XVIIIe : peindre les hommes, nature humaine"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Contraction et essai : Olympe de Gouges et Françoise Héritier, La Différence des sexes (le combat pour l'égalité est-il une lutte contre les différences ?)",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "contraction de texte (idées principales, reformulation, nombre de mots imposé, repères tous les 50 mots)",
+        "essai argumenté : problématiser, organiser une réponse, s'appuyer sur des textes",
+        "argumentation : arguments, exemples chiffrés, ton et point de vue de l'auteur",
+        "littérature d'idées XVIe-XVIIIe : droits, égalité, citoyenneté"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet d'examen seul : aucun corrigé dans le PDF, donc corrige_page à null partout. Page 1 = couverture et consignes générales (pas de chapitre). Les pages sont repérées par le pied de page (1/9 à 9/9) ; la deuxième partie du sujet propose trois options (A, B, C) à traiter une seule fois, chacune avec sa contraction et son essai. Chaque texte de contraction comporte son nombre de mots (778, 780, 773) et la cible (195 ou 193 mots, ±10 %). Niveau mis en « approfondi » : sujet d'examen, exigeant. Les notions sont proposées par lecture du sujet ; à vérifier avec le programme de 1re si besoin.",
+  "indexe_le": "2026-12-08"
+}

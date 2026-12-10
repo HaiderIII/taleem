@@ -1,0 +1,356 @@
+{
+  "chapitres": [
+    {
+      "titre": "Chimie : pictogrammes de danger et propriétés d'un polluant organique persistant",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "pictogrammes de danger",
+        "signification d'un pictogramme",
+        "solubilité dans l'eau",
+        "polluant organique persistant (POP)",
+        "persistance",
+        "bioaccumulation",
+        "toxicité",
+        "fixation sur la matière organique",
+        "sols argileux",
+        "sensibilité à la lumière"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Chimie : masse molaire et quantité de matière d'un pesticide (Curlone)",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "formule brute",
+        "masse molaire moléculaire",
+        "quantité de matière",
+        "pourcentage massique",
+        "masse d'un composé dans un mélange",
+        "conversion de masse en quantité de matière"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Chimie : réaction d'oxydoréduction et dégradation du chlordécone",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "couple oxydant/réducteur",
+        "demi-équation électronique",
+        "milieu acide",
+        "équation de réaction d'oxydoréduction",
+        "ion hydroborate",
+        "proportions stœchiométriques",
+        "quantité de matière et masse",
+        "démarche d'initiative"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Chimie : groupes caractéristiques du cholestérol et solubilité dans le sang",
+      "debut": 4,
+      "fin": 4,
+      "notions": [
+        "formule topologique",
+        "groupe caractéristique",
+        "groupe hydroxyle",
+        "solution aqueuse",
+        "solubilité",
+        "molécule polaire et apolaire",
+        "lipoprotéines",
+        "transport dans le sang"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Chimie : dose absorbée, limite maximale en résidu et concentration en masse dans le sang",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "concentration en masse",
+        "conversion d'unités (g, µg, L)",
+        "masse d'un résidu",
+        "limite maximale en résidu (LMR)",
+        "valeur toxicologique de référence (VTR)",
+        "comparaison à une valeur de référence",
+        "hypothèse et cohérence d'un résultat",
+        "volume sanguin"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Chimie : temps de demi-vie et limite de détection de la chlordécone",
+      "debut": 5,
+      "fin": 6,
+      "notions": [
+        "temps de demi-vie t1/2",
+        "décroissance",
+        "analogie avec la désintégration radioactive",
+        "lecture graphique",
+        "tracé sur graphique",
+        "limite de détection",
+        "évolution de la concentration en fonction du temps"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : absorption intestinale et structure de l'intestin grêle",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "appareil digestif",
+        "intestin grêle",
+        "villosités intestinales",
+        "microvillosités",
+        "tissu épithélial",
+        "histologie",
+        "paroi intestinale",
+        "fonction d'absorption",
+        "lien entre structure et fonction",
+        "entérocyte",
+        "capillaires sanguins et vaisseau lymphatique"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : devenir du chlordécone dans l'organisme (foie, bile, excrétion, distribution)",
+      "debut": 7,
+      "fin": 8,
+      "notions": [
+        "voie orale",
+        "métabolisme hépatique",
+        "bile",
+        "métabolites",
+        "réabsorption intestinale",
+        "excrétion fécale",
+        "circulation générale",
+        "distribution dans les tissus",
+        "concentration plasmatique",
+        "exposition unique et exposition répétée",
+        "accumulation dans l'organisme"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : test urinaire de grossesse, réaction antigène-anticorps et hCG",
+      "debut": 8,
+      "fin": 8,
+      "notions": [
+        "hCG",
+        "réaction antigène-anticorps",
+        "anticorps fixés au support",
+        "fenêtre test et fenêtre contrôle",
+        "bande colorée",
+        "test positif et négatif",
+        "faux négatif",
+        "ovulation et fécondation",
+        "concentration sanguine des hormones de la grossesse"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : chlordécone, grossesse et naissances prématurées (tableau de données, progestérone)",
+      "debut": 8,
+      "fin": 9,
+      "notions": [
+        "analyse d'un tableau de données",
+        "proportion et pourcentage",
+        "naissance prématurée",
+        "lien entre exposition et effet",
+        "progestérone",
+        "maintien de la grossesse",
+        "récepteurs hormonaux",
+        "concentration hormonale"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : communication hormonale et perturbateur endocrinien",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "communication hormonale",
+        "cellule endocrine",
+        "hormone",
+        "capillaire sanguin",
+        "cellule cible",
+        "réponse biologique",
+        "perturbateur endocrinien",
+        "effet néfaste",
+        "progéniture",
+        "définition de l'OMS"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : anatomie de l'appareil uro-génital masculin et plans de coupe",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "appareil uro-génital masculin",
+        "prostate",
+        "vessie",
+        "testicule",
+        "canal déférent",
+        "pénis",
+        "plan de coupe",
+        "lecture d'un schéma anatomique"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : cancérogenèse de la prostate (étapes, facteur cancérogène)",
+      "debut": 9,
+      "fin": 9,
+      "notions": [
+        "cancérogenèse",
+        "facteur cancérogène",
+        "cellule cancéreuse",
+        "prolifération cellulaire",
+        "tumeur",
+        "vocabulaire approprié",
+        "étapes successives d'un processus"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : diagnostic du cancer de la prostate (biopsie, échographie, symptômes)",
+      "debut": 10,
+      "fin": 10,
+      "notions": [
+        "biopsie",
+        "échographie",
+        "principe de l'échographie (ultrasons)",
+        "diagnostic",
+        "symptômes (sang dans les urines, dysurie, dysfonctionnement érectile)",
+        "définition de termes",
+        "racines grecques et latines"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : gène BRCA1, mutation et réparation de l'ADN",
+      "debut": 10,
+      "fin": 11,
+      "notions": [
+        "gène",
+        "protéine",
+        "réparation de l'ADN",
+        "mutation ponctuelle",
+        "substitution",
+        "brin transcrit et brin non transcrit",
+        "transcription",
+        "traduction",
+        "code génétique",
+        "séquence peptidique",
+        "acides aminés",
+        "fonction de la protéine",
+        "risque de cancer"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : traitements du cancer de la prostate (vocabulaire médical, principe de la radiothérapie)",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "vocabulaire médical",
+        "racines grecques et latines",
+        "unités de sens d'un terme",
+        "définition de termes",
+        "prostatectomie",
+        "chimiothérapie anticancéreuse",
+        "radiothérapie",
+        "principe d'un traitement par rayonnement",
+        "stade d'évolution d'un cancer"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "BPH : bilan sur le chlordécone (origine, devenir, effets sur la santé)",
+      "debut": 11,
+      "fin": 11,
+      "notions": [
+        "synthèse",
+        "origine d'une pathologie",
+        "devenir dans l'organisme",
+        "effets possibles sur la santé",
+        "schéma ou carte mentale",
+        "texte court"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet seul, sans corrigé : corrige_page est null partout. Le PDF compte 16 pages (« Page n sur 16 »). Les pages 1 et 2 (page de garde, consignes, présentation du thème) ne sont pas indexées en chapitre. Pages à rendre : page 6 avec la copie de Chimie (annexe : pictogrammes Q1 ex. 1, cholestérol Q1 ex. 2, graphique Q7 ex. 2), page 16 avec la copie de BPH (documents 2 et 6). Le texte extrait ne contient que les légendes et les étiquettes des schémas, graphiques et tableaux : les pictogrammes, la formule du cholestérol, les courbes (documents 3A, 3B, 4B, 6 et graphique de l'annexe), les schémas (document 4A, document 5, document 7, document 8) ne sont pas lisibles dans le texte. Les questions qui s'y rattachent (ex. 1 Q1, ex. 2 Q1, Q2.1, Q2.2, Q2.4, Q1.5, Q1.6, Q2.5, Q3.1, Q3.3, Q3.5) demandent la page image. Les termes en caractères gras (1.4, 3.4, 3.6, 3.11) ne sont pas marqués dans le texte extrait. Coquille dans le sujet : « BCRA1 » au lieu de « BRCA1 » (Q3.7 et 3.8, et paragraphe qui introduit les séquences). Autres extraits à vérifier : les deux adresses « chlordecone-infos.fr » (page 2) et « chlordécone-info.fr » (page 5) diffèrent, et les formules chimiques (C10Cl10O, BH−4) sont à relire sur l'image. La question 3.12 renvoie à une expression soulignée qui n'apparaît pas dans le texte extrait. Les chapitres de la BPH se recouvrent par endroits (p. 7-8, 8-9, 10-11) : ils suivent les sous-questions, pas des bornes de page strictes.",
+  "indexe_le": "2026-12-08"
+}

@@ -1,0 +1,30 @@
+{
+  "chapitres": [
+    {
+      "titre": "Dictée : « L'autre soir, mon chef et moi… » (Charles Juliet, L'année de l'éveil)",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "accord du participe passé employé comme adjectif : « suspendus », « noués »",
+        "accord de l'adjectif et du participe avec le nom : « essoufflés », « vrai boxeur »",
+        "accord du verbe avec un sujet pluriel : « nous revenons », « nous arrivons », « mes gants pendent », « nous marchons »",
+        "homophones : « pendent » (verbe pendre) et « pendant » (préposition)",
+        "homophones : « plus tôt » (adverbe de temps) et « plutôt »",
+        "« et » conjonction de coordination (« mon chef et moi ») et « et » dans « tout en me réjouissant »",
+        "orthographe lexicale : « compagnie », « essoufflés », « réjouissant », « nuque », « poitrine », « boxeur », « arborer »",
+        "ponctuation : virgules encadrant une incise (« encore essoufflés ») et une énumération de propositions, point final",
+        "liaisons à l'oral et lecture à voix haute pour retrouver les mots",
+        "conjugaison : imparfait (« combattions »), conditionnel présent (« pourrait »), participe présent (« réjouissant ») et gérondif avec « en »",
+        "complément circonstanciel de temps : « L'autre soir », « Quelques minutes plus tôt »",
+        "vocabulaire : champ lexical du sport (salle des sports, ring, combattre, gants, boxeur) et sens de « arborer » en contexte"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "3e"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Sujet officiel bien extrait, 2 pages, texte lisible sans erreur d'extraction. Page 1 non indexée : c'est la page de garde (durée 20 min, 10 points, rappel sur la copie commune avec la grammaire), sans notion à travailler. Page 2 mélange les consignes du surveillant-lecteur (à ne pas donner aux élèves) et le texte de la dictée, qui sert de référence pour corriger ; il n'y a pas de corrigé séparé ni de barème de fautes. Ce qui manque pour une fiche de correction : une version corrigée ou une liste des pièges (accords, homophones) avec leur règle. Les mots notés au tableau par le surveillant (« ring », « arborer ») sont dans le texte.",
+  "indexe_le": "2026-12-08"
+}

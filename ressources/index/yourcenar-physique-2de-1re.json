@@ -1,0 +1,168 @@
+{
+  "chapitres": [
+    {
+      "titre": "Liste de notions à savoir (sans question)",
+      "debut": 1,
+      "fin": 1,
+      "notions": [
+        "états de l'eau, solide et liquide, surface libre",
+        "test de l'eau au sulfate de cuivre anhydre",
+        "température : unité et appareil de mesure",
+        "changements d'état : vaporisation, liquéfaction, fusion, solidification",
+        "volume, masse, poids : définitions, unités, appareils",
+        "mélanges homogènes et hétérogènes, liquides miscibles",
+        "décantation, filtration, évaporation, distillation, chromatographie",
+        "dioxyde de carbone, boissons gazeuses",
+        "solution aqueuse, soluté, solvant",
+        "composition de l'air, effet de serre, pression atmosphérique",
+        "combustion, transformation chimique, réactif, produit, conservation de la masse",
+        "atome, molécule, ion",
+        "pH : acide, basique, neutre ; acide chlorhydrique",
+        "gravitation, poids, énergie cinétique, potentielle et mécanique",
+        "vitesse moyenne et instantanée, conversion m/s et km/h",
+        "propagation rectiligne de la lumière"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Atome, noyau et ions",
+      "debut": 2,
+      "fin": 2,
+      "notions": [
+        "atome : noyau, électrons, protons, neutrons, nucléons",
+        "nombres A et Z d'un noyau",
+        "charge électrique élémentaire e",
+        "ion, cation, gain et perte d'électrons",
+        "élément chimique et isotopes",
+        "ions d'un élément : Fe3+, O2-, Cu2+"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Formules chimiques et conservation des éléments",
+      "debut": 3,
+      "fin": 3,
+      "notions": [
+        "conservation des éléments chimiques dans une réaction",
+        "formule chimique d'une molécule (H2O, NO2, H2O2)",
+        "formule brute, semi-développée, développée"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Réfraction, réflexion et dispersion de la lumière",
+      "debut": 3,
+      "fin": 4,
+      "notions": [
+        "réfraction et réflexion d'un faisceau lumineux",
+        "milieu de propagation, indice de réfraction",
+        "normale, point d'incidence, angle d'incidence, angle de réfraction",
+        "loi de Snell-Descartes",
+        "lumière polychromatique, dispersion par un prisme",
+        "arc-en-ciel et gouttes d'eau"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Quantité de matière et masse molaire",
+      "debut": 4,
+      "fin": 5,
+      "notions": [
+        "mole et quantité de matière n",
+        "nombre d'Avogadro, 6,02 x 10^23 entités par mole",
+        "masse molaire atomique et moléculaire (g/mol)",
+        "relation n = m / M",
+        "calcul de la masse molaire d'une molécule (acide lactique)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Masse volumique, densité et force pressante",
+      "debut": 5,
+      "fin": 5,
+      "notions": [
+        "masse volumique ρ = m / V",
+        "densité d'un corps par rapport à l'eau",
+        "force pressante, newton",
+        "pression, pascal, relation F = P x S"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Pression dans l'eau et dans l'air, loi de Boyle-Mariotte",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "pression dans un liquide selon la profondeur, P = Patm + ρ g z",
+        "pression atmosphérique, altitude, hPa",
+        "loi de Boyle-Mariotte (gaz à température constante)",
+        "fluides : liquides et gaz, particules en mouvement"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Changements d'état, mélanges et solutions",
+      "debut": 6,
+      "fin": 6,
+      "notions": [
+        "transformation physique, liquéfaction (rosée)",
+        "solution homogène, soluté, solvant",
+        "solution aqueuse ionique (sérum physiologique)",
+        "état physique des espèces : solide, liquide, aqueux"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "Équations de réaction et combustions",
+      "debut": 7,
+      "fin": 7,
+      "notions": [
+        "équation chimique : réactifs, produits, ajustement",
+        "combustion complète du méthane et du propane",
+        "conservation des éléments et de la charge",
+        "réaction d'oxydoréduction (Ag+, Cu)"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "2de",
+        "1re"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Fiche de 7 pages sans corrigé : 46 QCM (Q1 à Q46) et une liste de 59 notions en page 1. corrige_page est donc null, et les bonnes réponses ne figurent pas dans le PDF. Les schémas ne sont pas dans le texte : figures 1, 2 et 3 et propositions a/b/c (Q17, Q21) ; Q17 à Q22 ne sont pas utilisables sans image. Q8 et Q15 ont des blancs (formules ou schémas manquants). Q12 : N2O est proposé deux fois. Numérotation : Q26 apparaît deux fois (optique p. 4, masse molaire p. 5) et Q23 est placé après. Q44 : l'équation 2 CH4 + 2 O2 → CO2 + 2 H2O n'est pas ajustée (C et H). Q25 : exposants mal rendus (10-23, 1021). Les points 47 à 59 de la liste (pH, gravitation, poids, énergie, vitesse, propagation de la lumière) n'ont aucune question : la fiche ne les travaille pas. Niveaux et classes sont déduits du programme, le PDF ne les indique pas.",
+  "indexe_le": "2026-12-08"
+}

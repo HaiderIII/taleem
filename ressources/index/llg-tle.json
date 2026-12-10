@@ -1,0 +1,232 @@
+{
+  "chapitres": [
+    {
+      "titre": "1. Rédaction, modes de raisonnement",
+      "debut": 7,
+      "fin": 20,
+      "notions": [
+        "rédaction d'une démonstration",
+        "quantificateurs ∀ et ∃",
+        "raisonnement par récurrence (1 et 2)",
+        "raisonnement par l'absurde",
+        "raisonnement par analyse-synthèse",
+        "suites définies par récurrence",
+        "suites arithmético-géométriques",
+        "suites récurrentes linéaires d'ordre 2",
+        "irrationnalité"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "2. Calculs algébriques",
+      "debut": 21,
+      "fin": 30,
+      "notions": [
+        "calcul algébrique et rappels",
+        "symbole Σ (somme)",
+        "sommes télescopiques",
+        "symbole Π (produit)"
+      ],
+      "niveau": "soutien",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "3. Inégalités, inéquations, trinôme du second degré",
+      "debut": 31,
+      "fin": 38,
+      "notions": [
+        "inégalités et encadrements",
+        "inéquations du premier degré",
+        "inégalité arithmético-géométrique pour deux réels",
+        "trinôme du second degré réel",
+        "inégalité de Cauchy-Schwarz pour les sommes"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "4. Trigonométrie",
+      "debut": 39,
+      "fin": 44,
+      "notions": [
+        "formules d'addition et de duplication",
+        "congruences modulo un réel",
+        "transformation de a cos x + b sin x",
+        "fonction tangente"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "5. Calcul des limites",
+      "debut": 45,
+      "fin": 52,
+      "notions": [
+        "limites de fonctions",
+        "taux d'accroissement",
+        "mise en facteur du terme prépondérant",
+        "forme exponentielle pour le calcul de limites",
+        "croissance comparée des suites (a^n) et (n!)",
+        "études de suites"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "6. Dérivation",
+      "debut": 53,
+      "fin": 69,
+      "notions": [
+        "calcul des dérivées",
+        "tangente à une courbe",
+        "variations d'une fonction",
+        "étude de fonctions et nombre de solutions d'une équation",
+        "démonstration d'inégalités et détermination d'extrema",
+        "fonctions constantes",
+        "équation différentielle y' = λy",
+        "condition nécessaire d'extremum"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "7. Fonctions puissances",
+      "debut": 70,
+      "fin": 79,
+      "notions": [
+        "fonctions puissances non entières",
+        "croissances comparées",
+        "inégalité arithmético-géométrique",
+        "forme exponentielle pour le calcul de limites"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "8. Intégration",
+      "debut": 80,
+      "fin": 101,
+      "notions": [
+        "calcul d'intégrales et de primitives",
+        "intégration des inégalités",
+        "intégrale fonction de sa borne supérieure",
+        "intégration par parties",
+        "suites d'intégrales",
+        "intégrales de Wallis",
+        "développement en série de l'exponentielle",
+        "séries",
+        "méthode des rectangles et estimation de sommes",
+        "problème : un premier calcul de ζ(2)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "9. Probabilités",
+      "debut": 102,
+      "fin": 117,
+      "notions": [
+        "exercices introductifs de probabilités",
+        "schéma binomial",
+        "espérance d'une variable aléatoire",
+        "linéarité de l'espérance"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "10. Nombres complexes",
+      "debut": 118,
+      "fin": 141,
+      "notions": [
+        "forme algébrique",
+        "conjugué et module",
+        "représentation géométrique",
+        "nombres complexes de module 1 et exponentielle imaginaire",
+        "argument et forme trigonométrique",
+        "interprétation géométrique du module et de l'argument de (c-a)/(b-a)",
+        "formule du binôme",
+        "technique de l'arc moitié",
+        "sommes trigonométriques",
+        "racines n-ièmes de l'unité",
+        "inégalité triangulaire"
+      ],
+      "niveau": "classe",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "11. Polynômes et équations algébriques",
+      "debut": 142,
+      "fin": 162,
+      "notions": [
+        "polynômes",
+        "polynômes de Bernoulli",
+        "racines d'une équation polynomiale",
+        "équation du second degré dans C",
+        "équations de degré 3 et 4",
+        "rigidité des polynômes",
+        "polynômes de Tchebychev",
+        "formules de Viète",
+        "problème : un second calcul de ζ(2)"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    },
+    {
+      "titre": "12. Arithmétique",
+      "debut": 163,
+      "fin": 184,
+      "notions": [
+        "divisibilité, division euclidienne, congruences",
+        "nombres premiers",
+        "PGCD et théorème de Bézout",
+        "lemme de Gauss et inversion modulaire",
+        "racines rationnelles d'un polynôme",
+        "décomposition en facteurs premiers",
+        "petit théorème de Fermat",
+        "théorème des restes chinois"
+      ],
+      "niveau": "approfondi",
+      "classes": [
+        "Tle"
+      ],
+      "corrige_page": null
+    }
+  ],
+  "remarques": "Texte complet et lisible, sans scan : 184 pages, exercices numérotés 1 à 561, difficulté de 1 à 5 indiquée dans chaque énoncé. Les pages des chapitres viennent du sommaire, vérifié sur les pieds de page (p. 9 et p. 184). Pas de corrigé dans ce PDF : le texte renvoie à « un autre document » pour les indications et corrigés, donc corrige_page est null partout. Très ardu pour une Tle : les exercices de niveau 4 et 5 dépassent le programme ; les chapitres 8, 11 et 12 sont plutôt pour l'approfondissement. Les rappels de cours sont inégaux (développés en 10 à 12, succincts ailleurs). Manque : des corrigés, un index des exercices par difficulté ou par notion, et une relecture des symboles (à l'extraction, les lettres grecques du sommaire ont disparu, par exemple Σ et Π). Chapitres larges : une recherche renverra le chapitre entier. Les chapitres 10 à 12 relèvent de l'option maths expertes selon l'introduction, les autres de la spécialité.",
+  "indexe_le": "2026-12-08"
+}
