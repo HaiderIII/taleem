@@ -104,3 +104,9 @@ données d'élève dans git, dans un message de commit ou hors du site.
   les migrations et publie (secret `CLOUDFLARE_API_TOKEN` du dépôt). À la main depuis le Mac :
   `npm run deploy` ; migrations en ligne : `npm run db:prod`.
 - Commits en français, `type(section): ce qui change`, sur une branche.
+- Claude peut fusionner dans `main` et déployer une fois `npm run verify` vert (accord de
+  Faiz du 2026-12-10). Tant que le secret `CLOUDFLARE_API_TOKEN` manque au dépôt GitHub,
+  l'Action de déploiement échoue (constaté le 2026-12-10) : publier depuis le Mac avec
+  `npm run db:prod` si une migration attend, puis `npm run deploy`. Relancer ensuite le
+  veilleur : `launchctl kickstart -k user/$(id -u)/fr.taleem.veilleur` (s'il ne prépare
+  pas de fiche).
