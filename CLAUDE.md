@@ -92,6 +92,7 @@ données d'élève dans git, dans un message de commit ou hors du site.
 - Vérifier : `npm run verify` (types, tests, build).
 - Local : `npm run db:local` une fois, puis `npm run dev` (Worker sur 8787, Vite sur
   5173 ; code `local` dans `.dev.vars`).
+- Chaque pull request est vérifiée (`.github/workflows/verifier.yml`).
 - Publier : fusionner sur `main`, l'Action `.github/workflows/deployer.yml` vérifie, applique
   les migrations et publie (secret `CLOUDFLARE_API_TOKEN` du dépôt). À la main depuis le Mac :
   `npm run deploy` ; migrations en ligne : `npm run db:prod`.
