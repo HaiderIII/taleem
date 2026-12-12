@@ -15,6 +15,22 @@ export function cycle(classe: string): 'primaire' | 'college' | 'lycee' {
   return i < 5 ? 'primaire' : i < 9 ? 'college' : 'lycee'
 }
 
+export const CYCLES = { primaire: 'Primaire', college: 'Collège', lycee: 'Lycée' } as const
+
+/**
+ * Les élèves rangés par cycle puis par classe, dans l'ordre de l'école (6e avant 3e),
+ * les prénoms par ordre alphabétique. Les groupes vides n'apparaissent pas.
+ */
+export function parCycleEtClasse<T extends { prenom: string; classe: string }>(eleves: T[]) {
+  const rang = (c: string) => CLASSES.indexOf(c as Classe)
+  const tries = [...eleves].sort((a, b) => rang(a.classe) - rang(b.classe) || a.prenom.localeCompare(b.prenom, 'fr'))
+  return (Object.keys(CYCLES) as (keyof typeof CYCLES)[]).map(id => {
+    const duCycle = tries.filter(e => cycle(e.classe) === id)
+    const classes = [...new Set(duCycle.map(e => e.classe))].map(classe => ({ classe, eleves: duCycle.filter(e => e.classe === classe) }))
+    return { id, nom: CYCLES[id], total: duCycle.length, classes }
+  }).filter(c => c.total)
+}
+
 /**
  * Les voies du lycée. Sans filière : voie générale (ou collège, primaire).
  * La 2de générale et technologique est commune : la filière techno compte dès la 1re.
