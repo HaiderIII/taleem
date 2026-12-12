@@ -78,6 +78,7 @@ describe('points de récompense', () => {
       { eleve_id: 'a', matiere: 'maths', notion: 'Fractions', avant: 'difficile', apres: 'en_cours', date: '2026-10-01' },
       { eleve_id: 'a', matiere: 'maths', notion: 'Fractions', avant: 'en_cours', apres: 'acquis', date: '2026-11-01' },
       { eleve_id: 'a', matiere: 'maths', notion: 'Puissances', avant: null, apres: 'en_cours', date: '2026-11-01' },
+      { eleve_id: 'a', matiere: 'maths', notion: 'Tables', avant: null, apres: 'acquis', date: '2026-11-01' },
     ]
     d.fiches = [
       { id: 'k1', eleve_id: 'a', type: 'controle', statut: 'imprimee', lecon_id: 'l1', cree_le: '2026-10-04' },

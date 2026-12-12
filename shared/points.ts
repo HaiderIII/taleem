@@ -197,7 +197,8 @@ export function calculerPoints(d: DonneesPoints, depuis: string): Map<string, Po
 
   // Progrès : la carte des notions.
   for (const n of d.notions) {
-    if (n.apres === 'acquis' && n.avant !== 'acquis') gagner(n.eleve_id, n.date, 'progres', 3, `Acquis : ${n.notion}`)
+    // Une notion notée acquise dès sa première lecture était déjà sue : ce n'est pas un progrès.
+    if (n.apres === 'acquis' && n.avant && n.avant !== 'acquis') gagner(n.eleve_id, n.date, 'progres', 3, `Acquis : ${n.notion}`)
     else if (n.avant === 'difficile' && n.apres === 'en_cours') gagner(n.eleve_id, n.date, 'progres', 2, `Avance : ${n.notion}`)
   }
 

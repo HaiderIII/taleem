@@ -28,7 +28,8 @@ cookie signé (`shared/session.ts`).
   (`/Library/LaunchDaemons/fr.taleem.veilleur.plist`, démarre à l'allumage ; ne plus lancer
   `outils/installer-veilleur.sh`, qui recréerait un doublon en agent utilisateur),
   traite la file de demandes, lit les copies, garde 2 mini-jeux d'avance par élève (fin de
-  séance, « Devoirs finis » : ils révisent son année, `annee.txt`, ou le programme), en
+  séance, « Devoirs finis » : ils révisent son année, `annee.txt`, ou le programme ; une fiche
+  ouverte compte tant qu'elle n'est pas « Faite », le suivant part seulement après), en
   lançant `claude -p` dans ce dépôt. Jusqu'à 3 demandes à la fois (`TALEEM_EN_MEME_TEMPS`,
   `FICHES_EN_MEME_TEMPS` côté site), jamais deux pour le même élève. Une tâche de fond
   (copies, réserve) prend une place : le pouls l'envoie au site (`fond`), qui la retire des
@@ -80,6 +81,13 @@ cookie signé (`shared/session.ts`).
   coût équivalent API, indicatif). Page Stats du site (`/stats`, calcul dans
   `shared/stats.ts`) et `node outils/taleem.mjs stats [--jours 7|30|90|0]`. Aucune donnée
   d'élève dans `executions` : l'effacement d'un élève en détache la fiche et la demande.
+
+- Points de récompense (`shared/points.ts`, page `/points`, bloc dans le Suivi de l'élève) :
+  vus seulement par les bénévoles, sur l'année (depuis le 1er septembre), recalculés à partir
+  de l'appel, du comportement et de l'attitude cochée, des fiches faites, de la qualité des
+  copies notée par Claude (`analyse --qualite`, skill `taleem-copies`) et de l'histoire des
+  notions (`notions_historique`). Bienveillants : jamais de points retirés, 12 par jour au
+  plus, une mention par élève dans son meilleur domaine.
 
 Quand Faiz demande une fiche ou envoie des photos dans la conversation, suivre les
 mêmes skills et publier sur le site.

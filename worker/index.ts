@@ -737,9 +737,11 @@ app.get('/agent/travail', async c => {
       WHERE d.statut = 'en_attente' ORDER BY d.urgent DESC, d.cree_le`),
     db.prepare(`SELECT c.eleve_id, e.prenom, COUNT(*) AS n, MAX(c.cree_le) AS derniere
       FROM copies c JOIN eleves e ON e.id = c.eleve_id WHERE c.analyse IS NULL GROUP BY c.eleve_id`),
+    // La réserve compte aussi les fiches ouvertes (« imprimée ») mais pas encore faites : regarder
+    // une fiche ne doit pas en faire fabriquer une autre. La suivante part quand elle est « Faite ».
     db.prepare(`SELECT e.id AS eleve_id, e.prenom, e.classe, e.filiere, e.niveau,
-        (SELECT COUNT(*) FROM fiches f WHERE f.eleve_id = e.id AND f.statut = 'reserve') AS n,
-        (SELECT json_group_array(type) FROM fiches f WHERE f.eleve_id = e.id AND f.statut = 'reserve') AS types
+        (SELECT COUNT(*) FROM fiches f WHERE f.eleve_id = e.id AND f.statut IN ('reserve', 'imprimee')) AS n,
+        (SELECT json_group_array(type) FROM fiches f WHERE f.eleve_id = e.id AND f.statut IN ('reserve', 'imprimee')) AS types
       FROM eleves e WHERE e.actif = 1`),
   ])
   return c.json({

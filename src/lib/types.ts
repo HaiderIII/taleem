@@ -10,6 +10,7 @@ export interface EleveListe extends Eleve { reserve: number; derniere_venue: str
 export interface LigneSeance {
   id: string; prenom: string; initiale: string; classe: string; filiere?: string | null; matieres: Matiere[]
   presence: Presence | null; couleur: Couleur | null; note: string | null; note_par: string | null
+  qualites?: string[]
   precedente: { date: string; couleur: Couleur | null; note: string; par: string } | null
   reserve: number
 }
