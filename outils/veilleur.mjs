@@ -79,7 +79,7 @@ const nuitDe = (d = new Date()) => { const x = new Date(d); if (x.getHours() < 1
 export const estLaNuit = (d = new Date(), [debut, fin] = NUIT) => d.getHours() >= debut && d.getHours() < fin
 // Pendant la séance (dimanche, heures du Mac), les trois places vont aux fiches demandées :
 // copies et réserve attendent la fin. TALEEM_SEANCE : « jour début fin », 0 = dimanche.
-const SEANCE = (env('TALEEM_SEANCE', '0 13:30 17:30')).split(/\s+/)
+const SEANCE = (env('TALEEM_SEANCE', '0 10:00 17:00')).split(/\s+/)
 const minutes = (hm) => { const [h, m = '0'] = hm.split(':'); return Number(h) * 60 + Number(m) }
 /** Vrai pendant la séance : pas de tâche de fond, pour que les demandes trouvent une place. */
 export const estLaSeance = (d = new Date(), [j, debut, fin] = SEANCE) => {
