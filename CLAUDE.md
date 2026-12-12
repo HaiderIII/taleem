@@ -32,7 +32,7 @@ cookie signé (`shared/session.ts`).
   lançant `claude -p` dans ce dépôt. Jusqu'à 3 demandes à la fois (`TALEEM_EN_MEME_TEMPS`,
   `FICHES_EN_MEME_TEMPS` côté site), jamais deux pour le même élève. Une tâche de fond
   (copies, réserve) prend une place : le pouls l'envoie au site (`fond`), qui la retire des
-  places libres. Pendant la séance (`TALEEM_SEANCE`, « 0 13:30 17:30 »), pas de tâche de
+  places libres. Pendant la séance (`TALEEM_SEANCE`, « 0 10:00 17:00 », trois créneaux le dimanche), pas de tâche de
   fond : les places vont aux fiches demandées. Journal : `~/Library/Logs/taleem-veilleur.log`.
   Un second veilleur pour des essais sur un site local : `TALEEM_URL`, `TALEEM_ETAT`.
 - Skills : `.claude/skills/taleem-fiche/` (fabriquer une fiche) et
