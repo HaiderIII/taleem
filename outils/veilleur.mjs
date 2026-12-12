@@ -445,7 +445,7 @@ async function remplirReserve(r) {
   const resultat = await claude(
     `Prépare un mini-jeu d'avance (réserve) pour l'élève Taleem ${r.eleve_id} (${r.prenom}, ${r.classe}${r.filiere ? ` ${r.filiere}` : ''}) en suivant ` +
     `.claude/skills/taleem-fiche/SKILL.md, sans demande. Type : jeu, partie « Le mini-jeu de fin de séance » du skill : ` +
-    `lis annee.txt pour savoir quoi réviser, et deja-fait.txt pour changer de jeu. ` +
+    `lis annee.txt pour savoir quoi réviser, et deja-fait.txt pour changer de jeu. Mélange au moins 3 matières, matière plusieurs. ` +
     PREPARE(dossier) + `Publie avec --duree (ton estimation en minutes). ` +
     `Ensuite, si le chapitre que sa classe voit en ce moment (ses travaux ou leçons récents) n'a pas sa fiche de cours ` +
     `(deja-fait.txt), demande-la : node outils/taleem.mjs demander --eleve ${r.eleve_id} --type cours --matiere <m> --notion "<chapitre>". ` +

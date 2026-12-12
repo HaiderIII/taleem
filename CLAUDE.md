@@ -28,7 +28,8 @@ cookie signé (`shared/session.ts`).
   (`/Library/LaunchDaemons/fr.taleem.veilleur.plist`, démarre à l'allumage ; ne plus lancer
   `outils/installer-veilleur.sh`, qui recréerait un doublon en agent utilisateur),
   traite la file de demandes, lit les copies, garde 2 mini-jeux d'avance par élève (fin de
-  séance, « Devoirs finis » : ils révisent son année, `annee.txt`, ou le programme ; une fiche
+  séance, « Devoirs finis » : ils mélangent au moins 3 matières et révisent son année,
+  `annee.txt`, ou le programme ; une fiche
   ouverte compte tant qu'elle n'est pas « Faite », le suivant part seulement après), en
   lançant `claude -p` dans ce dépôt. Jusqu'à 3 demandes à la fois (`TALEEM_EN_MEME_TEMPS`,
   `FICHES_EN_MEME_TEMPS` côté site), jamais deux pour le même élève. Une tâche de fond
