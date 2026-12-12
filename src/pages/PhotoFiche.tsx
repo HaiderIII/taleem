@@ -26,7 +26,7 @@ async function envoyerPage(f: FicheCode, fichier: File, dejaReduite = false) {
 
 /**
  * Photographier une fiche faite. Le QR code du coin bas droit dit de quelle fiche il
- * s'agit : la photo est rangée comme copie de l'élève, et la fiche passe à « Faite »
+ * s'agit : la photo est rangée comme copie de l'élève, et la fiche passe à « Faite »
  * (le Mac prépare alors la suivante). Viser le QR code avec l'appareil photo du téléphone
  * ouvre directement cette page (/f/<code>).
  */
@@ -76,7 +76,7 @@ export default function PhotoFiche() {
   return (
     <Page>
       <PageHeader section="fiches" title="Photographier une fiche faite"
-        subtitle="Le QR code en bas à droite de la fiche dit de quel élève elle vient. La photo rejoint ses copies, Claude la lit, et la fiche passe à « Faite » : la suivante se prépare." />
+        subtitle="Le QR code en bas à droite de la fiche dit de quel élève elle vient. La photo rejoint ses copies, Claude la lit, et la fiche passe à « Faite » : la suivante se prépare." />
       {erreur && <Erreur>{erreur}</Erreur>}
       {etat === 'chargement' && <Chargement />}
 
@@ -106,7 +106,7 @@ export default function PhotoFiche() {
                 <Button variant="primary" type="submit" disabled={etat === 'envoi'}>{etat === 'envoi' ? 'Envoi…' : 'Valider'}</Button>
                 <Button onClick={() => { setEnAttente(null); setErreur(null); entree.current?.click() }}>Reprendre la photo</Button>
               </div>
-              <p className="text-body-sm text-muted">Une fiche sans code (imprimée avant le 12 décembre) : passe par <Link to="/travaux?nouveau=1" className="font-semibold text-accent">Photographier une copie</Link>.</p>
+              <p className="text-body-sm text-muted">Une fiche plus ancienne, sans code : passe par <Link to="/travaux?nouveau=1" className="font-semibold text-accent">Photographier une copie</Link>.</p>
             </form>
           )}
         </Block>
@@ -120,7 +120,7 @@ export default function PhotoFiche() {
           {envoyees > 0 && (
             <p className="mt-4 flex items-start gap-2 text-body text-success" aria-live="polite">
               <CheckCircle2 size={20} aria-hidden className="mt-0.5 shrink-0" />
-              <span>{envoyees} page{envoyees > 1 ? 's' : ''} envoyée{envoyees > 1 ? 's' : ''}. La fiche est « Faite » : Claude lira la copie, et la suivante se prépare.</span>
+              <span>{envoyees} page{envoyees > 1 ? 's' : ''} envoyée{envoyees > 1 ? 's' : ''}. La fiche est « Faite » : Claude lira la copie, et la suivante se prépare.</span>
             </p>
           )}
           {envoyees === 0 && fiche.photos > 0 && <p className="mt-4 text-body-sm text-muted">Déjà {fiche.photos} photo{fiche.photos > 1 ? 's' : ''} pour cette fiche.</p>}
