@@ -14,6 +14,7 @@ import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
   PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
+import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
 import {
   calculerStats, debutPeriode, estGenre, lirePeriode, mediane, SEMAINES,
   type DemandeStat, type ExecutionStat, type FicheStat,
@@ -209,7 +210,7 @@ app.delete('/eleves/:id', async c => {
       c.env.DB.prepare(`UPDATE executions SET fiche_id = NULL, demande_id = NULL
         WHERE fiche_id IN (SELECT id FROM fiches WHERE eleve_id = ?1) OR demande_id IN (SELECT id FROM demandes WHERE eleve_id = ?1)`).bind(id),
     ].concat(
-    ['presences', 'comportements', 'notions', 'copies', 'fiches', 'demandes', 'lecons']
+    ['presences', 'comportements', 'notions', 'notions_historique', 'copies', 'fiches', 'demandes', 'lecons']
       .map(t => c.env.DB.prepare(`DELETE FROM ${t} WHERE eleve_id = ?`).bind(id)))
       .concat(c.env.DB.prepare('DELETE FROM eleves WHERE id = ?').bind(id)),
   )
@@ -282,7 +283,7 @@ app.get('/seance', async c => {
   if (!estDate(date)) return refus(c, 400, 'Date invalide.')
   const { results } = await c.env.DB.prepare(`
     SELECT e.id, e.prenom, e.initiale, e.classe, e.filiere, e.matieres,
-      p.statut AS presence, k.couleur, k.note, k.par AS note_par,
+      p.statut AS presence, k.couleur, k.note, k.qualites, k.par AS note_par,
       (SELECT json_object('date', date, 'couleur', couleur, 'note', note, 'par', par)
          FROM comportements WHERE eleve_id = e.id AND date < ?1 ORDER BY date DESC LIMIT 1) AS precedente,
       (SELECT COUNT(*) FROM fiches f WHERE f.eleve_id = e.id AND f.statut = 'reserve') AS reserve
@@ -293,6 +294,7 @@ app.get('/seance', async c => {
     ORDER BY e.prenom COLLATE NOCASE`).bind(date).all<Record<string, unknown> & { matieres: string; precedente: string | null }>()
   return c.json(results.map(r => ({
     ...r, matieres: JSON.parse(r.matieres || '[]'),
+    qualites: JSON.parse(String(r.qualites ?? '[]')),
     precedente: r.precedente ? JSON.parse(r.precedente) : null,
   })))
 })
@@ -326,13 +328,19 @@ app.put('/comportements', async c => {
   const couleur = b.couleur === null || b.couleur === undefined ? null : b.couleur
   if (couleur !== null && !(typeof couleur === 'string' && couleur in COULEURS)) return refus(c, 400, 'Couleur inconnue.')
   const note = texte(b.note, 2000)
-  if (couleur === null && !note) {
+  // L'attitude (points de récompense) : gardée telle quelle si la demande n'en parle pas.
+  const qualites = Array.isArray(b.qualites) ? JSON.stringify([...new Set(b.qualites.filter(estQualite))]) : null
+  const avant = await c.env.DB.prepare('SELECT qualites FROM comportements WHERE eleve_id = ? AND date = ?')
+    .bind(b.eleve_id, b.date).first<{ qualites: string }>()
+  const garde = qualites ?? avant?.qualites ?? '[]'
+  if (couleur === null && !note && garde === '[]') {
     await c.env.DB.prepare('DELETE FROM comportements WHERE eleve_id = ? AND date = ?').bind(b.eleve_id, b.date).run()
     return c.json({ ok: true })
   }
-  await c.env.DB.prepare(`INSERT INTO comportements (eleve_id, date, couleur, note, par, maj_le) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
-    ON CONFLICT(eleve_id, date) DO UPDATE SET couleur = excluded.couleur, note = excluded.note, par = excluded.par, maj_le = excluded.maj_le`)
-    .bind(b.eleve_id, b.date, couleur, note, c.get('qui'), maintenant()).run()
+  await c.env.DB.prepare(`INSERT INTO comportements (eleve_id, date, couleur, note, qualites, par, maj_le) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+    ON CONFLICT(eleve_id, date) DO UPDATE SET couleur = excluded.couleur, note = excluded.note, qualites = excluded.qualites,
+      par = excluded.par, maj_le = excluded.maj_le`)
+    .bind(b.eleve_id, b.date, couleur, note, garde, c.get('qui'), maintenant()).run()
   return c.json({ ok: true })
 })
 
@@ -535,9 +543,42 @@ app.patch('/fiches/:id', async c => {
   const imprimee = b.statut === 'imprimee'
   const res = await c.env.DB.prepare(`UPDATE fiches SET statut = ?1,
       imprimee_le = CASE WHEN ?2 THEN ?3 ELSE imprimee_le END,
-      imprimee_par = CASE WHEN ?2 THEN ?4 ELSE imprimee_par END
+      imprimee_par = CASE WHEN ?2 THEN ?4 ELSE imprimee_par END,
+      faite_le = CASE WHEN ?1 = 'faite' THEN COALESCE(faite_le, ?3) ELSE faite_le END
     WHERE id = ?5`).bind(b.statut, imprimee ? 1 : 0, maintenant(), c.get('qui'), c.req.param('id')).run()
   return res.meta.changes ? c.json({ ok: true }) : refus(c, 404, 'Fiche introuvable.')
+})
+
+// ── Points de récompense (vus seulement par les bénévoles) ───────────────────
+
+app.get('/points', async c => {
+  const depuis = rentree(new Date())
+  const db = c.env.DB
+  const [eleves, presences, comportements, fiches, copies, notions] = await db.batch([
+    db.prepare('SELECT id, prenom, initiale, classe, filiere FROM eleves WHERE actif = 1'),
+    db.prepare('SELECT eleve_id, date, statut FROM presences WHERE date >= ?').bind(depuis),
+    db.prepare('SELECT eleve_id, date, couleur, qualites FROM comportements WHERE date >= ?').bind(depuis),
+    db.prepare(`SELECT id, eleve_id, type, statut, lecon_id, faite_le, imprimee_le, cree_le FROM fiches
+      WHERE type IN ('exercices', 'jeu', 'quiz', 'evaluation', 'melange', 'controle') AND statut <> 'reserve' AND cree_le >= ?`).bind(depuis),
+    db.prepare(`SELECT k.id, k.eleve_id, k.date, k.matiere, k.fiche_id, k.travail_id, t.origine, k.note_ecole, k.qualite
+      FROM copies k LEFT JOIN travaux t ON t.id = k.travail_id WHERE k.date >= ?`).bind(depuis),
+    db.prepare('SELECT eleve_id, matiere, notion, avant, apres, date FROM notions_historique WHERE date >= ?').bind(depuis),
+  ])
+  const liste = eleves.results as { id: string; prenom: string; initiale: string; classe: string; filiere: string | null }[]
+  const points = calculerPoints({
+    eleves: liste, presences: presences.results, comportements: comportements.results, fiches: fiches.results,
+    copies: copies.results, notions: notions.results,
+  } as unknown as DonneesPoints, depuis)
+  const m = mentions([...points.values()])
+  const seul = c.req.query('eleve')
+  return c.json({
+    depuis,
+    eleves: liste.filter(e => !seul || e.id === seul).map(e => {
+      const p = points.get(e.id)!
+      // Le détail complet pour un élève, les derniers gains seulement pour la liste.
+      return { ...e, ...p, gains: seul ? p.gains : p.gains.slice(0, 5), mention: m.get(e.id) ?? null }
+    }),
+  })
 })
 
 // ── Demandes ─────────────────────────────────────────────────────────────────
@@ -765,9 +806,18 @@ app.put('/agent/notions', async c => {
   const b = await corpsJson(c)
   if (typeof b.eleve_id !== 'string' || !Array.isArray(b.notions)) return refus(c, 400, 'eleve_id et notions[] attendus.')
   const stmts = []
+  // L'état d'avant, pour garder l'histoire des progrès (points de récompense).
+  const { results: avant } = await c.env.DB.prepare('SELECT matiere, notion, etat FROM notions WHERE eleve_id = ?')
+    .bind(b.eleve_id).all<{ matiere: string; notion: string; etat: string }>()
+  const etatAvant = new Map(avant.map(a => [`${a.matiere}|${a.notion}`, a.etat]))
   for (const n of b.notions as Record<string, unknown>[]) {
     if (!estMatiere(n.matiere) || !texte(n.notion) || !(typeof n.etat === 'string' && n.etat in ETATS_NOTION)) {
       return refus(c, 400, `Notion invalide : ${JSON.stringify(n)}`)
+    }
+    const ancien = etatAvant.get(`${n.matiere}|${texte(n.notion, 200)}`) ?? null
+    if (ancien !== n.etat) {
+      stmts.push(c.env.DB.prepare('INSERT INTO notions_historique (eleve_id, matiere, notion, avant, apres, date) VALUES (?, ?, ?, ?, ?, ?)')
+        .bind(b.eleve_id, n.matiere, texte(n.notion, 200), ancien, n.etat, maintenant()))
     }
     stmts.push(c.env.DB.prepare(`INSERT INTO notions (eleve_id, matiere, notion, etat, commentaire, maj_le) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
       ON CONFLICT(eleve_id, matiere, notion) DO UPDATE SET etat = excluded.etat, commentaire = excluded.commentaire, maj_le = excluded.maj_le`)
@@ -777,10 +827,23 @@ app.put('/agent/notions', async c => {
   return c.json({ ok: true, n: stmts.length })
 })
 
+/** La qualité notée par Claude sur une copie (points de récompense), nettoyée ; null si rien. */
+function lireQualite(v: unknown): string | null {
+  if (!v || typeof v !== 'object') return null
+  const o = v as Record<string, unknown>
+  const q: QualiteCopie = {}
+  if (typeof o.complet === 'boolean') q.complet = o.complet
+  if (typeof o.soigne === 'boolean') q.soigne = o.soigne
+  if (o.reussite === 'bien' || o.reussite === 'en_progres' || o.reussite === 'difficile') q.reussite = o.reussite
+  if (typeof o.corrige === 'boolean') q.corrige = o.corrige
+  if (typeof o.note10 === 'number' && o.note10 >= 0 && o.note10 <= 10) q.note10 = o.note10
+  return Object.keys(q).length ? JSON.stringify(q) : null
+}
+
 app.put('/agent/copies/:id/analyse', async c => {
   const b = await corpsJson(c)
-  await c.env.DB.prepare('UPDATE copies SET analyse = ?, analysee_le = ?, fiche_id = COALESCE(?, fiche_id) WHERE id = ?')
-    .bind(texte(b.analyse, 8000), maintenant(), typeof b.fiche_id === 'string' ? b.fiche_id : null, c.req.param('id')).run()
+  await c.env.DB.prepare('UPDATE copies SET analyse = ?, analysee_le = ?, fiche_id = COALESCE(?, fiche_id), qualite = COALESCE(?, qualite) WHERE id = ?')
+    .bind(texte(b.analyse, 8000), maintenant(), typeof b.fiche_id === 'string' ? b.fiche_id : null, lireQualite(b.qualite), c.req.param('id')).run()
   return c.json({ ok: true })
 })
 

@@ -24,7 +24,10 @@
  *   node outils/taleem.mjs deja-fait <eleve>              ses fiches récentes : exercices pris, formats, contextes
  *   node outils/taleem.mjs profil <eleve> <fichier.md>     remplace le « point de Claude »
  *   node outils/taleem.mjs notions <eleve> <fichier.json>  met à jour la carte des notions
- *   node outils/taleem.mjs analyse <copie> <fichier.txt> [--fiche <id>]
+ *   node outils/taleem.mjs analyse <copie> <fichier.txt> [--fiche <id>] [--qualite <qualite.json>]
+ *                                                          qualite.json (points de récompense, pour son niveau) :
+ *                                                          { "complet": true, "soigne": true, "reussite": "bien|en_progres|difficile",
+ *                                                            "corrige": false, "note10": 7 }
  *                                                          enregistre ce que Claude a lu sur une copie
  *   node outils/taleem.mjs fiche-statut <fiche> faite|archivee
  *   node outils/taleem.mjs pouls ["ce que fait le Mac"]
@@ -343,7 +346,8 @@ const commandes = {
 
   async analyse(o) {
     const [copie, fichier] = o._
-    afficher(await appel(`/agent/copies/${copie}/analyse`, json('PUT', { analyse: lire(fichier), fiche_id: o.fiche })))
+    const qualite = o.qualite ? JSON.parse(lire(o.qualite)) : undefined
+    afficher(await appel(`/agent/copies/${copie}/analyse`, json('PUT', { analyse: lire(fichier), fiche_id: o.fiche, qualite })))
   },
 
   async 'fiche-statut'(o) { afficher(await appel(`/fiches/${o._[0]}`, json('PATCH', { statut: o._[1] }))) },
