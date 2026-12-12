@@ -156,3 +156,19 @@ describe('aCompleter (mini-jeux d’avance)', () => {
     expect(aCompleter([reserve[2]], 2)).toBeNull()
   })
 })
+
+// @ts-expect-error module JavaScript sans types
+import { economieJusqua } from './veilleur.mjs'
+describe('economieJusqua (quota de la semaine)', () => {
+  const fin = 1797271200, maintenant = 1797000000000
+  const info = (u: number, plus = {}) => ({ unifiedWindows: { seven_day: { utilization: u, resetsAt: fin, status: 'allowed' } }, ...plus })
+  it('met le fond en pause jusqu’à la remise à zéro au-delà du seuil', () => {
+    expect(economieJusqua(info(0.9), 0.85, maintenant)).toBe(fin * 1000)
+    expect(economieJusqua(info(0.5), 0.85, maintenant)).toBe(0)
+  })
+  it('aussi dès l’utilisation supplémentaire, et plus après la remise à zéro', () => {
+    expect(economieJusqua(info(0.5, { isUsingOverage: true }), 0.85, maintenant)).toBe(fin * 1000)
+    expect(economieJusqua(info(1), 0.85, fin * 1000 + 1)).toBe(0)
+    expect(economieJusqua(undefined)).toBe(0)
+  })
+})

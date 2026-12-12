@@ -36,6 +36,9 @@ cookie signé (`shared/session.ts`).
   (copies, réserve) prend une place : le pouls l'envoie au site (`fond`), qui la retire des
   places libres. Pendant la séance (`TALEEM_SEANCE`, « 0 10:00 17:00 », trois créneaux le dimanche), pas de tâche de
   fond : les places vont aux fiches demandées. Journal : `~/Library/Logs/taleem-veilleur.log`.
+  Quota de la semaine au-delà de 85 % (`TALEEM_SEUIL_SEMAINE`) ou utilisation supplémentaire :
+  les tâches de fond attendent sa remise à zéro (lundi soir), lue dans les `rate_limit_event`
+  de `claude -p` ; les fiches demandées continuent, le site l'affiche (`economie` du pouls).
   Un second veilleur pour des essais sur un site local : `TALEEM_URL`, `TALEEM_ETAT`.
 - Skills : `.claude/skills/taleem-fiche/` (fabriquer une fiche) et
   `.claude/skills/taleem-copies/` (lire les copies, notions, profil).

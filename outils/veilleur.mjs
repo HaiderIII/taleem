@@ -114,9 +114,32 @@ function lancer(cle, libelle, tache) {
 const tachesDeFond = () => [...enCours.keys()].filter(k => k.startsWith('fond:')).length
 /** Quota Claude atteint : plus rien n'est lancé avant cette date (ms). */
 let pauseJusqua = 0
+
+/**
+ * Le quota de la semaine : au-delà de SEUIL_SEMAINE (ou dès que Claude passe en utilisation
+ * supplémentaire), les tâches de fond (copies, réserve, index) attendent sa remise à zéro
+ * (le lundi soir) ; les fiches demandées par les bénévoles continuent.
+ */
+const SEUIL_SEMAINE = Number(env('TALEEM_SEUIL_SEMAINE', 0.85))
+export function economieJusqua(info, seuil = SEUIL_SEMAINE, maintenant = Date.now()) {
+  const semaine = info?.unifiedWindows?.seven_day
+  if (!semaine?.resetsAt) return 0
+  const fin = semaine.resetsAt * 1000
+  const haut = (semaine.utilization ?? 0) >= seuil || semaine.status === 'rejected' || info.isUsingOverage === true
+  return haut && fin > maintenant ? fin : 0
+}
+const economie = () => { const f = etat().economie ?? 0; return f > Date.now() ? f : 0 }
+function noterUtilisation(info) {
+  const fin = economieJusqua(info)
+  const e = etat()
+  if ((e.economie ?? 0) === fin) return
+  writeFileSync(fichierEtat, JSON.stringify({ ...e, economie: fin }))
+  if (fin) journal(`quota de la semaine à ${Math.round((info.unifiedWindows.seven_day.utilization ?? 1) * 100) } %${info.isUsingOverage ? ' (utilisation supplémentaire)' : ''} : copies et fiches d’avance en pause jusqu’à ${new Date(fin).toLocaleString('fr-FR')}`)
+}
 async function pouls() {
   const pause = pauseJusqua > Date.now() ? new Date(pauseJusqua).toISOString() : null
-  try { await appel('/agent/pouls', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ travail: travailEnCours, pause, fond: tachesDeFond() }) }) }
+  const eco = economie() ? new Date(economie()).toISOString() : null
+  try { await appel('/agent/pouls', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ travail: travailEnCours, pause, economie: eco, fond: tachesDeFond() }) }) }
   catch (e) { journal('pouls :', e.message) }
 }
 
@@ -234,6 +257,7 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
         let ev
         try { ev = JSON.parse(l) } catch { continue }
         if (ev.type === 'result') { sortie += String(ev.result ?? ''); mesures = mesuresDe(ev) }
+        if (ev.type === 'rate_limit_event') noterUtilisation(ev.rate_limit_info)
         if (ev.type !== 'assistant') continue
         for (const b of ev.message?.content ?? []) {
           if (b.type !== 'tool_use') continue
@@ -529,7 +553,7 @@ async function tour() {
   }
   // Le reste, un à la fois, seulement quand aucune demande n'attend ni ne tourne.
   if (t.demandes.length || enCours.size) return
-  if (estLaSeance()) return
+  if (estLaSeance() || economie()) return
   const copie = t.copies.find(c => Date.now() - Date.parse(c.derniere) > ATTENTE_COPIES_MS)
   if (copie) return void lancer(`fond:copies|eleve:${copie.eleve_id}`, `lecture des copies de ${copie.prenom}`, () => lireCopies(copie))
   if (reserveDuJour() < RESERVE_PAR_JOUR) {
