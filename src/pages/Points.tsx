@@ -60,6 +60,7 @@ function Bareme() {
           <li>{PLAFOND_JOUR} points par jour au plus : venir souvent compte plus que tout faire en une fois.</li>
           <li>À la fin de l’année, chaque élève reçoit la mention du domaine où il se distingue le plus.</li>
           <li>Les élèves ne voient pas les points.</li>
+          <li>La séance d’essai du 6 décembre ne compte pas.</li>
         </ul>
       </Block>
       {ORDRE_FAMILLES.map(f => (

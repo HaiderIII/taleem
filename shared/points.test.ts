@@ -3,7 +3,7 @@ import { PLAFOND_JOUR, calculerPoints, mentions, noteSur1, rentree, type Donnees
 
 const vide = (): DonneesPoints => ({ eleves: [{ id: 'a' }, { id: 'b' }], presences: [], comportements: [], fiches: [], copies: [], notions: [] })
 const DEPUIS = '2026-09-01'
-const points = (d: DonneesPoints, id = 'a') => calculerPoints(d, DEPUIS).get(id)!
+const points = (d: DonneesPoints, id = 'a') => calculerPoints(d, DEPUIS, []).get(id)!
 
 describe('points de récompense', () => {
   it('part du 1er septembre', () => {
@@ -117,10 +117,20 @@ describe('points de récompense', () => {
       { eleve_id: 'a', date, statut: 'present' }, { eleve_id: 'b', date, statut: 'present' }])
     d.comportements = [{ eleve_id: 'b', date: '2026-09-06', couleur: 'vert', qualites: ['entraide'] }]
     d.notions = [{ eleve_id: 'a', matiere: 'maths', notion: 'Fractions', avant: 'difficile', apres: 'acquis', date: '2026-09-20' }]
-    const p = calculerPoints(d, DEPUIS)
+    const p = calculerPoints(d, DEPUIS, [])
     const m = mentions([...p.values()])
     expect(m.get('a')).toBe('progres')
     expect(['comportement', 'attitude']).toContain(m.get('b'))
     expect(mentions([{ ...p.get('a')!, total: 0, familles: { assiduite: 0, comportement: 0, travail: 0, qualite: 0, progres: 0, attitude: 0 } }]).get('a')).toBeNull()
+  })
+
+  it('une journée hors points (la séance d’essai) ne compte pas, ni dans les séries', () => {
+    const d = vide()
+    d.presences = ['2026-11-29', '2026-12-06', '2026-12-13'].map(date => ({ eleve_id: 'a', date, statut: 'present' }))
+    d.comportements = [{ eleve_id: 'a', date: '2026-12-06', couleur: 'vert', qualites: ['entraide'] }]
+    d.fiches = [{ id: 'f', eleve_id: 'a', type: 'exercices', statut: 'faite', faite_le: '2026-12-06T15:00:00Z', cree_le: '2026-12-01' }]
+    const p = calculerPoints(d, DEPUIS).get('a')!
+    expect(p.gains.some(g => g.date === '2026-12-06')).toBe(false)
+    expect(p.total).toBe(4)  // deux présences, pas de série de trois
   })
 })
