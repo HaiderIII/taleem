@@ -39,6 +39,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, openAsBlob } from '
 import { join, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { lireCatalogue } from './ressources.mjs'
+import { TYPES_A_CODE, marquerPdf, nouveauCode } from './codefiche.mjs'
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -329,11 +330,21 @@ const commandes = {
     if (o.resume) fd.set('resume', o.resume)
     if (o.duree) fd.set('duree_min', String(o.duree))
     if (o.demande) fd.set('demande_id', o.demande)
-    fd.set('enonce', new File([await openAsBlob(o.enonce)], basename(o.enonce), { type: 'application/pdf' }))
     if (o.corrige) fd.set('corrige', new File([await openAsBlob(o.corrige)], basename(o.corrige), { type: 'application/pdf' }))
     if (o.tex) fd.set('tex', lire(o.tex))
     if (o.sources) fd.set('sources', JSON.stringify(sourcesDe(o.sources)))
-    afficher(await appel('/agent/fiches', { method: 'POST', body: fd }))
+    // Une fiche à rapporter porte son code et son QR code (coin bas droit) : la photo de la
+    // fiche faite retrouve l'élève. Un code déjà pris (très rare) : on en tire un autre.
+    const brut = readFileSync(o.enonce)
+    for (let essai = 0; ; essai++) {
+      if (TYPES_A_CODE.includes(o.type)) {
+        const code = nouveauCode()
+        fd.set('code', code)
+        fd.set('enonce', new File([await marquerPdf(brut, code, `${config().url}/f/${code}`)], basename(o.enonce), { type: 'application/pdf' }))
+      } else fd.set('enonce', new File([brut], basename(o.enonce), { type: 'application/pdf' }))
+      try { return afficher(await appel('/agent/fiches', { method: 'POST', body: fd })) }
+      catch (e) { if (!String(e.message).startsWith('409') || essai >= 3) throw e }
+    }
   },
 
   async corrige(o) {

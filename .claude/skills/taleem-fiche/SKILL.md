@@ -249,6 +249,14 @@ Règles de toutes les fiches :
 - Un blanc à compléter dans une phrase ou un calcul : `\trou` (3 cm) ou `\trou[5cm]`, qui
   marche aussi dans une formule. Jamais `\dotfill` ni `\ldots` au milieu d'une ligne : ils ne
   prennent que la place qui reste, souvent rien, et l'élève n'a plus où écrire.
+- **Chaque réponse a sa zone, bien délimitée** : une case (`\case`), un cadre (`\cadre`), des
+  lignes (`\lignes`, `\seyes`), un blanc (`\trou`) ou une cellule de tableau, juste sous sa
+  question et avec son numéro. Jamais « réponds sur ta feuille » ni de réponse dans la
+  marge : la fiche faite est photographiée et Claude doit savoir où lire chaque réponse.
+- **Le QR code de la fiche** est apposé à la publication (`taleem.mjs publier`, sauf fiches
+  de cours et mémos) dans le carré blanc à droite du cadre d'en-tête (`\fiche`), et le code
+  en clair en bas à droite de chaque page. Garder `\fiche` en tête de la première page, et
+  ne rien placer dans le pied de page à droite.
 - Tutoiement, phrases courtes, pas d'emoji, pas de tiret long, pas de surtitre.
   Les contextes des problèmes reprennent ses goûts quand on les connaît.
 - Seulement le prénom de l'élève.

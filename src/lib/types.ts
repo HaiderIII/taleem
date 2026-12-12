@@ -39,7 +39,7 @@ export const sourcesDe = (f: { sources?: string | null }): SourceFiche[] => {
 }
 
 export interface Fiche {
-  id: string; eleve_id?: string; prenom?: string; initiale?: string; classe?: string; filiere?: string | null
+  id: string; code?: string | null; eleve_id?: string; prenom?: string; initiale?: string; classe?: string; filiere?: string | null
   sources?: string | null
   type: TypeFiche; matiere: Matiere; notion: string; titre: string; resume: string; statut: StatutFiche
   cree_le: string; imprimee_le: string | null; imprimee_par: string | null; a_corrige: number

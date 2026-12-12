@@ -98,15 +98,17 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize\color{trait}Taleem · aide aux devoirs}
-\fancyfoot[R]{\footnotesize\color{trait}\thepage/\pageref{LastPage}}
+\fancyfoot[L]{\footnotesize\color{trait}Taleem · aide aux devoirs \quad \thepage/\pageref{LastPage}}
+\fancyfoot[R]{} % le code de la fiche y est apposé à la publication (outils/codefiche.mjs)
 
 % ── En-tête ─────────────────────────────────────────────────────────────────
 \newcommand{\fiche}[4]{%
   \thispagestyle{fancy}%
   \noindent\begin{tikzpicture}
+    % À droite du cadre, un carré blanc de 18 mm reçoit le QR code de la fiche, apposé à la
+    % publication (outils/codefiche.mjs) : ne rien y mettre.
     \node[anchor=north west, fill=pale, rounded corners=6pt, inner xsep=10pt, inner ysep=8pt,
-          text width=\linewidth-20pt] (t) at (0,0) {%
+          text width=\linewidth-20pt-22mm, minimum height=24mm] (t) at (0,0) {%
         {\small\bfseries\color{fort}#4 · #2\hfill\mdseries\color{encre}Date : \rule{30mm}{0.4pt}}\\[4pt]
         {\Large\bfseries\color{encre}#3}\\[3pt]
         \if@corrige
@@ -115,6 +117,8 @@
           {\large Prénom : \textbf{#1}}
         \fi};
     \fill[fort] ([yshift=-4pt]t.north west) rectangle ([xshift=4pt, yshift=4pt]t.south west);
+    \fill[pale, rounded corners=6pt] ($(t.north east)+(-8pt,0)$) rectangle ($(t.south east)+(22mm,0)$);
+    \fill[white, rounded corners=3pt] ($(t.north east)+(1mm,-3mm)$) rectangle ($(t.north east)+(19mm,-21mm)$);
   \end{tikzpicture}\par\vspace{8pt}%
 }
 

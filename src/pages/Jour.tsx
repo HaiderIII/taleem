@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Camera, ClipboardCheck, FileText, Smile } from 'lucide-react'
+import { Camera, ClipboardCheck, FileText, ScanLine, Smile } from 'lucide-react'
 import { Block, Chargement, Erreur, LienBouton, Page, PageHeader, Vide } from '../components/ui'
 import MacStatut, { type Etat } from '../components/MacStatut'
 import NotePassation from '../components/NotePassation'
@@ -54,6 +54,8 @@ export default function Jour() {
               <Raccourci to="/fiches" icone={<FileText size={20} />} titre="Fiches" detail={detailFiches} />
               {seance && <Raccourci to="/travaux?nouveau=1" icone={<Camera size={20} />} titre="Photographier une copie"
                 detail={copiesDuJour ? `${copiesDuJour} copie${copiesDuJour > 1 ? 's' : ''} aujourd’hui` : 'Devoirs, contrôle : Claude suit son niveau'} />}
+              {seance && <Raccourci to="/f" icone={<ScanLine size={20} />} titre="Photographier une fiche faite"
+                detail="Le QR code retrouve l’élève, la suivante se prépare" />}
             </div>
           </Block>
           <Block title={seance ? 'À savoir aujourd’hui' : `À savoir pour ${NOM_JOUR_SEANCE}`} aside={presents.length ? 'élèves présents' : 'tous les élèves'}>

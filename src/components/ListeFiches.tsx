@@ -29,7 +29,7 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide,
             {f.type === 'cours' && f.statut !== 'faite' && f.statut !== 'archivee' && <Chip tone="neutre">À donner à l’élève</Chip>}
             {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{f.type === 'cours' && f.statut === 'faite' ? 'Donnée' : STATUTS_FICHE[f.statut]}</Chip>}
             {nouvelles?.has(f.id) && <Chip tone="now">Nouvelle</Chip>}
-            <span className="text-micro text-muted">{quand(f.cree_le)}</span>
+            <span className="text-micro text-muted">{quand(f.cree_le)}{f.code && <> · <span className="font-mono">code {f.code}</span></>}</span>
           </div>
           <p className="mt-1.5 text-body font-semibold text-ink">
             {avecEleve && f.eleve_id && <><Link to={`/eleves/${f.eleve_id}`} className="text-accent no-underline">{nomEleve(f)}</Link><ClasseChip classe={f.classe} filiere={f.filiere} className="mx-1.5 align-middle" /><span className="text-muted">· </span></>}
