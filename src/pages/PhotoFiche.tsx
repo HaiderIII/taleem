@@ -76,7 +76,7 @@ export default function PhotoFiche() {
   return (
     <Page>
       <PageHeader section="fiches" title="Photographier une fiche faite"
-        subtitle="Le QR code en bas à droite de la fiche dit de quel élève elle vient. La photo rejoint ses copies, Claude la lit, et la fiche passe à « Faite » : la suivante se prépare." />
+        subtitle="Le QR code en haut à droite de la fiche dit de quel élève elle vient. La photo rejoint ses copies, Claude la lit, et la fiche passe à « Faite » : la suivante se prépare." />
       {erreur && <Erreur>{erreur}</Erreur>}
       {etat === 'chargement' && <Chargement />}
 
@@ -92,10 +92,10 @@ export default function PhotoFiche() {
             <form className="space-y-3" onSubmit={e => {
               e.preventDefault()
               const code = lireCode(saisie)
-              if (!code) return setErreur('Le code a 5 lettres ou chiffres, écrit à côté du QR code (par exemple 7K3PA).')
+              if (!code) return setErreur('Le code a 5 lettres ou chiffres, écrit en bas à droite de la fiche (par exemple 7K3PA).')
               void trouverPuisEnvoyer(code, enAttente)
             }}>
-              <p className="text-body text-ink">Je ne lis pas le QR code sur cette photo. Tape le code écrit juste à côté, en bas à droite de la fiche.</p>
+              <p className="text-body text-ink">Je ne lis pas le QR code sur cette photo. Tape le code écrit en bas à droite de la fiche.</p>
               <div className="max-w-xs">
                 <Champ label="Code de la fiche">
                   <Input value={saisie} onChange={e => setSaisie(e.target.value)} autoCapitalize="characters" autoComplete="off" inputMode="text"

@@ -601,7 +601,7 @@ app.put('/points/depuis', async c => {
 /** La fiche d'un code imprimé : pour quel élève, quoi. */
 app.get('/fiches/code/:code', async c => {
   const code = lireCode(c.req.param('code'))
-  if (!code) return refus(c, 400, 'Ce code n’existe pas : 5 lettres ou chiffres, sous le QR code.')
+  if (!code) return refus(c, 400, 'Ce code n’existe pas : 5 lettres ou chiffres, en bas à droite de la fiche.')
   const f = await c.env.DB.prepare(`SELECT f.id, f.code, f.type, f.matiere, f.titre, f.statut, f.eleve_id, e.prenom, e.initiale, e.classe, e.filiere,
       (SELECT COUNT(*) FROM copies k WHERE k.fiche_id = f.id) AS photos
     FROM fiches f JOIN eleves e ON e.id = f.eleve_id WHERE f.code = ?`).bind(code).first()

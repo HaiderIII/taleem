@@ -1,7 +1,7 @@
 import { codeDuQr } from '../../shared/code'
 
 /**
- * Le code d'une fiche, lu dans la photo de la page (le QR code du coin bas droit) ; null
+ * Le code d'une fiche, lu dans la photo de la page (le QR code en haut à droite) ; null
  * si on ne le trouve pas. D'abord la photo entière, puis chaque quart en plus grand : une
  * page prise de travers, à l'envers ou de loin se lit quand même (essayé jusqu'à 15° et flou).
  */
@@ -22,8 +22,8 @@ export async function lireCodePhoto(fichier: File): Promise<string | null> {
     const { width: l, height: h } = image
     const entier = essayer(0, 0, l, h, 2000)
     if (entier) return entier
-    // Le coin bas droit d'abord (photo droite), puis les autres (photo tournée).
-    for (const [x, y] of [[l / 2, h / 2], [0, h / 2], [l / 2, 0], [0, 0]]) {
+    // Le coin haut droit d'abord (photo droite), puis les autres (photo tournée).
+    for (const [x, y] of [[l / 2, 0], [0, h / 2], [l / 2, h / 2], [0, 0]]) {
       const code = essayer(Math.floor(x), Math.floor(y), Math.ceil(l / 2), Math.ceil(h / 2), 1400)
       if (code) return code
     }

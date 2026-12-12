@@ -253,10 +253,10 @@ Règles de toutes les fiches :
   lignes (`\lignes`, `\seyes`), un blanc (`\trou`) ou une cellule de tableau, juste sous sa
   question et avec son numéro. Jamais « réponds sur ta feuille » ni de réponse dans la
   marge : la fiche faite est photographiée et Claude doit savoir où lire chaque réponse.
-- **Le coin bas droit de chaque page reste vide** : le code de la fiche et son QR code y
-  sont apposés à la publication (`taleem.mjs publier`, sauf fiches de cours et mémos). La
-  classe LaTeX réserve la place (marge du bas de 24 mm) : ne pas la reprendre avec
-  `\enlargethispage`, `\newgeometry` ou un élément placé en absolu.
+- **Le QR code de la fiche** est apposé à la publication (`taleem.mjs publier`, sauf fiches
+  de cours et mémos) dans le carré blanc à droite du cadre d'en-tête (`\fiche`), et le code
+  en clair en bas à droite de chaque page. Garder `\fiche` en tête de la première page, et
+  ne rien placer dans le pied de page à droite.
 - Tutoiement, phrases courtes, pas d'emoji, pas de tiret long, pas de surtitre.
   Les contextes des problèmes reprennent ses goûts quand on les connaît.
 - Seulement le prénom de l'élève.

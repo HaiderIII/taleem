@@ -92,11 +92,12 @@ cookie signé (`shared/session.ts`).
   plus, une mention par élève dans son meilleur domaine.
 
 - Code des fiches : `taleem.mjs publier` appose sur chaque fiche à rapporter (pas les cours ni
-  les mémos) un code de 5 caractères et son QR code, en bas à droite (`outils/codefiche.mjs`,
+  les mémos) un code de 5 caractères : QR code dans le cadre d'en-tête de la page 1, code en
+  clair en bas à droite de chaque page (`outils/codefiche.mjs`,
   `fiches.code`, alphabet dans `shared/code.ts`). Le QR code mène à `/f/<code>` : la page
   « Photographier une fiche faite » range la photo comme copie de l'élève et passe la fiche
-  à « Faite » (`POST /fiches/:id/copies`). La marge du bas de `latex/taleem.cls` (24 mm)
-  garde la place.
+  à « Faite » (`POST /fiches/:id/copies`). `latex/taleem.cls` garde un carré blanc à droite
+  du cadre d'en-tête pour le QR code.
 
 Quand Faiz demande une fiche ou envoie des photos dans la conversation, suivre les
 mêmes skills et publier sur le site.
