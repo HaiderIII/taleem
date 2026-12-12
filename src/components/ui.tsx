@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
 import { SECTION, type SectionId } from '../lib/sections'
 import { COULEURS, type Couleur } from '../../shared/scolaire'
 import { blocs, morceaux } from '../../shared/texte'
@@ -102,6 +102,36 @@ export function Block({
       )}
       {children}
     </section>
+  )
+}
+
+/**
+ * Un groupe qui se plie et se déplie (un cycle, une classe…). Le site retient sur ce
+ * téléphone ce que le bénévole a plié. `toujoursOuvert` (une recherche en cours) l'ouvre.
+ * Niveau 1 : une carte (cycle) ; niveau 2 : une ligne dans la carte (classe).
+ */
+export function Repli({
+  id, titre, compte, niveau = 1, toujoursOuvert = false, children,
+}: { id: string; titre: ReactNode; compte?: ReactNode; niveau?: 1 | 2; toujoursOuvert?: boolean; children: ReactNode }) {
+  const cle = `taleem.repli.${id}`
+  const [ouvert, setOuvert] = useState(() => { try { return localStorage.getItem(cle) !== 'plie' } catch { return true } })
+  return (
+    <details open={toujoursOuvert || ouvert}
+      onToggle={e => {
+        const o = (e.currentTarget as HTMLDetailsElement).open
+        if (toujoursOuvert || o === ouvert) return
+        setOuvert(o)
+        try { if (o) localStorage.removeItem(cle); else localStorage.setItem(cle, 'plie') } catch { /* navigation privée */ }
+      }}
+      className={niveau === 1 ? 'group/cycle mb-4 rounded-xl border border-line/15 bg-card' : 'group/classe border-t border-line/10 first:border-t-0'}>
+      <summary className={cx('flex min-h-[48px] cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden',
+        niveau === 1 ? 'min-h-[56px] px-4 py-2 text-title font-semibold text-ink' : 'py-2 text-body font-semibold text-ink')}>
+        <span className="min-w-0 flex-1">{titre}</span>
+        {compte != null && <span className="shrink-0 rounded-full bg-sunken px-2.5 py-0.5 text-label tabular-nums text-muted">{compte}</span>}
+        <ChevronDown size={18} aria-hidden className={cx('shrink-0 text-muted transition-transform duration-court', niveau === 1 ? 'group-open/cycle:rotate-180' : 'group-open/classe:rotate-180')} />
+      </summary>
+      <div className={niveau === 1 ? 'border-t border-line/10 px-4' : 'pb-2'}>{children}</div>
+    </details>
   )
 }
 

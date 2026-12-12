@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCheck, ChevronLeft, ChevronRight, UserPlus } from 'lucide-react'
-import { Block, Button, Champ, Chargement, Choix, Erreur, Input, Page, PageHeader, Select, Tabs, Vide, cx, useTabParam } from '../components/ui'
+import { Block, Button, Champ, Chargement, Choix, Erreur, Input, Page, PageHeader, Repli, Select, Tabs, Vide, cx, useTabParam } from '../components/ui'
 import DateSeance from '../components/DateSeance'
 import { Avatar, ClasseChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { aujourdhui, dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe, type LigneSeance } from '../lib/types'
-import { CLASSES, FILIERES, PRESENCES, cycle, type Filiere, type Presence, derniereSeance } from '../../shared/scolaire'
+import { CLASSES, FILIERES, PRESENCES, cycle, parCycleEtClasse, type Filiere, type Presence, derniereSeance } from '../../shared/scolaire'
 
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`
 
@@ -77,12 +77,16 @@ function Appel() {
       ) : (
         <Block aside={`${pluriel(compte.present + compte.retard, 'présent')} · ${pluriel(compte.absent + compte.excuse, 'absent')} · ${compte.rien} à pointer`}>
           {compte.rien > 0 && (
-            <Button variant="primary" onClick={() => void tousPresents()} disabled={tous} className="mb-2 w-full sm:w-auto">
+            <Button variant="primary" onClick={() => void tousPresents()} disabled={tous} className="mb-4 w-full sm:w-auto">
               <CheckCheck size={18} aria-hidden /> {compte.rien === donnees.length ? 'Tout le monde est là' : `Les ${compte.rien} autres sont là`}
             </Button>
           )}
+          {parCycleEtClasse(donnees).map(c => (
+          <Repli key={c.id} id={`appel.${c.id}`} titre={c.nom} compte={`${c.classes.reduce((n, k) => n + k.eleves.filter(e => e.presence).length, 0)}/${c.total}`}>
+          {c.classes.map(({ classe, eleves }) => (
+          <Repli key={classe} id={`appel.${classe}`} niveau={2} titre={classe} compte={`${eleves.filter(e => e.presence).length}/${eleves.length}`}>
           <ul className="divide-y divide-line/10">
-            {donnees.map(e => (
+            {eleves.map(e => (
               <li key={e.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:gap-4">
                 <Link to={`/eleves/${e.id}`} className="flex min-w-0 flex-1 items-center gap-3 no-underline">
                   <Avatar prenom={e.prenom} classe={e.classe} />
@@ -93,6 +97,10 @@ function Appel() {
               </li>
             ))}
           </ul>
+          </Repli>
+          ))}
+          </Repli>
+          ))}
           <NouvelEleve date={date} onAjoute={recharger} />
         </Block>
       )}

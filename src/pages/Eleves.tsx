@@ -1,16 +1,14 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Plus } from 'lucide-react'
-import { Block, Button, Chargement, Erreur, Input, Page, PageHeader, Row, Vide } from '../components/ui'
+import { Block, Button, Chargement, Erreur, Input, Page, PageHeader, Repli, Row, Vide } from '../components/ui'
 import FormEleve from '../components/FormEleve'
 import { Avatar, ClasseChip, MatiereChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe } from '../lib/types'
-import { CLASSES, cycle } from '../../shared/scolaire'
-
-const CYCLES = [['primaire', 'Primaire'], ['college', 'Collège'], ['lycee', 'Lycée']] as const
+import { parCycleEtClasse } from '../../shared/scolaire'
 
 export default function Eleves() {
   const { donnees, erreur } = useDonnees<EleveListe[]>('/eleves')
@@ -18,13 +16,9 @@ export default function Eleves() {
   const [q, setQ] = useState('')
   const naviguer = useNavigate()
 
-  const groupes = useMemo(() => {
-    const f = (donnees ?? []).filter(e => e.actif && (!q || `${e.prenom} ${e.classe}`.toLowerCase().includes(q.toLowerCase())))
-    // Trois groupes plutôt qu'un par classe : avec peu d'élèves par classe, la liste reste courte.
-    const rang = (e: EleveListe) => CLASSES.indexOf(e.classe as typeof CLASSES[number])
-    return CYCLES.map(([id, nom]) => [nom, f.filter(e => cycle(e.classe) === id)
-      .sort((a, b) => rang(a) - rang(b) || a.prenom.localeCompare(b.prenom))] as const).filter(([, l]) => l.length)
-  }, [donnees, q])
+  // Par cycle puis par classe, chaque groupe se plie (le téléphone retient lesquels).
+  const groupes = useMemo(() => parCycleEtClasse((donnees ?? [])
+    .filter(e => e.actif && (!q || `${e.prenom} ${e.classe}`.toLowerCase().includes(q.toLowerCase())))), [donnees, q])
   const anciens = donnees?.filter(e => !e.actif) ?? []
 
   return (
@@ -45,9 +39,12 @@ export default function Eleves() {
       ) : (
         <>
           <div className="mb-6 max-w-sm"><Input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Chercher un prénom ou une classe" aria-label="Chercher un élève" /></div>
-          {groupes.map(([nom, liste]) => (
-            <Block key={nom} title={nom} aside={`${liste.length} élève${liste.length > 1 ? 's' : ''}`}>
-              {liste.map(e => (
+          {q && !groupes.length && <Vide>Aucun élève ne correspond.</Vide>}
+          {groupes.map(c => (
+            <Repli key={c.id} id={`eleves.${c.id}`} titre={c.nom} compte={c.total} toujoursOuvert={!!q}>
+              {c.classes.map(({ classe, eleves }) => (
+              <Repli key={classe} id={`eleves.${classe}`} niveau={2} titre={classe} compte={eleves.length} toujoursOuvert={!!q}>
+              {eleves.map(e => (
                 <Row key={e.id} to={`/eleves/${e.id}`} label={nomEleve(e)} icon={<Avatar prenom={e.prenom} classe={e.classe} />}
                   detail={<>
                     <span className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -59,7 +56,9 @@ export default function Eleves() {
                     </span>}
                   </>} />
               ))}
-            </Block>
+              </Repli>
+              ))}
+            </Repli>
           ))}
           {anciens.length > 0 && (
             <Block title="Ne viennent plus" aside={`${anciens.length}`}>
