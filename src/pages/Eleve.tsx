@@ -12,6 +12,7 @@ import IlAFini from '../components/IlAFini'
 import { estActive, useRafraichir } from '../components/Progression'
 import { etatLecon } from './Lecon'
 import NotePassation from '../components/NotePassation'
+import { PointsEleve } from '../components/Points'
 import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { dateCourte, dateLongue, quand } from '../lib/dates'
@@ -98,6 +99,7 @@ function Suivi({ d }: { d: Dossier }) {
     <>
       {derniere && <Block title="À savoir en arrivant"><NotePassation n={derniere} /></Block>}
       {d.eleve.infos && <Block title="Ce que les bénévoles ont noté"><p className="texte whitespace-pre-line">{d.eleve.infos}</p></Block>}
+      {d.eleve.actif && <PointsEleve eleveId={d.eleve.id} />}
       <Block title="Le point de Claude" aside={cycle(d.eleve.classe) === 'primaire' ? 'Primaire' : cycle(d.eleve.classe) === 'college' ? 'Collège' : 'Lycée'}>
         {d.eleve.profil
           ? <TexteClaude className="text-body">{d.eleve.profil}</TexteClaude>

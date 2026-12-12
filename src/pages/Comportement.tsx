@@ -10,6 +10,7 @@ import { aujourdhui, dateLongue, decaler } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type LigneSeance } from '../lib/types'
 import { COULEURS, type Couleur, derniereSeance } from '../../shared/scolaire'
+import { QUALITES, type Qualite } from '../../shared/points'
 
 const ROND: Record<Couleur, string> = { vert: 'bg-vert', orange: 'bg-orange', rouge: 'bg-rouge' }
 const OPTIONS = (Object.keys(COULEURS) as Couleur[]).map(id => ({
@@ -80,13 +81,14 @@ function Seance() {
 
 function FicheEleve({ e, date, majLocale }: { e: LigneSeance; date: string; majLocale: (c: Couleur | null, n: string) => void }) {
   const [note, setNote] = useState(e.note ?? '')
+  const [qualites, setQualites] = useState<string[]>(e.qualites ?? [])
   const [etat, setEtat] = useState<'' | 'envoi' | 'ok' | string>('')
 
-  async function enregistrer(couleur: Couleur | null, texte: string) {
+  async function enregistrer(couleur: Couleur | null, texte: string, q = qualites) {
     majLocale(couleur, texte)
     setEtat('envoi')
     try {
-      await api.put('/comportements', { eleve_id: e.id, date, couleur, note: texte })
+      await api.put('/comportements', { eleve_id: e.id, date, couleur, note: texte, qualites: q })
       setEtat('ok')
     } catch (err) {
       setEtat((err as Error).message)
@@ -100,6 +102,21 @@ function FicheEleve({ e, date, majLocale }: { e: LigneSeance; date: string; majL
         {e.precedente && <NotePassation n={e.precedente} />}
         <Choix label={`Comportement de ${e.prenom}`} options={OPTIONS} value={e.couleur} tons={TON_COULEUR}
           onChange={c => void enregistrer(c, note)} className="grid grid-cols-3 sm:flex" />
+        <div>
+          <span className="mb-1.5 block text-label font-semibold">Ce qui mérite d’être relevé <span className="font-normal text-muted">(points, facultatif)</span></span>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            {(Object.keys(QUALITES) as Qualite[]).map(q => {
+              const oui = qualites.includes(q)
+              return (
+                <button key={q} type="button" aria-pressed={oui} title={QUALITES[q].aide}
+                  onClick={() => { const l = oui ? qualites.filter(x => x !== q) : [...qualites, q]; setQualites(l); void enregistrer(e.couleur, note, l) }}
+                  className={`min-h-[44px] rounded-lg border-2 px-3 text-body-sm font-semibold transition-colors duration-court ${oui ? 'border-success bg-success/10 text-success' : 'border-line/20 bg-card text-muted'}`}>
+                  {oui ? '✓ ' : ''}{QUALITES[q].label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
         <label className="block">
           <span className="mb-1.5 block text-label font-semibold">Pour le prochain bénévole</span>
           <Textarea rows={2} value={note} onChange={ev => setNote(ev.target.value)} onBlur={() => note !== (e.note ?? '') && void enregistrer(e.couleur, note)}

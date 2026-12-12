@@ -88,8 +88,9 @@ comment noter une réponse à moitié juste.
   corriger. Lire le LaTeX du contrôle et la photo des réponses, puis écrire l'analyse
   pour le bénévole : la note sur 10, ce qu'il sait, ce qu'il n'a pas su, le type
   d'erreur, une phrase sur quoi reprendre ; l'enregistrer avec
-  `node outils/taleem.mjs analyse <copie_id> <fichier.txt> --fiche <fiche_id>` (sur chaque
-  copie de réponses), et mettre à jour ses notions (`notions`, voir `taleem-copies`).
+  `node outils/taleem.mjs analyse <copie_id> <fichier.txt> --fiche <fiche_id> --qualite <qualite.json>`
+  (sur chaque copie de réponses ; `qualite.json` porte `note10`, la note sur 10, voir
+  `taleem-copies`), et mettre à jour ses notions (`notions`, voir `taleem-copies`).
 - Puis le mémo, centré sur ce qu'il n'a pas su (sinon sur toute la leçon) : l'essentiel
   en quelques encadrés, une méthode en étapes numérotées, un exemple résolu, le piège à
   éviter, et des **moyens mnémotechniques** (phrase, image, rime, acronyme ; seulement

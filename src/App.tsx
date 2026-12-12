@@ -13,6 +13,7 @@ import Travaux from './pages/Travaux'
 import Travail from './pages/Travail'
 import Ressources from './pages/Ressources'
 import Stats from './pages/Stats'
+import Points from './pages/Points'
 import { Page, Vide } from './components/ui'
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
             <Route index element={<Jour />} />
             <Route path="presences" element={<Presences />} />
             <Route path="comportement" element={<Comportement />} />
+<Route path="points" element={<Points />} />
             <Route path="eleves" element={<Eleves />} />
             <Route path="eleves/:id" element={<Eleve />} />
             <Route path="eleves/:id/lecon" element={<NouvelleLecon />} />

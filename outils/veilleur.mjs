@@ -5,7 +5,8 @@
  *   1. une demande de fiche (les urgentes d'abord) → Claude Code la fabrique ;
  *   2. des copies photographiées depuis plus de 10 minutes → Claude les lit ;
  *   3. sinon, un élève qui a moins de RESERVE_MIN fiches d'avance → Claude en prépare une :
- *      un mini-jeu de fin de séance qui révise son année (« Devoirs finis »)
+ *      un mini-jeu de fin de séance qui révise son année (« Devoirs finis »). Une fiche
+ *      ouverte mais pas encore « Faite » compte encore : la suivante part quand elle est faite
  *      (au plus RESERVE_PAR_JOUR par jour, pour ménager l'abonnement) ;
  *   4. la nuit (1 h à 6 h), Claude indexe la bibliothèque (ressources/bibliotheque.json) :
  *      les chapitres et notions de chaque PDF, page par page (TALEEM_INDEX_PAR_NUIT, 8).

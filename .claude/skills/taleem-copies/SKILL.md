@@ -42,8 +42,27 @@ notions, ni dans le profil. Mieux vaut « illisible, à vérifier avec l'élève
 inventée. Si plus d'un tiers de la copie est incertain, le dire en tête de l'analyse et
 demander une photo plus nette (plus près, à plat, à la lumière).
 
+**La qualité du travail rendu** (points de récompense, vus seulement par les bénévoles) :
+un fichier `qualite-<id>.json` par copie, jugé **par rapport à son niveau** (sa classe, son
+`niveau`, ses copies d'avant), jamais par rapport au meilleur de la classe :
+
+```json
+{ "complet": true, "soigne": true, "reussite": "en_progres", "corrige": false, "note10": 6 }
+```
+
+- `complet` : il a fait tout ce qui était demandé (ou tout ce qu'il pouvait faire dans le temps).
+- `soigne` : écriture lisible, travail présenté, étapes écrites.
+- `reussite` : `bien` (réussi pour son niveau), `en_progres` (mieux que ses copies
+  d'avant, ou à moitié juste), `difficile` (sinon). Dans le doute, la valeur la plus favorable.
+- `corrige` : il a corrigé ses erreurs (une deuxième version, des corrections au stylo).
+- `note10` : seulement pour les réponses à un **contrôle de leçon**, la note sur 10 du
+  barème. Rien pour les autres copies.
+- Une copie illisible ou incertaine : pas de fichier qualité (on ne juge pas ce qu'on ne lit pas).
+- Plusieurs photos d'un même travail : la qualité sur la dernière page suffit.
+
 ```bash
-node outils/taleem.mjs analyse <copie_id> travail/copies-<eleve_id>/analyse-<id>.txt [--fiche <fiche_id>]
+node outils/taleem.mjs analyse <copie_id> travail/copies-<eleve_id>/analyse-<id>.txt [--fiche <fiche_id>] \
+  [--qualite travail/copies-<eleve_id>/qualite-<id>.json]
 ```
 
 Si c'était une fiche Taleem : `node outils/taleem.mjs fiche-statut <fiche_id> faite`.
