@@ -105,6 +105,13 @@ describe('faitCetteAnnee (ce que le mini-jeu de fin de séance révise)', () => 
     expect(t).toMatch(/2 chapitres seulement/)
   })
 
+  it('dit quelles matières manquent pour un jeu de plusieurs matières', () => {
+    const t = faitCetteAnnee({ eleve: { matieres: ['maths', 'francais', 'histoire', 'methode'] },
+      travaux: [{ matiere: 'maths', titre: 'Fractions', date: '2026-10-05', origine: 'cours' }] }, dec)
+    expect(t).toMatch(/Matières travaillées cette année : maths\. Le mini-jeu en mélange au moins 3/)
+    expect(t).toContain('(ses matières : francais, histoire)')
+  })
+
   it('dit quand il y a assez pour réviser l’année', () => {
     const travaux = ['Fractions', 'Puissances', 'Pythagore', 'Proportionnalité'].map(titre => ({ matiere: 'maths', titre, date: '2026-11-01', origine: 'cours' }))
     expect(faitCetteAnnee({ travaux }, dec)).toMatch(/4 chapitres : assez pour un mini-jeu/)

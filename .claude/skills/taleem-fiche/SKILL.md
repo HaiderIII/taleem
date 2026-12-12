@@ -279,17 +279,25 @@ Selon le type :
 
 Les fiches d'avance de la réserve sont toutes des mini-jeux : le bénévole les imprime
 quand l'élève a fini ses devoirs (« Devoirs finis »). Le jeu ne colle pas au chapitre du
-jour : il **révise son année** en mélangeant ce qu'il a déjà fait.
+jour : il **révise son année** en mélangeant ce qu'il a déjà fait, et il **mélange
+toujours plusieurs matières** (règle de Faiz).
+
+**Plusieurs matières.** Au moins 3 matières différentes, prises parmi les siennes
+(`eleve.matieres`) : par exemple des maths, du français, de l'histoire-géo ou des
+sciences, de l'anglais s'il en fait. Pas plus de la moitié des questions dans une même
+matière. S'il n'a qu'une ou deux matières dans son dossier, compléter avec les matières
+de base de sa classe (maths, français, histoire-géo). Le jeu garde une seule forme (un
+code secret, une course aux étoiles…) : ce sont les questions qui changent de matière.
 
 **Quoi réviser.** `annee.txt` liste, matière par matière, ce qu'il a fait depuis la
 rentrée (travaux en classe, devoirs, contrôles, leçons, fiches, état de ses notions), et
 dit en dernière ligne s'il y en a assez.
-- **Assez** : mélanger 3 à 5 chapitres de cette liste, de matières différentes quand il
-  en a plusieurs. D'abord une notion `difficile` ou `en cours` (reprise en douceur), puis
+- **Assez** : mélanger 3 à 5 chapitres de cette liste, de matières différentes. D'abord une notion `difficile` ou `en cours` (reprise en douceur), puis
   des chapitres vus il y a longtemps (pour ne pas les oublier), un seul du moment au
   plus. Changer de chapitres d'un jeu à l'autre (`deja-fait.txt`).
-- **Pas assez** (début d'année, élève nouveau) : compléter avec le **programme de sa
-  classe**, et de sa filière au lycée. Prendre les chapitres que sa classe a normalement
+- **Pas assez**, ou pas assez de matières (début d'année, élève nouveau, une seule
+  matière travaillée) : compléter avec le **programme de sa classe** dans les matières
+  qui manquent, et de sa filière au lycée. Prendre les chapitres que sa classe a normalement
   déjà vus à cette date (au collège, les repères annuels de progression d'Eduscol), et les
   prérequis des chapitres qui arrivent, vus les années d'avant. Jamais une notion qu'il
   n'a pas encore pu voir : le jeu doit se réussir seul. En septembre, sans rien, ce sont
@@ -299,7 +307,7 @@ dit en dernière ligne s'il y en a assez.
 **La forme.** Un jeu de `latex/jeux.md` (la Course aux étoiles et le Code secret se
 prêtent bien au mélange), différent du précédent (`deja-fait.txt`), 10 à 20 minutes, une
 page, ton de défi. Les questions viennent de la bibliothèque, comme toujours. Matière :
-la seule s'il n'y en a qu'une, sinon `plusieurs`. `--notion` : les chapitres révisés,
+toujours `plusieurs`. `--notion` : les chapitres révisés,
 courts (« Fractions, passé composé, Révolution »). `--resume` dit au bénévole ce que le jeu
 révise et d'où ça vient (« son année » ou « le programme de 4e »). Corrigé complet avec la
 solution.

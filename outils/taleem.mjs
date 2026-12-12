@@ -120,6 +120,8 @@ export function rentree(d = new Date()) {
 
 /** En dessous, l'année ne suffit pas à remplir un mini-jeu : on complète avec le programme. */
 export const CHAPITRES_POUR_REVISER = 4
+/** Le mini-jeu de fin de séance mélange toujours au moins autant de matières. */
+export const MATIERES_POUR_REVISER = 3
 
 const ORIGINES_TRAVAIL = { cours: 'en classe', devoirs: 'devoirs', controle: 'contrôle', fiche: 'fiche', autre: 'travail' }
 const ETATS = { acquis: 'acquis', en_cours: 'en cours', difficile: 'difficile', non_vu: 'pas encore vu' }
@@ -163,6 +165,15 @@ export function faitCetteAnnee(contexte, maintenant = new Date()) {
     for (const c of chapitres.values()) {
       lignes.push(`- ${c.nom}${c.vus.length ? ` : ${c.vus.join(', ')}` : ''}${c.etat ? ` · ${c.etat}` : ''}`)
     }
+  }
+  // Le mini-jeu mélange au moins MATIERES_POUR_REVISER matières : dire celles qui manquent.
+  const vues = [...matieres.keys()]
+  const leSiennes = (contexte.eleve?.matieres ?? []).filter(m => m !== 'plusieurs' && m !== 'methode')
+  const manquent = leSiennes.filter(m => !matieres.has(m))
+  if (vues.length < MATIERES_POUR_REVISER) {
+    lignes.push('', `Matières travaillées cette année : ${vues.length ? vues.join(', ') : 'aucune'}. Le mini-jeu en mélange au moins ` +
+      `${MATIERES_POUR_REVISER} : prends les autres dans le programme de sa classe` +
+      (manquent.length ? ` (ses matières : ${manquent.join(', ')})` : ' (maths, français, histoire-géo)') + '.')
   }
   lignes.push('', total >= CHAPITRES_POUR_REVISER
     ? `${total} chapitres : assez pour un mini-jeu qui révise son année (voir le skill, « Le mini-jeu de fin de séance »).`
