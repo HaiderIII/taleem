@@ -39,6 +39,9 @@ export interface QualiteCopie {
 }
 
 export const PLAFOND_JOUR = 12
+
+/** Des journées qui ne comptent pas : la séance d'essai du site (6 décembre 2026). */
+export const JOURS_HORS_POINTS = ['2026-12-06']
 export const SERIE = 3
 
 /** Le 1er septembre de l'année scolaire en cours (en août, celle qui arrive). */
@@ -88,10 +91,11 @@ const RANG_COULEUR: Record<string, number> = { rouge: 0, orange: 1, vert: 2 }
 const POINTS_FICHE: Record<string, number> = { exercices: 2, quiz: 2, evaluation: 2, melange: 2, jeu: 1 }
 
 /** Les points de chaque élève depuis `depuis` (date ISO, le 1er septembre en général). */
-export function calculerPoints(d: DonneesPoints, depuis: string): Map<string, PointsEleve> {
+export function calculerPoints(d: DonneesPoints, depuis: string, horsPoints: string[] = JOURS_HORS_POINTS): Map<string, PointsEleve> {
   const gains = new Map<string, Gain[]>(d.eleves.map(e => [e.id, []]))
+  const exclus = new Set(horsPoints)
   const gagner = (eleve: string, date: string, famille: Famille, points: number, quoi: string) => {
-    if (points > 0 && jour(date) >= depuis && gains.has(eleve)) gains.get(eleve)!.push({ date: jour(date), famille, points, quoi })
+    if (points > 0 && jour(date) >= depuis && !exclus.has(jour(date)) && gains.has(eleve)) gains.get(eleve)!.push({ date: jour(date), famille, points, quoi })
   }
   const parEleve = <T extends { eleve_id: string }>(l: T[]) => {
     const m = new Map<string, T[]>()
@@ -100,7 +104,7 @@ export function calculerPoints(d: DonneesPoints, depuis: string): Map<string, Po
   }
 
   // Assiduité. Les séances : les dates où l'appel a été fait pour quelqu'un.
-  const seances = [...new Set(d.presences.map(p => jour(p.date)))].sort()
+  const seances = [...new Set(d.presences.map(p => jour(p.date)))].filter(s => !exclus.has(s)).sort()
   for (const [eleve, ps] of parEleve(d.presences)) {
     const statut = new Map(ps.map(p => [jour(p.date), p.statut]))
     let suite = 0
