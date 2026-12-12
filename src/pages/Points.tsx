@@ -1,11 +1,12 @@
-import { useMemo } from 'react'
-import { Block, Chargement, Erreur, Page, PageHeader, Repli, Row, Tabs, Vide, useTabParam } from '../components/ui'
+import { useMemo, useState } from 'react'
+import { Block, Button, Champ, Chargement, Erreur, Input, Page, PageHeader, Repli, Row, Tabs, Vide, useTabParam } from '../components/ui'
 import { Avatar, ClasseChip } from '../components/Teintes'
 import { DetailFamilles, ORDRE_FAMILLES, type ReponsePoints } from '../components/Points'
 import { useDonnees } from '../lib/useDonnees'
+import { api } from '../lib/api'
 import { dateCourte } from '../lib/dates'
 import { nomEleve } from '../lib/types'
-import { parCycleEtClasse } from '../../shared/scolaire'
+import { aujourdhui, parCycleEtClasse } from '../../shared/scolaire'
 import { FAMILLES, PLAFOND_JOUR, QUALITES, SERIE } from '../../shared/points'
 
 const ONGLETS = ['points', 'mentions', 'bareme'] as const
@@ -13,17 +14,18 @@ const ONGLETS = ['points', 'mentions', 'bareme'] as const
 /** Les points de récompense de l'année : pour les bénévoles, jamais affichés aux élèves. */
 export default function Points() {
   const [onglet, setOnglet] = useTabParam<typeof ONGLETS[number]>('points', ONGLETS)
-  const { donnees, erreur } = useDonnees<ReponsePoints>('/points')
+  const { donnees, erreur, recharger } = useDonnees<ReponsePoints>('/points')
   const groupes = useMemo(() => parCycleEtClasse(donnees?.eleves ?? []), [donnees])
 
   return (
     <Page>
       <PageHeader section="points"
-        subtitle={`Pour les bénévoles seulement. Depuis la rentrée${donnees ? ` (${dateCourte(donnees.depuis)})` : ''} : l’effort et le progrès comptent autant que le niveau, et on ne retire jamais de points.`} />
+        subtitle="Pour les bénévoles seulement. L’effort et le progrès comptent autant que le niveau, et on ne retire jamais de points." />
       <Tabs value={onglet} onChange={setOnglet} tabs={[
         { id: 'points', label: 'Points' }, { id: 'mentions', label: 'Mentions' }, { id: 'bareme', label: 'Barème' },
       ]} />
       {erreur && <Erreur>{erreur}</Erreur>}
+      {donnees && <Depuis key={donnees.depuis} d={donnees} recharger={recharger} />}
       {onglet === 'bareme' ? <Bareme /> : !donnees ? <Chargement /> : !groupes.length ? <Vide>Aucun élève pour l’instant.</Vide> : (
         groupes.map(c => (
           <Repli key={c.id} id={`points.${c.id}`} titre={c.nom} compte={c.total}>
@@ -46,6 +48,34 @@ export default function Points() {
         ))
       )}
     </Page>
+  )
+}
+
+/** La date à partir de laquelle les points comptent, pour tous les bénévoles. */
+function Depuis({ d, recharger }: { d: ReponsePoints; recharger: () => void }) {
+  const [date, setDate] = useState(d.depuis)
+  const [etat, setEtat] = useState<'' | 'envoi' | string>('')
+  async function enregistrer(depuis: string | null) {
+    setEtat('envoi')
+    try { await api.put('/points/depuis', { depuis }); setEtat(''); recharger() }
+    catch (e) { setEtat((e as Error).message) }
+  }
+  return (
+    <div className="mb-6 flex flex-wrap items-end gap-3">
+      <div className="w-full max-w-xs">
+        <Champ label="Les points comptent à partir du"
+          aide={d.choisie ? `Date choisie. Par défaut : la rentrée (${dateCourte(d.rentree)}).` : 'Par défaut : la rentrée.'}>
+          <Input type="date" value={date} max={aujourdhui()} onChange={e => setDate(e.target.value)} className="min-h-[44px]" />
+        </Champ>
+      </div>
+      {date && date !== d.depuis && (
+        <Button variant="primary" disabled={etat === 'envoi'} onClick={() => void enregistrer(date)}>{etat === 'envoi' ? 'Enregistrement…' : 'Enregistrer'}</Button>
+      )}
+      {d.choisie && date === d.depuis && (
+        <Button disabled={etat === 'envoi'} onClick={() => void enregistrer(null)}>Revenir à la rentrée</Button>
+      )}
+      {etat && etat !== 'envoi' && <div className="w-full"><Erreur>{etat}</Erreur></div>}
+    </div>
   )
 }
 
