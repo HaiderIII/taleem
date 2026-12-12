@@ -91,7 +91,7 @@ export type EtatNotion = keyof typeof ETATS_NOTION
 
 export const TYPES_FICHE = {
   exercices:  { label: 'Exercices',  aide: 'Une fiche d’exercices à son niveau, avec le corrigé à part pour le bénévole.' },
-  jeu:        { label: 'Mini-jeu',   aide: 'Un jeu papier sur ce qui vient d’être travaillé : labyrinthe, mots croisés, code secret…' },
+  jeu:        { label: 'Mini-jeu',   aide: 'Un jeu papier pour la fin de séance : il révise ce que l’élève a fait dans l’année (ou la notion choisie). Labyrinthe, mots croisés, code secret…' },
   quiz:       { label: 'Quiz',       aide: 'Des questions rapides pour vérifier ce qui est retenu.' },
   evaluation: { label: 'Évaluation', aide: 'Un petit bilan pour savoir où en est l’élève sur une notion.' },
   melange:    { label: 'Mélange',    aide: 'Quand les devoirs sont finis : un peu de tout à son niveau (calcul, français, histoire, sciences, énigmes), pour le plaisir.' },

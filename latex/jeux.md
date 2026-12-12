@@ -1,7 +1,7 @@
 # Mini-jeux papier
 
-Pour les élèves qui ont fini leurs devoirs : un jeu sur la notion qu'ils viennent de
-travailler, 10 à 20 minutes, sans écran, imprimable en noir et blanc. Chaque jeu se
+Pour les élèves qui ont fini leurs devoirs : un jeu qui révise leur année (voir le skill,
+« Le mini-jeu de fin de séance ») ou une notion demandée, 10 à 20 minutes, sans écran, imprimable en noir et blanc. Chaque jeu se
 vérifie avant publication : la solution existe, et elle est unique quand c'est le principe.
 Le corrigé donne la solution.
 

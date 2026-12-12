@@ -4,8 +4,8 @@
  * Toutes les 15 secondes, il donne signe de vie au site et regarde ce qui attend :
  *   1. une demande de fiche (les urgentes d'abord) → Claude Code la fabrique ;
  *   2. des copies photographiées depuis plus de 10 minutes → Claude les lit ;
- *   3. sinon, un élève qui a moins de RESERVE_MIN fiches d'avance → Claude en prépare une
- *      (d'abord une fiche mélange s'il n'en a pas, pour « il a fini »)
+ *   3. sinon, un élève qui a moins de RESERVE_MIN fiches d'avance → Claude en prépare une :
+ *      un mini-jeu de fin de séance qui révise son année (« Devoirs finis »)
  *      (au plus RESERVE_PAR_JOUR par jour, pour ménager l'abonnement) ;
  *   4. la nuit (1 h à 6 h), Claude indexe la bibliothèque (ressources/bibliotheque.json) :
  *      les chapitres et notions de chaque PDF, page par page (TALEEM_INDEX_PAR_NUIT, 8).
@@ -25,7 +25,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { appel, dejaFait } from './taleem.mjs'
+import { appel, dejaFait, faitCetteAnnee } from './taleem.mjs'
 import { chercher, classeAvant } from './ressources.mjs'
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -320,6 +320,7 @@ export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}
   const ctx = await appel(`/agent/eleves/${eleveId}/contexte`)
   writeFileSync(join(dossier, 'contexte.json'), JSON.stringify(ctx, null, 2))
   writeFileSync(join(dossier, 'deja-fait.txt'), dejaFait(ctx))
+  writeFileSync(join(dossier, 'annee.txt'), faitCetteAnnee(ctx))
   // Ses fiches de cours de la matière (LaTeX) : on y renvoie et on garde les mêmes mots.
   const cours = (ctx.fiches ?? []).filter(f => f.type === 'cours' && f.statut !== 'archivee' && (!matiere || matiere === 'plusieurs' || f.matiere === matiere)).slice(0, 6)
   if (cours.length) {
@@ -358,7 +359,7 @@ export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}
 }
 
 const PREPARE = dossier => `Tout est déjà préparé dans ${dossier}/ : contexte.json (son dossier, ne relance pas contexte), ` +
-  `deja-fait.txt (ce qu'il a déjà eu : à ne pas resservir), bibliotheque.txt (les pages les plus proches ; ` +
+  `deja-fait.txt (ce qu'il a déjà eu : à ne pas resservir), annee.txt (ce qu'il a fait depuis la rentrée), bibliotheque.txt (les pages les plus proches ; ` +
   `cherche autre chose seulement si elles ne suffisent pas), cours-autres.txt (les fiches de cours de sa classe) et, ` +
   `s'il existe, cours/ (le LaTeX de ses fiches de cours). `
 
@@ -389,6 +390,7 @@ export async function traiterDemande(d) {
     `Élève ${d.eleve_id} (${d.prenom}, ${d.classe}${d.filiere ? ` ${d.filiere}` : ''}${d.niveau === 'difficulte' ? ', en difficulté : ressources de soutien' : d.niveau === 'avance' ? ', à l’aise : approfondissement' : ''}). ` +
     `Type : ${d.type}. Matière : ${d.matiere}. ` +
     `${d.lecon_id ? 'Leçon' : 'Notion'} : ${d.notion || (d.lecon_id ? 'voir les photos' : 'à choisir d’après son suivi')}. ` +
+    (d.type === 'jeu' && !d.notion ? `Mini-jeu sans notion donnée : suis la partie « Le mini-jeu de fin de séance » du skill (annee.txt). ` : '') +
     `Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` + lecon +
     (d.duree_min ? `Durée voulue : ${d.duree_min} minutes, la fiche doit l'occuper ce temps-là (partie « Une durée demandée » du skill, publier avec --duree ${d.duree_min}). ` : '') +
     (d.lecon_id ? '' : PREPARE(dossier)) +
@@ -434,21 +436,19 @@ async function lireCopies(c) {
 }
 
 async function remplirReserve(r) {
-  // Toujours une fiche mélange d'avance (pour « il a fini »), puis exercices et jeux.
-  const type = !r.types.includes('melange') ? 'melange' : 'au choix'
+  // La réserve, ce sont les fiches « déjà prêtes » de fin de séance : toujours des mini-jeux,
+  // qui révisent ce qu'il a fait dans l'année (le programme de sa classe tant qu'il y a peu).
   const debut = Date.now()
   const dossier = `travail/reserve-${r.eleve_id}-${debut}`
   try { await preparerDossier(r.eleve_id, join(racine, dossier)) } catch (e) { journal('préparation :', e.message) }
   const resultat = await claude(
-    `Prépare une fiche d'avance (réserve) pour l'élève Taleem ${r.eleve_id} (${r.prenom}, ${r.classe}${r.filiere ? ` ${r.filiere}` : ''}) en suivant ` +
-    `.claude/skills/taleem-fiche/SKILL.md, sans demande. ` +
-    (type === 'melange'
-      ? `Type : melange (matière plusieurs). `
-      : `Choisis toi-même la matière et la notion d'après son suivi et ce que sa classe voit en ce moment (travaux), ` +
-        `et le type : une fiche de cours (type cours) si le chapitre que sa classe voit en ce moment, d'après ses travaux ` +
-        `ou leçons récents, n'a pas encore la sienne (voir deja-fait.txt) ; sinon exercices, ou un mini-jeu si sa dernière ` +
-        `fiche était des exercices. `) +
-    PREPARE(dossier) + `Publie avec --duree (ton estimation en minutes). Travaille dans ${dossier}/. Termine par une ligne de résumé.`,
+    `Prépare un mini-jeu d'avance (réserve) pour l'élève Taleem ${r.eleve_id} (${r.prenom}, ${r.classe}${r.filiere ? ` ${r.filiere}` : ''}) en suivant ` +
+    `.claude/skills/taleem-fiche/SKILL.md, sans demande. Type : jeu, partie « Le mini-jeu de fin de séance » du skill : ` +
+    `lis annee.txt pour savoir quoi réviser, et deja-fait.txt pour changer de jeu. ` +
+    PREPARE(dossier) + `Publie avec --duree (ton estimation en minutes). ` +
+    `Ensuite, si le chapitre que sa classe voit en ce moment (ses travaux ou leçons récents) n'a pas sa fiche de cours ` +
+    `(deja-fait.txt), demande-la : node outils/taleem.mjs demander --eleve ${r.eleve_id} --type cours --matiere <m> --notion "<chapitre>". ` +
+    `Travaille dans ${dossier}/. Termine par une ligne de résumé.`,
     `réserve de ${r.prenom}`,
     undefined,
     MODELES.fiche,
@@ -457,6 +457,18 @@ async function remplirReserve(r) {
   // Le site retrouve la fiche publiée d'après l'élève et l'heure, puis oublie l'élève.
   await noter('reserve', debut, resultat, { eleve_id: r.eleve_id })
   if (resultat.ok) noterReserve()
+}
+
+/**
+ * L'élève à qui il manque le plus de mini-jeux d'avance (null : tous en ont RESERVE_MIN).
+ * Seuls les mini-jeux comptent : les anciennes fiches d'exercices ou mélange de la réserve
+ * ne remplacent pas le jeu de fin de séance.
+ */
+export function aCompleter(reserve, min = RESERVE_MIN) {
+  return reserve
+    .map(x => ({ ...x, jeux: (x.types ?? []).filter(t => t === 'jeu').length }))
+    .filter(x => x.jeux < min)
+    .sort((a, b) => a.jeux - b.jeux)[0] ?? null
 }
 
 /** Le prochain PDF de la bibliothèque sans index des chapitres (null : tout est indexé). */
@@ -520,7 +532,7 @@ async function tour() {
   const copie = t.copies.find(c => Date.now() - Date.parse(c.derniere) > ATTENTE_COPIES_MS)
   if (copie) return void lancer(`fond:copies|eleve:${copie.eleve_id}`, `lecture des copies de ${copie.prenom}`, () => lireCopies(copie))
   if (reserveDuJour() < RESERVE_PAR_JOUR) {
-    const r = t.reserve.filter(x => x.n < RESERVE_MIN).sort((a, b) => a.n - b.n)[0]
+    const r = aCompleter(t.reserve)
     if (r) return void lancer(`fond:reserve|eleve:${r.eleve_id}`, `réserve de ${r.prenom}`, () => remplirReserve(r))
   }
   if (estLaNuit() && indexDeLaNuit() < INDEX_PAR_NUIT) {

@@ -110,6 +110,63 @@ export function dejaFait(contexte, n = 10) {
   return lignes.join('\n')
 }
 
+/** Le 1er septembre de l'année scolaire en cours (en août, celle qui arrive). */
+export function rentree(d = new Date()) {
+  return `${d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1}-09-01`
+}
+
+/** En dessous, l'année ne suffit pas à remplir un mini-jeu : on complète avec le programme. */
+export const CHAPITRES_POUR_REVISER = 4
+
+const ORIGINES_TRAVAIL = { cours: 'en classe', devoirs: 'devoirs', controle: 'contrôle', fiche: 'fiche', autre: 'travail' }
+const ETATS = { acquis: 'acquis', en_cours: 'en cours', difficile: 'difficile', non_vu: 'pas encore vu' }
+const cle = t => String(t ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+
+/**
+ * Ce que l'élève a fait depuis la rentrée, matière par matière et chapitre par chapitre :
+ * ses travaux, ses leçons, ses fiches faites et sa carte des notions. Sert au mini-jeu de
+ * fin de séance, qui révise l'année (et pioche dans le programme quand elle est trop courte).
+ */
+export function faitCetteAnnee(contexte, maintenant = new Date()) {
+  const depuis = rentree(maintenant)
+  const matieres = new Map()
+  const ajouter = (matiere, nom, date, quoi, etat) => {
+    if (!matiere || matiere === 'plusieurs' || !String(nom ?? '').trim()) return
+    if (date && String(date).slice(0, 10) < depuis) return
+    if (!matieres.has(matiere)) matieres.set(matiere, new Map())
+    const chapitres = matieres.get(matiere)
+    const k = cle(nom)
+    if (!chapitres.has(k)) chapitres.set(k, { nom: String(nom).trim(), vus: [], etat: null })
+    const c = chapitres.get(k)
+    if (quoi) c.vus.push(`${quoi} ${String(date).slice(0, 10)}`)
+    if (etat) c.etat = etat
+  }
+  for (const t of contexte.travaux ?? []) ajouter(t.matiere, t.titre, t.date, ORIGINES_TRAVAIL[t.origine] ?? 'travail')
+  for (const l of contexte.lecons ?? []) ajouter(l.matiere, l.titre, l.date, 'leçon')
+  // Seulement les fiches qu'il a eues entre les mains (pas la réserve) ; le mélange n'a pas de chapitre.
+  for (const f of contexte.fiches ?? []) {
+    if (f.type === 'melange' || !['imprimee', 'faite'].includes(f.statut)) continue
+    ajouter(f.matiere, f.notion || f.titre, f.cree_le, `fiche ${f.type}`)
+  }
+  for (const n of contexte.notions ?? []) {
+    if (n.etat !== 'non_vu') ajouter(n.matiere, n.notion, n.maj_le, null, ETATS[n.etat])
+  }
+
+  const total = [...matieres.values()].reduce((s, c) => s + c.size, 0)
+  const lignes = [`Ce qu’il a fait depuis la rentrée (${depuis}), d’après ses travaux, ses leçons, ses fiches et sa carte des notions :`]
+  if (!total) lignes.push('', 'Rien encore.')
+  for (const [matiere, chapitres] of matieres) {
+    lignes.push('', matiere)
+    for (const c of chapitres.values()) {
+      lignes.push(`- ${c.nom}${c.vus.length ? ` : ${c.vus.join(', ')}` : ''}${c.etat ? ` · ${c.etat}` : ''}`)
+    }
+  }
+  lignes.push('', total >= CHAPITRES_POUR_REVISER
+    ? `${total} chapitres : assez pour un mini-jeu qui révise son année (voir le skill, « Le mini-jeu de fin de séance »).`
+    : `${total} chapitre${total > 1 ? 's' : ''} seulement : complète avec le programme de sa classe (voir le skill, « Le mini-jeu de fin de séance »).`)
+  return lignes.join('\n')
+}
+
 /** Les ressources citées, avec le titre et l'adresse tirés du catalogue de la bibliothèque. */
 function sourcesDe(fichier) {
   const cat = lireCatalogue().ressources

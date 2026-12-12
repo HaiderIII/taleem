@@ -27,7 +27,8 @@ cookie signé (`shared/session.ts`).
 - `outils/veilleur.mjs` : tourne en fond sur le Mac, en service système depuis le 2026-12-11
   (`/Library/LaunchDaemons/fr.taleem.veilleur.plist`, démarre à l'allumage ; ne plus lancer
   `outils/installer-veilleur.sh`, qui recréerait un doublon en agent utilisateur),
-  traite la file de demandes, lit les copies, garde 2 fiches d'avance par élève, en
+  traite la file de demandes, lit les copies, garde 2 mini-jeux d'avance par élève (fin de
+  séance, « Devoirs finis » : ils révisent son année, `annee.txt`, ou le programme), en
   lançant `claude -p` dans ce dépôt. Jusqu'à 3 demandes à la fois (`TALEEM_EN_MEME_TEMPS`,
   `FICHES_EN_MEME_TEMPS` côté site), jamais deux pour le même élève. Une tâche de fond
   (copies, réserve) prend une place : le pouls l'envoie au site (`fond`), qui la retire des
@@ -48,7 +49,7 @@ cookie signé (`shared/session.ts`).
 - Modèles du veilleur : Sonnet pour les fiches, Opus pour lire les copies et corriger
   (mémo), Haiku pour l'index ; à changer dans `.env.agent` (`TALEEM_MODELE_*`).
 - Vitesse : le veilleur prépare le dossier avant de lancer Claude (`contexte.json`,
-  `deja-fait.txt`, `bibliotheque.txt`), Claude publie l'énoncé d'abord puis le corrigé
+  `deja-fait.txt`, `annee.txt`, `bibliotheque.txt`), Claude publie l'énoncé d'abord puis le corrigé
   (`taleem.mjs corrige`). `deja-fait.txt` liste formats, contextes et pages déjà pris :
   pas de redite d'une fiche à l'autre. Une demande peut porter une durée (`duree_min`).
 - Élève : `filiere` au lycée (STMG, STI2D, bac pro, CAP…), `niveau` (en difficulté, au

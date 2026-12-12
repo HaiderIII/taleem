@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 // @ts-expect-error module JavaScript sans types
-import { dejaFait } from './taleem.mjs'
+import { dejaFait, faitCetteAnnee, rentree } from './taleem.mjs'
 
 describe('dejaFait (pas de redite entre les fiches)', () => {
   it('dit quand il n’y a rien à éviter', () => {
@@ -66,5 +66,47 @@ describe('séances du dimanche', () => {
     expect(seanceVoisine('2026-12-06', -1)).toBe('2026-11-29')
     expect(seanceVoisine('2026-12-06', 1)).toBe('2026-12-13')
     expect(seanceVoisine('2026-12-09', -1)).toBe('2026-12-06')
+  })
+})
+
+describe('faitCetteAnnee (ce que le mini-jeu de fin de séance révise)', () => {
+  const dec = new Date('2026-12-12T10:00:00')
+
+  it('part du 1er septembre de l’année scolaire', () => {
+    expect(rentree(dec)).toBe('2026-09-01')
+    expect(rentree(new Date('2027-03-01T10:00:00'))).toBe('2026-09-01')
+    expect(rentree(new Date('2027-08-20T10:00:00'))).toBe('2027-09-01')
+  })
+
+  it('sans rien, renvoie au programme de sa classe', () => {
+    const t = faitCetteAnnee({}, dec)
+    expect(t).toContain('Rien encore.')
+    expect(t).toMatch(/0 chapitre seulement : complète avec le programme/)
+  })
+
+  it('regroupe par chapitre ce qu’il a fait depuis la rentrée, sans la réserve ni l’an dernier', () => {
+    const t = faitCetteAnnee({
+      travaux: [
+        { matiere: 'maths', titre: 'Fractions', date: '2026-10-05', origine: 'cours' },
+        { matiere: 'maths', titre: 'Théorème de Thalès', date: '2026-05-10', origine: 'controle' },
+      ],
+      lecons: [{ matiere: 'francais', titre: 'Passé composé', date: '2026-11-15' }],
+      fiches: [
+        { type: 'exercices', matiere: 'maths', notion: 'fractions', titre: 'Fractions', statut: 'faite', cree_le: '2026-10-12T10:00:00Z' },
+        { type: 'jeu', matiere: 'histoire', notion: 'Révolution', titre: 'Jeu', statut: 'reserve', cree_le: '2026-12-01T10:00:00Z' },
+        { type: 'melange', matiere: 'plusieurs', notion: '', titre: 'Mélange', statut: 'faite', cree_le: '2026-12-01T10:00:00Z' },
+      ],
+      notions: [{ matiere: 'maths', notion: 'Fractions', etat: 'difficile', maj_le: '2026-10-20T10:00:00Z' }],
+    }, dec)
+    expect(t).toContain('- Fractions : en classe 2026-10-05, fiche exercices 2026-10-12 · difficile')
+    expect(t).toContain('- Passé composé : leçon 2026-11-15')
+    expect(t).not.toContain('Thalès')
+    expect(t).not.toContain('Révolution')
+    expect(t).toMatch(/2 chapitres seulement/)
+  })
+
+  it('dit quand il y a assez pour réviser l’année', () => {
+    const travaux = ['Fractions', 'Puissances', 'Pythagore', 'Proportionnalité'].map(titre => ({ matiere: 'maths', titre, date: '2026-11-01', origine: 'cours' }))
+    expect(faitCetteAnnee({ travaux }, dec)).toMatch(/4 chapitres : assez pour un mini-jeu/)
   })
 })

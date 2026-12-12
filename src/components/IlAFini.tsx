@@ -6,13 +6,15 @@ import { api } from '../lib/api'
 import type { Dossier } from '../lib/types'
 
 /**
- * « Devoirs finis » : la fiche mélange de la réserve s'ouvre pour l'imprimer ;
- * s'il n'y en a pas, elle est demandée en urgence au Mac.
+ * « Devoirs finis » : un mini-jeu de la réserve (il révise son année) s'ouvre pour
+ * l'imprimer, ou une ancienne fiche mélange ; s'il n'y a rien, un mini-jeu est demandé
+ * en urgence au Mac.
  */
 export default function IlAFini({ d, recharger }: { d: Dossier; recharger: () => void }) {
   const [etat, setEtat] = useState<'' | 'envoi' | string>('')
-  const prete = d.fiches.find(f => f.type === 'melange' && f.statut === 'reserve')
-  const enCours = d.demandes.find(x => x.type === 'melange' && (x.statut === 'en_attente' || x.statut === 'en_cours'))
+  const enReserve = d.fiches.filter(f => f.statut === 'reserve')
+  const prete = enReserve.find(f => f.type === 'jeu') ?? enReserve.find(f => f.type === 'melange')
+  const enCours = d.demandes.find(x => (x.type === 'jeu' || x.type === 'melange') && (x.statut === 'en_attente' || x.statut === 'en_cours'))
 
   if (prete) {
     return (
@@ -23,13 +25,13 @@ export default function IlAFini({ d, recharger }: { d: Dossier; recharger: () =>
       </a>
     )
   }
-  if (enCours) return <div className="col-span-2 w-full sm:w-64"><p className="mb-1 text-micro font-semibold text-muted">Fiche mélange</p><Progression d={enCours} compact /></div>
+  if (enCours) return <div className="col-span-2 w-full sm:w-64"><p className="mb-1 text-micro font-semibold text-muted">{enCours.type === 'jeu' ? 'Mini-jeu' : 'Fiche mélange'}</p><Progression d={enCours} compact /></div>
   return (
     <span className="flex flex-col items-stretch gap-1 sm:items-end">
       <Button className="!whitespace-normal px-3 text-center leading-tight" disabled={etat === 'envoi'} onClick={async () => {
         setEtat('envoi')
         try {
-          await api.post('/demandes', { eleve_id: d.eleve.id, type: 'melange', matiere: 'plusieurs', urgent: true, consignes: 'Devoirs finis.' })
+          await api.post('/demandes', { eleve_id: d.eleve.id, type: 'jeu', matiere: 'plusieurs', urgent: true, consignes: 'Devoirs finis : un mini-jeu qui révise son année.' })
           setEtat(''); recharger()
         } catch (e) { setEtat((e as Error).message) }
       }}>

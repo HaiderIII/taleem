@@ -1,6 +1,6 @@
 ---
 name: taleem-fiche
-description: Fabriquer une fiche Taleem (exercices, mini-jeu, quiz, évaluation, fiche mélange, fiche de cours et méthodes, contrôle de leçon ou mémo) en LaTeX pour un élève de l'aide aux devoirs, la compiler en PDF et la déposer sur le site. À utiliser pour traiter une demande de la file, remplir la réserve d'un élève, ou quand Faiz demande une fiche.
+description: Fabriquer une fiche Taleem (exercices, mini-jeu de fin de séance, quiz, évaluation, fiche mélange, fiche de cours et méthodes, contrôle de leçon ou mémo) en LaTeX pour un élève de l'aide aux devoirs, la compiler en PDF et la déposer sur le site. À utiliser pour traiter une demande de la file, remplir la réserve d'un élève, ou quand Faiz demande une fiche.
 ---
 
 # Fabriquer une fiche Taleem
@@ -254,9 +254,11 @@ Règles de toutes les fiches :
 
 Selon le type :
 - **exercices** : 3 à 5 exercices, un rappel court si utile (la fiche n'est pas un cours).
-- **jeu** : un jeu papier sur la notion travaillée, voir `latex/jeux.md`. Il doit avoir
-  une solution, et une seule quand c'est le principe du jeu : la vérifier en la
-  calculant toi-même avant de publier (chemin du labyrinthe, mot du code secret, grille).
+- **jeu** : un jeu papier, voir `latex/jeux.md`. Avec une notion donnée, il porte sur
+  elle ; sans notion (réserve, « Devoirs finis »), voir « Le mini-jeu de fin de séance »
+  plus bas. Il doit avoir une solution, et une seule quand c'est le principe du jeu : la
+  vérifier en la calculant toi-même avant de publier (chemin du labyrinthe, mot du code
+  secret, grille).
 - **quiz** : 8 à 12 questions rapides (vrai/faux, QCM, réponse courte).
 - **evaluation** : 4 à 6 items qui couvrent la notion, du plus simple au plus complet.
 - **melange** (matière `plusieurs`) : pour l'élève qui a fini ses devoirs et s'ennuie.
@@ -271,6 +273,35 @@ Selon le type :
 
 - **cours** : voir « 1 ter » plus haut.
 - **controle**, **memo** : voir « 1 bis » plus haut.
+
+### Le mini-jeu de fin de séance
+
+Les fiches d'avance de la réserve sont toutes des mini-jeux : le bénévole les imprime
+quand l'élève a fini ses devoirs (« Devoirs finis »). Le jeu ne colle pas au chapitre du
+jour : il **révise son année** en mélangeant ce qu'il a déjà fait.
+
+**Quoi réviser.** `annee.txt` liste, matière par matière, ce qu'il a fait depuis la
+rentrée (travaux en classe, devoirs, contrôles, leçons, fiches, état de ses notions), et
+dit en dernière ligne s'il y en a assez.
+- **Assez** : mélanger 3 à 5 chapitres de cette liste, de matières différentes quand il
+  en a plusieurs. D'abord une notion `difficile` ou `en cours` (reprise en douceur), puis
+  des chapitres vus il y a longtemps (pour ne pas les oublier), un seul du moment au
+  plus. Changer de chapitres d'un jeu à l'autre (`deja-fait.txt`).
+- **Pas assez** (début d'année, élève nouveau) : compléter avec le **programme de sa
+  classe**, et de sa filière au lycée. Prendre les chapitres que sa classe a normalement
+  déjà vus à cette date (au collège, les repères annuels de progression d'Eduscol), et les
+  prérequis des chapitres qui arrivent, vus les années d'avant. Jamais une notion qu'il
+  n'a pas encore pu voir : le jeu doit se réussir seul. En septembre, sans rien, ce sont
+  les essentiels de la classe d'avant.
+- **Rien du tout** : uniquement le programme, comme ci-dessus.
+
+**La forme.** Un jeu de `latex/jeux.md` (la Course aux étoiles et le Code secret se
+prêtent bien au mélange), différent du précédent (`deja-fait.txt`), 10 à 20 minutes, une
+page, ton de défi. Les questions viennent de la bibliothèque, comme toujours. Matière :
+la seule s'il n'y en a qu'une, sinon `plusieurs`. `--notion` : les chapitres révisés,
+courts (« Fractions, passé composé, Révolution »). `--resume` dit au bénévole ce que le jeu
+révise et d'où ça vient (« son année » ou « le programme de 4e »). Corrigé complet avec la
+solution.
 
 ### Une durée demandée
 

@@ -141,3 +141,18 @@ describe('mesuresDe (statistiques)', () => {
     expect(mesuresDe({})).toEqual({ tours: null, jetons_entree: null, jetons_sortie: null, jetons_cache: null, cout_usd: null })
   })
 })
+
+// @ts-expect-error module JavaScript sans types
+import { aCompleter } from './veilleur.mjs'
+
+describe('aCompleter (mini-jeux d’avance)', () => {
+  it('ne compte que les mini-jeux, et sert d’abord celui qui en a le moins', () => {
+    const reserve = [
+      { eleve_id: 'a', n: 2, types: ['exercices', 'melange'] },
+      { eleve_id: 'b', n: 1, types: ['jeu'] },
+      { eleve_id: 'c', n: 2, types: ['jeu', 'jeu'] },
+    ]
+    expect(aCompleter(reserve, 2)?.eleve_id).toBe('a')
+    expect(aCompleter([reserve[2]], 2)).toBeNull()
+  })
+})
