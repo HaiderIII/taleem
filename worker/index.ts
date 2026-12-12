@@ -14,6 +14,7 @@ import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
   PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
+import { lireCode } from '../shared/code'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
 import {
   calculerStats, debutPeriode, estGenre, lirePeriode, mediane, SEMAINES,
@@ -243,7 +244,7 @@ const DEMANDE_COLS = `d.id, d.eleve_id, d.type, d.matiere, d.notion, d.consignes
     (SELECT COUNT(*) FROM demandes x WHERE x.statut = 'en_cours'
        OR (x.statut = 'en_attente' AND (x.urgent > d.urgent OR (x.urgent = d.urgent AND x.cree_le < d.cree_le))))
   END AS avant`
-const FICHE_COLS = `f.id, f.eleve_id, f.type, f.matiere, f.notion, f.titre, f.resume, f.statut, f.demande_id, f.lecon_id, f.sources, f.duree_min,
+const FICHE_COLS = `f.id, f.code, f.eleve_id, f.type, f.matiere, f.notion, f.titre, f.resume, f.statut, f.demande_id, f.lecon_id, f.sources, f.duree_min,
   f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige`
 
 async function dossier(db: D1Database, id: string) {
@@ -595,6 +596,54 @@ app.put('/points/depuis', async c => {
   return c.json({ ok: true })
 })
 
+// ── Photographier une fiche faite (son code ou son QR code) ─────────────────
+
+/** La fiche d'un code imprimé : pour quel élève, quoi. */
+app.get('/fiches/code/:code', async c => {
+  const code = lireCode(c.req.param('code'))
+  if (!code) return refus(c, 400, 'Ce code n’existe pas : 5 lettres ou chiffres, sous le QR code.')
+  const f = await c.env.DB.prepare(`SELECT f.id, f.code, f.type, f.matiere, f.titre, f.statut, f.eleve_id, e.prenom, e.initiale, e.classe, e.filiere,
+      (SELECT COUNT(*) FROM copies k WHERE k.fiche_id = f.id) AS photos
+    FROM fiches f JOIN eleves e ON e.id = f.eleve_id WHERE f.code = ?`).bind(code).first()
+  return f ? c.json(f) : refus(c, 404, `Aucune fiche avec le code ${code}.`)
+})
+
+/**
+ * La photo d'une page de la fiche faite : rangée comme une copie de l'élève (travail
+ * « fiche Taleem », créé à la première page), et la fiche passe à « Faite », ce qui fait
+ * préparer la suivante. Claude la lira avec l'énoncé et le corrigé de la fiche.
+ */
+app.post('/fiches/:id/copies', async c => {
+  const id = c.req.param('id')
+  const fiche = await c.env.DB.prepare('SELECT id, eleve_id, matiere, titre FROM fiches WHERE id = ?').bind(id)
+    .first<{ id: string; eleve_id: string; matiere: string; titre: string }>()
+  if (!fiche) return refus(c, 404, 'Fiche introuvable.')
+  const f = await c.req.formData().catch(() => null)
+  const photo = f?.get('photo')
+  if (!(photo instanceof File)) return refus(c, 400, 'Photo manquante.')
+  if (!MIMES_PHOTO.includes(photo.type)) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
+  if (photo.size > PHOTO_MAX_OCTETS) return refus(c, 413, 'Photo trop lourde.')
+  const date = aujourdhui(), quand = maintenant()
+  let travail = (await c.env.DB.prepare(`SELECT id FROM travaux WHERE fiche_id = ? AND origine = 'fiche' ORDER BY cree_le DESC LIMIT 1`)
+    .bind(id).first<{ id: string }>())?.id
+  const stmts = []
+  if (!travail) {
+    travail = nouvelId()
+    stmts.push(c.env.DB.prepare(`INSERT INTO travaux (id, date, matiere, origine, titre, fiche_id, par, cree_le) VALUES (?, ?, ?, 'fiche', ?, ?, ?, ?)`)
+      .bind(travail, date, estMatiere(fiche.matiere) ? fiche.matiere : '', fiche.titre, id, c.get('qui'), quand))
+  }
+  const copie = nouvelId()
+  stmts.push(
+    c.env.DB.prepare(`INSERT INTO copies (id, eleve_id, date, matiere, legende, fiche_id, travail_id, commentaire, par, mime, taille, data, cree_le)
+      VALUES (?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?)`).bind(
+      copie, fiche.eleve_id, date, estMatiere(fiche.matiere) ? fiche.matiere : '', `Fiche : ${fiche.titre}`.slice(0, 300), id, travail,
+      c.get('qui'), photo.type, photo.size, await photo.arrayBuffer(), quand),
+    c.env.DB.prepare(`UPDATE fiches SET statut = 'faite', faite_le = COALESCE(faite_le, ?) WHERE id = ? AND statut <> 'archivee'`).bind(quand, id),
+  )
+  await c.env.DB.batch(stmts)
+  return c.json({ id: copie, travail_id: travail }, 201)
+})
+
 // ── Demandes ─────────────────────────────────────────────────────────────────
 
 app.get('/demandes', async c => {
@@ -897,9 +946,13 @@ app.post('/agent/fiches', async c => {
   const sources = lireSources(f.get('sources'))
   if (sources === false) return refus(c, 400, 'sources : JSON attendu, [{ "titre", "url", "pages", "exercices" }].')
   const avecCorrige = corrige instanceof File, cree = maintenant()
-  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, sources, duree_min, cree_le, corrige_le)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
-    id, eleveId, type, matiere, champ('notion', 200), champ('titre', 200), champ('resume', 1000),
+  // Le code imprimé sur la fiche (QR code) : unique, le Mac en tire un autre s'il est pris.
+  const code = f.get('code') ? lireCode(f.get('code')) : null
+  if (f.get('code') && !code) return refus(c, 400, 'Code de fiche invalide.')
+  if (code && await c.env.DB.prepare('SELECT 1 FROM fiches WHERE code = ?').bind(code).first()) return refus(c, 409, 'Code déjà pris.')
+  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, code, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, sources, duree_min, cree_le, corrige_le)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    id, code, eleveId, type, matiere, champ('notion', 200), champ('titre', 200), champ('resume', 1000),
     await enonce.arrayBuffer(), avecCorrige ? await corrige.arrayBuffer() : null,
     texte(f.get('tex'), 200_000), demandeId, lecon || null, sources, lireDuree(champ('duree_min')), cree, avecCorrige ? cree : null,
   )]

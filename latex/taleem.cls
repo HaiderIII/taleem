@@ -42,7 +42,9 @@
   \LoadClass[11pt]{article}
 \fi
 
-\RequirePackage[a4paper, margin=16mm, top=14mm, bottom=16mm]{geometry}
+% Marge du bas de 24 mm : le coin bas droit reçoit le code de la fiche et son QR code,
+% apposés à la publication (outils/codefiche.mjs). Ne rien y mettre.
+\RequirePackage[a4paper, margin=16mm, top=14mm, bottom=24mm]{geometry}
 \RequirePackage{fontspec}
 \RequirePackage{polyglossia}
 \setdefaultlanguage{french}
@@ -98,8 +100,8 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize\color{trait}Taleem · aide aux devoirs}
-\fancyfoot[R]{\footnotesize\color{trait}\thepage/\pageref{LastPage}}
+\fancyfoot[L]{\footnotesize\color{trait}Taleem · aide aux devoirs \quad \thepage/\pageref{LastPage}}
+\fancyfoot[R]{}
 
 % ── En-tête ─────────────────────────────────────────────────────────────────
 \newcommand{\fiche}[4]{%
