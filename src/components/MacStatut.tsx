@@ -4,7 +4,7 @@ import { quand } from '../lib/dates'
 import { cx } from './ui'
 import { FICHES_EN_MEME_TEMPS } from '../../shared/scolaire'
 
-export interface Etat { mac: { en_ligne: boolean; vu_le: string | null; travail: string | null; pause?: string | null }; file: number; en_cours?: number; fond?: number; duree_s?: number | null }
+export interface Etat { mac: { en_ligne: boolean; vu_le: string | null; travail: string | null; pause?: string | null; economie?: string | null }; file: number; en_cours?: number; fond?: number; duree_s?: number | null }
 
 /** « 2 minutes environ », d'après le temps réel des dernières fiches. */
 export function dureeFiche(s: number | null | undefined): string {
@@ -45,7 +45,9 @@ export default function MacStatut({ compact = false }: { compact?: boolean }) {
     <p className={cx('flex items-start gap-2.5 text-body-sm', compact ? 'text-muted' : 'rounded-lg bg-sunken px-4 py-3 text-ink')} aria-live="polite">
       <span aria-hidden className={cx('mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full', mac.pause ? 'bg-orange' : mac.en_ligne ? 'bg-vert' : 'bg-subtle',
         pret && 'motion-safe:animate-pulse')} />
-      <span className={cx(pret && !compact && 'font-semibold')}>{texte}</span>
+      <span className={cx(pret && !compact && 'font-semibold')}>{texte}
+        {mac.economie && !mac.pause && <span className="mt-1 block font-normal text-muted">Le quota de Claude de la semaine est presque épuisé : la lecture des copies et les fiches d’avance reprennent {new Date(mac.economie).toLocaleString('fr-FR', { weekday: 'long', hour: 'numeric', minute: '2-digit' }).replace(':00', ' h').replace(':', ' h ')}. Les fiches demandées continuent.</span>}
+      </span>
     </p>
   )
 }
