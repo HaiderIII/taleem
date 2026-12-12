@@ -84,7 +84,8 @@ cookie signé (`shared/session.ts`).
   d'élève dans `executions` : l'effacement d'un élève en détache la fiche et la demande.
 
 - Points de récompense (`shared/points.ts`, page `/points`, bloc dans le Suivi de l'élève) :
-  vus seulement par les bénévoles, sur l'année (depuis le 1er septembre), recalculés à partir
+  vus seulement par les bénévoles, à partir d'une date choisie sur la page Points (`etat`,
+  clé `points_depuis` ; sinon le 1er septembre), recalculés à partir
   de l'appel, du comportement et de l'attitude cochée, des fiches faites, de la qualité des
   copies notée par Claude (`analyse --qualite`, skill `taleem-copies`) et de l'histoire des
   notions (`notions_historique`). Bienveillants : jamais de points retirés, 12 par jour au

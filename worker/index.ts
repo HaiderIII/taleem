@@ -552,7 +552,9 @@ app.patch('/fiches/:id', async c => {
 // ── Points de récompense (vus seulement par les bénévoles) ───────────────────
 
 app.get('/points', async c => {
-  const depuis = rentree(new Date())
+  // La date de départ choisie sur la page Points, sinon la rentrée.
+  const choisie = await lireEtat<string>(c.env.DB, 'points_depuis')
+  const depuis = estDate(choisie) ? choisie : rentree(new Date())
   const db = c.env.DB
   const [eleves, presences, comportements, fiches, copies, notions] = await db.batch([
     db.prepare('SELECT id, prenom, initiale, classe, filiere FROM eleves WHERE actif = 1'),
@@ -572,13 +574,25 @@ app.get('/points', async c => {
   const m = mentions([...points.values()])
   const seul = c.req.query('eleve')
   return c.json({
-    depuis,
+    depuis, rentree: rentree(new Date()), choisie: estDate(choisie),
     eleves: liste.filter(e => !seul || e.id === seul).map(e => {
       const p = points.get(e.id)!
       // Le détail complet pour un élève, les derniers gains seulement pour la liste.
       return { ...e, ...p, gains: seul ? p.gains : p.gains.slice(0, 5), mention: m.get(e.id) ?? null }
     }),
   })
+})
+
+/** La date à partir de laquelle les points comptent ; null : la rentrée. */
+app.put('/points/depuis', async c => {
+  const b = await corpsJson(c)
+  if (b.depuis === null) {
+    await c.env.DB.prepare("DELETE FROM etat WHERE cle = 'points_depuis'").run()
+    return c.json({ ok: true })
+  }
+  if (!estDate(b.depuis) || b.depuis > aujourdhui()) return refus(c, 400, 'Choisis une date qui n’est pas dans le futur.')
+  await ecrireEtat(c.env.DB, 'points_depuis', b.depuis)
+  return c.json({ ok: true })
 })
 
 // ── Demandes ─────────────────────────────────────────────────────────────────

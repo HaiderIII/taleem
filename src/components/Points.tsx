@@ -8,7 +8,7 @@ export interface PointsLigne {
   id: string; prenom: string; initiale: string; classe: string; filiere: string | null
   total: number; familles: Record<Famille, number>; gains: Gain[]; plafonne: number; mention: Famille | null
 }
-export interface ReponsePoints { depuis: string; eleves: PointsLigne[] }
+export interface ReponsePoints { depuis: string; rentree: string; choisie: boolean; eleves: PointsLigne[] }
 
 export const ORDRE_FAMILLES = Object.keys(FAMILLES) as Famille[]
 
