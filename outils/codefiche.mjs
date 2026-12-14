@@ -16,27 +16,34 @@ export const TYPES_A_CODE = ['exercices', 'jeu', 'quiz', 'evaluation', 'melange'
 
 const MM = 72 / 25.4
 
-/** Le PDF (octets) avec le code sur chaque page. */
+/** Dessine un QR code (texte) : coin haut gauche en (x, yHaut), côté en points. */
+function dessinerQr(page, texte, x, yHaut, cote) {
+  const qr = QRCode.create(texte, { errorCorrectionLevel: 'M' })
+  const n = qr.modules.size, modules = qr.modules.data, m = cote / n
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (modules[r * n + c]) page.drawRectangle({ x: x + c * m, y: yHaut - (r + 1) * m, width: m + 0.05, height: m + 0.05, color: rgb(0, 0, 0) })
+    }
+  }
+}
+
+/**
+ * Le PDF (octets) avec le code sur chaque feuille. Feuille 1 : le QR code de l'adresse
+ * /f/<code> dans le carré blanc du cadre d'en-tête (latex/taleem.cls). Feuilles suivantes :
+ * un petit QR code « TALEEM:<code>:<feuille> » en haut à droite, dans la marge. Chaque
+ * feuille : « Code XXXXX · feuille 2/3 » en bas à droite. Le site range ainsi les photos
+ * dans l'ordre des feuilles, quel que soit l'ordre d'envoi.
+ */
 export async function marquerPdf(octets, code, url) {
   const pdf = await PDFDocument.load(octets)
-  const qr = QRCode.create(url, { errorCorrectionLevel: 'M' })
-  const n = qr.modules.size, modules = qr.modules.data
   const police = await pdf.embedFont(StandardFonts.CourierBold)
   const encre = rgb(0.08, 0.12, 0.22)
-  // Page 1 : le QR code dans le carré blanc du cadre bleu (latex/taleem.cls : 16 mm de marge,
-  // carré à 3 mm du haut du cadre, qui commence à 14 mm du haut de la page).
-  // Chaque page : le code en clair en bas à droite, à taper si le QR code ne se lit pas.
-  pdf.getPages().forEach((page, i) => {
+  const pages = pdf.getPages()
+  pages.forEach((page, i) => {
     const { width, height } = page.getSize()
-    if (i === 0) {
-      const cote = 16 * MM, x0 = width - 16 * MM - 4 * MM - cote, yHaut = height - 18 * MM, m = cote / n
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          if (modules[r * n + c]) page.drawRectangle({ x: x0 + c * m, y: yHaut - (r + 1) * m, width: m + 0.05, height: m + 0.05, color: rgb(0, 0, 0) })
-        }
-      }
-    }
-    const texte = `Code ${code}`, taille = 10
+    if (i === 0) dessinerQr(page, url, width - 16 * MM - 4 * MM - 16 * MM, height - 22 * MM, 16 * MM)
+    else dessinerQr(page, `TALEEM:${code}:${i + 1}`, width - 16 * MM - 11 * MM, height - 5 * MM, 11 * MM)
+    const texte = pages.length > 1 ? `Code ${code} · feuille ${i + 1}/${pages.length}` : `Code ${code}`, taille = 10
     page.drawText(texte, { x: width - 16 * MM - police.widthOfTextAtSize(texte, taille), y: 5.2 * MM, size: taille, font: police, color: encre })
   })
   return pdf.save()

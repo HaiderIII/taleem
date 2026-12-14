@@ -42,7 +42,9 @@
   \LoadClass[11pt]{article}
 \fi
 
-\RequirePackage[a4paper, margin=16mm, top=14mm, bottom=16mm]{geometry}
+% Marge du haut de 18 mm : à partir de la feuille 2, le QR code de la feuille va en haut à
+% droite (outils/codefiche.mjs) ; sur la feuille 1, il est dans le cadre d'en-tête.
+\RequirePackage[a4paper, margin=16mm, top=18mm, bottom=16mm]{geometry}
 \RequirePackage{fontspec}
 \RequirePackage{polyglossia}
 \setdefaultlanguage{french}

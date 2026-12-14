@@ -1,11 +1,11 @@
-import { codeDuQr } from '../../shared/code'
+import { lireQr } from '../../shared/code'
 
 /**
  * Le code d'une fiche, lu dans la photo de la page (le QR code en haut à droite) ; null
  * si on ne le trouve pas. D'abord la photo entière, puis chaque quart en plus grand : une
  * page prise de travers, à l'envers ou de loin se lit quand même (essayé jusqu'à 15° et flou).
  */
-export async function lireCodePhoto(fichier: File): Promise<string | null> {
+export async function lireCodePhoto(fichier: File): Promise<{ code: string; feuille: number } | null> {
   const { default: jsQR } = await import('jsqr')
   const image = await createImageBitmap(fichier, { imageOrientation: 'from-image' } as ImageBitmapOptions)
   const canvas = document.createElement('canvas')
@@ -16,7 +16,7 @@ export async function lireCodePhoto(fichier: File): Promise<string | null> {
     canvas.width = Math.round(l * e); canvas.height = Math.round(h * e)
     ctx.drawImage(image, x, y, l, h, 0, 0, canvas.width, canvas.height)
     const r = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height)
-    return r ? codeDuQr(r.data) : null
+    return r ? lireQr(r.data) : null
   }
   try {
     const { width: l, height: h } = image
