@@ -6,7 +6,7 @@ import { useDonnees } from '../lib/useDonnees'
 import { api } from '../lib/api'
 import { dateCourte } from '../lib/dates'
 import { nomEleve } from '../lib/types'
-import { CRENEAUX, aujourdhui, parCreneauEtClasse, type Creneau } from '../../shared/scolaire'
+import { CRENEAUX, aujourdhui, lireCreneaux, parCreneauEtClasse, type Creneau } from '../../shared/scolaire'
 import { FAMILLES, PLAFOND_JOUR, QUALITES, SERIE, type Famille } from '../../shared/points'
 
 const ONGLETS = ['points', 'classement', 'mentions', 'bareme'] as const
@@ -59,7 +59,7 @@ function Classement({ d }: { d: ReponsePoints }) {
   const [famille, setFamille] = useState<Famille | 'total'>('total')
   const [creneau, setCreneau] = useState<Creneau | 'tous'>('tous')
   const score = (p: ReponsePoints['eleves'][number]) => famille === 'total' ? p.total : p.familles[famille]
-  const liste = d.eleves.filter(p => creneau === 'tous' || p.creneau === creneau)
+  const liste = d.eleves.filter(p => creneau === 'tous' || lireCreneaux(p.creneau).includes(creneau))
     .sort((a, b) => score(b) - score(a) || a.prenom.localeCompare(b.prenom, 'fr'))
   const rang = (i: number) => liste.findIndex(p => score(p) === score(liste[i])) + 1
   const puce = (actif: boolean) => `min-h-[44px] rounded-lg border-2 px-3 text-body-sm font-semibold transition-colors duration-court ${actif ? 'border-accent bg-accent/10 text-accent' : 'border-line/20 bg-card text-muted'}`

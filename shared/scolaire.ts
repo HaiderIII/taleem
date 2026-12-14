@@ -23,6 +23,13 @@ export const CRENEAUX = {
 } as const
 export type Creneau = keyof typeof CRENEAUX
 export const estCreneau = (c: unknown): c is Creneau => typeof c === 'string' && c in CRENEAUX
+/** Un élève peut venir à plusieurs créneaux : la colonne garde « g1,g3 ». */
+export const lireCreneaux = (v: unknown): Creneau[] =>
+  (Object.keys(CRENEAUX) as Creneau[]).filter(c => String(v ?? '').split(',').map(x => x.trim()).includes(c))
+export const ecrireCreneaux = (l: unknown): string | null => {
+  const ok = Array.isArray(l) ? lireCreneaux(l.join(',')) : lireCreneaux(l)
+  return ok.length ? ok.join(',') : null
+}
 
 /**
  * Les élèves rangés par créneau (dans l'ordre de la journée, « Sans créneau » à la fin), puis
@@ -32,7 +39,8 @@ export function parCreneauEtClasse<T extends { prenom: string; classe: string; c
   const rang = (c: string) => CLASSES.indexOf(c as Classe)
   const tries = [...eleves].sort((a, b) => rang(a.classe) - rang(b.classe) || a.prenom.localeCompare(b.prenom, 'fr'))
   return [...(Object.keys(CRENEAUX) as Creneau[]), 'aucun' as const].map(id => {
-    const du = tries.filter(e => (estCreneau(e.creneau) ? e.creneau : 'aucun') === id)
+    // Un élève de plusieurs créneaux est dans chacun.
+    const du = tries.filter(e => { const l = lireCreneaux(e.creneau); return id === 'aucun' ? !l.length : l.includes(id) })
     const classes = [...new Set(du.map(e => e.classe))].map(classe => ({ classe, eleves: du.filter(e => e.classe === classe) }))
     return { id, nom: id === 'aucun' ? 'Sans créneau' : `Créneau ${CRENEAUX[id].label}`, total: du.length, eleves: du, classes }
   }).filter(c => c.total)

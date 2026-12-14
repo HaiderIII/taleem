@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parCreneauEtClasse, parCycleEtClasse } from './scolaire'
+import { ecrireCreneaux, lireCreneaux, parCreneauEtClasse, parCycleEtClasse } from './scolaire'
 
 describe('parCycleEtClasse (groupes à plier de la liste des élèves)', () => {
   it('range par cycle puis par classe, dans l’ordre de l’école', () => {
@@ -24,5 +24,17 @@ describe('parCreneauEtClasse (les listes de la séance)', () => {
     expect(g.map(c => c.id)).toEqual(['g1', 'g2', 'g3', 'aucun'])
     expect(g[1].nom).toBe('Créneau 13 h – 15 h')
     expect(g[1].classes[0].eleves.map(e => e.prenom)).toEqual(['Adam', 'Anas'])
+  })
+})
+
+describe('plusieurs créneaux', () => {
+  it('lit et écrit la liste, dans l’ordre de la journée', () => {
+    expect(lireCreneaux('g3,g1')).toEqual(['g1', 'g3'])
+    expect(ecrireCreneaux(['g3', 'x', 'g1'])).toBe('g1,g3')
+    expect(ecrireCreneaux([])).toBeNull()
+  })
+  it('un élève de deux créneaux est dans les deux groupes', () => {
+    const g = parCreneauEtClasse([{ prenom: 'Imad', classe: '2de', creneau: 'g1,g2' }])
+    expect(g.map(c => c.id)).toEqual(['g1', 'g2'])
   })
 })

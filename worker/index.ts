@@ -12,7 +12,7 @@ import {
 } from '../shared/session'
 import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
-  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, estCreneau, estDate, estFiliere, estMatiere, lireDuree,
+  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, ecrireCreneaux, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
@@ -168,7 +168,8 @@ function lireEleve(b: Record<string, unknown>, partiel: boolean) {
     out.niveau = b.niveau
   }
   if ('fiches_aerees' in b) out.fiches_aerees = b.fiches_aerees ? 1 : 0
-  if ('creneau' in b) out.creneau = estCreneau(b.creneau) ? b.creneau : null
+  if ('creneaux' in b) out.creneau = ecrireCreneaux(b.creneaux)
+  else if ('creneau' in b) out.creneau = ecrireCreneaux(b.creneau)
   return { valeurs: out }
 }
 
