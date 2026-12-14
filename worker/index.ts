@@ -12,7 +12,7 @@ import {
 } from '../shared/session'
 import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
-  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, ecrireCreneaux, estDate, estFiliere, estMatiere, lireDuree,
+  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, derniereSeance, ecrireCreneaux, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
@@ -1068,6 +1068,23 @@ app.onError((err, c) => {
   return c.json({ error: 'Erreur du serveur.' }, 500)
 })
 
+/**
+ * Le lendemain de la séance (tâche planifiée du lundi matin, wrangler.jsonc) : les élèves
+ * pas pointés sont notés absents. Seulement si l'appel a été fait ce jour-là (sinon pas de
+ * séance : vacances), et pas les élèves ajoutés après.
+ */
+async function absentsDuLendemain(db: D1Database, date: string) {
+  const fait = await db.prepare('SELECT COUNT(*) AS n FROM presences WHERE date = ?').bind(date).first<{ n: number }>()
+  if (!fait?.n) return 0
+  const r = await db.prepare(`INSERT INTO presences (eleve_id, date, statut, par, maj_le)
+    SELECT id, ?1, 'absent', 'automatique', ?2 FROM eleves
+    WHERE actif = 1 AND cree_le <= ?3 AND id NOT IN (SELECT eleve_id FROM presences WHERE date = ?1)`)
+    .bind(date, maintenant(), `${date}T23:59:59Z`).run()
+  return r.meta.changes
+}
+
 export default {
   fetch: (req: Request, env: Env, ctx: ExecutionContext) => app.fetch(req, env, ctx),
+  scheduled: (_ev: ScheduledController, env: Env, ctx: ExecutionContext) =>
+    ctx.waitUntil(absentsDuLendemain(env.DB, derniereSeance(aujourdhui())).then(n => console.log(`absents du lendemain : ${n}`))),
 } satisfies ExportedHandler<Env>

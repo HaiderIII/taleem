@@ -105,6 +105,7 @@ function Appel() {
           </Repli>
             )
           })}
+          {compte.rien > 0 && <p className="mt-4 text-body-sm text-muted">Les élèves pas pointés sont notés absents automatiquement le lendemain matin.</p>}
           <NouvelEleve date={date} onAjoute={recharger} />
         </Block>
       )}
