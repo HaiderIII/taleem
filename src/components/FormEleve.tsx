@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { Button, Champ, Choix, Erreur, Input, Select, Textarea } from './ui'
 import type { Eleve } from '../lib/types'
-import { CLASSES, FILIERES, MATIERES, NIVEAUX_ELEVE, cycle, type Filiere, type Matiere, type NiveauEleve, CRENEAUX, type Creneau } from '../../shared/scolaire'
+import { CLASSES, FILIERES, MATIERES, NIVEAUX_ELEVE, cycle, type Filiere, type Matiere, type NiveauEleve } from '../../shared/scolaire'
+import ChoixCreneaux from './Creneaux'
 
 export type DonneesEleve = Pick<Eleve, 'prenom' | 'initiale' | 'classe' | 'matieres' | 'infos' | 'filiere' | 'niveau' | 'fiches_aerees' | 'creneau'>
 
@@ -46,9 +47,8 @@ export default function FormEleve({ depart, libelle, onValider, onAnnuler }: {
         </Champ>
       )}
       <div>
-        <p className="mb-1.5 text-label font-semibold">Son créneau le dimanche</p>
-        <Choix label="Son créneau le dimanche" value={(d.creneau ?? null) as Creneau | null} onChange={c => maj({ creneau: c })}
-          options={(Object.keys(CRENEAUX) as Creneau[]).map(id => ({ id, label: CRENEAUX[id].label }))} className="grid grid-cols-3 sm:flex" />
+        <p className="mb-1.5 text-label font-semibold">Ses créneaux le dimanche <span className="font-normal text-muted">(un ou plusieurs)</span></p>
+        <ChoixCreneaux value={d.creneau} onChange={c => maj({ creneau: c })} />
       </div>
       <div>
         <p className="mb-1.5 text-label font-semibold">Par rapport à sa classe</p>

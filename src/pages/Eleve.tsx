@@ -13,12 +13,13 @@ import { estActive, useRafraichir } from '../components/Progression'
 import { etatLecon } from './Lecon'
 import NotePassation from '../components/NotePassation'
 import { PointsEleve } from '../components/Points'
+import ChoixCreneaux from '../components/Creneaux'
 import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { dateCourte, dateLongue, quand } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type Dossier, type Fiche, type Notion } from '../lib/types'
-import { ETATS_NOTION, MATIERES, ORIGINES, PRESENCES, cycle, type EtatNotion, type Matiere } from '../../shared/scolaire'
+import { CRENEAUX, ETATS_NOTION, MATIERES, ORIGINES, PRESENCES, cycle, lireCreneaux, type EtatNotion, type Matiere } from '../../shared/scolaire'
 
 const ONGLETS = ['suivi', 'lecons', 'cours', 'fiches', 'copies', 'historique', 'reglages'] as const
 type Onglet = typeof ONGLETS[number]
@@ -39,7 +40,7 @@ export default function Eleve() {
   return (
     <Page>
       <PageHeader section="eleves" title={nomEleve(e)}
-        subtitle={<span className="flex flex-wrap items-center gap-2"><ClasseChip classe={e.classe} filiere={e.filiere} />{e.matieres.length ? e.matieres.map(m => <MatiereChip key={m} matiere={m} />) : 'matières à préciser'}{!e.actif && ' · ne vient plus'}</span>}
+        subtitle={<span className="flex flex-wrap items-center gap-2"><ClasseChip classe={e.classe} filiere={e.filiere} />{lireCreneaux(e.creneau).map(c => <span key={c} className="rounded-full bg-accent/10 px-2.5 py-0.5 text-micro font-semibold text-accent">{CRENEAUX[c].label}</span>)}{e.matieres.length ? e.matieres.map(m => <MatiereChip key={m} matiere={m} />) : 'matières à préciser'}{!e.actif && ' · ne vient plus'}</span>}
         actions={e.actif && <div className="grid w-full grid-cols-2 items-start gap-2 sm:flex sm:w-auto">
           <LienBouton variant="primary" to={`/eleves/${e.id}/lecon`} className="!whitespace-normal px-3 text-center leading-tight"><BookOpenCheck size={18} aria-hidden className="shrink-0" /> Contrôler une leçon</LienBouton>
           <IlAFini d={d} recharger={recharger} />
@@ -53,7 +54,7 @@ export default function Eleve() {
         { id: 'historique', label: 'Historique' },
         { id: 'reglages', label: 'Modifier' },
       ]} />
-      {onglet === 'suivi' && <Suivi d={d} />}
+      {onglet === 'suivi' && <Suivi d={d} recharger={recharger} />}
       {onglet === 'lecons' && <Lecons d={d} />}
       {onglet === 'cours' && <Cours d={d} recharger={recharger} />}
       {onglet === 'fiches' && (
@@ -87,7 +88,8 @@ const TON_ETAT: Record<EtatNotion, string> = {
   non_vu:    'bg-sunken text-muted',
 }
 
-function Suivi({ d }: { d: Dossier }) {
+function Suivi({ d, recharger }: { d: Dossier; recharger: () => void }) {
+  const [creneauEnvoi, setCreneauEnvoi] = useState(false)
   const derniere = d.comportements[0]
   const parMatiere = useMemo(() => {
     const m = new Map<Matiere, Notion[]>()
@@ -97,6 +99,12 @@ function Suivi({ d }: { d: Dossier }) {
 
   return (
     <>
+      {d.eleve.actif && (
+        <Block title="Ses créneaux le dimanche" aside={creneauEnvoi ? 'Enregistrement…' : lireCreneaux(d.eleve.creneau).length > 1 ? 'Plusieurs créneaux' : undefined}>
+          <ChoixCreneaux value={d.eleve.creneau} desactive={creneauEnvoi}
+            onChange={async c => { setCreneauEnvoi(true); try { await api.patch(`/eleves/${d.eleve.id}`, { creneau: c }); recharger() } finally { setCreneauEnvoi(false) } }} />
+        </Block>
+      )}
       {derniere && <Block title="À savoir en arrivant"><NotePassation n={derniere} /></Block>}
       {d.eleve.infos && <Block title="Ce que les bénévoles ont noté"><p className="texte whitespace-pre-line">{d.eleve.infos}</p></Block>}
       {d.eleve.actif && <PointsEleve eleveId={d.eleve.id} />}
