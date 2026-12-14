@@ -26,5 +26,7 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Le lundi à 6 h (heure de Paris en hiver) : les élèves pas pointés la veille sont notés absents.
+  "triggers": { "crons": ["0 5 * * 1"] },
   "observability": { "enabled": true }
 }
