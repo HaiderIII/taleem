@@ -8,7 +8,7 @@ import { api } from '../lib/api'
 import { dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe } from '../lib/types'
-import { parCycleEtClasse } from '../../shared/scolaire'
+import { parCreneauEtClasse } from '../../shared/scolaire'
 
 export default function Eleves() {
   const { donnees, erreur } = useDonnees<EleveListe[]>('/eleves')
@@ -16,8 +16,8 @@ export default function Eleves() {
   const [q, setQ] = useState('')
   const naviguer = useNavigate()
 
-  // Par cycle puis par classe, chaque groupe se plie (le téléphone retient lesquels).
-  const groupes = useMemo(() => parCycleEtClasse((donnees ?? [])
+  // Par créneau puis par classe, chaque groupe se plie (le téléphone retient lesquels).
+  const groupes = useMemo(() => parCreneauEtClasse((donnees ?? [])
     .filter(e => e.actif && (!q || `${e.prenom} ${e.classe}`.toLowerCase().includes(q.toLowerCase())))), [donnees, q])
   const anciens = donnees?.filter(e => !e.actif) ?? []
 
@@ -41,9 +41,9 @@ export default function Eleves() {
           <div className="mb-6 max-w-sm"><Input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Chercher un prénom ou une classe" aria-label="Chercher un élève" /></div>
           {q && !groupes.length && <Vide>Aucun élève ne correspond.</Vide>}
           {groupes.map(c => (
-            <Repli key={c.id} id={`eleves.${c.id}`} titre={c.nom} compte={c.total} toujoursOuvert={!!q}>
+            <Repli key={c.id} id={`eleves.creneau.${c.id}`} titre={c.nom} compte={c.total} toujoursOuvert={!!q}>
               {c.classes.map(({ classe, eleves }) => (
-              <Repli key={classe} id={`eleves.${classe}`} niveau={2} titre={classe} compte={eleves.length} toujoursOuvert={!!q}>
+              <Repli key={classe} id={`eleves.${c.id}.${classe}`} niveau={2} titre={classe} compte={eleves.length} toujoursOuvert={!!q}>
               {eleves.map(e => (
                 <Row key={e.id} to={`/eleves/${e.id}`} label={nomEleve(e)} icon={<Avatar prenom={e.prenom} classe={e.classe} />}
                   detail={<>

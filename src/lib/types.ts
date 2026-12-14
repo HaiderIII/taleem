@@ -3,12 +3,12 @@ import type { Couleur, Etape, EtatNotion, Filiere, Matiere, NiveauEleve, Origine
 export interface Eleve {
   id: string; prenom: string; initiale: string; classe: string; matieres: Matiere[]
   infos: string; profil: string; actif: boolean; cree_le: string
-  filiere: Filiere | null; niveau: NiveauEleve; fiches_aerees: boolean
+  filiere: Filiere | null; niveau: NiveauEleve; fiches_aerees: boolean; creneau?: string | null
 }
 export interface EleveListe extends Eleve { reserve: number; derniere_venue: string | null }
 
 export interface LigneSeance {
-  id: string; prenom: string; initiale: string; classe: string; filiere?: string | null; matieres: Matiere[]
+  id: string; prenom: string; initiale: string; classe: string; filiere?: string | null; creneau?: string | null; matieres: Matiere[]
   presence: Presence | null; couleur: Couleur | null; note: string | null; note_par: string | null
   qualites?: string[]
   precedente: { date: string; couleur: Couleur | null; note: string; par: string } | null

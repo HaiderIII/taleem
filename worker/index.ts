@@ -12,7 +12,7 @@ import {
 } from '../shared/session'
 import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
-  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, estDate, estFiliere, estMatiere, lireDuree,
+  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, estCreneau, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
@@ -138,7 +138,7 @@ app.get('/etat', async c => {
 interface EleveLigne {
   id: string; prenom: string; initiale: string; classe: string; matieres: string
   infos: string; profil: string; actif: number; cree_le: string
-  filiere: string | null; niveau: string; fiches_aerees: number
+  filiere: string | null; niveau: string; fiches_aerees: number; creneau: string | null
 }
 const eleveJson = (e: EleveLigne) => ({ ...e, matieres: JSON.parse(e.matieres || '[]') as string[], actif: !!e.actif, fiches_aerees: !!e.fiches_aerees })
 
@@ -168,6 +168,7 @@ function lireEleve(b: Record<string, unknown>, partiel: boolean) {
     out.niveau = b.niveau
   }
   if ('fiches_aerees' in b) out.fiches_aerees = b.fiches_aerees ? 1 : 0
+  if ('creneau' in b) out.creneau = estCreneau(b.creneau) ? b.creneau : null
   return { valeurs: out }
 }
 
@@ -186,8 +187,8 @@ app.post('/eleves', async c => {
   const v = r.valeurs
   const id = nouvelId()
   await c.env.DB.prepare(
-    'INSERT INTO eleves (id, prenom, initiale, classe, matieres, infos, filiere, niveau, fiches_aerees, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-  ).bind(id, v.prenom, v.initiale ?? '', v.classe, v.matieres ?? '[]', v.infos ?? '', v.filiere ?? null, v.niveau ?? 'classe', v.fiches_aerees ?? 0, maintenant()).run()
+    'INSERT INTO eleves (id, prenom, initiale, classe, matieres, infos, filiere, niveau, fiches_aerees, creneau, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+  ).bind(id, v.prenom, v.initiale ?? '', v.classe, v.matieres ?? '[]', v.infos ?? '', v.filiere ?? null, v.niveau ?? 'classe', v.fiches_aerees ?? 0, v.creneau ?? null, maintenant()).run()
   return c.json({ id }, 201)
 })
 
@@ -284,7 +285,7 @@ app.get('/seance', async c => {
   const date = c.req.query('date')
   if (!estDate(date)) return refus(c, 400, 'Date invalide.')
   const { results } = await c.env.DB.prepare(`
-    SELECT e.id, e.prenom, e.initiale, e.classe, e.filiere, e.matieres,
+    SELECT e.id, e.prenom, e.initiale, e.classe, e.filiere, e.creneau, e.matieres,
       p.statut AS presence, k.couleur, k.note, k.qualites, k.par AS note_par,
       (SELECT json_object('date', date, 'couleur', couleur, 'note', note, 'par', par)
          FROM comportements WHERE eleve_id = e.id AND date < ?1 ORDER BY date DESC LIMIT 1) AS precedente,
@@ -559,7 +560,7 @@ app.get('/points', async c => {
   const depuis = estDate(choisie) ? choisie : rentree(new Date())
   const db = c.env.DB
   const [eleves, presences, comportements, fiches, copies, notions] = await db.batch([
-    db.prepare('SELECT id, prenom, initiale, classe, filiere FROM eleves WHERE actif = 1'),
+    db.prepare('SELECT id, prenom, initiale, classe, filiere, creneau FROM eleves WHERE actif = 1'),
     db.prepare('SELECT eleve_id, date, statut FROM presences WHERE date >= ?').bind(depuis),
     db.prepare('SELECT eleve_id, date, couleur, qualites FROM comportements WHERE date >= ?').bind(depuis),
     db.prepare(`SELECT id, eleve_id, type, statut, lecon_id, faite_le, imprimee_le, cree_le FROM fiches
@@ -568,7 +569,7 @@ app.get('/points', async c => {
       FROM copies k LEFT JOIN travaux t ON t.id = k.travail_id WHERE k.date >= ?`).bind(depuis),
     db.prepare('SELECT eleve_id, matiere, notion, avant, apres, date FROM notions_historique WHERE date >= ?').bind(depuis),
   ])
-  const liste = eleves.results as { id: string; prenom: string; initiale: string; classe: string; filiere: string | null }[]
+  const liste = eleves.results as { id: string; prenom: string; initiale: string; classe: string; filiere: string | null; creneau: string | null }[]
   const points = calculerPoints({
     eleves: liste, presences: presences.results, comportements: comportements.results, fiches: fiches.results,
     copies: copies.results, notions: notions.results,

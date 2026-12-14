@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { Button, Champ, Choix, Erreur, Input, Select, Textarea } from './ui'
 import type { Eleve } from '../lib/types'
-import { CLASSES, FILIERES, MATIERES, NIVEAUX_ELEVE, cycle, type Filiere, type Matiere, type NiveauEleve } from '../../shared/scolaire'
+import { CLASSES, FILIERES, MATIERES, NIVEAUX_ELEVE, cycle, type Filiere, type Matiere, type NiveauEleve, CRENEAUX, type Creneau } from '../../shared/scolaire'
 
-export type DonneesEleve = Pick<Eleve, 'prenom' | 'initiale' | 'classe' | 'matieres' | 'infos' | 'filiere' | 'niveau' | 'fiches_aerees'>
+export type DonneesEleve = Pick<Eleve, 'prenom' | 'initiale' | 'classe' | 'matieres' | 'infos' | 'filiere' | 'niveau' | 'fiches_aerees' | 'creneau'>
 
 /** Les matières proposées d'abord ; les autres sous « Plus de matières ». */
 const COURANTES: Matiere[] = ['maths', 'francais', 'anglais', 'physique', 'svt', 'histoire', 'methode']
@@ -11,7 +11,7 @@ const COURANTES: Matiere[] = ['maths', 'francais', 'anglais', 'physique', 'svt',
 export default function FormEleve({ depart, libelle, onValider, onAnnuler }: {
   depart?: DonneesEleve; libelle: string; onValider: (d: DonneesEleve) => Promise<void>; onAnnuler?: () => void
 }) {
-  const [d, setD] = useState<DonneesEleve>(depart ?? { prenom: '', initiale: '', classe: '', matieres: [], infos: '', filiere: null, niveau: 'classe', fiches_aerees: false })
+  const [d, setD] = useState<DonneesEleve>(depart ?? { prenom: '', initiale: '', classe: '', matieres: [], infos: '', filiere: null, niveau: 'classe', fiches_aerees: false, creneau: null })
   const lycee = !!d.classe && cycle(d.classe) === 'lycee'
   const autres = (Object.keys(MATIERES) as Matiere[]).filter(m => !COURANTES.includes(m) && m !== 'plusieurs' && m !== 'autre')
   const [plusDeMatieres, setPlusDeMatieres] = useState(() => d.matieres.some(m => autres.includes(m)))
@@ -45,6 +45,11 @@ export default function FormEleve({ depart, libelle, onValider, onAnnuler }: {
           </Select>
         </Champ>
       )}
+      <div>
+        <p className="mb-1.5 text-label font-semibold">Son créneau le dimanche</p>
+        <Choix label="Son créneau le dimanche" value={(d.creneau ?? null) as Creneau | null} onChange={c => maj({ creneau: c })}
+          options={(Object.keys(CRENEAUX) as Creneau[]).map(id => ({ id, label: CRENEAUX[id].label }))} className="grid grid-cols-3 sm:flex" />
+      </div>
       <div>
         <p className="mb-1.5 text-label font-semibold">Par rapport à sa classe</p>
         <Choix label="Par rapport à sa classe" value={d.niveau} onChange={n => n && maj({ niveau: n })}

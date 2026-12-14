@@ -8,7 +8,7 @@ import { api } from '../lib/api'
 import { aujourdhui, dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe, type LigneSeance } from '../lib/types'
-import { CLASSES, FILIERES, PRESENCES, cycle, parCycleEtClasse, type Filiere, type Presence, derniereSeance } from '../../shared/scolaire'
+import { CLASSES, FILIERES, PRESENCES, cycle, parCreneauEtClasse, type Filiere, type Presence, derniereSeance } from '../../shared/scolaire'
 
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`
 
@@ -49,10 +49,11 @@ function Appel() {
 
   // Le cas courant : tout le monde est là. Un geste, puis on corrige les exceptions.
   const [tous, setTous] = useState(false)
-  async function tousPresents() {
-    const aPointer = donnees?.filter(e => !e.presence) ?? []
+  async function tousPresents(parmi?: string[]) {
+    const aPointer = donnees?.filter(e => !e.presence && (!parmi || parmi.includes(e.id))) ?? []
+    const ids = new Set(aPointer.map(e => e.id))
     setTous(true)
-    setDonnees(l => l?.map(e => e.presence ? e : { ...e, presence: 'present' }) ?? null)
+    setDonnees(l => l?.map(e => ids.has(e.id) ? { ...e, presence: 'present' } : e) ?? null)
     try {
       setEchec(null)
       for (const e of aPointer) await api.put('/presences', { eleve_id: e.id, date, statut: 'present' })
@@ -76,15 +77,17 @@ function Appel() {
         <Vide>Aucun élève pour l’instant. <Link to="/eleves" className="font-semibold text-accent">Ajouter les élèves</Link></Vide>
       ) : (
         <Block aside={`${pluriel(compte.present + compte.retard, 'présent')} · ${pluriel(compte.absent + compte.excuse, 'absent')} · ${compte.rien} à pointer`}>
-          {compte.rien > 0 && (
-            <Button variant="primary" onClick={() => void tousPresents()} disabled={tous} className="mb-4 w-full sm:w-auto">
-              <CheckCheck size={18} aria-hidden /> {compte.rien === donnees.length ? 'Tout le monde est là' : `Les ${compte.rien} autres sont là`}
+          {parCreneauEtClasse(donnees).map(c => {
+            const reste = c.eleves.filter(e => !e.presence).length
+            return (
+          <Repli key={c.id} id={`appel.creneau.${c.id}`} titre={c.nom} compte={`${c.total - reste}/${c.total}`}>
+          {reste > 0 && (
+            <Button variant="primary" onClick={() => void tousPresents(c.eleves.map(e => e.id))} disabled={tous} className="my-3 w-full sm:w-auto">
+              <CheckCheck size={18} aria-hidden /> {reste === c.total ? 'Tous présents' : `Les ${reste} autres sont là`}
             </Button>
           )}
-          {parCycleEtClasse(donnees).map(c => (
-          <Repli key={c.id} id={`appel.${c.id}`} titre={c.nom} compte={`${c.classes.reduce((n, k) => n + k.eleves.filter(e => e.presence).length, 0)}/${c.total}`}>
           {c.classes.map(({ classe, eleves }) => (
-          <Repli key={classe} id={`appel.${classe}`} niveau={2} titre={classe} compte={`${eleves.filter(e => e.presence).length}/${eleves.length}`}>
+          <Repli key={classe} id={`appel.${c.id}.${classe}`} niveau={2} titre={classe} compte={`${eleves.filter(e => e.presence).length}/${eleves.length}`}>
           <ul className="divide-y divide-line/10">
             {eleves.map(e => (
               <li key={e.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:gap-4">
@@ -100,7 +103,8 @@ function Appel() {
           </Repli>
           ))}
           </Repli>
-          ))}
+            )
+          })}
           <NouvelEleve date={date} onAjoute={recharger} />
         </Block>
       )}
