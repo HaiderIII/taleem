@@ -5,7 +5,7 @@ import { FAMILLES, PLAFOND_JOUR, type Famille, type Gain } from '../../shared/po
 
 /** Ce que renvoie /api/points pour un élève. */
 export interface PointsLigne {
-  id: string; prenom: string; initiale: string; classe: string; filiere: string | null
+  id: string; prenom: string; initiale: string; classe: string; filiere: string | null; creneau: string | null
   total: number; familles: Record<Famille, number>; gains: Gain[]; plafonne: number; mention: Famille | null
 }
 export interface ReponsePoints { depuis: string; rentree: string; choisie: boolean; eleves: PointsLigne[] }

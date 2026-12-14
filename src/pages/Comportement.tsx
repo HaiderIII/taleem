@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCheck } from 'lucide-react'
-import { Block, Button, Chargement, Choix, Erreur, Page, PageHeader, Pastille, Select, Tabs, Textarea, Vide, TON_COULEUR, useTabParam } from '../components/ui'
+import { Block, Button, Chargement, Choix, Erreur, Page, PageHeader, Pastille, Repli, Select, Tabs, Textarea, Vide, TON_COULEUR, useTabParam } from '../components/ui'
 import DateSeance from '../components/DateSeance'
 import { Avatar, ClasseChip } from '../components/Teintes'
 import NotePassation from '../components/NotePassation'
@@ -9,7 +9,7 @@ import { api } from '../lib/api'
 import { aujourdhui, dateLongue, decaler } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type LigneSeance } from '../lib/types'
-import { COULEURS, type Couleur, derniereSeance } from '../../shared/scolaire'
+import { COULEURS, type Couleur, derniereSeance, parCreneauEtClasse } from '../../shared/scolaire'
 import { QUALITES, type Qualite } from '../../shared/points'
 
 const ROND: Record<Couleur, string> = { vert: 'bg-vert', orange: 'bg-orange', rouge: 'bg-rouge' }
@@ -38,12 +38,13 @@ function Seance() {
   const [echec, setEchec] = useState<string | null>(null)
   const [enCours, setEnCours] = useState(false)
   // Le cas courant : presque tout le monde en vert. Un geste, puis on change les exceptions.
-  async function tousEnVert() {
-    const ids = new Set(sansCouleur.map(e => e.id))
+  async function tousEnVert(parmi: LigneSeance[]) {
+    const cibles = parmi.filter(e => !e.couleur)
+    const ids = new Set(cibles.map(e => e.id))
     setEnCours(true); setEchec(null)
     setDonnees(l => l?.map(x => ids.has(x.id) ? { ...x, couleur: 'vert' } : x) ?? null)
     try {
-      for (const e of sansCouleur) await api.put('/comportements', { eleve_id: e.id, date, couleur: 'vert', note: e.note ?? '' })
+      for (const e of cibles) await api.put('/comportements', { eleve_id: e.id, date, couleur: 'vert', note: e.note ?? '' })
     } catch (err) { setEchec((err as Error).message) } finally { setEnCours(false) }
   }
 
@@ -61,18 +62,25 @@ function Seance() {
         <>
           {!presents.length && <p className="mb-4 text-body-sm text-muted">L’appel n’est pas fait : tous les élèves sont affichés. <Link to="/presences" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Faire l’appel</Link></p>}
           <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {sansCouleur.length > 0 && (
-              <Button variant="primary" onClick={() => void tousEnVert()} disabled={enCours} className="w-full sm:w-auto">
-                <CheckCheck size={18} aria-hidden /> {sansCouleur.length === liste.length ? 'Tous en vert' : `Les ${sansCouleur.length} autres en vert`}
-              </Button>
-            )}
             <p className="text-body-sm text-muted" aria-live="polite">{liste.length - sansCouleur.length} sur {liste.length} avec leur couleur</p>
           </div>
           {echec && <Erreur>Pas enregistré : {echec}</Erreur>}
-          {liste.map(e => (
-            <FicheEleve key={`${e.id}-${date}`} e={e} date={date}
-              majLocale={(c, n) => setDonnees(l => l?.map(x => x.id === e.id ? { ...x, couleur: c, note: n } : x) ?? null)} />
-          ))}
+          {parCreneauEtClasse(liste).map(g => {
+            const reste = g.eleves.filter(e => !e.couleur).length
+            return (
+              <Repli key={g.id} id={`comportement.creneau.${g.id}`} titre={g.nom} compte={`${g.total - reste}/${g.total}`}>
+                {reste > 0 && (
+                  <Button variant="primary" onClick={() => void tousEnVert(g.eleves)} disabled={enCours} className="my-3 w-full sm:w-auto">
+                    <CheckCheck size={18} aria-hidden /> {reste === g.total ? 'Tous en vert' : `Les ${reste} autres en vert`}
+                  </Button>
+                )}
+                {g.eleves.map(e => (
+                  <FicheEleve key={`${e.id}-${date}`} e={e} date={date}
+                    majLocale={(c, n) => setDonnees(l => l?.map(x => x.id === e.id ? { ...x, couleur: c, note: n } : x) ?? null)} />
+                ))}
+              </Repli>
+            )
+          })}
         </>
       )}
     </>

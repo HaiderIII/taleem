@@ -15,6 +15,29 @@ export function cycle(classe: string): 'primaire' | 'college' | 'lycee' {
   return i < 5 ? 'primaire' : i < 9 ? 'college' : 'lycee'
 }
 
+/** Les créneaux du dimanche : chaque élève vient à l'un d'eux. */
+export const CRENEAUX = {
+  g1: { label: '10 h – 12 h' },
+  g2: { label: '13 h – 15 h' },
+  g3: { label: '15 h – 17 h' },
+} as const
+export type Creneau = keyof typeof CRENEAUX
+export const estCreneau = (c: unknown): c is Creneau => typeof c === 'string' && c in CRENEAUX
+
+/**
+ * Les élèves rangés par créneau (dans l'ordre de la journée, « Sans créneau » à la fin), puis
+ * par classe comme parCycleEtClasse. Les groupes vides n'apparaissent pas.
+ */
+export function parCreneauEtClasse<T extends { prenom: string; classe: string; creneau?: string | null }>(eleves: T[]) {
+  const rang = (c: string) => CLASSES.indexOf(c as Classe)
+  const tries = [...eleves].sort((a, b) => rang(a.classe) - rang(b.classe) || a.prenom.localeCompare(b.prenom, 'fr'))
+  return [...(Object.keys(CRENEAUX) as Creneau[]), 'aucun' as const].map(id => {
+    const du = tries.filter(e => (estCreneau(e.creneau) ? e.creneau : 'aucun') === id)
+    const classes = [...new Set(du.map(e => e.classe))].map(classe => ({ classe, eleves: du.filter(e => e.classe === classe) }))
+    return { id, nom: id === 'aucun' ? 'Sans créneau' : `Créneau ${CRENEAUX[id].label}`, total: du.length, eleves: du, classes }
+  }).filter(c => c.total)
+}
+
 export const CYCLES = { primaire: 'Primaire', college: 'Collège', lycee: 'Lycée' } as const
 
 /**

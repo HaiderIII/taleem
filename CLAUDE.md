@@ -94,6 +94,8 @@ cookie signé (`shared/session.ts`).
   notions (`notions_historique`). Bienveillants : jamais de points retirés, 12 par jour au
   plus, une mention par élève dans son meilleur domaine.
 
+- Créneaux du dimanche (`eleves.creneau`, `CRENEAUX` dans `shared/scolaire.ts`) : Élèves, Appel,
+  Comportement et Points sont rangés par créneau puis par classe (`parCreneauEtClasse`).
 - Code des fiches : `taleem.mjs publier` appose sur chaque fiche à rapporter (pas les cours ni
   les mémos) un code de 5 caractères : QR code dans le cadre d'en-tête de la page 1, code en
   clair en bas à droite de chaque page (`outils/codefiche.mjs`,
