@@ -14,8 +14,16 @@ export function lireCode(saisie: unknown): string | null {
   return [...brut].every(c => ALPHABET_CODE.includes(c)) ? brut : null
 }
 
-/** Le texte d'un QR code de fiche (« https://…/f/7K3PA ») → son code ; null sinon. */
-export function codeDuQr(texte: string): string | null {
-  const m = texte.trim().match(/\/f\/([A-Za-z0-9]+)\/?$/)
-  return lireCode(m ? m[1] : texte)
+/**
+ * Le texte d'un QR code de fiche → son code et sa feuille. Feuille 1 : l'adresse
+ * « https://…/f/7K3PA » ; feuilles suivantes : « TALEEM:7K3PA:2 ». null sinon.
+ */
+export function lireQr(texte: string): { code: string; feuille: number } | null {
+  const t = texte.trim()
+  const f = t.match(/^TALEEM:([A-Za-z0-9]+):(\d{1,2})$/i)
+  if (f) { const code = lireCode(f[1]); return code ? { code, feuille: Number(f[2]) } : null }
+  const m = t.match(/\/f\/([A-Za-z0-9]+)\/?$/)
+  const code = lireCode(m ? m[1] : t)
+  return code ? { code, feuille: 1 } : null
 }
+export const codeDuQr = (texte: string) => lireQr(texte)?.code ?? null

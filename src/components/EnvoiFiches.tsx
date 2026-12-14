@@ -12,7 +12,7 @@ interface FicheCode { id: string; code: string; titre: string; prenom: string; i
 interface Photo {
   cle: string; fichier: File; url: string
   etat: 'lecture' | 'lue' | 'suite' | 'inconnue' | 'envoi' | 'rangee' | 'erreur'
-  fiche: FicheCode | null; saisie: string; erreur?: string
+  fiche: FicheCode | null; saisie: string; erreur?: string; feuille?: number
 }
 
 /**
@@ -44,9 +44,10 @@ export default function EnvoiFiches({ onFini }: { onFini: () => void }) {
     // Une à une, dans l'ordre : une page sans QR code suit celle d'avant.
     let avant: FicheCode | null = photos[photos.length - 1]?.fiche ?? null
     for (const p of nouvelles) {
-      const code = await lireCodePhoto(p.fichier).catch(() => null)
+      const lu = await lireCodePhoto(p.fichier).catch(() => null)
+      const code = lu?.code
       const fiche = code ? await chercher(code) : null
-      if (fiche) { maj(p.cle, { etat: 'lue', fiche }); avant = fiche }
+      if (fiche) { maj(p.cle, { etat: 'lue', fiche, feuille: lu!.feuille }); avant = fiche }
       else if (avant) maj(p.cle, { etat: 'suite', fiche: avant })
       else maj(p.cle, { etat: 'inconnue', erreur: code ? `Aucune fiche avec le code ${code}.` : undefined })
     }
@@ -68,6 +69,7 @@ export default function EnvoiFiches({ onFini }: { onFini: () => void }) {
         if (blob.size > PHOTO_MAX_OCTETS) throw new Error('photo trop lourde même réduite')
         const fd = new FormData()
         fd.set('photo', new File([blob], 'page.jpg', { type: 'image/jpeg' }))
+        if (p.feuille) fd.set('feuille', String(p.feuille))
         await api.form(`/fiches/${p.fiche!.id}/copies`, fd)
         maj(p.cle, { etat: 'rangee' })
       } catch (e) { maj(p.cle, { etat: 'erreur', erreur: (e as Error).message }) }
@@ -85,7 +87,7 @@ export default function EnvoiFiches({ onFini }: { onFini: () => void }) {
   return (
     <div className="space-y-4">
       <input ref={entree} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden onChange={e => void choisir(e.target.files)} />
-      <p className="text-body-sm text-muted">Choisis toutes les photos d’un coup, dans l’ordre des pages. Le QR code de chaque fiche dit à quel élève elle revient ; une page sans QR code suit la photo d’avant.</p>
+      <p className="text-body-sm text-muted">Choisis toutes les photos d’un coup, dans n’importe quel ordre. Le QR code de chaque feuille dit à quel élève et à quelle feuille de la fiche elle revient.</p>
       <Button variant={photos.length ? 'secondary' : 'primary'} disabled={envoi} onClick={() => entree.current?.click()}>
         <ScanLine size={18} aria-hidden /> {photos.length ? 'Ajouter des photos' : 'Choisir les photos'}
       </Button>
@@ -99,7 +101,7 @@ export default function EnvoiFiches({ onFini }: { onFini: () => void }) {
                 {p.fiche && (
                   <>
                     <span className="block font-semibold text-ink">{nomEleve(p.fiche)} <span className="font-normal text-muted">· {p.fiche.classe}</span></span>
-                    <span className="block text-muted">{p.etat === 'suite' ? 'Page suivante de : ' : ''}{p.fiche.titre} <span className="font-mono">({p.fiche.code})</span></span>
+                    <span className="block text-muted">{p.etat === 'suite' ? 'Page suivante de : ' : ''}{p.fiche.titre} <span className="font-mono">({p.fiche.code})</span>{p.feuille ? <> · feuille {p.feuille}</> : null}</span>
                   </>
                 )}
                 {p.etat === 'rangee' && <span className="mt-1 flex items-center gap-1 text-success"><CheckCircle2 size={16} aria-hidden /> Rangée</span>}

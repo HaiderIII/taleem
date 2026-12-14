@@ -246,13 +246,15 @@ const commandes = {
     const [eleve, dossier] = o._
     if (!eleve || !dossier) throw new Error('usage : copies <eleve> <dossier> [--toutes]')
     const d = await appel(`/agent/eleves/${eleve}/contexte`)
+    // Les feuilles d'une même fiche dans l'ordre (numéro lu dans leur QR code), puis par date.
     const liste = d.copies.filter(c => o.toutes || !c.analyse)
+      .sort((a, b) => String(a.travail_id ?? a.id).localeCompare(String(b.travail_id ?? b.id)) || (a.page ?? 99) - (b.page ?? 99) || String(a.cree_le).localeCompare(String(b.cree_le)))
     mkdirSync(dossier, { recursive: true })
     const travaux = new Map(d.travaux.map(t => [t.id, t]))
     const enoncesFaits = new Map()
     const sortie = []
     for (const c of liste) {
-      const fichier = join(dossier, `copie_${c.date}_${c.id.slice(0, 8)}.jpg`)
+      const fichier = join(dossier, `copie_${c.date}_${c.id.slice(0, 8)}${c.page ? `_feuille${c.page}` : ''}.jpg`)
       writeFileSync(fichier, await appel(`/copies/${c.id}/image`))
       let travail = null
       const t = c.travail_id && travaux.get(c.travail_id)
@@ -270,7 +272,7 @@ const commandes = {
         travail = { id: t.id, origine: t.origine, titre: t.titre, date: t.date, matiere: t.matiere, fiche_id: t.fiche_id, enonces: enoncesFaits.get(t.id) }
       }
       sortie.push({ id: c.id, fichier, date: c.date, matiere: c.matiere, legende: c.legende, note_ecole: c.note_ecole,
-        commentaire_benevole: c.commentaire, fiche_id: c.fiche_id, par: c.par, travail })
+        commentaire_benevole: c.commentaire, fiche_id: c.fiche_id, feuille: c.page ?? null, par: c.par, travail })
     }
     afficher(sortie)
   },

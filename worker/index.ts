@@ -257,7 +257,7 @@ async function dossier(db: D1Database, id: string) {
     db.prepare('SELECT matiere, notion, etat, commentaire, maj_le FROM notions WHERE eleve_id = ? ORDER BY matiere, notion').bind(id),
     db.prepare('SELECT date, couleur, note, par FROM comportements WHERE eleve_id = ? ORDER BY date DESC LIMIT 40').bind(id),
     db.prepare('SELECT date, statut FROM presences WHERE eleve_id = ? ORDER BY date DESC LIMIT 80').bind(id),
-    db.prepare('SELECT id, date, matiere, legende, fiche_id, travail_id, note_ecole, commentaire, par, taille, analyse, analysee_le, cree_le FROM copies WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 80').bind(id),
+    db.prepare('SELECT id, date, matiere, legende, fiche_id, travail_id, page, note_ecole, commentaire, par, taille, analyse, analysee_le, cree_le FROM copies WHERE eleve_id = ? ORDER BY cree_le DESC LIMIT 80').bind(id),
     // Les 60 dernières fiches, et toutes ses fiches de cours (son classeur, chapitre par chapitre).
     db.prepare(`SELECT ${FICHE_COLS} FROM fiches f WHERE f.eleve_id = ?1 AND (f.type = 'cours'
       OR f.id IN (SELECT id FROM fiches WHERE eleve_id = ?1 ORDER BY cree_le DESC LIMIT 60)) ORDER BY f.cree_le DESC`).bind(id),
@@ -636,10 +636,13 @@ app.post('/fiches/:id/copies', async c => {
       .bind(travail, date, estMatiere(fiche.matiere) ? fiche.matiere : '', fiche.titre, id, c.get('qui'), quand))
   }
   const copie = nouvelId()
+  // Le numéro de feuille lu dans le QR code : Claude lit les photos dans l'ordre des feuilles.
+  const feuille = Number(f!.get('feuille'))
+  const page = Number.isInteger(feuille) && feuille >= 1 && feuille <= 20 ? feuille : null
   stmts.push(
-    c.env.DB.prepare(`INSERT INTO copies (id, eleve_id, date, matiere, legende, fiche_id, travail_id, commentaire, par, mime, taille, data, cree_le)
-      VALUES (?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?)`).bind(
-      copie, fiche.eleve_id, date, estMatiere(fiche.matiere) ? fiche.matiere : '', `Fiche : ${fiche.titre}`.slice(0, 300), id, travail,
+    c.env.DB.prepare(`INSERT INTO copies (id, eleve_id, date, matiere, legende, fiche_id, travail_id, page, commentaire, par, mime, taille, data, cree_le)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?)`).bind(
+      copie, fiche.eleve_id, date, estMatiere(fiche.matiere) ? fiche.matiere : '', `Fiche : ${fiche.titre}${page ? `, feuille ${page}` : ''}`.slice(0, 300), id, travail, page,
       c.get('qui'), photo.type, photo.size, await photo.arrayBuffer(), quand),
     c.env.DB.prepare(`UPDATE fiches SET statut = 'faite', faite_le = COALESCE(faite_le, ?) WHERE id = ? AND statut <> 'archivee'`).bind(quand, id),
   )

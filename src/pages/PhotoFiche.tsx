@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Camera, CheckCircle2, ScanLine } from 'lucide-react'
 import { Block, Button, Champ, Chargement, Erreur, Input, Page, PageHeader } from '../components/ui'
-import { AjoutPhotos } from '../components/Photos'
 import { Avatar, ClasseChip, MatiereChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { reduirePhoto } from '../lib/image'
@@ -16,11 +15,12 @@ interface FicheCode {
   eleve_id: string; prenom: string; initiale: string; classe: string; filiere: string | null; photos: number
 }
 
-async function envoyerPage(f: FicheCode, fichier: File, dejaReduite = false) {
-  const blob = dejaReduite ? fichier : await reduirePhoto(fichier)
+async function envoyerPage(f: FicheCode, fichier: File, feuille?: number) {
+  const blob = await reduirePhoto(fichier)
   if (blob.size > PHOTO_MAX_OCTETS) throw new Error('photo trop lourde même réduite.')
   const fd = new FormData()
   fd.set('photo', new File([blob], 'page.jpg', { type: 'image/jpeg' }))
+  if (feuille) fd.set('feuille', String(feuille))
   await api.form(`/fiches/${f.id}/copies`, fd)
 }
 
@@ -35,6 +35,7 @@ export default function PhotoFiche() {
   const naviguer = useNavigate()
   const lieu = useLocation()
   const entree = useRef<HTMLInputElement>(null)
+  const pages = useRef<HTMLInputElement>(null)
   const [fiche, setFiche] = useState<FicheCode | null>(null)
   const [envoyees, setEnvoyees] = useState(0)
   const [enAttente, setEnAttente] = useState<File | null>(null)  // la photo dont on n'a pas lu le code
@@ -52,15 +53,31 @@ export default function PhotoFiche() {
       .then(setFiche, e => setErreur((e as Error).message)).finally(() => setEtat(''))
   }, [codeAdresse])
 
-  async function trouverPuisEnvoyer(code: string, photo: File) {
+  async function trouverPuisEnvoyer(code: string, photo: File, feuille?: number) {
     setEtat('envoi'); setErreur(null)
     try {
       const f = await api.get<FicheCode>(`/fiches/code/${code}`)
-      await envoyerPage(f, photo)
+      await envoyerPage(f, photo, feuille)
       setFiche(f); setEnvoyees(1); setEnAttente(null); setSaisie('')
       naviguer(`/f/${f.code}`, { replace: true, state: { envoyees: 1 } })
     } catch (e) { setErreur((e as Error).message); setEnAttente(photo) }
     finally { setEtat('') }
+  }
+
+  // D'autres feuilles de cette fiche : leur QR code donne leur numéro, l'ordre ne compte pas.
+  async function ajouterPages(fichiers: FileList | null) {
+    if (!fiche || !fichiers?.length) return
+    const liste = [...fichiers]
+    if (pages.current) pages.current.value = ''
+    setEtat('envoi'); setErreur(null)
+    for (const photo of liste) {
+      try {
+        const lu = await lireCodePhoto(photo).catch(() => null)
+        await envoyerPage(fiche, photo, lu?.code === fiche.code ? lu.feuille : undefined)
+        setEnvoyees(n => n + 1)
+      } catch (e) { setErreur((e as Error).message) }
+    }
+    setEtat('')
   }
 
   async function premierePhoto(fichiers: FileList | null) {
@@ -68,8 +85,8 @@ export default function PhotoFiche() {
     if (entree.current) entree.current.value = ''
     if (!photo) return
     setEtat('lecture'); setErreur(null)
-    const code = await lireCodePhoto(photo).catch(() => null)
-    if (code) return trouverPuisEnvoyer(code, photo)
+    const lu = await lireCodePhoto(photo).catch(() => null)
+    if (lu) return trouverPuisEnvoyer(lu.code, photo, lu.feuille)
     setEtat(''); setEnAttente(photo)
   }
 
@@ -125,8 +142,11 @@ export default function PhotoFiche() {
           )}
           {envoyees === 0 && fiche.photos > 0 && <p className="mt-4 text-body-sm text-muted">Déjà {fiche.photos} photo{fiche.photos > 1 ? 's' : ''} pour cette fiche.</p>}
           <div className="mt-5 flex flex-wrap items-start gap-3">
-            <AjoutPhotos libelle={envoyees ? 'Ajouter une page' : 'Photographier la fiche'} variant={envoyees ? 'secondary' : 'primary'}
-              envoyer={async photo => { await envoyerPage(fiche, photo, true); setEnvoyees(n => n + 1) }} onFini={() => {}} />
+            <input ref={pages} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden
+              onChange={e => void ajouterPages(e.target.files)} />
+            <Button variant={envoyees ? 'secondary' : 'primary'} disabled={etat === 'envoi'} onClick={() => pages.current?.click()}>
+              <Camera size={18} aria-hidden /> {etat === 'envoi' ? 'Envoi…' : envoyees ? 'Ajouter des feuilles' : 'Photographier la fiche'}
+            </Button>
             {envoyees > 0 && (
               <Button onClick={() => naviguer('/f')}><Camera size={18} aria-hidden /> Une autre fiche</Button>
             )}
