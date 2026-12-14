@@ -1,7 +1,8 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { MatiereChip } from '../components/Teintes'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Plus } from 'lucide-react'
+import { Plus, ScanLine } from 'lucide-react'
+import EnvoiFiches from '../components/EnvoiFiches'
 import { Block, Button, Champ, Chargement, Chip, Choix, Erreur, Input, Page, PageHeader, Select, Vide } from '../components/ui'
 import { Vignettes } from '../components/Photos'
 import { api } from '../lib/api'
@@ -15,7 +16,8 @@ const OPTIONS_ORIGINE = (['cours', 'devoirs', 'controle', 'fiche', 'autre'] as O
 export default function Travaux() {
   const [params] = useSearchParams()
   const [ajout, setAjout] = useState(params.has('nouveau'))
-  const { donnees, erreur } = useDonnees<Travail[]>('/travaux')
+  const { donnees, erreur, recharger } = useDonnees<Travail[]>('/travaux')
+  const [fiches, setFiches] = useState(false)
 
   const parDate = useMemo(() => {
     const m = new Map<string, Travail[]>()
@@ -27,7 +29,12 @@ export default function Travaux() {
     <Page>
       <PageHeader section="travaux"
         subtitle="Les photos de ce que les élèves ont fait : en classe, en devoirs, en contrôle. L’énoncé une fois, puis la copie de chaque élève. Claude les lit pour connaître leur niveau et ce qu’ils voient en classe."
-        actions={!ajout && <Button variant="primary" onClick={() => setAjout(true)}><Plus size={18} aria-hidden /> Déposer un travail</Button>} />
+        actions={!ajout && !fiches && <div className="flex flex-wrap gap-2">
+          <Button variant="primary" onClick={() => setAjout(true)}><Plus size={18} aria-hidden /> Déposer un travail</Button>
+          <Button onClick={() => setFiches(true)}><ScanLine size={18} aria-hidden /> Ranger des fiches faites</Button>
+        </div>} />
+      {fiches && <Block title="Ranger des fiches faites" aside={<button type="button" className="min-h-[44px] font-semibold text-accent" onClick={() => setFiches(false)}>Fermer</button>}>
+        <EnvoiFiches onFini={() => void recharger()} /></Block>}
       {ajout && <Block title="Nouveau travail"><NouveauTravail eleveId={params.get('eleve')} onAnnuler={() => setAjout(false)} /></Block>}
       {erreur && <Erreur>{erreur}</Erreur>}
       {!donnees ? <Chargement /> : parDate.length === 0 ? (!ajout && <Vide>Aucun travail déposé pour l’instant.</Vide>) : parDate.map(([date, travaux]) => (
