@@ -16,7 +16,7 @@ export const SECTIONS: Section[] = [
   { id: 'eleves',       to: '/eleves',       label: 'Élèves',       court: 'Élèves',  icon: Users,          bas: true,  aide: 'Le dossier de chaque élève, ses leçons' },
   { id: 'travaux',      to: '/travaux',      label: 'Travaux',      court: 'Travaux', icon: Camera,         bas: false, aide: 'Les photos de ce qu’ils ont fait en classe' },
   { id: 'fiches',       to: '/fiches',       label: 'Fiches',       court: 'Fiches',  icon: FileText,       bas: true,  aide: 'Les fiches à imprimer, en demander une' },
-  { id: 'quiz',         to: '/quiz',         label: 'Quiz',         court: 'Quiz',    icon: Gamepad2,       bas: false, aide: 'Un quiz en direct : les élèves jouent sur leur téléphone' },
+  { id: 'quiz',         to: '/quiz',         label: 'Jeux',         court: 'Jeux',    icon: Gamepad2,       bas: false, aide: 'Quiz en direct sur les téléphones, et d’autres jeux' },
   { id: 'points',       to: '/points',       label: 'Points',       court: 'Points',  icon: Award,          bas: false, aide: 'Les points de l’année et les mentions (bénévoles)' },
   { id: 'ressources',   to: '/ressources',   label: 'Ressources',   court: 'Ressources', icon: Library,     bas: false, aide: 'Programmes, livrets de lycées, jeux' },
   { id: 'stats',        to: '/stats',        label: 'Stats',        court: 'Stats',   icon: ChartColumn,    bas: false, aide: 'Combien de fiches, en combien de temps' },

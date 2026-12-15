@@ -15,7 +15,7 @@ import {
   PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, derniereSeance, ecrireCreneaux, estCreneau, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
-import { DUREE_QUESTION_S, QUESTIONS_PAR_PARTIE, choisirQuestions, classer, codePartie, pointsReponse } from '../shared/quiz'
+import { DUREE_QUESTION_S, choisirQuestions, classer, codePartie, estTheme, pointsReponse } from '../shared/quiz'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
 import {
   calculerStats, debutPeriode, estGenre, lirePeriode, mediane, SEMAINES,
@@ -94,10 +94,11 @@ app.get('/jeu/:code', async c => {
   const db = c.env.DB, p = await partieDuCode(db, c.req.param('code'))
   if (!p) return refus(c, 404, 'Pas de partie avec ce code. Vérifie les chiffres.')
   const jeton = c.req.query('jeton') ?? ''
-  const moi = jeton ? await db.prepare('SELECT j.eleve_id, e.prenom, e.initiale FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id WHERE j.jeton = ? AND j.session_id = ?')
-    .bind(jeton, p.id).first<{ eleve_id: string; prenom: string; initiale: string }>() : null
+  const scores = jeton ? await scoresPartie(db, p.id) : []
+  const mien = scores.find(x => x.jeton === jeton)
+  const moi = mien ? { eleve_id: mien.eleve_ids[0], noms: mien.noms } : null
   const ids = JSON.parse(p.questions) as string[]
-  const base = { statut: p.statut, rang: p.rang, total: ids.length, duree_s: p.duree_s, debut_q: p.debut_q, moi: moi ? { prenom: moi.prenom, initiale: moi.initiale } : null }
+  const base = { statut: p.statut, rang: p.rang, total: ids.length, duree_s: p.duree_s, debut_q: p.debut_q, moi: moi ? { noms: moi.noms } : null }
   if (!moi) {
     if (p.statut === 'fin') return c.json(base)
     // Choisir son prénom : les élèves du créneau (tous si la partie n'a pas de créneau).
@@ -106,16 +107,14 @@ app.get('/jeu/:code', async c => {
       ORDER BY e.prenom COLLATE NOCASE`).bind(...(p.creneau ? [`%,${p.creneau},%`] : []), p.id).all()
     return c.json({ ...base, eleves: results })
   }
-  const scores = await scoresPartie(db, p.id)
-  const mien = scores.find(x => x.eleve_id === moi.eleve_id)
   const out: Record<string, unknown> = { ...base, score: mien?.points ?? 0, place: mien?.rang ?? null, joueurs: scores.length }
   const qid = ids[p.rang]
   if (qid && (p.statut === 'question' || p.statut === 'correction')) {
-    const q = await db.prepare('SELECT id, matiere, classe, enonce, choix, bonne, explication FROM quiz_questions WHERE id = ?').bind(qid)
-      .first<{ id: string; matiere: string; classe: string; enonce: string; choix: string; bonne: number; explication: string }>()
+    const q = await db.prepare('SELECT id, matiere, classe, theme, enonce, choix, bonne, explication FROM quiz_questions WHERE id = ?').bind(qid)
+      .first<{ id: string; matiere: string; classe: string; theme: string; enonce: string; choix: string; bonne: number; explication: string }>()
     const rep = await db.prepare('SELECT choix, juste, points, ms FROM quiz_reponses WHERE session_id = ? AND question_id = ? AND eleve_id = ?')
       .bind(p.id, qid, moi.eleve_id).first<{ choix: number; juste: number; points: number; ms: number }>()
-    if (q) out.question = { matiere: q.matiere, classe: q.classe, enonce: q.enonce, choix: JSON.parse(q.choix),
+    if (q) out.question = { matiere: q.matiere, classe: q.classe, theme: q.theme, enonce: q.enonce, choix: JSON.parse(q.choix),
       ...(p.statut === 'correction' ? { bonne: q.bonne, explication: q.explication } : {}) }
     out.reponse = rep ? { choix: rep.choix, ...(p.statut === 'correction' ? { juste: !!rep.juste, points: rep.points, ms: rep.ms } : {}) } : null
   }
@@ -127,13 +126,19 @@ app.post('/jeu/:code/rejoindre', async c => {
   const db = c.env.DB, p = await partieDuCode(db, c.req.param('code'))
   if (!p || p.statut === 'fin') return refus(c, 404, 'Cette partie est finie.')
   const b = await corpsJson(c)
-  const e = typeof b.eleve_id === 'string' ? await db.prepare(`SELECT e.id FROM eleves e WHERE e.id = ? AND e.actif = 1 ${p.creneau ? `AND ${LIKE_CRENEAU}` : ''}`)
-    .bind(b.eleve_id, ...(p.creneau ? [`%,${p.creneau},%`] : [])).first() : null
-  if (!e) return refus(c, 400, 'Choisis ton prénom dans la liste.')
-  const deja = await db.prepare('SELECT jeton FROM quiz_joueurs WHERE session_id = ? AND eleve_id = ?').bind(p.id, b.eleve_id).first<{ jeton: string }>()
-  if (deja) return refus(c, 409, 'Ce prénom est déjà pris dans la partie. Si c’est toi, demande au bénévole.')
-  const jeton = crypto.randomUUID()
-  await db.prepare('INSERT INTO quiz_joueurs (session_id, eleve_id, jeton, cree_le) VALUES (?, ?, ?, ?)').bind(p.id, b.eleve_id, jeton, maintenant()).run()
+  // Un élève, ou deux qui partagent le même téléphone.
+  const ids = [...new Set((Array.isArray(b.eleve_ids) ? b.eleve_ids : [b.eleve_id]).filter((x): x is string => typeof x === 'string'))]
+  if (!ids.length || ids.length > 2) return refus(c, 400, 'Choisis ton prénom (deux au plus sur un téléphone).')
+  for (const id of ids) {
+    const e = await db.prepare(`SELECT e.id FROM eleves e WHERE e.id = ? AND e.actif = 1 ${p.creneau ? `AND ${LIKE_CRENEAU}` : ''}`)
+      .bind(id, ...(p.creneau ? [`%,${p.creneau},%`] : [])).first()
+    if (!e) return refus(c, 400, 'Choisis ton prénom dans la liste.')
+    if (await db.prepare('SELECT 1 FROM quiz_joueurs WHERE session_id = ? AND eleve_id = ?').bind(p.id, id).first()) {
+      return refus(c, 409, 'Ce prénom est déjà dans la partie. Si c’est toi, demande au bénévole.')
+    }
+  }
+  const jeton = crypto.randomUUID(), quand = maintenant()
+  await db.batch(ids.map(id => db.prepare('INSERT INTO quiz_joueurs (session_id, eleve_id, jeton, cree_le) VALUES (?, ?, ?, ?)').bind(p.id, id, jeton, quand)))
   return c.json({ jeton })
 })
 
@@ -141,8 +146,8 @@ app.post('/jeu/:code/repondre', async c => {
   const db = c.env.DB, p = await partieDuCode(db, c.req.param('code'))
   if (!p || p.statut !== 'question' || !p.debut_q) return refus(c, 409, 'Trop tard pour cette question.')
   const b = await corpsJson(c)
-  const moi = await db.prepare('SELECT eleve_id FROM quiz_joueurs WHERE jeton = ? AND session_id = ?').bind(String(b.jeton ?? ''), p.id).first<{ eleve_id: string }>()
-  if (!moi) return refus(c, 403, 'Rejoins d’abord la partie.')
+  const { results: membres } = await db.prepare('SELECT eleve_id FROM quiz_joueurs WHERE jeton = ? AND session_id = ?').bind(String(b.jeton ?? ''), p.id).all<{ eleve_id: string }>()
+  if (!membres.length) return refus(c, 403, 'Rejoins d’abord la partie.')
   const qid = (JSON.parse(p.questions) as string[])[p.rang]
   const q = await db.prepare('SELECT bonne, choix FROM quiz_questions WHERE id = ?').bind(qid).first<{ bonne: number; choix: string }>()
   const choix = Number(b.choix)
@@ -150,20 +155,33 @@ app.post('/jeu/:code/repondre', async c => {
   const ms = Date.now() - Date.parse(p.debut_q)
   if (ms > p.duree_s * 1000 + 1500) return refus(c, 409, 'Temps écoulé.')
   const juste = choix === q.bonne
-  await db.prepare(`INSERT OR IGNORE INTO quiz_reponses (session_id, question_id, eleve_id, choix, juste, ms, points) VALUES (?, ?, ?, ?, ?, ?, ?)`)
-    .bind(p.id, qid, moi.eleve_id, choix, juste ? 1 : 0, ms, pointsReponse(juste, ms, p.duree_s)).run()
+  await db.batch(membres.map(m => db.prepare(`INSERT OR IGNORE INTO quiz_reponses (session_id, question_id, eleve_id, choix, juste, ms, points) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+    .bind(p.id, qid, m.eleve_id, choix, juste ? 1 : 0, ms, pointsReponse(juste, ms, p.duree_s))))
   return c.json({ ok: true })
 })
 
-/** Les scores d'une partie, classés (ex aequo au même rang). */
+/**
+ * Les scores d'une partie par joueur (un téléphone : un élève, ou deux qui jouent ensemble),
+ * classés (ex aequo au même rang). Les deux élèves d'un téléphone ont les mêmes réponses.
+ */
 async function scoresPartie(db: D1Database, sessionId: string) {
-  const { results } = await db.prepare(`SELECT j.eleve_id, e.prenom, e.initiale, e.classe,
-      COALESCE(SUM(r.points), 0) AS points, COALESCE(SUM(r.juste), 0) AS justes
-    FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id
-    LEFT JOIN quiz_reponses r ON r.session_id = j.session_id AND r.eleve_id = j.eleve_id
-    WHERE j.session_id = ? GROUP BY j.eleve_id`).bind(sessionId)
-    .all<{ eleve_id: string; prenom: string; initiale: string; classe: string; points: number; justes: number }>()
-  return classer(results)
+  const [membres, reps] = await db.batch([
+    db.prepare(`SELECT j.jeton, j.eleve_id, e.prenom, e.initiale, e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id
+      WHERE j.session_id = ? ORDER BY j.cree_le, e.prenom`).bind(sessionId),
+    db.prepare('SELECT eleve_id, SUM(points) AS points, SUM(juste) AS justes FROM quiz_reponses WHERE session_id = ? GROUP BY eleve_id').bind(sessionId),
+  ])
+  const parEleve = new Map((reps.results as { eleve_id: string; points: number; justes: number }[]).map(x => [x.eleve_id, x]))
+  const equipes = new Map<string, { jeton: string; eleve_ids: string[]; noms: string; classes: string[]; points: number; justes: number }>()
+  for (const m of membres.results as { jeton: string; eleve_id: string; prenom: string; initiale: string; classe: string }[]) {
+    const nom = `${m.prenom}${m.initiale ? ` ${m.initiale}.` : ''}`
+    const e = equipes.get(m.jeton)
+    if (e) { e.eleve_ids.push(m.eleve_id); e.noms += ` & ${nom}`; e.classes.push(m.classe) }
+    else {
+      const r = parEleve.get(m.eleve_id)
+      equipes.set(m.jeton, { jeton: m.jeton, eleve_ids: [m.eleve_id], noms: nom, classes: [m.classe], points: r?.points ?? 0, justes: r?.justes ?? 0 })
+    }
+  }
+  return classer([...equipes.values()])
 }
 
 // Tout le reste demande une session ou le jeton du Mac.
@@ -658,15 +676,12 @@ app.get('/points', async c => {
       FROM copies k LEFT JOIN travaux t ON t.id = k.travail_id WHERE k.date >= ?`).bind(depuis),
     db.prepare('SELECT eleve_id, matiere, notion, avant, apres, date FROM notions_historique WHERE date >= ?').bind(depuis),
   ])
-  // Le quiz : par partie, ses bonnes réponses et sa place.
-  const { results: parties } = await db.prepare(`SELECT s.id, s.cree_le AS date, j.eleve_id,
-      COALESCE((SELECT SUM(points) FROM quiz_reponses r WHERE r.session_id = s.id AND r.eleve_id = j.eleve_id), 0) AS points,
-      COALESCE((SELECT SUM(juste) FROM quiz_reponses r WHERE r.session_id = s.id AND r.eleve_id = j.eleve_id), 0) AS justes,
-      COALESCE((SELECT SUM(juste AND ms < 5000) FROM quiz_reponses r WHERE r.session_id = s.id AND r.eleve_id = j.eleve_id), 0) AS rapides
-    FROM quiz_sessions s JOIN quiz_joueurs j ON j.session_id = s.id WHERE s.statut = 'fin' AND s.cree_le >= ?`).bind(depuis)
-    .all<{ id: string; date: string; eleve_id: string; points: number; justes: number; rapides: number }>()
-  const quiz = [...new Set(parties.map(x => x.id))].flatMap(id => classer(parties.filter(x => x.id === id)))
-    .map(x => ({ eleve_id: x.eleve_id, date: x.date, justes: x.justes, rapides: x.rapides, rang: x.rang }))
+  // Le quiz : par partie, les points de ses réponses (100 à 50 par bonne réponse) et la place de son équipe.
+  const { results: finies } = await db.prepare(`SELECT id, cree_le FROM quiz_sessions WHERE statut = 'fin' AND cree_le >= ?`).bind(depuis).all<{ id: string; cree_le: string }>()
+  const quiz: { eleve_id: string; date: string; points: number; rang: number }[] = []
+  for (const f of finies) {
+    for (const e of await scoresPartie(db, f.id)) for (const id of e.eleve_ids) quiz.push({ eleve_id: id, date: f.cree_le, points: e.points, rang: e.rang })
+  }
   const liste = eleves.results as { id: string; prenom: string; initiale: string; classe: string; filiere: string | null; creneau: string | null }[]
   const points = calculerPoints({
     eleves: liste, presences: presences.results, comportements: comportements.results, fiches: fiches.results,
@@ -752,7 +767,7 @@ app.post('/fiches/:id/copies', async c => {
 app.get('/quiz', async c => {
   const db = c.env.DB
   const [banque, sessions, totaux, flag] = await Promise.all([
-    db.prepare(`SELECT classe, COUNT(*) AS n, SUM(jouee = 0) AS neuves FROM quiz_questions GROUP BY classe`).all(),
+    db.prepare(`SELECT theme, classe, COUNT(*) AS n, SUM(jouee = 0) AS neuves FROM quiz_questions GROUP BY theme, classe`).all(),
     db.prepare(`SELECT s.id, s.code, s.creneau, s.statut, s.cree_le, s.par, (SELECT COUNT(*) FROM quiz_joueurs j WHERE j.session_id = s.id) AS joueurs
       FROM quiz_sessions s ORDER BY s.cree_le DESC LIMIT 40`).all(),
     db.prepare(`SELECT e.id AS eleve_id, e.prenom, e.initiale, e.classe, e.creneau, COUNT(DISTINCT j.session_id) AS parties,
@@ -789,9 +804,9 @@ app.get('/quiz/sessions/:id', async c => {
   const scores = await scoresPartie(db, p.id)
   let question = null, reponses = 0
   if (ids[p.rang]) {
-    question = await db.prepare('SELECT id, matiere, classe, enonce, choix, bonne, explication, source FROM quiz_questions WHERE id = ?').bind(ids[p.rang]).first()
+    question = await db.prepare('SELECT id, matiere, classe, theme, enonce, choix, bonne, explication, source FROM quiz_questions WHERE id = ?').bind(ids[p.rang]).first()
     if (question) question = { ...question, choix: JSON.parse(String((question as { choix: string }).choix)) }
-    reponses = (await db.prepare('SELECT COUNT(*) AS n FROM quiz_reponses WHERE session_id = ? AND question_id = ?').bind(p.id, ids[p.rang]).first<{ n: number }>())?.n ?? 0
+    reponses = (await db.prepare('SELECT COUNT(DISTINCT j.jeton) AS n FROM quiz_reponses r JOIN quiz_joueurs j ON j.session_id = r.session_id AND j.eleve_id = r.eleve_id WHERE r.session_id = ? AND r.question_id = ?').bind(p.id, ids[p.rang]).first<{ n: number }>())?.n ?? 0
   }
   return c.json({ ...p, questions: undefined, total: ids.length, question, reponses, scores })
 })
@@ -805,8 +820,8 @@ app.post('/quiz/sessions/:id/suivant', async c => {
   if (p.statut === 'attente') {
     const { results: joueurs } = await db.prepare('SELECT e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id WHERE j.session_id = ?').bind(p.id).all<{ classe: string }>()
     if (!joueurs.length) return refus(c, 409, 'Personne n’a encore rejoint la partie.')
-    const { results: banque } = await db.prepare('SELECT id, classe, matiere, jouee, jouee_le FROM quiz_questions').all<{ id: string; classe: string; matiere: string; jouee: number; jouee_le: string | null }>()
-    ids = choisirQuestions(banque, joueurs.map(j => j.classe), QUESTIONS_PAR_PARTIE)
+    const { results: banque } = await db.prepare('SELECT id, classe, matiere, theme, jouee, jouee_le FROM quiz_questions').all<{ id: string; classe: string; matiere: string; theme: string; jouee: number; jouee_le: string | null }>()
+    ids = choisirQuestions(banque, joueurs.map(j => j.classe))
     if (!ids.length) return refus(c, 409, 'Pas encore de questions : demande-les au Mac (« Préparer des questions »).')
     const quand = maintenant()
     await db.batch([
@@ -845,10 +860,11 @@ app.post('/agent/quiz/questions', async c => {
   for (const q of b.questions as Record<string, unknown>[]) {
     const choix = Array.isArray(q.choix) ? q.choix.map(x => texte(x, 200)).filter(Boolean) : []
     const bonne = Number(q.bonne)
+    const theme = estTheme(q.theme) ? q.theme : 'cours'
     if (!CLASSES.includes(q.classe as never) || !estMatiere(q.matiere) || !texte(q.enonce) || choix.length < 2 || choix.length > 4
       || !Number.isInteger(bonne) || bonne < 0 || bonne >= choix.length) return refus(c, 400, `Question invalide : ${JSON.stringify(q).slice(0, 200)}`)
-    stmts.push(db(c).prepare('INSERT INTO quiz_questions (id, classe, matiere, enonce, choix, bonne, explication, source, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(nouvelId(), q.classe, q.matiere, texte(q.enonce, 400), JSON.stringify(choix), bonne, texte(q.explication, 400), texte(q.source, 200), maintenant()))
+    stmts.push(db(c).prepare('INSERT INTO quiz_questions (id, classe, matiere, theme, enonce, choix, bonne, explication, source, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(nouvelId(), q.classe, q.matiere, theme, texte(q.enonce, 400), JSON.stringify(choix), bonne, texte(q.explication, 400), texte(q.source, 200), maintenant()))
   }
   if (stmts.length) await c.env.DB.batch(stmts)
   if (typeof b.creneau === 'string') {

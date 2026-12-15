@@ -1,37 +1,43 @@
+import { Leaf, Moon, Star, Sun, type LucideIcon } from 'lucide-react'
 import { cx } from './ui'
 
-/** Les réponses d'une question : une lettre (A, B, C, D) et une couleur douce chacune. */
-export const LETTRES = ['A', 'B', 'C', 'D']
-const TEINTES = ['border-accent bg-accent/10', 'border-jeu bg-jeu/10', 'border-orange bg-orange/10', 'border-vert bg-vert/10']
-const PASTILLES = ['bg-accent', 'bg-jeu', 'bg-orange', 'bg-vert']
-
 /**
- * Les réponses en grands boutons (élève) ou en cases (écran). En correction, la bonne est
- * entourée en vert et les autres s'effacent.
+ * Chaque réponse a sa couleur Taleem et sa forme (étoile, lune, soleil, feuille) : un élève
+ * qui distingue mal les couleurs la retrouve à la forme, à l'écran comme sur son téléphone.
  */
+export const FORMES: { nom: string; icone: LucideIcon; fond: string }[] = [
+  { nom: 'étoile', icone: Star, fond: 'bg-accent' },
+  { nom: 'lune', icone: Moon, fond: 'bg-jeu' },
+  { nom: 'soleil', icone: Sun, fond: 'bg-orange' },
+  { nom: 'feuille', icone: Leaf, fond: 'bg-vert' },
+]
+
+/** Les réponses en grandes tuiles pleines (2 × 2). En correction, la bonne reste, les autres s'effacent. */
 export default function QuizReponses({ choix, onChoisir, bonne, choisie, grand = false, desactive = false }: {
   choix: string[]; onChoisir?: (i: number) => void; bonne?: number; choisie?: number | null; grand?: boolean; desactive?: boolean
 }) {
+  const corrige = bonne !== undefined
   return (
-    <ul className={cx('grid gap-3', grand ? 'sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2')}>
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {choix.map((t, i) => {
-        const corrige = bonne !== undefined
+        const F = FORMES[i]
         const contenu = (
           <>
-            <span className={cx('flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-title font-bold text-white', PASTILLES[i])} aria-hidden>{LETTRES[i]}</span>
-            <span className={cx('text-left font-semibold text-ink', grand ? 'text-title' : 'text-body')}>{t}</span>
-            {corrige && i === bonne && <span className="ml-auto text-title text-success" aria-label="bonne réponse">✓</span>}
+            <F.icone aria-hidden className={cx('shrink-0 fill-white/90 text-white', grand ? 'h-10 w-10' : 'h-8 w-8')} strokeWidth={1.5} />
+            <span className={cx('flex-1 text-left font-semibold text-white', grand ? 'text-title' : 'text-body')}>{t}</span>
+            {corrige && i === bonne && <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-title font-bold text-success" aria-label="bonne réponse">✓</span>}
+            <span className="sr-only">({F.nom})</span>
           </>
         )
-        const classes = cx('flex w-full items-center gap-3 rounded-xl border-2 p-4 transition-all duration-court',
-          TEINTES[i], grand && 'min-h-[88px]',
-          corrige && i === bonne && '!border-success !bg-success/15 ring-2 ring-success',
-          corrige && i !== bonne && 'opacity-40',
-          choisie === i && !corrige && 'ring-4 ring-ink/30')
+        const classes = cx('flex w-full items-center gap-4 rounded-xl p-4 shadow-sm transition-all duration-court', F.fond,
+          grand ? 'min-h-[96px]' : 'min-h-[76px]',
+          corrige && i !== bonne && 'opacity-25',
+          corrige && i === bonne && 'ring-4 ring-success ring-offset-2',
+          choisie === i && 'ring-4 ring-ink/40 ring-offset-2')
         return (
           <li key={i}>
             {onChoisir
-              ? <button type="button" disabled={desactive} onClick={() => onChoisir(i)} className={cx(classes, 'min-h-[72px] active:scale-[.98] disabled:cursor-default')}>{contenu}</button>
+              ? <button type="button" disabled={desactive} onClick={() => onChoisir(i)} className={cx(classes, 'active:scale-[.97] disabled:cursor-default')}>{contenu}</button>
               : <div className={classes}>{contenu}</div>}
           </li>
         )
