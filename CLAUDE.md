@@ -102,9 +102,10 @@ cookie signé (`shared/session.ts`).
   (« Préparer des questions » → veilleur → skill `taleem-quiz`). Points : famille « quiz ».
 - Code des fiches : `taleem.mjs publier` appose sur chaque fiche à rapporter (pas les cours ni
   les mémos) un code de 5 caractères : un QR code par feuille (cadre d'en-tête sur la 1re,
-  marge du haut ensuite, « TALEEM:<code>:<feuille> »), code en clair en bas à droite ; la
+  marge du haut ensuite, toujours « TALEEM:<code>:<feuille> » : 21 × 21 carrés, lisible sur une
+  photo de la page entière), code en clair en bas à droite ; la
   photo garde son numéro de feuille (`copies.page`) (`outils/codefiche.mjs`,
-  `fiches.code`, alphabet dans `shared/code.ts`). Le QR code mène à `/f/<code>` : la page
+  `fiches.code`, alphabet dans `shared/code.ts`). La page
   « Photographier une fiche faite » range la photo comme copie de l'élève et passe la fiche
   à « Faite » (`POST /fiches/:id/copies`). `latex/taleem.cls` garde un carré blanc à droite
   du cadre d'en-tête pour le QR code.

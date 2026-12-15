@@ -1,6 +1,6 @@
 /**
  * Le code de la fiche, apposé sur chaque page du PDF au moment de la publication : un QR
- * code dans le cadre bleu du haut (l'adresse /f/<code> du site) et le code en clair en bas à droite. Le
+ * code dans le cadre bleu du haut (« TALEEM:<code>:<feuille> ») et le code en clair en bas à droite. Le
  * bénévole photographie la fiche faite, le site la reconnaît (voir shared/code.ts).
  * La place est réservée par latex/taleem.cls (carré blanc du cadre, rien à droite du pied).
  */
@@ -41,8 +41,10 @@ export async function marquerPdf(octets, code, url) {
   const pages = pdf.getPages()
   pages.forEach((page, i) => {
     const { width, height } = page.getSize()
-    if (i === 0) dessinerQr(page, url, width - 16 * MM - 4 * MM - 16 * MM, height - 22 * MM, 16 * MM)
-    else dessinerQr(page, `TALEEM:${code}:${i + 1}`, width - 16 * MM - 11 * MM, height - 5 * MM, 11 * MM)
+    // Le QR code ne porte que le code et la feuille (21 × 21 carrés) : bien plus gros carrés qu'avec
+    // l'adresse du site, lisible sur une photo de toute la page prise au téléphone.
+    if (i === 0) dessinerQr(page, `TALEEM:${code}:1`, width - 16 * MM - 4 * MM - 20 * MM, height - 25 * MM, 20 * MM)
+    else dessinerQr(page, `TALEEM:${code}:${i + 1}`, width - 16 * MM - 15 * MM, height - 4.5 * MM, 15 * MM)
     const texte = pages.length > 1 ? `Code ${code} · feuille ${i + 1}/${pages.length}` : `Code ${code}`, taille = 10
     page.drawText(texte, { x: width - 16 * MM - police.widthOfTextAtSize(texte, taille), y: 5.2 * MM, size: taille, font: police, color: encre })
   })
