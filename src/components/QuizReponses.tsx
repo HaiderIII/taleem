@@ -13,24 +13,24 @@ export const FORMES: { nom: string; icone: LucideIcon; fond: string; texte: stri
 ]
 
 /** Les réponses en grandes tuiles pleines (2 × 2). En correction, la bonne reste, les autres s'effacent. */
-export default function QuizReponses({ choix, onChoisir, bonne, choisie, grand = false, desactive = false }: {
-  choix: string[]; onChoisir?: (i: number) => void; bonne?: number; choisie?: number | null; grand?: boolean; desactive?: boolean
+export default function QuizReponses({ choix, onChoisir, bonne, choisie, grand = false, ecran = false, desactive = false }: {
+  choix: string[]; onChoisir?: (i: number) => void; bonne?: number; choisie?: number | null; grand?: boolean; ecran?: boolean; desactive?: boolean
 }) {
   const corrige = bonne !== undefined
   return (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <ul className={cx('grid gap-3', ecran ? 'grid-cols-2 gap-[1.5vh]' : 'grid-cols-1 sm:grid-cols-2')}>
       {choix.map((t, i) => {
         const F = FORMES[i]
         const contenu = (
           <>
-            <F.icone aria-hidden className={cx('shrink-0 fill-current', F.texte, grand ? 'h-10 w-10' : 'h-8 w-8')} strokeWidth={1.5} />
-            <span className={cx('flex-1 text-left font-semibold', F.texte, grand ? 'text-title' : 'text-body')}>{t}</span>
+            <F.icone aria-hidden className={cx('shrink-0 fill-current', F.texte, ecran ? 'h-[5vh] w-[5vh]' : grand ? 'h-10 w-10' : 'h-8 w-8')} strokeWidth={1.5} />
+            <span className={cx('flex-1 text-left font-semibold', F.texte, ecran ? 'text-[clamp(1rem,3vh,2.25rem)] leading-tight' : grand ? 'text-title' : 'text-body')}>{t}</span>
             {corrige && i === bonne && <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-title font-bold text-success" aria-label="bonne réponse">✓</span>}
             <span className="sr-only">({F.nom})</span>
           </>
         )
         const classes = cx('flex w-full items-center gap-4 rounded-xl p-4 shadow-sm transition-all duration-court', F.fond,
-          grand ? 'min-h-[96px]' : 'min-h-[76px]',
+          ecran ? 'h-[11vh] min-h-[56px] py-0' : grand ? 'min-h-[96px]' : 'min-h-[76px]',
           corrige && i !== bonne && 'opacity-25',
           corrige && i === bonne && 'ring-4 ring-success ring-offset-2',
           choisie === i && 'ring-4 ring-ink/40 ring-offset-2')

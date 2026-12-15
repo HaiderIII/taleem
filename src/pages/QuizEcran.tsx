@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { BookOpen, Dumbbell, Globe2, MoonStar } from 'lucide-react'
-import { Button, Erreur, Page } from '../components/ui'
+import { BookOpen, Dumbbell, Expand, Globe2, MoonStar } from 'lucide-react'
+import { Button, Erreur, cx } from '../components/ui'
 import QuizReponses from '../components/QuizReponses'
 import AvatarJeu from '../components/AvatarJeu'
 import { ClasseChip, MatiereChip } from '../components/Teintes'
@@ -16,12 +16,12 @@ interface Partie {
   question: { matiere: string; classe: string; theme: string; image_url: string | null; image_credit: string; enonce: string; choix: string[]; bonne: number; explication: string; source: string } | null
 }
 const ICONE_THEME = { cours: BookOpen, culture: Globe2, sport: Dumbbell, islam: MoonStar }
+const PODIUM = ['bg-[#1F6FEB] text-white', 'bg-[#E0263C] text-white', 'bg-[#F7B500] text-[#1F1A00]']
 
 /**
- * L'écran de la partie, projeté ou sur le téléphone du bénévole : le QR code pour rejoindre,
- * puis chaque question (bandeau, minuteur, vignette du thème, tuiles de réponse), la
- * correction et le podium. La correction vient toute seule quand le temps est fini ou que
- * tous les téléphones ont répondu.
+ * Le tableau de la partie, en plein écran (sans le menu du site) : tout tient dans la
+ * hauteur de l'écran, même un vidéoprojecteur en 1280 × 720. Le QR code pour rejoindre,
+ * puis chaque question (bandeau, minuteur, photo, tuiles), la correction et le podium.
  */
 export default function QuizEcran() {
   const { id = '' } = useParams()
@@ -51,114 +51,113 @@ export default function QuizEcran() {
     if ((reste <= 0 || (p.scores.length > 0 && p.reponses >= p.scores.length)) && avance.current !== `${p.rang}`) { avance.current = `${p.rang}`; void suivant() }
   }, [p, reste, suivant])
 
-  if (!p) return <Page>{erreur ? <Erreur>{erreur}</Erreur> : <p className="text-muted">Chargement…</p>}</Page>
+  const pleinEcran = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.() }
+
+  if (!p) return <div className="p-8">{erreur ? <Erreur>{erreur}</Erreur> : <p className="text-muted">Chargement…</p>}</div>
   const q = p.question
   const theme = q && estTheme(q.theme) ? q.theme : 'cours'
   const Icone = ICONE_THEME[theme]
 
   return (
-    <Page>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <Link to="/quiz" className="text-body-sm font-semibold text-accent">← Jeux</Link>
-        <span className="text-body-sm text-muted">Quiz{p.creneau && estCreneau(p.creneau) ? ` · ${CRENEAUX[p.creneau].label}` : ''}</span>
+    <div className="flex h-[100dvh] flex-col overflow-hidden bg-bg px-[3vw] py-[2vh]">
+      <div className="mb-[1.5vh] flex shrink-0 items-center gap-4 text-body-sm">
+        <Link to="/quiz" className="font-semibold text-accent">← Jeux</Link>
+        <span className="text-muted">Quiz{p.creneau && estCreneau(p.creneau) ? ` · ${CRENEAUX[p.creneau].label}` : ''} · code <b className="font-mono text-ink">{p.code}</b></span>
+        <span className="ml-auto" />
+        {p.statut !== 'fin' && <button type="button" className="text-muted hover:text-ink" onClick={() => { if (confirm('Finir la partie maintenant ?')) void api.post(`/quiz/sessions/${id}/finir`).then(charger) }}>Finir la partie</button>}
+        <button type="button" onClick={pleinEcran} className="inline-flex items-center gap-1.5 font-semibold text-accent"><Expand size={16} aria-hidden /> Plein écran</button>
       </div>
       {erreur && <Erreur>{erreur}</Erreur>}
 
       {p.statut === 'attente' && (
-        <div className="grid items-start gap-8 md:grid-cols-[minmax(0,22rem)_1fr]">
-          <div className="text-center">
-            <div className="mx-auto w-full max-w-[20rem] rounded-2xl border border-line/15 bg-white p-3" dangerouslySetInnerHTML={{ __html: qr }} aria-label="QR code pour rejoindre" />
-            <p className="mt-3 text-body text-muted">Scanne, ou va sur <b className="text-ink">{location.host}/jouer</b></p>
-            <p className="font-mono text-display font-bold tracking-[.25em] text-ink">{p.code}</p>
+        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,auto)_1fr] items-center gap-[4vw]">
+          <div className="flex h-full min-h-0 flex-col items-center justify-center">
+            <div className="aspect-square h-[58vh] max-h-full rounded-2xl border border-line/15 bg-white p-[1.5vh] [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} aria-label="QR code pour rejoindre" />
+            <p className="mt-[1.5vh] text-body text-muted">Scanne, ou va sur <b className="text-ink">{location.host}/jouer</b></p>
+            <p className="font-mono text-[6vh] font-bold leading-none tracking-[.25em] text-ink">{p.code}</p>
           </div>
-          <div>
-            <h1 className="mb-3 text-title font-semibold text-ink">{p.scores.length} téléphone{p.scores.length > 1 ? 's' : ''}</h1>
-            <ul className="mb-6 flex flex-wrap gap-2">
+          <div className="min-h-0 self-stretch overflow-y-auto py-[2vh]">
+            <h1 className="mb-[2vh] text-[4vh] font-semibold text-ink">{p.scores.length} téléphone{p.scores.length > 1 ? 's' : ''}</h1>
+            <ul className="mb-[3vh] flex flex-wrap gap-2">
               {p.scores.map(s => <li key={s.jeton} className="flex items-center gap-2 rounded-full bg-sunken py-1 pl-1 pr-3 text-body font-semibold text-ink"><AvatarJeu avatar={s.avatar} taille={40} />{s.noms} {[...new Set(s.classes)].map(c => <ClasseChip key={c} classe={c} />)}</li>)}
             </ul>
-            <Button variant="primary" disabled={!p.scores.length} onClick={() => void suivant()} className="w-full sm:w-auto">Commencer</Button>
-            <p className="mt-2 text-body-sm text-muted">{p.nombre} questions au niveau moyen des joueurs, en cours, culture générale et culture de l’islam, mélangées.</p>
-            <p className="mt-4 text-body-sm text-muted">Voir et changer les questions avant de lancer (sur ton téléphone, pas sur l’écran projeté) :</p>
-            <Link to={`/quiz/${id}/questions`} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Les questions de la partie</Link>
+            <Button variant="primary" disabled={!p.scores.length} onClick={() => void suivant()}>Commencer</Button>
+            <p className="mt-2 text-body-sm text-muted">{p.nombre} questions au niveau moyen des joueurs.{' '}
+              <Link to={`/quiz/${id}/questions`} target="_blank" rel="noreferrer" className="font-semibold text-accent">Voir et changer les questions</Link> (sur ton téléphone, pas sur l’écran projeté).</p>
           </div>
         </div>
       )}
 
       {(p.statut === 'question' || p.statut === 'correction') && q && (
         <>
-          <div className="mb-4 rounded-xl bg-card px-5 py-4 text-center shadow-sm ring-1 ring-line/10">
-            <p className="mb-1 text-body-sm text-muted">Question {p.rang + 1} sur {p.total}</p>
-            <h1 className="text-display font-semibold leading-tight text-ink">{q.enonce}</h1>
+          <div className="mb-[1.5vh] shrink-0 rounded-xl bg-card px-[2vw] py-[1.5vh] text-center shadow-sm ring-1 ring-line/10">
+            <p className="text-[1.8vh] text-muted">Question {p.rang + 1} sur {p.total}</p>
+            <h1 className="text-[clamp(1.25rem,4.2vh,3rem)] font-semibold leading-tight text-ink">{q.enonce}</h1>
           </div>
-          <div className="mb-5 grid grid-cols-[5rem_1fr_5rem] items-center gap-4">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#1F6FEB] text-display font-bold text-white" aria-label="secondes restantes">
+          <div className="mb-[1.5vh] grid min-h-0 flex-1 grid-cols-[minmax(0,12vh)_1fr_minmax(0,12vh)] items-center gap-[2vw]">
+            <div className={cx('flex aspect-square w-full items-center justify-center rounded-full text-[5vh] font-bold text-white', p.statut === 'question' ? 'bg-[#1F6FEB]' : 'bg-success')} aria-label="secondes restantes">
               {p.statut === 'question' ? Math.ceil(reste) : '✓'}
             </div>
-            {q.image_url ? (
-              <figure className="mx-auto w-full max-w-xl">
-                <img src={q.image_url} alt="" className="aspect-[16/9] w-full rounded-xl bg-sunken object-cover" />
-                <figcaption className="mt-1 flex justify-between gap-2 text-micro text-muted">
-                  <span className="flex items-center gap-1.5">{THEMES[theme]}{theme === 'cours' && estMatiere(q.matiere) && <MatiereChip matiere={q.matiere} />} · niveau {q.classe}</span>
-                  {q.image_credit && <span className="truncate">Photo : {q.image_credit}</span>}
-                </figcaption>
-              </figure>
-            ) : (
-              <div className="mx-auto flex aspect-[16/9] w-full max-w-md flex-col items-center justify-center gap-2 rounded-xl bg-sunken">
-                <Icone aria-hidden className="h-16 w-16 text-accent" strokeWidth={1.5} />
-                <span className="flex items-center gap-2 text-body font-semibold text-ink">{THEMES[theme]}{theme === 'cours' && estMatiere(q.matiere) && <MatiereChip matiere={q.matiere} />}</span>
-                <span className="text-body-sm text-muted">niveau {q.classe}</span>
-              </div>
-            )}
-            <div className="text-center"><p className="text-display font-bold text-ink">{p.reponses}</p><p className="text-body-sm text-muted">réponse{p.reponses > 1 ? 's' : ''}</p></div>
-          </div>
-          <QuizReponses grand choix={q.choix} bonne={p.statut === 'correction' ? q.bonne : undefined} />
-          {p.statut === 'question' && <div className="mt-6"><Button onClick={() => void suivant()}>Arrêter la question</Button></div>}
-          {p.statut === 'correction' && (
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
-              <div>
-                {q.explication && <p className="text-body text-ink">{q.explication}</p>}
-                {q.source && <p className="mt-1 text-micro text-muted">Source : {q.source}</p>}
-                <Button variant="primary" className="mt-4" onClick={() => void suivant()}>{p.rang + 1 >= p.total ? 'Voir le podium' : 'Question suivante'}</Button>
-              </div>
-              <Classement scores={p.scores.slice(0, 5)} />
+            <div className="flex h-full min-h-0 flex-col items-center justify-center">
+              {p.statut === 'correction' && q.explication ? (
+                <div className="max-w-3xl rounded-xl bg-success/10 px-[2vw] py-[2vh] text-center">
+                  <p className="text-[2.6vh] text-ink">{q.explication}</p>
+                  {q.source && <p className="mt-1 text-[1.6vh] text-muted">Source : {q.source}</p>}
+                </div>
+              ) : q.image_url ? (
+                <figure className="flex h-full min-h-0 flex-col items-center">
+                  <img src={q.image_url} alt="" className="min-h-0 flex-1 rounded-xl object-contain" />
+                  {q.image_credit && <figcaption className="mt-1 shrink-0 truncate text-[1.4vh] text-muted">Photo : {q.image_credit}</figcaption>}
+                </figure>
+              ) : (
+                <div className="flex h-full max-h-[30vh] w-full max-w-xl flex-col items-center justify-center gap-2 rounded-xl bg-sunken">
+                  <Icone aria-hidden className="h-[10vh] w-[10vh] text-accent" strokeWidth={1.5} />
+                  <span className="flex items-center gap-2 text-body font-semibold text-ink">{THEMES[theme]}{theme === 'cours' && estMatiere(q.matiere) && <MatiereChip matiere={q.matiere} />}</span>
+                  <span className="text-body-sm text-muted">niveau {q.classe}</span>
+                </div>
+              )}
             </div>
+            <div className="text-center">
+              {p.statut === 'question'
+                ? <><p className="text-[5vh] font-bold leading-none text-ink">{p.reponses}</p><p className="text-[1.8vh] text-muted">réponse{p.reponses > 1 ? 's' : ''}</p></>
+                : <Button variant="primary" onClick={() => void suivant()}>{p.rang + 1 >= p.total ? 'Podium' : 'Suivante'}</Button>}
+            </div>
+          </div>
+          <div className="shrink-0"><QuizReponses ecran choix={q.choix} bonne={p.statut === 'correction' ? q.bonne : undefined} /></div>
+          {p.statut === 'correction' && (
+            <ol className="mt-[1.5vh] flex shrink-0 flex-wrap justify-center gap-x-6 gap-y-1 text-[2vh]">
+              {p.scores.slice(0, 5).map(s => <li key={s.jeton} className="flex items-center gap-2"><b className="text-muted">{s.rang}.</b><AvatarJeu avatar={s.avatar} taille={28} /><span className="font-semibold text-ink">{s.noms}</span><span className="tabular-nums text-muted">{s.points}</span></li>)}
+            </ol>
           )}
         </>
       )}
 
       {p.statut === 'fin' && (
-        <>
-          <h1 className="mb-6 text-center text-display font-semibold text-ink">Le podium</h1>
-          <div className="mx-auto mb-8 grid max-w-2xl grid-cols-3 items-end gap-3 text-center">
+        <div className="flex min-h-0 flex-1 flex-col">
+          <h1 className="mb-[2vh] shrink-0 text-center text-[5vh] font-semibold text-ink">Le podium</h1>
+          <div className="mx-auto mb-[3vh] grid w-full max-w-4xl shrink-0 grid-cols-3 items-end gap-[2vw] text-center">
             {[1, 0, 2].map(i => p.scores[i] && (
               <div key={i}>
-                <AvatarJeu avatar={p.scores[i].avatar} taille={i === 0 ? 88 : 64} className="mx-auto mb-1" />
-                <p className="text-body font-semibold text-ink">{p.scores[i].noms}</p>
-                <p className="text-body-sm text-muted">{p.scores[i].points} points</p>
-                <div className={`mt-2 flex items-start justify-center rounded-t-xl pt-2 text-display font-bold text-white ${i === 0 ? 'h-32 bg-accent' : i === 1 ? 'h-24 bg-jeu' : 'h-16 bg-orange'}`}>{p.scores[i].rang}</div>
+                <div className="flex justify-center"><AvatarJeu avatar={p.scores[i].avatar} taille={i === 0 ? 96 : 72} /></div>
+                <p className="mt-1 text-[2.4vh] font-semibold text-ink">{p.scores[i].noms}</p>
+                <p className="text-[1.9vh] text-muted">{p.scores[i].points} points</p>
+                <div className={cx('mt-2 flex items-start justify-center rounded-t-xl pt-2 text-[5vh] font-bold', PODIUM[i], i === 0 ? 'h-[22vh]' : i === 1 ? 'h-[16vh]' : 'h-[11vh]')}>{p.scores[i].rang}</div>
               </div>
             ))}
           </div>
-          <Classement scores={p.scores} />
-        </>
+          <ol className="mx-auto min-h-0 w-full max-w-3xl flex-1 divide-y divide-line/10 overflow-y-auto">
+            {p.scores.slice(3).map(s => (
+              <li key={s.jeton} className="flex items-center gap-3 py-1.5">
+                <span className="w-7 text-right font-semibold tabular-nums text-muted">{s.rang}</span>
+                <AvatarJeu avatar={s.avatar} taille={28} />
+                <span className="flex-1 text-body font-semibold text-ink">{s.noms}</span>
+                <span className="text-body-sm text-muted">{s.justes} juste{s.justes > 1 ? 's' : ''}</span>
+                <span className="w-16 text-right font-semibold tabular-nums text-ink">{s.points}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
-      {p.statut !== 'fin' && <div className="mt-10"><Button variant="ghost" onClick={() => { if (confirm('Finir la partie maintenant ?')) void api.post(`/quiz/sessions/${id}/finir`).then(charger) }}>Finir la partie</Button></div>}
-    </Page>
-  )
-}
-
-function Classement({ scores }: { scores: Score[] }) {
-  return (
-    <ol className="divide-y divide-line/10">
-      {scores.map(s => (
-        <li key={s.jeton} className="flex items-center gap-3 py-2">
-          <span className="w-7 text-right font-semibold tabular-nums text-muted">{s.rang}</span>
-          <AvatarJeu avatar={s.avatar} taille={32} />
-          <span className="flex-1 text-body font-semibold text-ink">{s.noms}</span>
-          <span className="text-body-sm text-muted">{s.justes} juste{s.justes > 1 ? 's' : ''}</span>
-          <span className="w-16 text-right font-semibold tabular-nums text-ink">{s.points}</span>
-        </li>
-      ))}
-    </ol>
+    </div>
   )
 }

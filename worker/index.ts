@@ -952,6 +952,24 @@ app.post('/agent/quiz/questions', async c => {
   }
   return c.json({ ok: true, n: stmts.length })
 })
+/** Les questions sans photo, pour les compléter (taleem.mjs quiz-sans-image). */
+app.get('/agent/quiz/sans-image', async c => {
+  const n = Math.min(200, Math.max(1, Number(c.req.query('n')) || 50))
+  const { results } = await c.env.DB.prepare('SELECT id, theme, classe, matiere, enonce, choix, bonne FROM quiz_questions WHERE image_url IS NULL ORDER BY cree_le LIMIT ?')
+    .bind(n).all<{ id: string; theme: string; classe: string; matiere: string; enonce: string; choix: string; bonne: number }>()
+  return c.json(results.map(q => ({ id: q.id, theme: q.theme, classe: q.classe, matiere: q.matiere, enonce: q.enonce, reponse: JSON.parse(q.choix)[q.bonne] })))
+})
+
+/** Ajouter des photos à des questions existantes (Wikimedia Commons seulement). */
+app.put('/agent/quiz/images', async c => {
+  const b = await corpsJson(c)
+  if (!Array.isArray(b.images)) return refus(c, 400, 'images[] attendu.')
+  const stmts = (b.images as Record<string, unknown>[])
+    .filter(x => typeof x.id === 'string' && typeof x.image_url === 'string' && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x.image_url))
+    .map(x => c.env.DB.prepare('UPDATE quiz_questions SET image_url = ?, image_credit = ? WHERE id = ?').bind(String(x.image_url).slice(0, 500), texte(x.image_credit, 200), x.id))
+  if (stmts.length) await c.env.DB.batch(stmts)
+  return c.json({ ok: true, n: stmts.length })
+})
 const db = (c: Context<{ Bindings: Env; Variables: Vars }>) => c.env.DB
 
 // ── Demandes ─────────────────────────────────────────────────────────────────
