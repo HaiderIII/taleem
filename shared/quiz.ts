@@ -21,10 +21,12 @@ export const QUESTIONS_PAR_PARTIE = PARTIE.cours + PARTIE.islam + PARTIE.culture
 /** Les longueurs proposées au bénévole, et celle par défaut. */
 export const LONGUEURS = [15, 20, 30] as const
 export const LONGUEUR_DEFAUT = 20
-/** Les trois groupes à parts égales ; le reste va au cours, puis à la culture (20 → 7, 7, 6). */
+/** La culture de l'islam : 4 questions au plus par partie, quelle que soit sa longueur. */
+export const ISLAM_MAX = 4
+/** L'islam (4 au plus, un tiers sinon), puis le cours et la culture à parts égales (20 → 8, 8, 4). */
 export function repartition(n: number): Repartition {
-  const base = Math.floor(n / 3), reste = n % 3
-  return { cours: base + (reste > 0 ? 1 : 0), culture: base + (reste > 1 ? 1 : 0), islam: base }
+  const islam = Math.min(ISLAM_MAX, Math.floor(n / 3)), reste = n - islam
+  return { cours: Math.ceil(reste / 2), culture: Math.floor(reste / 2), islam }
 }
 export const DUREE_QUESTION_S = 20
 
