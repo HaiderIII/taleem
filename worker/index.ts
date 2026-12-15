@@ -861,9 +861,10 @@ app.post('/quiz/sessions/:id/remplacer', async c => {
   const banque = await banqueQuiz(db)
   const ancienne = banque.find(q => q.id === ids[i])
   const theme = ancienne?.theme ?? 'cours'
-  const libres = banque.filter(q => !ids.includes(q.id) && (q.theme ?? 'cours') === theme)
-  const [nouvelle] = theme === 'islam' ? choisirQuestions(libres, await classesPartie(db, p), 1, 0)
-    : choisirQuestions(libres.map(q => ({ ...q, theme: 'cours' })), await classesPartie(db, p), 0, 1)
+  // Une autre du même groupe (la culture générale et le sport vont ensemble), au même niveau.
+  const g = theme === 'islam' ? 'islam' : theme === 'culture' || theme === 'sport' ? 'culture' : 'cours'
+  const [nouvelle] = choisirQuestions(banque.filter(q => !ids.includes(q.id)), await classesPartie(db, p),
+    { cours: g === 'cours' ? 1 : 0, islam: g === 'islam' ? 1 : 0, culture: g === 'culture' ? 1 : 0 })
   if (nouvelle) ids[i] = nouvelle; else ids.splice(i, 1)
   const stmts = [db.prepare('UPDATE quiz_sessions SET questions = ? WHERE id = ?').bind(JSON.stringify(ids), p.id)]
   if (b.retirer === true && ancienne) stmts.push(db.prepare('DELETE FROM quiz_questions WHERE id = ?').bind(ancienne.id))

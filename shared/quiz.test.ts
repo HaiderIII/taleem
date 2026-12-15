@@ -11,22 +11,33 @@ describe('quiz en direct', () => {
   it('vise le niveau moyen des joueurs', () => {
     expect(niveauMoyen(['6e', '4e', '2de'])).toBe(7)  // 4e
   })
-  it('met 5 questions de l’islam, une sur trois, et surtout du cours dans les autres', () => {
+  it('fait 5 de cours, 5 de l’islam, 5 de culture ou sport, bien mélangées', () => {
     const banque = [
       ...Array.from({ length: 8 }, (_, i) => ({ id: `i${i}`, classe: '4e', matiere: 'plusieurs', theme: 'islam', jouee: 0 })),
-      ...Array.from({ length: 12 }, (_, i) => ({ id: `c${i}`, classe: '4e', matiere: i % 2 ? 'maths' : 'francais', theme: 'cours', jouee: 0 })),
-      ...Array.from({ length: 6 }, (_, i) => ({ id: `s${i}`, classe: '5e', matiere: 'plusieurs', theme: i % 2 ? 'sport' : 'culture', jouee: 0 })),
+      ...Array.from({ length: 12 }, (_, i) => ({ id: `c${i}`, classe: '4e', matiere: ['maths', 'francais', 'histoire'][i % 3], theme: 'cours', jouee: 0 })),
+      ...Array.from({ length: 8 }, (_, i) => ({ id: `g${i}`, classe: '5e', matiere: 'plusieurs', theme: i % 2 ? 'sport' : 'culture', jouee: 0 })),
     ]
-    const l = choisirQuestions(banque, ['4e', '4e', '5e'])
-    expect(l).toHaveLength(15)
-    expect(new Set(l).size).toBe(15)
-    expect(l.filter(id => id.startsWith('i'))).toHaveLength(5)
-    expect(l[2].startsWith('i')).toBe(true)
-    expect(l.filter(id => id.startsWith('s')).length).toBeGreaterThanOrEqual(3)
+    for (let essai = 0; essai < 20; essai++) {
+      const l = choisirQuestions(banque, ['4e', '4e', '5e'])
+      expect(l).toHaveLength(15)
+      expect(new Set(l).size).toBe(15)
+      for (const g of ['i', 'c', 'g']) expect(l.filter(id => id[0] === g)).toHaveLength(5)
+      // Jamais deux du même groupe d'affilée.
+      for (let k = 1; k < l.length; k++) expect(l[k][0]).not.toBe(l[k - 1][0])
+    }
+  })
+  it('complète avec les autres groupes quand il manque des questions, sauf l’islam', () => {
+    const banque = [
+      ...Array.from({ length: 3 }, (_, i) => ({ id: `i${i}`, classe: '4e', matiere: 'plusieurs', theme: 'islam', jouee: 0 })),
+      ...Array.from({ length: 12 }, (_, i) => ({ id: `c${i}`, classe: '4e', matiere: 'maths', theme: 'cours', jouee: 0 })),
+    ]
+    const l = choisirQuestions(banque, ['4e'])
+    expect(l.filter(id => id[0] === 'i')).toHaveLength(3)
+    expect(l.filter(id => id[0] === 'c')).toHaveLength(10)
   })
   it('préfère le niveau juste en dessous à celui au-dessus', () => {
     const banque = [{ id: 'haut', classe: '3e', matiere: 'maths', jouee: 0 }, { id: 'bas', classe: '5e', matiere: 'maths', jouee: 0 }]
-    expect(choisirQuestions(banque, ['4e'], 0, 1)).toEqual(['bas'])
+    expect(choisirQuestions(banque, ['4e'], { cours: 1, islam: 0, culture: 0 })).toEqual(['bas'])
   })
   it('classe avec des ex aequo', () => {
     expect(classer([{ points: 5 }, { points: 9 }, { points: 5 }]).map(x => x.rang)).toEqual([1, 2, 2])
