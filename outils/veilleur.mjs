@@ -237,6 +237,13 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
       '--allowedTools',
       'Bash(node outils/taleem.mjs:*)', 'Bash(node outils/ressources.mjs:*)', 'Bash(tectonic:*)', 'Bash(mkdir:*)', 'Bash(cd:*)', 'Bash(ls:*)',
       'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch',
+      // Claude écrit ses brouillons (travail/, ressources/index/) : jamais le code du site,
+      // ses outils ou ses consignes, et il ne lit ni les secrets ni les clés du Mac.
+      '--disallowedTools',
+      'Edit(./src/**)', 'Edit(./worker/**)', 'Edit(./shared/**)', 'Edit(./outils/**)', 'Edit(./migrations/**)',
+      'Edit(./.claude/**)', 'Edit(./.github/**)', 'Edit(./latex/taleem.cls)', 'Edit(./package.json)', 'Edit(./wrangler.jsonc)',
+      'Edit(./.env*)', 'Edit(./.dev.vars)', 'Read(./.env*)', 'Read(./.dev.vars)',
+      'Read(~/.ssh/**)', 'Read(~/.aws/**)', 'Read(~/.config/**)', 'Read(~/Library/**)', 'Read(~/.claude/**)',
       '--output-format', 'stream-json', '--verbose',
     ]
     if (modele) args.push('--model', modele)
@@ -615,8 +622,9 @@ async function boucle() {
     await pouls()
     try { await tour() } catch (e) { journal('erreur :', e.message) }
     // Plus souvent quand il travaille (une nouvelle demande prend vite une place libre) ;
-    // au calme toutes les 15 s, pour rester loin du quota gratuit de lectures D1.
-    await new Promise(r => setTimeout(r, enCours.size ? 5_000 : 15_000))
+    // au calme toutes les 15 s pendant la séance, toutes les 60 s le reste de la semaine,
+    // pour rester loin du quota gratuit de lectures D1.
+    await new Promise(r => setTimeout(r, enCours.size ? 5_000 : estLaSeance() ? 15_000 : 60_000))
   }
 }
 

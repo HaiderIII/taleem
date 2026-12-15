@@ -33,7 +33,7 @@ export default function MacStatut({ compact = false }: { compact?: boolean }) {
   const texte = mac.pause
     ? `Claude a atteint sa limite d’utilisation : les fiches reprennent vers ${heure(mac.pause)}. Les fiches en réserve restent disponibles.`
     : !mac.en_ligne
-    ? `Le Mac est éteint${mac.vu_le ? ` (vu ${quand(mac.vu_le)})` : ''} : les demandes attendent son retour. Pense aux fiches en réserve.`
+    ? `Le Mac est éteint${mac.vu_le ? ` (vu ${quand(mac.vu_le)})` : ''} : les demandes attendent son retour. Pense aux fiches en réserve, et préviens Faiz : il suffit de rallumer le Mac (le veilleur repart seul).`
     : pret && !mac.travail
     ? `Le Mac est prêt à faire des fiches : l’énoncé arrive en ${dureeFiche(duree_s)}.`
     : pret
