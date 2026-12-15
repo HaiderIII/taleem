@@ -60,3 +60,13 @@ describe('avatars du quiz', () => {
     for (let i = 0; i < 50; i++) expect(['lion', 'chat']).not.toContain(avatarHasard(pris).split('+')[0])
   })
 })
+
+describe('notions à revoir', () => {
+  it('fait revenir une notion ratée, sous une autre question', () => {
+    const banque = [
+      { id: 'a', classe: '4e', matiere: 'maths', notion: 'Puissances', theme: 'cours', jouee: 0 },
+      { id: 'b', classe: '4e', matiere: 'maths', notion: 'Fractions', theme: 'cours', jouee: 5 },
+    ]
+    for (let i = 0; i < 10; i++) expect(choisirQuestions(banque, ['4e'], { cours: 1, islam: 0, culture: 0 }, Math.random, ['fractions'])).toEqual(['b'])
+  })
+})

@@ -88,6 +88,34 @@ const TON_ETAT: Record<EtatNotion, string> = {
   non_vu:    'bg-sunken text-muted',
 }
 
+/** Le quiz dans le dossier : seulement les questions de sa classe, et ce qu'il a raté. */
+function QuizDuDossier({ q, classe }: { q: NonNullable<Dossier['quiz']>; classe: string }) {
+  const nom = (cle: string) => cle.startsWith('cours:') ? (MATIERES[cle.slice(6) as Matiere] ?? cle.slice(6)) : ({ culture: 'Culture générale', sport: 'Sport', islam: 'Culture de l’islam' } as Record<string, string>)[cle] ?? cle
+  return (
+    <Block title="Quiz" aside={q.reponses ? `${Math.round((100 * q.justes) / q.reponses)} % de bonnes réponses` : undefined}>
+      <p className="mb-3 text-body-sm text-muted">Seulement les questions de {classe}.{q.au_dessus_justes > 0 && <> Et {q.au_dessus_justes} bonne{q.au_dessus_justes > 1 ? 's' : ''} réponse{q.au_dessus_justes > 1 ? 's' : ''} à des questions d’une classe au-dessus (bonus).</>}</p>
+      {q.par_theme.length > 0 && (
+        <ul className="mb-4 flex flex-wrap gap-2">
+          {q.par_theme.sort((a, b) => b.n - a.n).map(t => <li key={t.cle} className="rounded-full bg-sunken px-3 py-1 text-body-sm text-ink">{nom(t.cle)} <b>{t.justes}/{t.n}</b></li>)}
+        </ul>
+      )}
+      {q.ratees.length > 0 && (
+        <>
+          <p className="mb-1 text-label font-semibold text-ink">À revoir</p>
+          <ul className="divide-y divide-line/10">
+            {q.ratees.slice(0, 8).map((x, i) => (
+              <li key={i} className="py-2 text-body-sm">
+                <span className="text-ink">{x.enonce}</span>
+                <span className="block text-muted">{x.notion ? `${x.notion} · ` : ''}la réponse : <b className="text-ink">{x.reponse}</b> · {dateCourte(x.date)}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Block>
+  )
+}
+
 function Suivi({ d, recharger }: { d: Dossier; recharger: () => void }) {
   const [creneauEnvoi, setCreneauEnvoi] = useState(false)
   const derniere = d.comportements[0]
@@ -108,6 +136,7 @@ function Suivi({ d, recharger }: { d: Dossier; recharger: () => void }) {
       {derniere && <Block title="À savoir en arrivant"><NotePassation n={derniere} /></Block>}
       {d.eleve.infos && <Block title="Ce que les bénévoles ont noté"><p className="texte whitespace-pre-line">{d.eleve.infos}</p></Block>}
       {d.eleve.actif && <PointsEleve eleveId={d.eleve.id} />}
+      {d.quiz && (d.quiz.reponses > 0 || d.quiz.au_dessus_justes > 0) && <QuizDuDossier q={d.quiz} classe={d.eleve.classe} />}
       <Block title="Le point de Claude" aside={cycle(d.eleve.classe) === 'primaire' ? 'Primaire' : cycle(d.eleve.classe) === 'college' ? 'Collège' : 'Lycée'}>
         {d.eleve.profil
           ? <TexteClaude className="text-body">{d.eleve.profil}</TexteClaude>

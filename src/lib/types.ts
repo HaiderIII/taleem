@@ -69,8 +69,14 @@ export interface LeconFil extends Lecon {
   copies: { id: string; fiche_id: string; commentaire: string; analyse: string | null; analysee_le: string | null; par: string; cree_le: string }[]
 }
 
+export interface QuizEleve {
+  reponses: number; justes: number; au_dessus_justes: number
+  par_theme: { cle: string; n: number; justes: number }[]
+  ratees: { date: string; theme: string; matiere: string; notion: string; enonce: string; reponse: string }[]
+}
 export interface Dossier {
   eleve: Eleve
+  quiz?: QuizEleve
   notions: Notion[]
   comportements: Comportement[]
   presences: { date: string; statut: Presence }[]

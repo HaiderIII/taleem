@@ -13,7 +13,7 @@ interface EtatJeu {
   eleves?: { id: string; prenom: string; initiale: string; classe: string }[]
   score?: number; place?: number | null; joueurs?: number
   question?: { matiere: string; classe: string; theme?: string; image_url?: string | null; enonce: string; choix: string[]; bonne?: number; explication?: string }
-  reponse?: { choix: number; juste?: boolean; points?: number; ms?: number } | null
+  reponse?: { choix: number; juste?: boolean; points?: number; ms?: number; bonus?: boolean } | null
   podium?: { noms: string; avatar: string | null; points: number; rang: number }[]
 }
 
@@ -127,6 +127,7 @@ export default function Jouer() {
       {e.statut === 'correction' && q && (
         <div className="text-center">
           <p className={`mb-2 text-display font-bold ${e.reponse?.juste ? 'text-success' : 'text-attention'}`}>{e.reponse?.juste ? `Bravo ! +${e.reponse.points}` : e.reponse ? 'Raté' : 'Pas de réponse'}</p>
+          {e.reponse?.bonus && <p className="mb-1 text-body font-semibold text-success">Bonus : une question d’une classe au-dessus, +250 !</p>}
           {e.reponse?.juste && e.reponse.ms !== undefined && <p className="text-body text-ink">En {(e.reponse.ms / 1000).toFixed(1).replace('.', ',')} s{e.reponse.ms < 5000 ? ' : réponse rapide, bonus dans les points !' : ''}</p>}
           {!e.reponse?.juste && q.bonne !== undefined && <p className="text-body text-ink">La bonne réponse : <b>{q.choix[q.bonne]}</b></p>}
           {q.explication && <p className="mt-3 text-body-sm text-muted">{q.explication}</p>}

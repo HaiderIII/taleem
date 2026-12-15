@@ -22,6 +22,10 @@ les bénévoles ont noté : goûts, besoins), `notions` (acquis / en cours / dif
 `travaux` et `copies[].analyse` (ce qu'il a fait en classe, en devoirs, en contrôle, avec
 sa note : c'est le meilleur indice de ce que sa classe voit en ce moment et de son niveau
 réel), et `fiches` (ne pas refaire la même chose : varier les exercices et les contextes).
+`quiz` : ses réponses au quiz en direct, seulement les questions de sa classe ; `quiz.ratees`
+(ce qu'il a raté, avec la notion et la bonne réponse) se reprend **sous une autre forme**
+(une date ratée revient sur une frise, un drapeau sur une carte, un calcul dans un
+problème du quotidien), dans une fiche ou un mini-jeu quelques jours après.
 
 **Coller au cours.** Une fiche sert d'abord ce qu'il travaille en classe en ce moment :
 le chapitre des travaux récents (origine `cours`, `devoirs`, `controle`), au niveau que
