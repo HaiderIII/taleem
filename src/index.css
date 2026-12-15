@@ -103,3 +103,10 @@
   .scrollbar-none::-webkit-scrollbar { display: none; }
   .pb-bar { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
+
+/* « Enregistré » : la coche qui apparaît quand un travail ou des fiches sont rangés. */
+@keyframes coche-rond { 0% { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.08); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes coche-trait { from { stroke-dashoffset: 48 } to { stroke-dashoffset: 0 } }
+.coche-rond { animation: coche-rond .45s cubic-bezier(.2,.9,.3,1.2) both }
+.coche-trait { stroke-dasharray: 48; animation: coche-trait .35s .3s ease-out both }
+@media (prefers-reduced-motion: reduce) { .coche-rond, .coche-trait { animation: none } }
