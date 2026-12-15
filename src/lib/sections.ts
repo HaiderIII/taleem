@@ -1,7 +1,7 @@
-import { Sun, ClipboardCheck, Smile, Users, Camera, FileText, Library, ChartColumn, Award, type LucideIcon } from 'lucide-react'
+import { Sun, ClipboardCheck, Smile, Users, Camera, FileText, Library, ChartColumn, Award, Gamepad2, type LucideIcon } from 'lucide-react'
 
 /** Le plan du site, à un seul endroit : la barre du haut et les en-têtes de page lisent cette liste. */
-export type SectionId = 'jour' | 'presences' | 'comportement' | 'eleves' | 'travaux' | 'fiches' | 'points' | 'ressources' | 'stats'
+export type SectionId = 'jour' | 'presences' | 'comportement' | 'eleves' | 'travaux' | 'fiches' | 'quiz' | 'points' | 'ressources' | 'stats'
 
 /**
  * `court` : le nom dans la barre du bas du téléphone (5 places, 14 px minimum).
@@ -16,6 +16,7 @@ export const SECTIONS: Section[] = [
   { id: 'eleves',       to: '/eleves',       label: 'Élèves',       court: 'Élèves',  icon: Users,          bas: true,  aide: 'Le dossier de chaque élève, ses leçons' },
   { id: 'travaux',      to: '/travaux',      label: 'Travaux',      court: 'Travaux', icon: Camera,         bas: false, aide: 'Les photos de ce qu’ils ont fait en classe' },
   { id: 'fiches',       to: '/fiches',       label: 'Fiches',       court: 'Fiches',  icon: FileText,       bas: true,  aide: 'Les fiches à imprimer, en demander une' },
+  { id: 'quiz',         to: '/quiz',         label: 'Quiz',         court: 'Quiz',    icon: Gamepad2,       bas: false, aide: 'Un quiz en direct : les élèves jouent sur leur téléphone' },
   { id: 'points',       to: '/points',       label: 'Points',       court: 'Points',  icon: Award,          bas: false, aide: 'Les points de l’année et les mentions (bénévoles)' },
   { id: 'ressources',   to: '/ressources',   label: 'Ressources',   court: 'Ressources', icon: Library,     bas: false, aide: 'Programmes, livrets de lycées, jeux' },
   { id: 'stats',        to: '/stats',        label: 'Stats',        court: 'Stats',   icon: ChartColumn,    bas: false, aide: 'Combien de fiches, en combien de temps' },

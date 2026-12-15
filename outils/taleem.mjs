@@ -30,6 +30,8 @@
  *                                                            "corrige": false, "note10": 7 }
  *                                                          enregistre ce que Claude a lu sur une copie
  *   node outils/taleem.mjs fiche-statut <fiche> faite|archivee
+ *   node outils/taleem.mjs quiz <questions.json> [--creneau g1|g2|g3|tous]
+ *                                                          dépose des questions du quiz en direct (skill taleem-quiz)
  *   node outils/taleem.mjs pouls ["ce que fait le Mac"]
  *   node outils/taleem.mjs stats [--jours 7|30|90|0] [--json]
  *                                                          combien de fiches, en combien de temps, ce que
@@ -204,7 +206,7 @@ export function duree(s) {
   return m ? `${h} h ${String(m).padStart(2, '0')}` : `${h} h`
 }
 
-const GENRES = { demande: 'fiches demandées', reserve: 'réserve', reprise: 'cours repris sans Claude', copies: 'copies', index: 'bibliothèque' }
+const GENRES = { demande: 'fiches demandées', reserve: 'réserve', reprise: 'cours repris sans Claude', copies: 'copies', index: 'bibliothèque', quiz: 'questions du quiz' }
 
 /** Les statistiques du site (GET /stats), en texte lisible. */
 export function statsEnTexte(st) {
@@ -372,6 +374,12 @@ const commandes = {
     const [copie, fichier] = o._
     const qualite = o.qualite ? JSON.parse(lire(o.qualite)) : undefined
     afficher(await appel(`/agent/copies/${copie}/analyse`, json('PUT', { analyse: lire(fichier), fiche_id: o.fiche, qualite })))
+  },
+
+  async quiz(o) {
+    const questions = JSON.parse(lire(o._[0]))
+    if (!Array.isArray(questions)) throw new Error('quiz : une liste de questions attendue')
+    afficher(await appel('/agent/quiz/questions', json('POST', { questions, creneau: typeof o.creneau === 'string' ? o.creneau : undefined })))
   },
 
   async 'fiche-statut'(o) { afficher(await appel(`/fiches/${o._[0]}`, json('PATCH', { statut: o._[1] }))) },

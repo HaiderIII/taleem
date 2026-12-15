@@ -26,6 +26,7 @@ export const GENRES = {
   reprise: 'Cours repris sans Claude',
   copies:  'Lecture des copies',
   index:   'Rangement de la bibliothèque',
+  quiz:    'Questions du quiz',
 } as const
 export type Genre = keyof typeof GENRES
 export const estGenre = (g: unknown): g is Genre => typeof g === 'string' && g in GENRES

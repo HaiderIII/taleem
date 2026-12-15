@@ -113,11 +113,11 @@ app.get('/jeu/:code', async c => {
   if (qid && (p.statut === 'question' || p.statut === 'correction')) {
     const q = await db.prepare('SELECT id, matiere, classe, enonce, choix, bonne, explication FROM quiz_questions WHERE id = ?').bind(qid)
       .first<{ id: string; matiere: string; classe: string; enonce: string; choix: string; bonne: number; explication: string }>()
-    const rep = await db.prepare('SELECT choix, juste, points FROM quiz_reponses WHERE session_id = ? AND question_id = ? AND eleve_id = ?')
-      .bind(p.id, qid, moi.eleve_id).first<{ choix: number; juste: number; points: number }>()
+    const rep = await db.prepare('SELECT choix, juste, points, ms FROM quiz_reponses WHERE session_id = ? AND question_id = ? AND eleve_id = ?')
+      .bind(p.id, qid, moi.eleve_id).first<{ choix: number; juste: number; points: number; ms: number }>()
     if (q) out.question = { matiere: q.matiere, classe: q.classe, enonce: q.enonce, choix: JSON.parse(q.choix),
       ...(p.statut === 'correction' ? { bonne: q.bonne, explication: q.explication } : {}) }
-    out.reponse = rep ? { choix: rep.choix, ...(p.statut === 'correction' ? { juste: !!rep.juste, points: rep.points } : {}) } : null
+    out.reponse = rep ? { choix: rep.choix, ...(p.statut === 'correction' ? { juste: !!rep.juste, points: rep.points, ms: rep.ms } : {}) } : null
   }
   if (p.statut === 'fin') out.podium = scores.slice(0, 3)
   return c.json(out)
@@ -661,11 +661,12 @@ app.get('/points', async c => {
   // Le quiz : par partie, ses bonnes réponses et sa place.
   const { results: parties } = await db.prepare(`SELECT s.id, s.cree_le AS date, j.eleve_id,
       COALESCE((SELECT SUM(points) FROM quiz_reponses r WHERE r.session_id = s.id AND r.eleve_id = j.eleve_id), 0) AS points,
-      COALESCE((SELECT SUM(juste) FROM quiz_reponses r WHERE r.session_id = s.id AND r.eleve_id = j.eleve_id), 0) AS justes
+      COALESCE((SELECT SUM(juste) FROM quiz_reponses r WHERE r.session_id = s.id AND r.eleve_id = j.eleve_id), 0) AS justes,
+      COALESCE((SELECT SUM(juste AND ms < 5000) FROM quiz_reponses r WHERE r.session_id = s.id AND r.eleve_id = j.eleve_id), 0) AS rapides
     FROM quiz_sessions s JOIN quiz_joueurs j ON j.session_id = s.id WHERE s.statut = 'fin' AND s.cree_le >= ?`).bind(depuis)
-    .all<{ id: string; date: string; eleve_id: string; points: number; justes: number }>()
+    .all<{ id: string; date: string; eleve_id: string; points: number; justes: number; rapides: number }>()
   const quiz = [...new Set(parties.map(x => x.id))].flatMap(id => classer(parties.filter(x => x.id === id)))
-    .map(x => ({ eleve_id: x.eleve_id, date: x.date, justes: x.justes, rang: x.rang }))
+    .map(x => ({ eleve_id: x.eleve_id, date: x.date, justes: x.justes, rapides: x.rapides, rang: x.rang }))
   const liste = eleves.results as { id: string; prenom: string; initiale: string; classe: string; filiere: string | null; creneau: string | null }[]
   const points = calculerPoints({
     eleves: liste, presences: presences.results, comportements: comportements.results, fiches: fiches.results,
@@ -1207,7 +1208,7 @@ const entier = (v: unknown, max = 1e12): number | null => {
  */
 app.post('/agent/executions', async c => {
   const b = await corpsJson(c)
-  if (!estGenre(b.genre)) return refus(c, 400, 'genre : demande, reserve, reprise, copies ou index.')
+  if (!estGenre(b.genre)) return refus(c, 400, 'genre : demande, reserve, reprise, copies, index ou quiz.')
   const debut = typeof b.debut === 'string' && !Number.isNaN(Date.parse(b.debut)) ? new Date(b.debut).toISOString() : null
   const duree = entier(b.duree_s, 86_400)
   if (!debut || duree === null) return refus(c, 400, 'debut (ISO) et duree_s attendus.')

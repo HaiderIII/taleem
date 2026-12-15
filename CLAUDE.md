@@ -96,6 +96,10 @@ cookie signé (`shared/session.ts`).
 
 - Créneaux du dimanche (`eleves.creneau`, `CRENEAUX` dans `shared/scolaire.ts`) : Élèves, Appel,
   Comportement et Points sont rangés par créneau puis par classe (`parCreneauEtClasse`).
+- Quiz en direct (onglet Quiz, `shared/quiz.ts`, tables `quiz_*`) : le bénévole lance une partie par
+  créneau, les élèves la rejoignent sans compte sur `/jouer/<code>` (routes publiques `/api/jeu/*`) ;
+  questions tirées d'une banque selon leurs classes. La banque se remplit seulement à la demande
+  (« Préparer des questions » → veilleur → skill `taleem-quiz`). Points : famille « quiz ».
 - Code des fiches : `taleem.mjs publier` appose sur chaque fiche à rapporter (pas les cours ni
   les mémos) un code de 5 caractères : un QR code par feuille (cadre d'en-tête sur la 1re,
   marge du haut ensuite, « TALEEM:<code>:<feuille> »), code en clair en bas à droite ; la
