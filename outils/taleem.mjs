@@ -403,6 +403,13 @@ const commandes = {
     }).filter(x => x.url && /jpeg|png/.test(x.mime) && libre(x.licence)))
   },
 
+  async 'quiz-sans-image'(o) { afficher(await appel(`/agent/quiz/sans-image?n=${Number(o.n) || 50}`)) },
+
+  async 'quiz-images'(o) {
+    const images = JSON.parse(lire(o._[0]))
+    afficher(await appel('/agent/quiz/images', json('PUT', { images })))
+  },
+
   async quiz(o) {
     const questions = JSON.parse(lire(o._[0]))
     if (!Array.isArray(questions)) throw new Error('quiz : une liste de questions attendue')

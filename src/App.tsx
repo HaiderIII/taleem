@@ -20,6 +20,16 @@ import QuizEcran from './pages/QuizEcran'
 import QuizQuestions from './pages/QuizQuestions'
 import Jouer from './pages/Jouer'
 import { Page, Vide } from './components/ui'
+import { Outlet } from 'react-router-dom'
+import Connexion from './components/Connexion'
+import { useSession } from './lib/session'
+
+/** Une page sans le menu du site, réservée aux bénévoles connectés. */
+function Connecte() {
+  const { prenom, pret } = useSession()
+  if (!pret) return null
+  return prenom ? <Outlet /> : <Connexion />
+}
 
 export default function App() {
   return (
@@ -28,13 +38,14 @@ export default function App() {
         <Routes>
           <Route path="jouer/:code" element={<Jouer />} />
           <Route path="jouer" element={<Jouer />} />
+          {/* Le tableau du quiz, en plein écran : sans le menu du site, mais connecté. */}
+          <Route element={<Connecte />}><Route path="quiz/:id" element={<QuizEcran />} /></Route>
           <Route element={<Layout />}>
             <Route index element={<Jour />} />
             <Route path="presences" element={<Presences />} />
             <Route path="comportement" element={<Comportement />} />
 <Route path="points" element={<Points />} />
 <Route path="quiz" element={<Quiz />} />
-<Route path="quiz/:id" element={<QuizEcran />} />
 <Route path="quiz/:id/questions" element={<QuizQuestions />} />
 <Route path="f" element={<PhotoFiche />} />
 <Route path="f/:code" element={<PhotoFiche />} />
