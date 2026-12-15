@@ -811,6 +811,66 @@ app.get('/quiz/sessions/:id', async c => {
   return c.json({ ...p, questions: undefined, total: ids.length, question, reponses, scores })
 })
 
+async function banqueQuiz(db: D1Database) {
+  return (await db.prepare('SELECT id, classe, matiere, theme, jouee, jouee_le FROM quiz_questions')
+    .all<{ id: string; classe: string; matiere: string; theme: string; jouee: number; jouee_le: string | null }>()).results
+}
+/** Les classes de la partie : les joueurs déjà là, sinon les élèves du créneau. */
+async function classesPartie(db: D1Database, p: PartieLigne) {
+  const { results } = await db.prepare('SELECT e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id WHERE j.session_id = ?').bind(p.id).all<{ classe: string }>()
+  if (results.length) return results.map(x => x.classe)
+  const { results: du } = await db.prepare(`SELECT e.classe FROM eleves e WHERE e.actif = 1 ${p.creneau ? `AND ${LIKE_CRENEAU}` : ''}`)
+    .bind(...(p.creneau ? [`%,${p.creneau},%`] : [])).all<{ classe: string }>()
+  return du.map(x => x.classe)
+}
+
+/** Les questions d'une partie, avec leurs réponses : pour le bénévole, avant de lancer. */
+app.get('/quiz/sessions/:id/questions', async c => {
+  const db = c.env.DB
+  const p = await db.prepare('SELECT * FROM quiz_sessions WHERE id = ?').bind(c.req.param('id')).first<PartieLigne>()
+  if (!p) return refus(c, 404, 'Partie introuvable.')
+  const ids = JSON.parse(p.questions) as string[]
+  const { results } = ids.length ? await db.prepare(`SELECT id, theme, classe, matiere, enonce, choix, bonne, explication, image_url, image_credit, source
+    FROM quiz_questions WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all<Record<string, unknown> & { id: string; choix: string }>() : { results: [] }
+  const parId = new Map(results.map(q => [q.id, { ...q, choix: JSON.parse(q.choix) }]))
+  return c.json({ statut: p.statut, code: p.code, creneau: p.creneau, questions: ids.map(id => parId.get(id)).filter(Boolean) })
+})
+
+/** Tirer (ou retirer) les questions avant de lancer, d'après les classes présentes. */
+app.post('/quiz/sessions/:id/tirer', async c => {
+  const db = c.env.DB
+  const p = await db.prepare('SELECT * FROM quiz_sessions WHERE id = ?').bind(c.req.param('id')).first<PartieLigne>()
+  if (!p || p.statut !== 'attente') return refus(c, 409, 'La partie a déjà commencé.')
+  const ids = choisirQuestions(await banqueQuiz(db), await classesPartie(db, p))
+  if (!ids.length) return refus(c, 409, 'Pas encore de questions : demande-les au Mac (« Préparer des questions »).')
+  await db.prepare('UPDATE quiz_sessions SET questions = ? WHERE id = ?').bind(JSON.stringify(ids), p.id).run()
+  return c.json({ ok: true })
+})
+
+/**
+ * Remplacer une question de la partie par une autre du même thème, au même niveau ; avec
+ * `retirer`, la question quitte aussi la banque (mauvaise, mal posée, gênante).
+ */
+app.post('/quiz/sessions/:id/remplacer', async c => {
+  const db = c.env.DB, b = await corpsJson(c)
+  const p = await db.prepare('SELECT * FROM quiz_sessions WHERE id = ?').bind(c.req.param('id')).first<PartieLigne>()
+  if (!p || p.statut !== 'attente') return refus(c, 409, 'La partie a déjà commencé.')
+  const ids = JSON.parse(p.questions) as string[]
+  const i = ids.indexOf(String(b.question_id))
+  if (i < 0) return refus(c, 404, 'Question introuvable dans la partie.')
+  const banque = await banqueQuiz(db)
+  const ancienne = banque.find(q => q.id === ids[i])
+  const theme = ancienne?.theme ?? 'cours'
+  const libres = banque.filter(q => !ids.includes(q.id) && (q.theme ?? 'cours') === theme)
+  const [nouvelle] = theme === 'islam' ? choisirQuestions(libres, await classesPartie(db, p), 1, 0)
+    : choisirQuestions(libres.map(q => ({ ...q, theme: 'cours' })), await classesPartie(db, p), 0, 1)
+  if (nouvelle) ids[i] = nouvelle; else ids.splice(i, 1)
+  const stmts = [db.prepare('UPDATE quiz_sessions SET questions = ? WHERE id = ?').bind(JSON.stringify(ids), p.id)]
+  if (b.retirer === true && ancienne) stmts.push(db.prepare('DELETE FROM quiz_questions WHERE id = ?').bind(ancienne.id))
+  await db.batch(stmts)
+  return c.json({ ok: true, remplacee: !!nouvelle })
+})
+
 /** Faire avancer la partie : attente → question 1 → correction → question 2 … → fin. */
 app.post('/quiz/sessions/:id/suivant', async c => {
   const db = c.env.DB
@@ -820,8 +880,8 @@ app.post('/quiz/sessions/:id/suivant', async c => {
   if (p.statut === 'attente') {
     const { results: joueurs } = await db.prepare('SELECT e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id WHERE j.session_id = ?').bind(p.id).all<{ classe: string }>()
     if (!joueurs.length) return refus(c, 409, 'Personne n’a encore rejoint la partie.')
-    const { results: banque } = await db.prepare('SELECT id, classe, matiere, theme, jouee, jouee_le FROM quiz_questions').all<{ id: string; classe: string; matiere: string; theme: string; jouee: number; jouee_le: string | null }>()
-    ids = choisirQuestions(banque, joueurs.map(j => j.classe))
+    // Les questions déjà tirées et relues par le bénévole, sinon un tirage maintenant.
+    if (!ids.length) ids = choisirQuestions(await banqueQuiz(db), joueurs.map(j => j.classe))
     if (!ids.length) return refus(c, 409, 'Pas encore de questions : demande-les au Mac (« Préparer des questions »).')
     const quand = maintenant()
     await db.batch([

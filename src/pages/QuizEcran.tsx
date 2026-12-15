@@ -77,6 +77,8 @@ export default function QuizEcran() {
             </ul>
             <Button variant="primary" disabled={!p.scores.length} onClick={() => void suivant()} className="w-full sm:w-auto">Commencer</Button>
             <p className="mt-2 text-body-sm text-muted">15 questions au niveau moyen des joueurs, dont 5 sur la culture de l’islam.</p>
+            <p className="mt-4 text-body-sm text-muted">Voir et changer les questions avant de lancer (sur ton téléphone, pas sur l’écran projeté) :</p>
+            <Link to={`/quiz/${id}/questions`} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Les questions de la partie</Link>
           </div>
         </div>
       )}
