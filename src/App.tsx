@@ -18,6 +18,7 @@ import PhotoFiche from './pages/PhotoFiche'
 import Quiz from './pages/Quiz'
 import QuizEcran from './pages/QuizEcran'
 import QuizQuestions from './pages/QuizQuestions'
+import QuizBanque from './pages/QuizBanque'
 import Jouer from './pages/Jouer'
 import { Page, Vide } from './components/ui'
 import { Outlet } from 'react-router-dom'
@@ -47,6 +48,7 @@ export default function App() {
 <Route path="points" element={<Points />} />
 <Route path="quiz" element={<Quiz />} />
 <Route path="quiz/:id/questions" element={<QuizQuestions />} />
+<Route path="quiz/banque" element={<QuizBanque />} />
 <Route path="f" element={<PhotoFiche />} />
 <Route path="f/:code" element={<PhotoFiche />} />
             <Route path="eleves" element={<Eleves />} />

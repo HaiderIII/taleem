@@ -794,6 +794,19 @@ app.get('/quiz', async c => {
   return c.json({ banque: banque.results, sessions: sessions.results, totaux: classer(totaux.results as { points: number }[]), a_preparer: flag ?? [] })
 })
 
+/** Toute la banque de questions du quiz, pour la relire (page « La banque de questions »). */
+app.get('/quiz/questions', async c => {
+  const { results } = await c.env.DB.prepare(`SELECT id, theme, classe, matiere, enonce, choix, bonne, explication, source, image_url, image_credit, jouee, jouee_le, cree_le
+    FROM quiz_questions ORDER BY cree_le DESC`).all<Record<string, unknown> & { choix: string }>()
+  return c.json(results.map(q => ({ ...q, choix: JSON.parse(q.choix) })))
+})
+
+/** Retirer une question de la banque (fausse, mal posée, gênante). */
+app.delete('/quiz/questions/:id', async c => {
+  await c.env.DB.prepare('DELETE FROM quiz_questions WHERE id = ?').bind(c.req.param('id')).run()
+  return c.json({ ok: true })
+})
+
 /** Demande au Mac des questions pour un créneau (un passage de Claude, jamais automatique). */
 app.post('/quiz/preparer', async c => {
   const b = await corpsJson(c)

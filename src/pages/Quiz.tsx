@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Gamepad2 } from 'lucide-react'
 import { Block, Button, Chargement, Erreur, Page, PageHeader, Row, Tabs, Vide, cx, useTabParam } from '../components/ui'
 import { ClasseChip } from '../components/Teintes'
@@ -61,7 +61,7 @@ export default function Quiz() {
             }}><Gamepad2 size={18} aria-hidden /> Lancer le quiz</Button>
             <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom (deux par téléphone si besoin). Questions de 20 secondes : {repartition(nombre).cours} de cours, {repartition(nombre).culture} de culture générale ou de sport, {repartition(nombre).islam} de culture de l’islam.</p>
           </Block>
-          <Block title="Les questions prêtes" aside={`${d.banque.reduce((s, b) => s + b.n, 0)} en tout`}>
+          <Block title="Les questions prêtes" aside={<Link to="/quiz/banque" className="font-semibold text-accent">Voir les {d.banque.reduce((s, b) => s + b.n, 0)} questions</Link>}>
             {d.banque.length ? (Object.keys(THEMES) as Theme[]).map(t => {
               const l = d.banque.filter(b => (b.theme || 'cours') === t)
               if (!l.length) return null
