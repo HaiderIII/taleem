@@ -1,7 +1,7 @@
 /** Appels à l'API du Worker. Une session expirée renvoie à l'écran de connexion. */
 
 export class ErreurApi extends Error {
-  constructor(public status: number, message: string) { super(message) }
+  constructor(public status: number, message: string, public donnees?: Record<string, unknown>) { super(message) }
 }
 
 export const EVENEMENT_DECONNEXION = 'taleem:deconnexion'
@@ -15,8 +15,8 @@ async function appel<T>(chemin: string, init: RequestInit = {}): Promise<T> {
   }
   if (res.status === 401 && chemin !== '/session') window.dispatchEvent(new Event(EVENEMENT_DECONNEXION))
   if (!res.ok) {
-    const corps = await res.json().catch(() => null) as { error?: string } | null
-    throw new ErreurApi(res.status, corps?.error ?? `Erreur ${res.status}.`)
+    const corps = await res.json().catch(() => null) as ({ error?: string } & Record<string, unknown>) | null
+    throw new ErreurApi(res.status, corps?.error ?? `Erreur ${res.status}.`, corps ?? undefined)
   }
   return res.json() as Promise<T>
 }

@@ -1,0 +1,10 @@
+# En-têtes des pages et fichiers du site (audit TAL-10, TAL-17). L'API pose les siens (worker/index.ts).
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), geolocation=(), microphone=(), payment=()
+
+# Les fichiers à empreinte (index-XXXX.js) ne changent jamais : gardés un an par le navigateur.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

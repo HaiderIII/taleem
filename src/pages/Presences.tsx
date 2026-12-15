@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCheck, ChevronLeft, ChevronRight, UserPlus } from 'lucide-react'
 import { Block, Button, Champ, Chargement, Choix, Erreur, Input, Page, PageHeader, Repli, Select, Tabs, Vide, cx, useTabParam } from '../components/ui'
@@ -37,30 +37,58 @@ function Appel() {
   const { donnees, erreur, setDonnees, recharger } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
   const [echec, setEchec] = useState<string | null>(null)
 
-  async function pointer(id: string, statut: Presence | null) {
-    setDonnees(l => l?.map(e => e.id === id ? { ...e, presence: statut } : e) ?? null)
+  // Les pointages partent par une file gardée dans le téléphone (audit TAL-02) : un seul envoi
+  // pour tout ce qui attend, et ce qui n'est pas parti (réseau coupé) repart tout seul au retour
+  // du réseau. L'écran dit combien attendent : il ne fait plus croire que l'appel est enregistré.
+  const cle = `taleem.appel.${date}`
+  const lire = useCallback((): Record<string, Presence | null> => { try { return JSON.parse(localStorage.getItem(cle) ?? '{}') } catch { return {} } }, [cle])
+  const [enAttente, setEnAttente] = useState<Record<string, Presence | null>>(lire)
+  useEffect(() => setEnAttente(lire()), [lire])
+  const envoi = useRef(false)
+  const envoyer = useCallback(async () => {
+    const file = lire()
+    if (envoi.current || !Object.keys(file).length) return
+    envoi.current = true
     try {
-      setEchec(null)
-      await api.put('/presences', { eleve_id: id, date, statut })
+      await api.put('/presences/lot', { date, presences: Object.entries(file).map(([eleve_id, statut]) => ({ eleve_id, statut })) })
+      // Ce qui a été pointé pendant l'envoi reste dans la file pour le prochain.
+      const apres = lire()
+      for (const [id, st] of Object.entries(file)) if (apres[id] === st) delete apres[id]
+      localStorage.setItem(cle, JSON.stringify(apres)); setEnAttente(apres); setEchec(null)
     } catch (e) {
       setEchec((e as Error).message)
+    } finally { envoi.current = false }
+  }, [cle, date, lire])
+  useEffect(() => {
+    void envoyer()
+    const t = setInterval(() => void envoyer(), 15000)
+    window.addEventListener('online', envoyer)
+    return () => { clearInterval(t); window.removeEventListener('online', envoyer) }
+  }, [envoyer])
+  // Les pointages pas encore partis restent à l'écran après un rechargement.
+  useEffect(() => {
+    const file = lire()
+    if (donnees && Object.keys(file).some(id => donnees.find(e => e.id === id && e.presence !== file[id]))) {
+      setDonnees(l => l?.map(e => e.id in file ? { ...e, presence: file[e.id] } : e) ?? null)
     }
+  }, [donnees, lire, setDonnees])
+
+  function mettreEnFile(changements: Record<string, Presence | null>) {
+    const file = { ...lire(), ...changements }
+    try { localStorage.setItem(cle, JSON.stringify(file)) } catch { /* navigation privée : envoi direct */ }
+    setEnAttente(file)
+    setDonnees(l => l?.map(e => e.id in changements ? { ...e, presence: changements[e.id] } : e) ?? null)
+    void envoyer()
   }
+  const pointer = (id: string, statut: Presence | null) => mettreEnFile({ [id]: statut })
 
   // Le cas courant : tout le monde est là. Un geste, puis on corrige les exceptions.
-  const [tous, setTous] = useState(false)
-  async function tousPresents(parmi?: string[]) {
+  const tous = false
+  function tousPresents(parmi?: string[]) {
     const aPointer = donnees?.filter(e => !e.presence && (!parmi || parmi.includes(e.id))) ?? []
-    const ids = new Set(aPointer.map(e => e.id))
-    setTous(true)
-    setDonnees(l => l?.map(e => ids.has(e.id) ? { ...e, presence: 'present' } : e) ?? null)
-    try {
-      setEchec(null)
-      for (const e of aPointer) await api.put('/presences', { eleve_id: e.id, date, statut: 'present' })
-    } catch (e) {
-      setEchec((e as Error).message)
-    } finally { setTous(false) }
+    mettreEnFile(Object.fromEntries(aPointer.map(e => [e.id, 'present' as Presence])))
   }
+  const nonEnregistres = Object.keys(enAttente).length
 
   const compte = useMemo(() => {
     const c = { present: 0, retard: 0, absent: 0, excuse: 0, rien: 0 }
@@ -72,7 +100,11 @@ function Appel() {
     <>
       <DateSeance date={date} onChange={setDate} />
       {erreur && <Erreur>{erreur}</Erreur>}
-      {echec && <Erreur>Pas enregistré : {echec}</Erreur>}
+      {nonEnregistres > 0 && (
+        <p className="mb-4 rounded-lg bg-attention/10 px-4 py-3 text-body-sm font-semibold text-attention" role="status">
+          {nonEnregistres} pointage{nonEnregistres > 1 ? 's' : ''} pas encore enregistré{nonEnregistres > 1 ? 's' : ''}{echec ? ` (${echec})` : ''} : ils partiront tout seuls au retour du réseau. Garde la page ouverte.
+        </p>
+      )}
       {!donnees ? <Chargement /> : donnees.length === 0 ? (
         <Vide>Aucun élève pour l’instant. <Link to="/eleves" className="font-semibold text-accent">Ajouter les élèves</Link></Vide>
       ) : (
@@ -95,6 +127,7 @@ function Appel() {
                   <Avatar prenom={e.prenom} classe={e.classe} />
                   <span className="text-body font-semibold text-ink">{nomEleve(e)}</span>
                   <ClasseChip classe={e.classe} filiere={e.filiere} />
+                  {e.id in enAttente && <span className="text-micro font-semibold text-attention">pas encore enregistré</span>}
                 </Link>
                 <Choix label={`Présence de ${e.prenom}`} options={OPTIONS} value={e.presence} onChange={v => void pointer(e.id, v)} tons={TONS} className="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2" />
               </li>

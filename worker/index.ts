@@ -7,16 +7,17 @@
  */
 import { Hono, type Context } from 'hono'
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie'
+import { secureHeaders } from 'hono/secure-headers'
 import {
-  COOKIE, DUREE_S, creerJeton, egal, lireJeton, nettoyerPrenom,
+  COOKIE, DUREE_S, RENOUVELER_S, creerJeton, egal, lireJeton, nettoyerPrenom, resteJeton,
 } from '../shared/session'
 import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
-  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, derniereSeance, ecrireCreneaux, estCreneau, estDate, estFiliere, estMatiere, lireDuree,
+  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, dateSaisie, derniereSeance, ecrireCreneaux, estCreneau, lireCreneaux, estDate, estImage, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
 import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
-import { BONUS_NIVEAU, auDessus, DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, pointsReponse, repartition } from '../shared/quiz'
+import { BONUS_NIVEAU, auDessus, DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, lireCodePartie, pointsReponse, repartition } from '../shared/quiz'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
 import {
   calculerStats, debutPeriode, estGenre, lirePeriode, mediane, SEMAINES,
@@ -35,10 +36,13 @@ type Vars = { qui: string; agent: boolean }
 type C = Context<{ Bindings: Env; Variables: Vars }>
 
 const app = new Hono<{ Bindings: Env; Variables: Vars }>().basePath('/api')
+// En-têtes de sécurité sur toute l'API (audit TAL-10) : pas d'affichage dans un cadre, pas de
+// devinette du type des fichiers servis (photos, PDF).
+app.use('*', secureHeaders({ xFrameOptions: 'DENY', referrerPolicy: 'strict-origin-when-cross-origin', crossOriginResourcePolicy: 'same-origin', crossOriginOpenerPolicy: 'same-origin' }))
 
 const maintenant = () => new Date().toISOString()
 const nouvelId = () => crypto.randomUUID()
-const refus = (c: C, status: 400 | 401 | 403 | 404 | 409 | 413 | 503, error: string) => c.json({ error }, status)
+const refus = (c: C, status: 400 | 401 | 403 | 404 | 409 | 413 | 429 | 503, error: string) => c.json({ error }, status)
 
 /** D1 rend un BLOB en tableau de nombres ou en ArrayBuffer selon les versions. */
 function octets(v: unknown): Uint8Array {
@@ -59,17 +63,39 @@ async function corpsJson(c: C): Promise<Record<string, unknown>> {
 
 // ── Session ──────────────────────────────────────────────────────────────────
 
+/**
+ * Freiner les essais en série (connexion, codes de quiz) : au-delà de `max` dans la fenêtre,
+ * true. Compteur dans D1, par clé (« connexion:<ip> »).
+ */
+async function freiner(db: D1Database, cle: string, max: number, fenetreS: number, compter = true) {
+  const t = Math.floor(Date.now() / 1000)
+  if (!compter) {
+    const r = await db.prepare('SELECT n, debut FROM freins WHERE cle = ?').bind(cle).first<{ n: number; debut: number }>()
+    return !!r && r.debut > t - fenetreS && r.n >= max
+  }
+  const r = await db.prepare(`INSERT INTO freins (cle, n, debut) VALUES (?1, 1, ?2)
+    ON CONFLICT(cle) DO UPDATE SET n = CASE WHEN debut < ?2 - ?3 THEN 1 ELSE n + 1 END,
+      debut = CASE WHEN debut < ?2 - ?3 THEN ?2 ELSE debut END RETURNING n`).bind(cle, t, fenetreS).first<{ n: number }>()
+  return (r?.n ?? 0) > max
+}
+const ipDe = (c: Context) => c.req.header('cf-connecting-ip') ?? 'inconnue'
+/** La clé de signature des sessions : le secret ET le code (changer le code déconnecte tout le monde). */
+const cleSession = (env: Env) => `${env.TALEEM_SECRET}:${env.TALEEM_CODE}`
+
 app.post('/session', async c => {
   const { TALEEM_CODE, TALEEM_SECRET } = c.env
   if (!TALEEM_CODE || !TALEEM_SECRET) return refus(c, 503, 'Le site n’est pas encore configuré.')
   const b = await corpsJson(c)
   const prenom = nettoyerPrenom(b.prenom)
   if (!prenom) return refus(c, 400, 'Écris ton prénom.')
+  const cleIp = `connexion:${ipDe(c)}`
+  if (await freiner(c.env.DB, cleIp, 8, 600, false)) return refus(c, 429, 'Trop d’essais : réessaie dans 10 minutes.')
   if (!egal(texte(b.code, 200), TALEEM_CODE)) {
-    await new Promise(r => setTimeout(r, 800)) // freine les essais en série
+    await freiner(c.env.DB, cleIp, 8, 600)
+    await new Promise(r => setTimeout(r, 800)) // freine aussi les essais en série
     return refus(c, 401, 'Ce code n’est pas le bon.')
   }
-  setCookie(c, COOKIE, await creerJeton(prenom, TALEEM_SECRET), {
+  setCookie(c, COOKIE, await creerJeton(prenom, cleSession(c.env)), {
     httpOnly: true, secure: new URL(c.req.url).protocol === 'https:', sameSite: 'Lax', path: '/', maxAge: DUREE_S,
   })
   return c.json({ prenom })
@@ -83,25 +109,31 @@ app.delete('/session', c => {
 // ── Quiz en direct : le côté élève, sans connexion (le code de la partie suffit) ──
 
 /** La partie d'un code : la plus récente de moins de 3 heures. */
-async function partieDuCode(db: D1Database, code: string) {
-  if (!/^\d{5}$/.test(code)) return null
+async function partieDuCode(db: D1Database, saisi: string) {
+  const code = lireCodePartie(saisi)
+  if (!code) return null
   return db.prepare(`SELECT * FROM quiz_sessions WHERE code = ? AND cree_le > ? ORDER BY cree_le DESC LIMIT 1`)
     .bind(code, new Date(Date.now() - 3 * 3600e3).toISOString()).first<PartieLigne>()
 }
-interface PartieLigne { id: string; code: string; creneau: string | null; statut: string; questions: string; rang: number; debut_q: string | null; duree_s: number; nombre: number; cree_le: string; par: string }
+interface PartieLigne { id: string; code: string; creneau: string | null; statut: string; questions: string; rang: number; debut_q: string | null; duree_s: number; nombre: number; classement: string | null; cree_le: string; par: string }
 const LIKE_CRENEAU = `(',' || COALESCE(e.creneau, '') || ',') LIKE ?`
 
 app.get('/jeu/:code', async c => {
   const db = c.env.DB, p = await partieDuCode(db, c.req.param('code'))
-  if (!p) return refus(c, 404, 'Pas de partie avec ce code. Vérifie les chiffres.')
+  if (!p) {
+    // Un code faux : on freine qui en essaie beaucoup (les prénoms des élèves ne se devinent pas).
+    if (await freiner(db, `jeu:${ipDe(c)}`, 20, 600)) return refus(c, 429, 'Trop d’essais : réessaie dans 10 minutes.')
+    return refus(c, 404, 'Pas de partie avec ce code. Vérifie le code.')
+  }
   const jeton = c.req.query('jeton') ?? ''
-  const scores = jeton ? await scoresPartie(db, p.id) : []
+  const scores = jeton ? await classementPartie(db, p) : []
   const mien = scores.find(x => x.jeton === jeton)
   const moi = mien ? { eleve_id: mien.eleve_ids[0], noms: mien.noms, avatar: mien.avatar } : null
   const ids = JSON.parse(p.questions) as string[]
   const base = { statut: p.statut, rang: p.rang, total: ids.length, duree_s: p.duree_s, debut_q: p.debut_q, moi: moi ? { noms: moi.noms, avatar: moi.avatar } : null }
   if (!moi) {
-    if (p.statut === 'fin') return c.json(base)
+    // La liste des prénoms seulement tant que la partie attend ses joueurs.
+    if (p.statut !== 'attente') return c.json(base)
     // Choisir son prénom : les élèves du créneau (tous si la partie n'a pas de créneau).
     const { results } = await db.prepare(`SELECT e.id, e.prenom, e.initiale, e.classe FROM eleves e WHERE e.actif = 1
       ${p.creneau ? `AND ${LIKE_CRENEAU}` : ''} AND e.id NOT IN (SELECT eleve_id FROM quiz_joueurs WHERE session_id = ?)
@@ -125,7 +157,8 @@ app.get('/jeu/:code', async c => {
 
 app.post('/jeu/:code/rejoindre', async c => {
   const db = c.env.DB, p = await partieDuCode(db, c.req.param('code'))
-  if (!p || p.statut === 'fin') return refus(c, 404, 'Cette partie est finie.')
+  if (!p) return refus(c, 404, 'Cette partie est finie.')
+  if (p.statut !== 'attente') return refus(c, 409, 'La partie a déjà commencé : on ne peut plus la rejoindre.')
   const b = await corpsJson(c)
   // Un élève, ou deux qui partagent le même téléphone.
   const ids = [...new Set((Array.isArray(b.eleve_ids) ? b.eleve_ids : [b.eleve_id]).filter((x): x is string => typeof x === 'string'))]
@@ -200,6 +233,16 @@ async function scoresPartie(db: D1Database, sessionId: string) {
   return classer([...equipes.values()])
 }
 
+/** Le classement d'une partie : gardé dans la partie dès qu'elle a commencé (pas recalculé à chaque appel). */
+async function classementPartie(db: D1Database, p: PartieLigne) {
+  if (p.statut !== 'attente' && p.classement) return JSON.parse(p.classement) as Awaited<ReturnType<typeof scoresPartie>>
+  return scoresPartie(db, p.id)
+}
+/** Recalcule et garde le classement (à la correction de chaque question et à la fin). */
+async function garderClassement(db: D1Database, id: string) {
+  await db.prepare('UPDATE quiz_sessions SET classement = ? WHERE id = ?').bind(JSON.stringify(await scoresPartie(db, id)), id).run()
+}
+
 // Tout le reste demande une session ou le jeton du Mac.
 app.use('*', async (c, next) => {
   const auth = c.req.header('authorization')
@@ -208,8 +251,15 @@ app.use('*', async (c, next) => {
     c.set('qui', 'Claude'); c.set('agent', true)
     return next()
   }
-  const prenom = c.env.TALEEM_SECRET ? await lireJeton(getCookie(c, COOKIE), c.env.TALEEM_SECRET) : null
+  const cookie = getCookie(c, COOKIE)
+  const prenom = c.env.TALEEM_SECRET ? await lireJeton(cookie, cleSession(c.env)) : null
   if (!prenom) return refus(c, 401, 'Connecte-toi.')
+  // Renouvelé à l'usage : un bénévole qui vient chaque semaine reste connecté.
+  if (cookie && resteJeton(cookie) < RENOUVELER_S) {
+    setCookie(c, COOKIE, await creerJeton(prenom, cleSession(c.env)), {
+      httpOnly: true, secure: new URL(c.req.url).protocol === 'https:', sameSite: 'Lax', path: '/', maxAge: DUREE_S,
+    })
+  }
   c.set('qui', prenom); c.set('agent', false)
   return next()
 })
@@ -443,7 +493,8 @@ app.get('/seance', async c => {
 
 app.put('/presences', async c => {
   const b = await corpsJson(c)
-  if (!estDate(b.date) || typeof b.eleve_id !== 'string') return refus(c, 400, 'Demande incomplète.')
+  if (!dateSaisie(b.date) || typeof b.eleve_id !== 'string') return refus(c, 400, 'Date invalide ou demande incomplète.')
+  if (!(await eleveExiste(c.env.DB, b.eleve_id))) return refus(c, 404, 'Élève introuvable.')
   if (b.statut === null) {
     await c.env.DB.prepare('DELETE FROM presences WHERE eleve_id = ? AND date = ?').bind(b.eleve_id, b.date).run()
     return c.json({ ok: true })
@@ -453,6 +504,26 @@ app.put('/presences', async c => {
     ON CONFLICT(eleve_id, date) DO UPDATE SET statut = excluded.statut, par = excluded.par, maj_le = excluded.maj_le`)
     .bind(b.eleve_id, b.date, b.statut, c.get('qui'), maintenant()).run()
   return c.json({ ok: true })
+})
+
+/**
+ * L'appel en un seul envoi (audit TAL-02) : tous les pointages d'une séance d'un coup, dans
+ * une seule transaction. Le téléphone garde ceux qui ne sont pas partis et les renvoie.
+ */
+app.put('/presences/lot', async c => {
+  const b = await corpsJson(c)
+  if (!dateSaisie(b.date) || !Array.isArray(b.presences) || b.presences.length > 200) return refus(c, 400, 'Date invalide ou demande incomplète.')
+  const l = (b.presences as Record<string, unknown>[]).filter(x => typeof x.eleve_id === 'string' && (x.statut === null || (typeof x.statut === 'string' && x.statut in PRESENCES)))
+  const ids = [...new Set(l.map(x => x.eleve_id as string))]
+  if (!ids.length) return c.json({ ok: true, n: 0 })
+  const { results } = await c.env.DB.prepare(`SELECT id FROM eleves WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all<{ id: string }>()
+  const connus = new Set(results.map(x => x.id)), quand = maintenant(), qui = c.get('qui')
+  await c.env.DB.batch(l.filter(x => connus.has(x.eleve_id as string)).map(x => x.statut === null
+    ? c.env.DB.prepare('DELETE FROM presences WHERE eleve_id = ? AND date = ?').bind(x.eleve_id, b.date)
+    : c.env.DB.prepare(`INSERT INTO presences (eleve_id, date, statut, par, maj_le) VALUES (?1, ?2, ?3, ?4, ?5)
+        ON CONFLICT(eleve_id, date) DO UPDATE SET statut = excluded.statut, par = excluded.par, maj_le = excluded.maj_le`)
+      .bind(x.eleve_id, b.date, x.statut, qui, quand)))
+  return c.json({ ok: true, n: l.length, inconnus: ids.filter(x => !connus.has(x)) })
 })
 
 app.get('/presences', async c => {
@@ -466,15 +537,21 @@ app.get('/presences', async c => {
 
 app.put('/comportements', async c => {
   const b = await corpsJson(c)
-  if (!estDate(b.date) || typeof b.eleve_id !== 'string') return refus(c, 400, 'Demande incomplète.')
+  if (!dateSaisie(b.date) || typeof b.eleve_id !== 'string') return refus(c, 400, 'Date invalide ou demande incomplète.')
+  if (!(await eleveExiste(c.env.DB, b.eleve_id))) return refus(c, 404, 'Élève introuvable.')
   const couleur = b.couleur === null || b.couleur === undefined ? null : b.couleur
   if (couleur !== null && !(typeof couleur === 'string' && couleur in COULEURS)) return refus(c, 400, 'Couleur inconnue.')
   const note = texte(b.note, 2000)
   // L'attitude (points de récompense) : gardée telle quelle si la demande n'en parle pas.
   const qualites = Array.isArray(b.qualites) ? JSON.stringify([...new Set(b.qualites.filter(estQualite))]) : null
-  const avant = await c.env.DB.prepare('SELECT qualites FROM comportements WHERE eleve_id = ? AND date = ?')
-    .bind(b.eleve_id, b.date).first<{ qualites: string }>()
+  const avant = await c.env.DB.prepare('SELECT qualites, note, par, maj_le FROM comportements WHERE eleve_id = ? AND date = ?')
+    .bind(b.eleve_id, b.date).first<{ qualites: string; note: string; par: string; maj_le: string }>()
   const garde = qualites ?? avant?.qualites ?? '[]'
+  // La note a changé depuis que ce bénévole l'a ouverte (un autre l'a écrite) : on ne l'écrase pas
+  // sans le dire (audit TAL-16). Le téléphone montre l'autre note et garde la sienne.
+  if (typeof b.note_vue === 'string' && avant && avant.note !== b.note_vue && avant.note !== note && avant.par !== c.get('qui')) {
+    return c.json({ error: `Note modifiée entre-temps par ${avant.par}.`, conflit: { note: avant.note, par: avant.par } }, 409)
+  }
   if (couleur === null && !note && garde === '[]') {
     await c.env.DB.prepare('DELETE FROM comportements WHERE eleve_id = ? AND date = ?').bind(b.eleve_id, b.date).run()
     return c.json({ ok: true })
@@ -499,13 +576,17 @@ app.get('/comportements', async c => {
 // ── Copies (photos) ──────────────────────────────────────────────────────────
 
 const MIMES_PHOTO = ['image/jpeg', 'image/png', 'image/webp']
+/** Une vraie image (premiers octets), pas un fichier déguisé en image. */
+const vraieImage = async (f: File) => estImage(new Uint8Array(await f.slice(0, 12).arrayBuffer()))
+const eleveExiste = async (db: D1Database, id: string) => !!(await db.prepare('SELECT 1 FROM eleves WHERE id = ?').bind(id).first())
 
 app.post('/copies', async c => {
   const f = await c.req.formData().catch(() => null)
   const photo = f?.get('photo')
   const eleveId = f?.get('eleve_id')
   if (!f || typeof eleveId !== 'string' || !(photo instanceof File)) return refus(c, 400, 'Photo manquante.')
-  if (!MIMES_PHOTO.includes(photo.type)) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
+  if (!(await eleveExiste(c.env.DB, eleveId))) return refus(c, 404, 'Élève introuvable.')
+  if (!MIMES_PHOTO.includes(photo.type) || !(await vraieImage(photo))) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
   if (photo.size > PHOTO_MAX_OCTETS) return refus(c, 413, 'Photo trop lourde.')
   let date = f.get('date'), matiere = f.get('matiere'), ficheId = f.get('fiche_id')
   const travailId = texte(f.get('travail_id'), 100) || null
@@ -519,7 +600,7 @@ app.post('/copies', async c => {
   const id = nouvelId()
   await c.env.DB.prepare(`INSERT INTO copies (id, eleve_id, date, matiere, legende, fiche_id, travail_id, note_ecole, commentaire, par, mime, taille, data, cree_le)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
-    id, eleveId, estDate(date) ? date : new Date().toISOString().slice(0, 10),
+    id, eleveId, dateSaisie(date) ? date : aujourdhui(),
     estMatiere(matiere) ? matiere : '', texte(f.get('legende'), 300),
     typeof ficheId === 'string' && ficheId ? ficheId : null, travailId,
     texte(f.get('note_ecole'), 30) || null, texte(f.get('commentaire'), 1000),
@@ -552,7 +633,8 @@ app.get('/copies/:id/image', async c => {
 })
 
 app.delete('/copies/:id', async c => {
-  await c.env.DB.prepare('DELETE FROM copies WHERE id = ?').bind(c.req.param('id')).run()
+  const res = await c.env.DB.prepare('DELETE FROM copies WHERE id = ?').bind(c.req.param('id')).run()
+  if (!res.meta.changes) return refus(c, 404, 'Déjà supprimé ou introuvable.')
   return c.json({ ok: true })
 })
 
@@ -564,7 +646,7 @@ function lireTravail(b: Record<string, unknown>, partiel: boolean) {
     if (!(typeof b.origine === 'string' && b.origine in ORIGINES)) return { erreur: 'Dis d’où vient ce travail.' }
     out.origine = b.origine
   }
-  if (!partiel || 'date' in b) out.date = estDate(b.date) ? b.date : new Date().toISOString().slice(0, 10)
+  if (!partiel || 'date' in b) out.date = dateSaisie(b.date) ? b.date : aujourdhui()
   if ('matiere' in b) out.matiere = estMatiere(b.matiere) ? b.matiere : ''
   if ('titre' in b) out.titre = texte(b.titre, 200)
   if ('fiche_id' in b) out.fiche_id = typeof b.fiche_id === 'string' && b.fiche_id ? b.fiche_id : null
@@ -625,7 +707,7 @@ app.post('/travaux/:id/enonces', async c => {
   const f = await c.req.formData().catch(() => null)
   const photo = f?.get('photo')
   if (!(photo instanceof File)) return refus(c, 400, 'Photo manquante.')
-  if (!MIMES_PHOTO.includes(photo.type)) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
+  if (!MIMES_PHOTO.includes(photo.type) || !(await vraieImage(photo))) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
   if (photo.size > PHOTO_MAX_OCTETS) return refus(c, 413, 'Photo trop lourde.')
   const t = await c.env.DB.prepare('SELECT id FROM travaux WHERE id = ?').bind(c.req.param('id')).first()
   if (!t) return refus(c, 404, 'Travail introuvable.')
@@ -642,7 +724,8 @@ app.get('/enonces/:id/image', async c => {
 })
 
 app.delete('/enonces/:id', async c => {
-  await c.env.DB.prepare('DELETE FROM enonces WHERE id = ?').bind(c.req.param('id')).run()
+  const res = await c.env.DB.prepare('DELETE FROM enonces WHERE id = ?').bind(c.req.param('id')).run()
+  if (!res.meta.changes) return refus(c, 404, 'Déjà supprimé ou introuvable.')
   return c.json({ ok: true })
 })
 
@@ -709,10 +792,10 @@ app.get('/points', async c => {
     db.prepare('SELECT eleve_id, matiere, notion, avant, apres, date FROM notions_historique WHERE date >= ?').bind(depuis),
   ])
   // Le quiz : par partie, les points de ses réponses (100 à 50 par bonne réponse) et la place de son équipe.
-  const { results: finies } = await db.prepare(`SELECT id, cree_le FROM quiz_sessions WHERE statut = 'fin' AND cree_le >= ?`).bind(depuis).all<{ id: string; cree_le: string }>()
+  const { results: finies } = await db.prepare(`SELECT * FROM quiz_sessions WHERE statut = 'fin' AND cree_le >= ?`).bind(depuis).all<PartieLigne>()
   const quiz: { eleve_id: string; date: string; rang: number; justes: number }[] = []
   for (const f of finies) {
-    for (const e of await scoresPartie(db, f.id)) for (const id of e.eleve_ids) quiz.push({ eleve_id: id, date: f.cree_le, rang: e.rang, justes: e.justes })
+    for (const e of await classementPartie(db, f)) for (const id of e.eleve_ids) quiz.push({ eleve_id: id, date: f.cree_le, rang: e.rang, justes: e.justes })
   }
   const liste = eleves.results as { id: string; prenom: string; initiale: string; classe: string; filiere: string | null; creneau: string | null }[]
   const points = calculerPoints({
@@ -768,7 +851,7 @@ app.post('/fiches/:id/copies', async c => {
   const f = await c.req.formData().catch(() => null)
   const photo = f?.get('photo')
   if (!(photo instanceof File)) return refus(c, 400, 'Photo manquante.')
-  if (!MIMES_PHOTO.includes(photo.type)) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
+  if (!MIMES_PHOTO.includes(photo.type) || !(await vraieImage(photo))) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
   if (photo.size > PHOTO_MAX_OCTETS) return refus(c, 413, 'Photo trop lourde.')
   const date = aujourdhui(), quand = maintenant()
   let travail = (await c.env.DB.prepare(`SELECT id FROM travaux WHERE fiche_id = ? AND origine = 'fiche' ORDER BY cree_le DESC LIMIT 1`)
@@ -803,9 +886,10 @@ app.get('/quiz', async c => {
     db.prepare(`SELECT s.id, s.code, s.creneau, s.statut, s.cree_le, s.par, (SELECT COUNT(*) FROM quiz_joueurs j WHERE j.session_id = s.id) AS joueurs
       FROM quiz_sessions s ORDER BY s.cree_le DESC LIMIT 40`).all(),
     db.prepare(`SELECT e.id AS eleve_id, e.prenom, e.initiale, e.classe, e.creneau, COUNT(DISTINCT j.session_id) AS parties,
-        COALESCE((SELECT SUM(points) FROM quiz_reponses r WHERE r.eleve_id = e.id), 0) AS points,
-        COALESCE((SELECT SUM(juste) FROM quiz_reponses r WHERE r.eleve_id = e.id), 0) AS justes
-      FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id GROUP BY e.id`).all(),
+        COALESCE(r.points, 0) AS points, COALESCE(r.justes, 0) AS justes
+      FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id
+      LEFT JOIN (SELECT eleve_id, SUM(points) AS points, SUM(juste) AS justes FROM quiz_reponses GROUP BY eleve_id) r ON r.eleve_id = e.id
+      GROUP BY e.id`).all(),
     lireEtat<string[]>(db, 'quiz_a_preparer'),
   ])
   return c.json({ banque: banque.results, sessions: sessions.results, totaux: classer(totaux.results as { points: number }[]), a_preparer: flag ?? [] })
@@ -820,7 +904,8 @@ app.get('/quiz/questions', async c => {
 
 /** Retirer une question de la banque (fausse, mal posée, gênante). */
 app.delete('/quiz/questions/:id', async c => {
-  await c.env.DB.prepare('DELETE FROM quiz_questions WHERE id = ?').bind(c.req.param('id')).run()
+  const res = await c.env.DB.prepare('DELETE FROM quiz_questions WHERE id = ?').bind(c.req.param('id')).run()
+  if (!res.meta.changes) return refus(c, 404, 'Déjà supprimé ou introuvable.')
   return c.json({ ok: true })
 })
 
@@ -847,14 +932,16 @@ app.get('/quiz/sessions/:id', async c => {
   const p = await db.prepare('SELECT * FROM quiz_sessions WHERE id = ?').bind(c.req.param('id')).first<PartieLigne>()
   if (!p) return refus(c, 404, 'Partie introuvable.')
   const ids = JSON.parse(p.questions) as string[]
-  const scores = await scoresPartie(db, p.id)
+  const scores = await classementPartie(db, p)
   let question = null, reponses = 0
   if (ids[p.rang]) {
     question = await db.prepare('SELECT id, matiere, classe, theme, image_url, image_credit, enonce, choix, bonne, explication, source FROM quiz_questions WHERE id = ?').bind(ids[p.rang]).first()
     if (question) question = { ...question, choix: JSON.parse(String((question as { choix: string }).choix)) }
     reponses = (await db.prepare('SELECT COUNT(DISTINCT j.jeton) AS n FROM quiz_reponses r JOIN quiz_joueurs j ON j.session_id = r.session_id AND j.eleve_id = r.eleve_id WHERE r.session_id = ? AND r.question_id = ?').bind(p.id, ids[p.rang]).first<{ n: number }>())?.n ?? 0
   }
-  return c.json({ ...p, questions: undefined, total: ids.length, question, reponses, scores })
+  // Le chrono vient du serveur : une horloge de téléphone en avance ne saute plus de question.
+  const reste_ms = p.statut === 'question' && p.debut_q ? Math.max(0, Date.parse(p.debut_q) + p.duree_s * 1000 - Date.now()) : 0
+  return c.json({ ...p, questions: undefined, classement: undefined, total: ids.length, question, reponses, scores, reste_ms })
 })
 
 async function banqueQuiz(db: D1Database) {
@@ -932,6 +1019,11 @@ app.post('/quiz/sessions/:id/suivant', async c => {
   const db = c.env.DB
   const p = await db.prepare('SELECT * FROM quiz_sessions WHERE id = ?').bind(c.req.param('id')).first<PartieLigne>()
   if (!p) return refus(c, 404, 'Partie introuvable.')
+  // N'avance que depuis l'état vu par l'écran : un double appui ou deux écrans ouverts ne sautent
+  // plus la correction (audit TAL-04).
+  const b = await corpsJson(c)
+  if (typeof b.statut === 'string' && (b.statut !== p.statut || Number(b.rang) !== p.rang)) return c.json({ ok: true, deja: true })
+  const garde = 'AND statut = ? AND rang = ?'
   let ids = JSON.parse(p.questions) as string[]
   if (p.statut === 'attente') {
     const { results: joueurs } = await db.prepare('SELECT e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id WHERE j.session_id = ?').bind(p.id).all<{ classe: string }>()
@@ -941,20 +1033,24 @@ app.post('/quiz/sessions/:id/suivant', async c => {
     if (!ids.length) return refus(c, 409, 'Pas encore de questions : demande-les au Mac (« Préparer des questions »).')
     const quand = maintenant()
     await db.batch([
-      db.prepare(`UPDATE quiz_sessions SET questions = ?, rang = 0, statut = 'question', debut_q = ? WHERE id = ?`).bind(JSON.stringify(ids), quand, p.id),
+      db.prepare(`UPDATE quiz_sessions SET questions = ?, rang = 0, statut = 'question', debut_q = ? WHERE id = ? ${garde}`).bind(JSON.stringify(ids), quand, p.id, p.statut, p.rang),
       ...ids.map(q => db.prepare('UPDATE quiz_questions SET jouee = jouee + 1, jouee_le = ? WHERE id = ?').bind(quand, q)),
     ])
   } else if (p.statut === 'question') {
-    await db.prepare(`UPDATE quiz_sessions SET statut = 'correction' WHERE id = ?`).bind(p.id).run()
+    const r = await db.prepare(`UPDATE quiz_sessions SET statut = 'correction' WHERE id = ? ${garde}`).bind(p.id, p.statut, p.rang).run()
+    if (r.meta.changes) await garderClassement(db, p.id)
   } else if (p.statut === 'correction') {
-    if (p.rang + 1 >= ids.length) await db.prepare(`UPDATE quiz_sessions SET statut = 'fin' WHERE id = ?`).bind(p.id).run()
-    else await db.prepare(`UPDATE quiz_sessions SET statut = 'question', rang = rang + 1, debut_q = ? WHERE id = ?`).bind(maintenant(), p.id).run()
+    if (p.rang + 1 >= ids.length) {
+      const r = await db.prepare(`UPDATE quiz_sessions SET statut = 'fin' WHERE id = ? ${garde}`).bind(p.id, p.statut, p.rang).run()
+      if (r.meta.changes) await garderClassement(db, p.id)
+    } else await db.prepare(`UPDATE quiz_sessions SET statut = 'question', rang = rang + 1, debut_q = ? WHERE id = ? ${garde}`).bind(maintenant(), p.id, p.statut, p.rang).run()
   }
   return c.json({ ok: true })
 })
 
 app.post('/quiz/sessions/:id/finir', async c => {
   await c.env.DB.prepare(`UPDATE quiz_sessions SET statut = 'fin' WHERE id = ?`).bind(c.req.param('id')).run()
+  await garderClassement(c.env.DB, c.req.param('id'))
   return c.json({ ok: true })
 })
 
@@ -1066,7 +1162,7 @@ app.post('/lecons', async c => {
   if (!e) return refus(c, 404, 'Élève introuvable.')
   const id = nouvelId()
   await c.env.DB.prepare('INSERT INTO lecons (id, eleve_id, date, matiere, titre, par, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
-    .bind(id, b.eleve_id, estDate(b.date) ? b.date : aujourdhui(), b.matiere, texte(b.titre, 200), c.get('qui'), maintenant()).run()
+    .bind(id, b.eleve_id, dateSaisie(b.date) ? b.date : aujourdhui(), b.matiere, texte(b.titre, 200), c.get('qui'), maintenant()).run()
   return c.json({ id }, 201)
 })
 
@@ -1074,7 +1170,7 @@ app.post('/lecons/:id/photos', async c => {
   const f = await c.req.formData().catch(() => null)
   const photo = f?.get('photo')
   if (!(photo instanceof File)) return refus(c, 400, 'Photo manquante.')
-  if (!MIMES_PHOTO.includes(photo.type)) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
+  if (!MIMES_PHOTO.includes(photo.type) || !(await vraieImage(photo))) return refus(c, 400, 'Envoie une photo (JPEG, PNG ou WebP).')
   if (photo.size > PHOTO_MAX_OCTETS) return refus(c, 413, 'Photo trop lourde.')
   const l = await c.env.DB.prepare('SELECT id FROM lecons WHERE id = ?').bind(c.req.param('id')).first()
   if (!l) return refus(c, 404, 'Leçon introuvable.')
@@ -1119,12 +1215,12 @@ app.patch('/lecons/:id', async c => {
 
 app.delete('/lecons/:id', async c => {
   const id = c.req.param('id')
-  await c.env.DB.batch([
+  const deja = await c.env.DB.batch([
     c.env.DB.prepare("UPDATE demandes SET statut = 'annulee' WHERE lecon_id = ? AND statut = 'en_attente'").bind(id),
     c.env.DB.prepare('DELETE FROM lecon_photos WHERE lecon_id = ?').bind(id),
     c.env.DB.prepare('DELETE FROM lecons WHERE id = ?').bind(id),
-  ])
-  return c.json({ ok: true })
+  ]).then(r => r[2].meta.changes)
+  return deja ? c.json({ ok: true }) : refus(c, 404, 'Déjà supprimée ou introuvable.')
 })
 
 /** Demander à Claude un contrôle, un mémo ou la fiche de cours de cette leçon. */
@@ -1439,17 +1535,27 @@ app.onError((err, c) => {
  * séance : vacances), et pas les élèves ajoutés après.
  */
 async function absentsDuLendemain(db: D1Database, date: string) {
-  const fait = await db.prepare('SELECT COUNT(*) AS n FROM presences WHERE date = ?').bind(date).first<{ n: number }>()
-  if (!fait?.n) return 0
-  const r = await db.prepare(`INSERT INTO presences (eleve_id, date, statut, par, maj_le)
-    SELECT id, ?1, 'absent', 'automatique', ?2 FROM eleves
-    WHERE actif = 1 AND cree_le <= ?3 AND id NOT IN (SELECT eleve_id FROM presences WHERE date = ?1)`)
-    .bind(date, maintenant(), `${date}T23:59:59Z`).run()
-  return r.meta.changes
+  // Seulement les créneaux où l'appel a commencé : un créneau oublié ne devient pas absent
+  // (audit TAL-03). Un élève de plusieurs créneaux compte si l'un d'eux a été pointé.
+  const [eleves, pointes] = await db.batch([
+    db.prepare('SELECT id, creneau, cree_le FROM eleves WHERE actif = 1'),
+    db.prepare('SELECT eleve_id FROM presences WHERE date = ?').bind(date),
+  ])
+  const liste = eleves.results as { id: string; creneau: string | null; cree_le: string }[]
+  const deja = new Set((pointes.results as { eleve_id: string }[]).map(x => x.eleve_id))
+  const creneauxDe = (e: { creneau: string | null }) => { const l = lireCreneaux(e.creneau); return l.length ? l : ['aucun'] }
+  const commences = new Set(liste.filter(e => deja.has(e.id)).flatMap(creneauxDe))
+  const absents = liste.filter(e => !deja.has(e.id) && e.cree_le <= `${date}T23:59:59Z` && creneauxDe(e).some(x => commences.has(x)))
+  if (absents.length) {
+    const quand = maintenant()
+    await db.batch(absents.map(e => db.prepare(`INSERT OR IGNORE INTO presences (eleve_id, date, statut, par, maj_le) VALUES (?, ?, 'absent', 'automatique', ?)`).bind(e.id, date, quand)))
+  }
+  console.log(`absents du lendemain (${date}) : ${absents.length}, créneaux pointés : ${[...commences].join(', ') || 'aucun'}`)
+  return absents.length
 }
 
 export default {
   fetch: (req: Request, env: Env, ctx: ExecutionContext) => app.fetch(req, env, ctx),
   scheduled: (_ev: ScheduledController, env: Env, ctx: ExecutionContext) =>
-    ctx.waitUntil(absentsDuLendemain(env.DB, derniereSeance(aujourdhui())).then(n => console.log(`absents du lendemain : ${n}`))),
+    ctx.waitUntil(absentsDuLendemain(env.DB, derniereSeance(aujourdhui()))),
 } satisfies ExportedHandler<Env>

@@ -46,15 +46,15 @@ export default function Jouer() {
     try { setE(await jeu<EtatJeu>(`${code}?jeton=${encodeURIComponent(jeton)}`)); setErreur(null) }
     catch (x) { setErreur((x as Error).message) }
   }, [code, jeton])
-  useEffect(() => { void charger(); const t = setInterval(charger, 1500); return () => clearInterval(t) }, [charger])
+  useEffect(() => { void charger(); const t = setInterval(charger, 2000); return () => clearInterval(t) }, [charger])
 
   if (!code) {
     return (
       <Cadre>
-        <form className="space-y-4" onSubmit={ev => { ev.preventDefault(); if (/^\d{5}$/.test(saisie.trim())) naviguer(`/jouer/${saisie.trim()}`) }}>
+        <form className="space-y-4" onSubmit={ev => { ev.preventDefault(); const c = saisie.trim().toUpperCase(); if (/^[A-Z0-9]{5,8}$/.test(c)) naviguer(`/jouer/${c}`) }}>
           <h1 className="text-display font-semibold text-ink">Quiz</h1>
-          <label className="block"><span className="mb-1.5 block text-label font-semibold">Le code de la partie (5 chiffres)</span>
-            <Input value={saisie} onChange={x => setSaisie(x.target.value)} inputMode="numeric" maxLength={5} className="min-h-[56px] text-center font-mono text-display tracking-[.3em]" /></label>
+          <label className="block"><span className="mb-1.5 block text-label font-semibold">Le code de la partie (6 lettres ou chiffres)</span>
+            <Input value={saisie} onChange={x => setSaisie(x.target.value)} autoCapitalize="characters" autoComplete="off" maxLength={8} className="min-h-[56px] text-center font-mono text-display uppercase tracking-[.3em]" /></label>
           <Button variant="primary" type="submit" className="w-full">Entrer</Button>
         </form>
       </Cadre>

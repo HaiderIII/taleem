@@ -5,7 +5,11 @@
  */
 
 export const COOKIE = 'taleem_session'
-export const DUREE_S = 60 * 60 * 24 * 120 // une année scolaire, à peu près
+// 30 jours, renouvelés à l'usage (audit TAL-08) : un bénévole parti perd l'accès au bout d'un mois
+// au plus, et tout de suite si le code change (la clé de signature contient le code).
+export const DUREE_S = 60 * 60 * 24 * 30
+/** En dessous de cette durée restante, le jeton est renouvelé. */
+export const RENOUVELER_S = 60 * 60 * 24 * 20
 
 const enc = new TextEncoder()
 
@@ -52,6 +56,11 @@ export async function lireJeton(jeton: string | undefined | null, secret: string
   if (!egal(sig, await signer(`${nom}.${exp}`, secret))) return null
   if (Number(exp) * 1000 < maintenant) return null
   try { return decodeURIComponent(nom) } catch { return null }
+}
+
+/** Les secondes qui restent à un jeton (déjà vérifié). */
+export function resteJeton(jeton: string, maintenant = Date.now()): number {
+  return Number(jeton.split('.')[1] ?? 0) - Math.floor(maintenant / 1000)
 }
 
 export function lireCookie(entete: string | null, nom = COOKIE): string | null {

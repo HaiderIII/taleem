@@ -1,25 +1,26 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { SessionProvider } from './lib/session'
-import Jour from './pages/Jour'
-import Presences from './pages/Presences'
-import Comportement from './pages/Comportement'
-import Eleves from './pages/Eleves'
-import Eleve from './pages/Eleve'
-import NouvelleLecon from './pages/NouvelleLecon'
-import Lecon from './pages/Lecon'
-import Fiches from './pages/Fiches'
-import Travaux from './pages/Travaux'
-import Travail from './pages/Travail'
-import Ressources from './pages/Ressources'
-import Stats from './pages/Stats'
-import Points from './pages/Points'
-import PhotoFiche from './pages/PhotoFiche'
-import Quiz from './pages/Quiz'
-import QuizEcran from './pages/QuizEcran'
-import QuizQuestions from './pages/QuizQuestions'
-import QuizBanque from './pages/QuizBanque'
-import Jouer from './pages/Jouer'
+const Jour = lazy(() => import('./pages/Jour'))
+const Presences = lazy(() => import('./pages/Presences'))
+const Comportement = lazy(() => import('./pages/Comportement'))
+const Eleves = lazy(() => import('./pages/Eleves'))
+const Eleve = lazy(() => import('./pages/Eleve'))
+const NouvelleLecon = lazy(() => import('./pages/NouvelleLecon'))
+const Lecon = lazy(() => import('./pages/Lecon'))
+const Fiches = lazy(() => import('./pages/Fiches'))
+const Travaux = lazy(() => import('./pages/Travaux'))
+const Travail = lazy(() => import('./pages/Travail'))
+const Ressources = lazy(() => import('./pages/Ressources'))
+const Stats = lazy(() => import('./pages/Stats'))
+const Points = lazy(() => import('./pages/Points'))
+const PhotoFiche = lazy(() => import('./pages/PhotoFiche'))
+const Quiz = lazy(() => import('./pages/Quiz'))
+const QuizEcran = lazy(() => import('./pages/QuizEcran'))
+const QuizQuestions = lazy(() => import('./pages/QuizQuestions'))
+const QuizBanque = lazy(() => import('./pages/QuizBanque'))
+const Jouer = lazy(() => import('./pages/Jouer'))
 import { Page, Vide } from './components/ui'
 import { Outlet } from 'react-router-dom'
 import Connexion from './components/Connexion'
@@ -36,6 +37,8 @@ export default function App() {
   return (
     <SessionProvider>
       <BrowserRouter>
+        {/* Chaque page se charge quand on l'ouvre (audit TAL-17) : /jouer reste légère pour les téléphones des élèves. */}
+        <Suspense fallback={null}>
         <Routes>
           <Route path="jouer/:code" element={<Jouer />} />
           <Route path="jouer" element={<Jouer />} />
@@ -63,6 +66,7 @@ export default function App() {
             <Route path="*" element={<Page><div className="pt-12"><Vide>Cette page n’existe pas.</Vide></div></Page>} />
           </Route>
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </SessionProvider>
   )

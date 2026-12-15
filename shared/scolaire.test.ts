@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ecrireCreneaux, lireCreneaux, parCreneauEtClasse, parCycleEtClasse } from './scolaire'
+import { dateSaisie, estImage, ecrireCreneaux, lireCreneaux, parCreneauEtClasse, parCycleEtClasse } from './scolaire'
 
 describe('parCycleEtClasse (groupes à plier de la liste des élèves)', () => {
   it('range par cycle puis par classe, dans l’ordre de l’école', () => {
@@ -36,5 +36,21 @@ describe('plusieurs créneaux', () => {
   it('un élève de deux créneaux est dans les deux groupes', () => {
     const g = parCreneauEtClasse([{ prenom: 'Imad', classe: '2de', creneau: 'g1,g2' }])
     expect(g.map(c => c.id)).toEqual(['g1', 'g2'])
+  })
+})
+
+describe('dates saisies et images (audit TAL-07, TAL-10)', () => {
+  const ref = new Date('2026-12-15T12:00:00')
+  it('refuse les dates impossibles ou hors de l’année', () => {
+    expect(dateSaisie('2026-12-13', ref)).toBe(true)
+    expect(dateSaisie('2099-02-31', ref)).toBe(false)
+    expect(dateSaisie('2026-02-31', ref)).toBe(false)
+    expect(dateSaisie('2026-12-20', ref)).toBe(false)
+    expect(dateSaisie('2025-09-01', ref)).toBe(true)
+    expect(dateSaisie('2025-08-31', ref)).toBe(false)
+  })
+  it('reconnaît une vraie image', () => {
+    expect(estImage(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]))).toBe(true)
+    expect(estImage(new TextEncoder().encode('<html><script>'))).toBe(false)
   })
 })

@@ -204,6 +204,28 @@ export function aujourdhui(maintenant: Date = new Date()): string {
 export const estDate = (d: unknown): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)
 
 /** Taille maximale d'une photo de copie, après réduction sur le téléphone. */
+/**
+ * Une date saisie (appel, comportement, copie, travail, leçon) : une vraie date du calendrier,
+ * entre le 1er septembre de l'année scolaire d'avant et demain. Refuse « 2099-02-31 ».
+ */
+export function dateSaisie(d: unknown, maintenant: Date = new Date()): d is string {
+  if (!estDate(d)) return false
+  const [a, m, j] = d.split('-').map(Number)
+  const x = new Date(Date.UTC(a, m - 1, j))
+  if (x.getUTCFullYear() !== a || x.getUTCMonth() !== m - 1 || x.getUTCDate() !== j) return false
+  const an = maintenant.getMonth() >= 7 ? maintenant.getFullYear() : maintenant.getFullYear() - 1
+  const demain = new Date(maintenant.getTime() + 864e5).toISOString().slice(0, 10)
+  return d >= `${an - 1}-09-01` && d <= demain
+}
+
+/** Les premiers octets d'une vraie image JPEG, PNG ou WebP (pas un fichier déguisé). */
+export function estImage(o: Uint8Array): boolean {
+  const jpeg = o[0] === 0xff && o[1] === 0xd8 && o[2] === 0xff
+  const png = o[0] === 0x89 && o[1] === 0x50 && o[2] === 0x4e && o[3] === 0x47
+  const webp = o[0] === 0x52 && o[1] === 0x49 && o[2] === 0x46 && o[3] === 0x46 && o[8] === 0x57 && o[9] === 0x45 && o[10] === 0x42 && o[11] === 0x50
+  return jpeg || png || webp
+}
+
 export const PHOTO_MAX_OCTETS = 1_500_000
 /** Taille maximale d'un PDF de fiche. */
 export const PDF_MAX_OCTETS = 1_800_000
