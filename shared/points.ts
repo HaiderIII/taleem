@@ -14,6 +14,7 @@ export const FAMILLES = {
   travail:      { label: 'Travail',            mention: 'Mention travail',     aide: 'Fiche faite ou contrôle de leçon : 2 points, mini-jeu fini : 1, devoirs ou cours apportés : 1.' },
   qualite:      { label: 'Qualité du travail', mention: 'Mention travail soigné', aide: 'D’après la lecture des copies, pour son niveau : complet 1, soigné 1, réussi 2 (en progrès 1), erreurs corrigées 2.' },
   progres:      { label: 'Progrès',            mention: 'Mention progrès',     aide: 'Une notion difficile qui avance : 2 points, une notion acquise : 3, un contrôle de leçon refait mieux : 3, une note de l’école en hausse : 3.' },
+  quiz:         { label: 'Quiz',               mention: 'Mention quiz',        aide: 'Une partie de quiz : 1 point, chaque bonne réponse : 1 (5 au plus par partie), le podium : 2 de plus.' },
   attitude:     { label: 'Attitude',           mention: 'Mention attitude',    aide: 'Coché par le bénévole avec la couleur : persévérance 2, entraide 2, autonomie 1, curiosité 1.' },
 } as const
 export type Famille = keyof typeof FAMILLES
@@ -59,6 +60,7 @@ export interface DonneesPoints {
     origine?: string | null; note_ecole?: string | null; qualite?: string | QualiteCopie | null
   }[]
   notions: { eleve_id: string; matiere: string; notion: string; avant: string | null; apres: string; date: string }[]
+  quiz?: { eleve_id: string; date: string; justes: number; rang: number }[]
 }
 
 export interface Gain { date: string; famille: Famille; points: number; quoi: string }
@@ -204,6 +206,13 @@ export function calculerPoints(d: DonneesPoints, depuis: string, horsPoints: str
     // Une notion notée acquise dès sa première lecture était déjà sue : ce n'est pas un progrès.
     if (n.apres === 'acquis' && n.avant && n.avant !== 'acquis') gagner(n.eleve_id, n.date, 'progres', 3, `Acquis : ${n.notion}`)
     else if (n.avant === 'difficile' && n.apres === 'en_cours') gagner(n.eleve_id, n.date, 'progres', 2, `Avance : ${n.notion}`)
+  }
+
+  // Le quiz en direct : participer, bien répondre, le podium.
+  for (const q of d.quiz ?? []) {
+    gagner(q.eleve_id, q.date, 'quiz', 1, 'Partie de quiz')
+    if (q.justes > 0) gagner(q.eleve_id, q.date, 'quiz', Math.min(5, q.justes), `Quiz : ${q.justes} bonne${q.justes > 1 ? 's' : ''} réponse${q.justes > 1 ? 's' : ''}`)
+    if (q.rang <= 3) gagner(q.eleve_id, q.date, 'quiz', 2, `Quiz : podium (${q.rang}${q.rang === 1 ? 'er' : 'e'})`)
   }
 
   // Le plafond par jour, puis les totaux.

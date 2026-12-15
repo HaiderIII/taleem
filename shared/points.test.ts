@@ -121,7 +121,7 @@ describe('points de récompense', () => {
     const m = mentions([...p.values()])
     expect(m.get('a')).toBe('progres')
     expect(['comportement', 'attitude']).toContain(m.get('b'))
-    expect(mentions([{ ...p.get('a')!, total: 0, familles: { assiduite: 0, comportement: 0, travail: 0, qualite: 0, progres: 0, attitude: 0 } }]).get('a')).toBeNull()
+    expect(mentions([{ ...p.get('a')!, total: 0, familles: { assiduite: 0, comportement: 0, travail: 0, qualite: 0, progres: 0, quiz: 0, attitude: 0 } }]).get('a')).toBeNull()
   })
 
   it('une journée hors points (la séance d’essai) ne compte pas, ni dans les séries', () => {
