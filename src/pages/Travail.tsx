@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import Enregistre from '../components/Enregistre'
+import { nomTravail } from './Travaux'
 import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Trash2 } from 'lucide-react'
@@ -17,6 +19,10 @@ export default function Travail() {
   const naviguer = useNavigate()
   const { donnees: t, erreur, recharger } = useDonnees<T>(`/travaux/${id}`)
   const { donnees: eleves } = useDonnees<EleveListe[]>('/eleves')
+  const [titre, setTitre] = useState('')
+  const [bravo, setBravo] = useState(false)
+  const finBravo = useCallback(() => setBravo(false), [])
+  useEffect(() => { setTitre(t?.titre ?? '') }, [t?.titre])
 
   const parEleve = useMemo(() => {
     const m = new Map<string, NonNullable<T['copies']>>()
@@ -29,13 +35,25 @@ export default function Travail() {
 
   return (
     <Page>
-      <PageHeader section="travaux" title={t.titre || 'Travail sans titre'}
+      {bravo && <Enregistre texte="Enregistré" onFin={finBravo} />}
+      <PageHeader section="travaux" title={nomTravail(t)}
         subtitle={<span className="flex flex-wrap items-center gap-2">
           <Chip tone={t.origine === 'controle' ? 'attention' : 'neutre'}>{ORIGINES[t.origine]}</Chip>
           <MatiereChip matiere={t.matiere} />
           <span className="first-letter:uppercase">{dateLongue(t.date)}</span>
           {t.par && <span className="text-micro">déposé par {t.par}</span>}
         </span>} />
+
+      <Block title="Titre">
+        <form className="flex flex-wrap items-end gap-2" onSubmit={async e => {
+          e.preventDefault()
+          if (titre.trim() === t.titre) return setBravo(true)
+          await api.patch(`/travaux/${t.id}`, { titre: titre.trim() }); recharger(); setBravo(true)
+        }}>
+          <div className="min-w-0 flex-1"><Input value={titre} onChange={e => setTitre(e.target.value)} placeholder="Ex. exercices 3 et 6 p. 24, les fractions" maxLength={200} aria-label="Titre du travail" /></div>
+          <Button variant="primary" type="submit">Enregistrer</Button>
+        </form>
+      </Block>
 
       <Block title="L’énoncé" aside={t.enonces.length ? `${t.enonces.length} photo${t.enonces.length > 1 ? 's' : ''}` : undefined}>
         <p className="mb-3 text-body-sm text-muted">La consigne ou la page du livre, une seule fois pour tous les élèves.</p>
