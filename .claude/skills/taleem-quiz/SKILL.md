@@ -69,7 +69,29 @@ Dans le doute sur un fait, ne pas poser la question.
 - `explication` : une phrase qui dit pourquoi, pour la correction à l'écran.
 - Vocabulaire et notations de l'école française, du niveau de la classe visée.
 
-## 6. Déposer
+## 6. Une photo par question
+
+Chaque question a une vraie photo en lien avec elle, affichée en grand au centre de l'écran :
+
+```bash
+node outils/taleem.mjs image "<ce qu'on doit voir, en anglais de préférence>" --n 8
+```
+
+Ces photos viennent de Wikimedia Commons, sous licence libre : on peut les montrer en
+citant l'auteur. Choisir d'après le titre et la description celle qui montre **clairement**
+le sujet (le lieu, l'objet, l'animal, le phénomène, le sport), puis mettre dans la question
+`image_url` (l'adresse `url` donnée) et `image_credit` (« <auteur>, <licence>, Wikimedia Commons »).
+
+- **Culture de l'islam : jamais de personne** sur la photo. Des lieux, de l'architecture,
+  de la calligraphie, des objets, un ciel avec le croissant de lune.
+- Pour les autres thèmes, de préférence sans visage ; jamais rien de ce que la partie 3
+  écarte (tenues indécentes, alcool…), ni une photo choquante ou triste.
+- La photo ne doit pas donner la réponse (pas de légende ni de texte qui la révèle).
+- Une ou deux recherches par question au plus. Dans le doute sur ce que montre une photo,
+  la télécharger dans le dossier de travail et la regarder, ou laisser la question sans
+  photo (`image_url` absent) : l'écran affiche alors l'icône du thème.
+
+## 7. Déposer
 
 `travail/quiz-<créneau>-<date>/questions.json` :
 
@@ -77,7 +99,8 @@ Dans le doute sur un fait, ne pas poser la question.
 [{ "theme": "cours", "classe": "4e", "matiere": "maths", "enonce": "Combien font 7 × 8 ?",
    "choix": ["54", "56", "64", "48"], "bonne": 1, "explication": "7 × 8 = 56.", "source": "eduscol-cycle4 p. 12" },
  { "theme": "islam", "classe": "4e", "matiere": "plusieurs", "enonce": "Combien de sourates compte le Coran ?",
-   "choix": ["99", "114", "120", "30"], "bonne": 1, "explication": "Le Coran compte 114 sourates.", "source": "" }]
+   "choix": ["99", "114", "120", "30"], "bonne": 1, "explication": "Le Coran compte 114 sourates.", "source": "",
+   "image_url": "https://upload.wikimedia.org/…/800px-….jpg", "image_credit": "Nom de l'auteur, CC BY-SA 4.0, Wikimedia Commons" }]
 ```
 
 Relire chaque question (exactitude, une seule bonne réponse, partie 3) avant de déposer :

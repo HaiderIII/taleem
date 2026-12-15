@@ -110,11 +110,11 @@ app.get('/jeu/:code', async c => {
   const out: Record<string, unknown> = { ...base, score: mien?.points ?? 0, place: mien?.rang ?? null, joueurs: scores.length }
   const qid = ids[p.rang]
   if (qid && (p.statut === 'question' || p.statut === 'correction')) {
-    const q = await db.prepare('SELECT id, matiere, classe, theme, enonce, choix, bonne, explication FROM quiz_questions WHERE id = ?').bind(qid)
-      .first<{ id: string; matiere: string; classe: string; theme: string; enonce: string; choix: string; bonne: number; explication: string }>()
+    const q = await db.prepare('SELECT id, matiere, classe, theme, image_url, enonce, choix, bonne, explication FROM quiz_questions WHERE id = ?').bind(qid)
+      .first<{ id: string; matiere: string; classe: string; theme: string; image_url: string | null; enonce: string; choix: string; bonne: number; explication: string }>()
     const rep = await db.prepare('SELECT choix, juste, points, ms FROM quiz_reponses WHERE session_id = ? AND question_id = ? AND eleve_id = ?')
       .bind(p.id, qid, moi.eleve_id).first<{ choix: number; juste: number; points: number; ms: number }>()
-    if (q) out.question = { matiere: q.matiere, classe: q.classe, theme: q.theme, enonce: q.enonce, choix: JSON.parse(q.choix),
+    if (q) out.question = { matiere: q.matiere, classe: q.classe, theme: q.theme, image_url: q.image_url, enonce: q.enonce, choix: JSON.parse(q.choix),
       ...(p.statut === 'correction' ? { bonne: q.bonne, explication: q.explication } : {}) }
     out.reponse = rep ? { choix: rep.choix, ...(p.statut === 'correction' ? { juste: !!rep.juste, points: rep.points, ms: rep.ms } : {}) } : null
   }
@@ -804,7 +804,7 @@ app.get('/quiz/sessions/:id', async c => {
   const scores = await scoresPartie(db, p.id)
   let question = null, reponses = 0
   if (ids[p.rang]) {
-    question = await db.prepare('SELECT id, matiere, classe, theme, enonce, choix, bonne, explication, source FROM quiz_questions WHERE id = ?').bind(ids[p.rang]).first()
+    question = await db.prepare('SELECT id, matiere, classe, theme, image_url, image_credit, enonce, choix, bonne, explication, source FROM quiz_questions WHERE id = ?').bind(ids[p.rang]).first()
     if (question) question = { ...question, choix: JSON.parse(String((question as { choix: string }).choix)) }
     reponses = (await db.prepare('SELECT COUNT(DISTINCT j.jeton) AS n FROM quiz_reponses r JOIN quiz_joueurs j ON j.session_id = r.session_id AND j.eleve_id = r.eleve_id WHERE r.session_id = ? AND r.question_id = ?').bind(p.id, ids[p.rang]).first<{ n: number }>())?.n ?? 0
   }
@@ -863,8 +863,10 @@ app.post('/agent/quiz/questions', async c => {
     const theme = estTheme(q.theme) ? q.theme : 'cours'
     if (!CLASSES.includes(q.classe as never) || !estMatiere(q.matiere) || !texte(q.enonce) || choix.length < 2 || choix.length > 4
       || !Number.isInteger(bonne) || bonne < 0 || bonne >= choix.length) return refus(c, 400, `Question invalide : ${JSON.stringify(q).slice(0, 200)}`)
-    stmts.push(db(c).prepare('INSERT INTO quiz_questions (id, classe, matiere, theme, enonce, choix, bonne, explication, source, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(nouvelId(), q.classe, q.matiere, theme, texte(q.enonce, 400), JSON.stringify(choix), bonne, texte(q.explication, 400), texte(q.source, 200), maintenant()))
+    // Une photo de Wikimedia Commons seulement (licence libre, crédit affiché).
+    const image = typeof q.image_url === 'string' && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(q.image_url) ? q.image_url.slice(0, 500) : null
+    stmts.push(db(c).prepare('INSERT INTO quiz_questions (id, classe, matiere, theme, image_url, image_credit, enonce, choix, bonne, explication, source, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(nouvelId(), q.classe, q.matiere, theme, image, image ? texte(q.image_credit, 200) : '', texte(q.enonce, 400), JSON.stringify(choix), bonne, texte(q.explication, 400), texte(q.source, 200), maintenant()))
   }
   if (stmts.length) await c.env.DB.batch(stmts)
   if (typeof b.creneau === 'string') {

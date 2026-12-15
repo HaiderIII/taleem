@@ -5,11 +5,11 @@ import { cx } from './ui'
  * Chaque réponse a sa couleur Taleem et sa forme (étoile, lune, soleil, feuille) : un élève
  * qui distingue mal les couleurs la retrouve à la forme, à l'écran comme sur son téléphone.
  */
-export const FORMES: { nom: string; icone: LucideIcon; fond: string }[] = [
-  { nom: 'étoile', icone: Star, fond: 'bg-accent' },
-  { nom: 'lune', icone: Moon, fond: 'bg-jeu' },
-  { nom: 'soleil', icone: Sun, fond: 'bg-orange' },
-  { nom: 'feuille', icone: Leaf, fond: 'bg-vert' },
+export const FORMES: { nom: string; icone: LucideIcon; fond: string; texte: string }[] = [
+  { nom: 'étoile', icone: Star, fond: 'bg-[#E0263C]', texte: 'text-white' },
+  { nom: 'lune', icone: Moon, fond: 'bg-[#1F6FEB]', texte: 'text-white' },
+  { nom: 'soleil', icone: Sun, fond: 'bg-[#F7B500]', texte: 'text-[#1F1A00]' },
+  { nom: 'feuille', icone: Leaf, fond: 'bg-[#16A34A]', texte: 'text-white' },
 ]
 
 /** Les réponses en grandes tuiles pleines (2 × 2). En correction, la bonne reste, les autres s'effacent. */
@@ -23,8 +23,8 @@ export default function QuizReponses({ choix, onChoisir, bonne, choisie, grand =
         const F = FORMES[i]
         const contenu = (
           <>
-            <F.icone aria-hidden className={cx('shrink-0 fill-white/90 text-white', grand ? 'h-10 w-10' : 'h-8 w-8')} strokeWidth={1.5} />
-            <span className={cx('flex-1 text-left font-semibold text-white', grand ? 'text-title' : 'text-body')}>{t}</span>
+            <F.icone aria-hidden className={cx('shrink-0 fill-current', F.texte, grand ? 'h-10 w-10' : 'h-8 w-8')} strokeWidth={1.5} />
+            <span className={cx('flex-1 text-left font-semibold', F.texte, grand ? 'text-title' : 'text-body')}>{t}</span>
             {corrige && i === bonne && <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-title font-bold text-success" aria-label="bonne réponse">✓</span>}
             <span className="sr-only">({F.nom})</span>
           </>

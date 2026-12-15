@@ -30,6 +30,7 @@
  *                                                            "corrige": false, "note10": 7 }
  *                                                          enregistre ce que Claude a lu sur une copie
  *   node outils/taleem.mjs fiche-statut <fiche> faite|archivee
+ *   node outils/taleem.mjs image <recherche> [--n 8]      photos libres (Wikimedia Commons) pour le quiz
  *   node outils/taleem.mjs quiz <questions.json> [--creneau g1|g2|g3|tous]
  *                                                          dépose des questions du quiz en direct (skill taleem-quiz)
  *   node outils/taleem.mjs pouls ["ce que fait le Mac"]
@@ -374,6 +375,32 @@ const commandes = {
     const [copie, fichier] = o._
     const qualite = o.qualite ? JSON.parse(lire(o.qualite)) : undefined
     afficher(await appel(`/agent/copies/${copie}/analyse`, json('PUT', { analyse: lire(fichier), fiche_id: o.fiche, qualite })))
+  },
+
+  /**
+   * Des photos libres pour une question du quiz, cherchées sur Wikimedia Commons (licences
+   * CC BY, CC BY-SA, CC0, domaine public) : adresse de la vignette, auteur, licence, page.
+   */
+  async image(o) {
+    const recherche = o._.join(' ')
+    if (!recherche) throw new Error('usage : image <recherche> [--n 8]')
+    const url = 'https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({
+      action: 'query', format: 'json', generator: 'search', gsrnamespace: '6', gsrsearch: `${recherche} filetype:bitmap`,
+      gsrlimit: String(Number(o.n) || 8), prop: 'imageinfo', iiprop: 'url|extmetadata|mime|size', iiurlwidth: '800',
+    })
+    let d = null
+    for (let essai = 0; essai < 4 && !d?.query; essai++) {
+      if (essai) await new Promise(r => setTimeout(r, 2000 * essai))
+      d = await (await fetch(url, { headers: { 'user-agent': 'Taleem/1.0 (aide aux devoirs, association)' } })).json().catch(() => null)
+    }
+    if (!d?.query) return afficher({ erreur: d?.error?.info ?? 'Wikimedia Commons ne répond pas, réessaie plus tard.' })
+    const libre = l => /^(CC BY|CC0|Public domain|PD)/i.test(l)
+    const texteSeul = h => String(h ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+    afficher(Object.values(d.query.pages).map(p => {
+      const i = p.imageinfo?.[0] ?? {}, m = i.extmetadata ?? {}
+      return { titre: p.title, url: String(i.thumburl ?? '').split('?')[0], largeur: i.thumbwidth, hauteur: i.thumbheight, mime: i.mime,
+        licence: m.LicenseShortName?.value ?? '', auteur: texteSeul(m.Artist?.value).slice(0, 80), description: texteSeul(m.ImageDescription?.value).slice(0, 200), page: i.descriptionurl }
+    }).filter(x => x.url && /jpeg|png/.test(x.mime) && libre(x.licence)))
   },
 
   async quiz(o) {
