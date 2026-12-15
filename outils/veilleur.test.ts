@@ -172,3 +172,18 @@ describe('economieJusqua (quota de la semaine)', () => {
     expect(economieJusqua(undefined)).toBe(0)
   })
 })
+
+// @ts-expect-error module JavaScript sans types
+import { formeImposee, formesDeJeux } from './veilleur.mjs'
+describe('formeImposee (mini-jeux variés)', () => {
+  it('lit une vingtaine de formes dans latex/jeux.md', () => {
+    const f = formesDeJeux()
+    expect(f.length).toBeGreaterThanOrEqual(20)
+    expect(f).toContain('Mots croisés')
+    expect(f).toContain('Sudoku des calculs')
+  })
+  it('écarte les formes des derniers mini-jeux de l’élève', () => {
+    const ctx = { fiches: [{ type: 'jeu', sources: JSON.stringify([{ format: 'jeu: Code secret' }]) }] }
+    for (let i = 0; i < 30; i++) expect(formeImposee(ctx, ['Code secret', 'Mots croisés'])).toBe('Mots croisés')
+  })
+})

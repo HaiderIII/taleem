@@ -18,5 +18,19 @@ Le corrigé donne la solution.
 | Course aux étoiles | révision de plusieurs notions | 10 défis de difficulté croissante, chaque défi réussi rapporte des étoiles à colorier. |
 | Enquête | lecture, logique, calcul | une petite histoire et des indices à calculer ou à lire pour trouver le coupable. |
 | Vrai ou faux express | règles, définitions | 15 affirmations, on coche, on compte ses points. |
+| Sudoku des calculs | calcul, tables, conversions | grille 4×4 ou 6×6 ; certaines cases sont des calculs à faire d'abord, leur résultat est le chiffre de la case. Solution unique, vérifiée. |
+| Nombres croisés | calcul, problèmes | comme des mots croisés, avec des nombres : chaque définition est un calcul ou un petit problème. Vérifier chaque croisement. |
+| Carré magique | additions, relatifs, fractions | compléter un carré 3×3 dont lignes, colonnes et diagonales ont la même somme. |
+| Pyramide de calcul | opérations, calcul littéral | chaque brique est la somme (ou le produit) des deux du dessous ; certaines briques sont données. |
+| Escape game papier | plusieurs matières | 4 à 6 énigmes, chacune donne un chiffre du cadenas final ; l'histoire relie les énigmes. |
+| Chasse au trésor | repérage, coordonnées, cartes | un quadrillage ou une carte ; chaque bonne réponse donne la case suivante ; le trésor est sur la dernière. |
+| Jeu de l'oie de révision | plusieurs matières | plateau de 20 à 30 cases à imprimer, cartes questions numérotées, un dé ; se joue à deux. |
+| Loto, bingo | calcul mental, vocabulaire | une grille par élève, des cartes à tirer ; on coche le résultat. |
+| Memory à découper | mot et définition, calcul et résultat, date et événement | 12 à 16 cartes en paires, pointillés de découpe. |
+| L'intrus | vocabulaire, classement, sciences | des séries de 4 à 5 éléments, trouver l'intrus et dire pourquoi. |
+| Anagrammes et mots en désordre | orthographe, vocabulaire, langues | remettre les lettres dans l'ordre ; un indice par mot. |
+| Message codé | conjugaison, calcul, anglais | un alphabet chiffré (César, symboles) : décoder une phrase, puis en coder une. |
+| Qui suis-je ? | histoire, sciences, géographie, grammaire | 3 indices par devinette, du plus difficile au plus facile ; moins d'indices, plus de points. |
+| Le bon chemin | toutes les notions | une suite de questions où chaque réponse dit vers quelle case aller (A ou B) ; un seul chemin mène à l'arrivée. |
 
-Varier d'une fois à l'autre (regarder les fiches déjà faites dans le contexte).
+Varier d'une fois à l'autre : le veilleur impose la forme d'un mini-jeu sans notion (« Forme imposée »), tirée parmi celles que l'élève n'a pas eues récemment. Noter dans `sources.json` le `format` « jeu: <nom du jeu> » (le nom exact de cette liste) : c'est ce qui permet la rotation.
