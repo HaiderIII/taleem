@@ -59,8 +59,8 @@ export default function QuizEcran() {
   const Icone = ICONE_THEME[theme]
 
   return (
-    <div className="flex h-[100dvh] flex-col overflow-hidden bg-bg px-[3vw] py-[2vh]">
-      <div className="mb-[1.5vh] flex shrink-0 items-center gap-4 text-body-sm">
+    <div className={cx('flex h-[100dvh] flex-col bg-bg px-[3vw] py-[2vh]', p.statut === 'attente' ? 'overflow-y-auto md:overflow-hidden' : 'overflow-hidden')}>
+      <div className="mb-[1.5vh] flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-body-sm">
         <Link to="/quiz" className="font-semibold text-accent">← Jeux</Link>
         <span className="text-muted">Quiz{p.creneau && estCreneau(p.creneau) ? ` · ${CRENEAUX[p.creneau].label}` : ''} · code <b className="font-mono text-ink">{p.code}</b></span>
         <span className="ml-auto" />
@@ -70,13 +70,14 @@ export default function QuizEcran() {
       {erreur && <Erreur>{erreur}</Erreur>}
 
       {p.statut === 'attente' && (
-        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,auto)_1fr] items-center gap-[4vw]">
-          <div className="flex h-full min-h-0 flex-col items-center justify-center">
-            <div className="aspect-square h-[58vh] max-h-full rounded-2xl border border-line/15 bg-white p-[1.5vh] [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} aria-label="QR code pour rejoindre" />
-            <p className="mt-[1.5vh] text-body text-muted">Scanne, ou va sur <b className="text-ink">{location.host}/jouer</b></p>
+        <div className="grid gap-6 md:min-h-0 md:flex-1 md:grid-cols-[minmax(0,auto)_1fr] md:items-center md:gap-[4vw]">
+          {/* Sur un téléphone en hauteur, tout s'empile et défile ; sur grand écran, côte à côte. */}
+          <div className="flex flex-col items-center justify-center md:h-full md:min-h-0">
+            <div className="aspect-square w-[min(58vh,72vw)] rounded-2xl border border-line/15 bg-white p-[1.5vh] md:max-h-full [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} aria-label="QR code pour rejoindre" />
+            <p className="mt-[1.5vh] break-all text-center text-body text-muted">Scanne, ou va sur <b className="text-ink">{location.host}/jouer</b></p>
             <p className="font-mono text-[6vh] font-bold leading-none tracking-[.25em] text-ink">{p.code}</p>
           </div>
-          <div className="min-h-0 self-stretch overflow-y-auto py-[2vh]">
+          <div className="md:min-h-0 md:self-stretch md:overflow-y-auto md:py-[2vh]">
             <h1 className="mb-[2vh] text-[4vh] font-semibold text-ink">{p.scores.length} téléphone{p.scores.length > 1 ? 's' : ''}</h1>
             <ul className="mb-[3vh] flex flex-wrap gap-2">
               {p.scores.map(s => <li key={s.jeton} className="flex items-center gap-2 rounded-full bg-sunken py-1 pl-1 pr-3 text-body font-semibold text-ink"><AvatarJeu avatar={s.avatar} taille={40} />{s.noms} {[...new Set(s.classes)].map(c => <ClasseChip key={c} classe={c} />)}</li>)}
