@@ -42,9 +42,9 @@
   \LoadClass[11pt]{article}
 \fi
 
-% Marge du haut de 18 mm : à partir de la feuille 2, le QR code de la feuille va en haut à
+% Marge du haut de 21 mm : à partir de la feuille 2, le QR code de la feuille va en haut à
 % droite (outils/codefiche.mjs) ; sur la feuille 1, il est dans le cadre d'en-tête.
-\RequirePackage[a4paper, margin=16mm, top=18mm, bottom=16mm]{geometry}
+\RequirePackage[a4paper, margin=16mm, top=21mm, bottom=16mm]{geometry}
 \RequirePackage{fontspec}
 \RequirePackage{polyglossia}
 \setdefaultlanguage{french}
@@ -107,10 +107,10 @@
 \newcommand{\fiche}[4]{%
   \thispagestyle{fancy}%
   \noindent\begin{tikzpicture}
-    % À droite du cadre, un carré blanc de 18 mm reçoit le QR code de la fiche, apposé à la
+    % À droite du cadre, un carré blanc de 22 mm reçoit le QR code de la fiche, apposé à la
     % publication (outils/codefiche.mjs) : ne rien y mettre.
     \node[anchor=north west, fill=pale, rounded corners=6pt, inner xsep=10pt, inner ysep=8pt,
-          text width=\linewidth-20pt-22mm, minimum height=24mm] (t) at (0,0) {%
+          text width=\linewidth-20pt-26mm, minimum height=28mm] (t) at (0,0) {%
         {\small\bfseries\color{fort}#4 · #2\hfill\mdseries\color{encre}Date : \rule{30mm}{0.4pt}}\\[4pt]
         {\Large\bfseries\color{encre}#3}\\[3pt]
         \if@corrige
@@ -119,8 +119,8 @@
           {\large Prénom : \textbf{#1}}
         \fi};
     \fill[fort] ([yshift=-4pt]t.north west) rectangle ([xshift=4pt, yshift=4pt]t.south west);
-    \fill[pale, rounded corners=6pt] ($(t.north east)+(-8pt,0)$) rectangle ($(t.south east)+(22mm,0)$);
-    \fill[white, rounded corners=3pt] ($(t.north east)+(1mm,-3mm)$) rectangle ($(t.north east)+(19mm,-21mm)$);
+    \fill[pale, rounded corners=6pt] ($(t.north east)+(-8pt,0)$) rectangle ($(t.south east)+(26mm,0)$);
+    \fill[white, rounded corners=3pt] ($(t.north east)+(1mm,-3mm)$) rectangle ($(t.north east)+(23mm,-25mm)$);
   \end{tikzpicture}\par\vspace{8pt}%
 }
 
