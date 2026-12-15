@@ -18,6 +18,14 @@ export const estTheme = (t: unknown): t is Theme => typeof t === 'string' && t i
 export interface Repartition { cours: number; islam: number; culture: number }
 export const PARTIE: Repartition = { cours: 5, islam: 5, culture: 5 }
 export const QUESTIONS_PAR_PARTIE = PARTIE.cours + PARTIE.islam + PARTIE.culture
+/** Les longueurs proposées au bénévole, et celle par défaut. */
+export const LONGUEURS = [15, 20, 30] as const
+export const LONGUEUR_DEFAUT = 20
+/** Les trois groupes à parts égales ; le reste va au cours, puis à la culture (20 → 7, 7, 6). */
+export function repartition(n: number): Repartition {
+  const base = Math.floor(n / 3), reste = n % 3
+  return { cours: base + (reste > 0 ? 1 : 0), culture: base + (reste > 1 ? 1 : 0), islam: base }
+}
 export const DUREE_QUESTION_S = 20
 
 export interface QuestionBanque { id: string; classe: string; matiere: string; theme?: string; jouee: number; jouee_le?: string | null }

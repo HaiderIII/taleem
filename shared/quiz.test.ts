@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { choisirQuestions, classer, niveauMoyen, pointsReponse } from './quiz'
+import { choisirQuestions, classer, niveauMoyen, pointsReponse, repartition } from './quiz'
 
 describe('quiz en direct', () => {
   it('donne 500 points à une bonne réponse, plus jusqu’à 500 selon sa vitesse', () => {
@@ -41,5 +41,10 @@ describe('quiz en direct', () => {
   })
   it('classe avec des ex aequo', () => {
     expect(classer([{ points: 5 }, { points: 9 }, { points: 5 }]).map(x => x.rang)).toEqual([1, 2, 2])
+  })
+  it('partage la partie en trois groupes égaux', () => {
+    expect(repartition(15)).toEqual({ cours: 5, culture: 5, islam: 5 })
+    expect(repartition(20)).toEqual({ cours: 7, culture: 7, islam: 6 })
+    expect(repartition(30)).toEqual({ cours: 10, culture: 10, islam: 10 })
   })
 })
