@@ -22,8 +22,9 @@ la classe visée).
 
 ## 2. Combien, de quels thèmes
 
-Une partie (15, 20 ou 30 questions) a trois parts égales : cours, culture de l'islam,
-culture générale ou sport, mélangées. Écrire donc **15 questions de chaque** par passage (45 en tout) :
+Une partie (15, 20 ou 30 questions) a au plus 4 questions de culture de l'islam ; le reste
+se partage entre le cours et la culture générale ou le sport, mélangés. Écrire donc par passage **20 de cours, 20 de culture générale ou de sport et 8 de culture
+de l'islam** :
 
 - **Culture de l'islam** (`theme: "islam"`) : voir la partie 4.
 - **Cours** (`theme: "cours"`, `matiere` : maths, francais, histoire, svt, physique,

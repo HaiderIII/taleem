@@ -42,9 +42,9 @@ describe('quiz en direct', () => {
   it('classe avec des ex aequo', () => {
     expect(classer([{ points: 5 }, { points: 9 }, { points: 5 }]).map(x => x.rang)).toEqual([1, 2, 2])
   })
-  it('partage la partie en trois groupes égaux', () => {
-    expect(repartition(15)).toEqual({ cours: 5, culture: 5, islam: 5 })
-    expect(repartition(20)).toEqual({ cours: 7, culture: 7, islam: 6 })
-    expect(repartition(30)).toEqual({ cours: 10, culture: 10, islam: 10 })
+  it('plafonne l’islam à 4 et partage le reste entre cours et culture', () => {
+    expect(repartition(15)).toEqual({ cours: 6, culture: 5, islam: 4 })
+    expect(repartition(20)).toEqual({ cours: 8, culture: 8, islam: 4 })
+    expect(repartition(30)).toEqual({ cours: 13, culture: 13, islam: 4 })
   })
 })
