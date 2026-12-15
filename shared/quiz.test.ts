@@ -49,11 +49,18 @@ describe('quiz en direct', () => {
   })
 })
 
-import { avatarHasard, lireAvatar } from './avatars'
+import { avatarHasard, ecrireAvatar, lireAvatar } from './avatars'
 describe('avatars du quiz', () => {
   it('lit et refuse', () => {
-    expect(lireAvatar('lion+couronne')).toEqual({ animal: 'lion', accessoire: 'couronne' })
+    expect(lireAvatar('lion+couronne')).toEqual({ animal: 'lion', tete: 'couronne', yeux: null, cou: null })
     expect(lireAvatar('cochon')).toBeNull()
+    expect(lireAvatar('lion+toString')).toEqual({ animal: 'lion', tete: null, yeux: null, cou: null })
+  })
+  it('une chose par place, dans l’ordre tête, yeux, cou', () => {
+    const a = lireAvatar('chat+noeud+lunettes+couronne+bonnet+inconnu')!
+    expect(a).toEqual({ animal: 'chat', tete: 'couronne', yeux: 'lunettes', cou: 'noeud' })
+    expect(ecrireAvatar(a)).toBe('chat+couronne+lunettes+noeud')
+    for (let i = 0; i < 50; i++) { const v = avatarHasard(); expect(ecrireAvatar(lireAvatar(v)!)).toBe(v) }
   })
   it('évite les animaux déjà pris', () => {
     const pris = ['lion', 'chat+couronne']

@@ -149,7 +149,6 @@ function Cadre({ children, haut }: { children: React.ReactNode; haut?: React.Rea
     <main className="mx-auto flex min-h-screen max-w-md flex-col px-5 py-6">
       {haut && <div className="mb-6">{haut}</div>}
       <div className="flex-1">{children}</div>
-      <p className="mt-8 text-center text-micro text-muted">Images : OpenMoji, CC BY-SA 4.0</p>
     </main>
   )
 }

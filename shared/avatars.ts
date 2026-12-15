@@ -1,43 +1,58 @@
 /**
- * Les images de profil du quiz : un animal et un accessoire, dessins OpenMoji (CC BY-SA 4.0,
- * public/avatars). Pas de cochon ni de chien, pour ne gêner personne.
- * Une valeur s'écrit « lion » ou « lion+couronne ».
+ * Les images de profil du quiz : un animal dessiné pour Taleem (src/components/avatarDessins.tsx)
+ * et jusqu'à trois accessoires, un par place (tête, yeux, cou). Pas de cochon ni de chien,
+ * pour ne gêner personne. Une valeur s'écrit « lion », « lion+couronne » ou
+ * « lion+couronne+lunettes+noeud ».
  */
 export const ANIMAUX = {
-  lion: { nom: 'Lion', fichier: '1F981' }, chat: { nom: 'Chat', fichier: '1F431' }, pingouin: { nom: 'Pingouin', fichier: '1F427' },
-  panda: { nom: 'Panda', fichier: '1F43C' }, renard: { nom: 'Renard', fichier: '1F98A' }, hibou: { nom: 'Hibou', fichier: '1F989' },
-  lapin: { nom: 'Lapin', fichier: '1F430' }, ours: { nom: 'Ours', fichier: '1F43B' }, tigre: { nom: 'Tigre', fichier: '1F42F' },
-  koala: { nom: 'Koala', fichier: '1F428' }, grenouille: { nom: 'Grenouille', fichier: '1F438' }, licorne: { nom: 'Licorne', fichier: '1F984' },
-  singe: { nom: 'Singe', fichier: '1F435' }, vache: { nom: 'Vache', fichier: '1F42E' }, cheval: { nom: 'Cheval', fichier: '1F434' },
-  souris: { nom: 'Souris', fichier: '1F42D' }, poussin: { nom: 'Poussin', fichier: '1F425' },
+  lion: { nom: 'Lion' }, chat: { nom: 'Chat' }, pingouin: { nom: 'Pingouin' },
+  panda: { nom: 'Panda' }, renard: { nom: 'Renard' }, hibou: { nom: 'Hibou' },
+  lapin: { nom: 'Lapin' }, ours: { nom: 'Ours' }, tigre: { nom: 'Tigre' },
+  koala: { nom: 'Koala' }, grenouille: { nom: 'Grenouille' }, licorne: { nom: 'Licorne' },
+  singe: { nom: 'Singe' }, vache: { nom: 'Vache' }, cheval: { nom: 'Cheval' },
+  souris: { nom: 'Souris' }, poussin: { nom: 'Poussin' },
 } as const
 export type Animal = keyof typeof ANIMAUX
 
-/** Les accessoires : où les poser sur le dessin (en % de la case). */
+export const PLACES = { tete: 'Sur la tête', yeux: 'Sur les yeux', cou: 'Autour du cou' } as const
+export type Place = keyof typeof PLACES
+
 export const ACCESSOIRES = {
-  couronne:   { nom: 'Couronne', fichier: '1F451', place: 'chapeau' },
-  casquette:  { nom: 'Casquette', fichier: '1F9E2', place: 'chapeau' },
-  diplome:    { nom: 'Chapeau de diplômé', fichier: '1F393', place: 'chapeau' },
-  hautforme:  { nom: 'Haut-de-forme', fichier: '1F3A9', place: 'chapeau' },
-  lunettes:   { nom: 'Lunettes de soleil', fichier: '1F576', place: 'yeux' },
-  noeud:      { nom: 'Nœud', fichier: '1F380', place: 'cou' },
-} as const
+  couronne:  { nom: 'Couronne', place: 'tete' },
+  hautforme: { nom: 'Haut-de-forme', place: 'tete' },
+  diplome:   { nom: 'Chapeau de diplômé', place: 'tete' },
+  casquette: { nom: 'Casquette', place: 'tete' },
+  bonnet:    { nom: 'Bonnet', place: 'tete' },
+  casque:    { nom: 'Casque audio', place: 'tete' },
+  lunettes:  { nom: 'Lunettes de soleil', place: 'yeux' },
+  rondes:    { nom: 'Lunettes rondes', place: 'yeux' },
+  noeud:     { nom: 'Nœud papillon', place: 'cou' },
+  echarpe:   { nom: 'Écharpe', place: 'cou' },
+  medaille:  { nom: 'Médaille', place: 'cou' },
+} as const satisfies Record<string, { nom: string; place: Place }>
 export type Accessoire = keyof typeof ACCESSOIRES
 
-export interface Avatar { animal: Animal; accessoire: Accessoire | null }
+export type Avatar = { animal: Animal } & Record<Place, Accessoire | null>
 
+const estAccessoire = (x: string): x is Accessoire => Object.prototype.hasOwnProperty.call(ACCESSOIRES, x)
+
+/** Lit une valeur ; un accessoire inconnu ou une place déjà prise est ignoré. */
 export function lireAvatar(v: unknown): Avatar | null {
-  const [a, b] = String(v ?? '').split('+')
-  if (!(a in ANIMAUX)) return null
-  return { animal: a as Animal, accessoire: b && b in ACCESSOIRES ? b as Accessoire : null }
+  const [a, ...reste] = String(v ?? '').split('+')
+  if (!Object.prototype.hasOwnProperty.call(ANIMAUX, a)) return null
+  const r: Avatar = { animal: a as Animal, tete: null, yeux: null, cou: null }
+  for (const x of reste) if (estAccessoire(x) && !r[ACCESSOIRES[x].place]) r[ACCESSOIRES[x].place] = x
+  return r
 }
-export const ecrireAvatar = (a: Avatar) => a.accessoire ? `${a.animal}+${a.accessoire}` : a.animal
+export const ecrireAvatar = (a: Avatar) => [a.animal, a.tete, a.yeux, a.cou].filter(Boolean).join('+')
 
-/** Un avatar au hasard, d'un animal pas encore pris dans la partie si possible ; un accessoire une fois sur deux. */
+export const accessoiresDe = (p: Place) => (Object.keys(ACCESSOIRES) as Accessoire[]).filter(x => ACCESSOIRES[x].place === p)
+
+/** Un avatar au hasard, d'un animal pas encore pris dans la partie si possible, avec quelques accessoires. */
 export function avatarHasard(pris: string[] = [], hasard = Math.random): string {
   const dejaAnimaux = new Set(pris.map(p => p.split('+')[0]))
   const libres = (Object.keys(ANIMAUX) as Animal[]).filter(a => !dejaAnimaux.has(a))
   const l = libres.length ? libres : Object.keys(ANIMAUX) as Animal[]
-  const acc = Object.keys(ACCESSOIRES) as Accessoire[]
-  return ecrireAvatar({ animal: l[Math.floor(hasard() * l.length)], accessoire: hasard() < 0.5 ? acc[Math.floor(hasard() * acc.length)] : null })
+  const un = (p: Place, chance: number) => { const c = accessoiresDe(p); return hasard() < chance ? c[Math.floor(hasard() * c.length)] : null }
+  return ecrireAvatar({ animal: l[Math.floor(hasard() * l.length)], tete: un('tete', 0.5), yeux: un('yeux', 0.25), cou: un('cou', 0.3) })
 }
