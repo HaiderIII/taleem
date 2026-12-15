@@ -1,0 +1,101 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Gamepad2 } from 'lucide-react'
+import { Block, Button, Chargement, Erreur, Page, PageHeader, Row, Tabs, Vide, cx, useTabParam } from '../components/ui'
+import { ClasseChip } from '../components/Teintes'
+import { api } from '../lib/api'
+import { dateCourte } from '../lib/dates'
+import { useDonnees } from '../lib/useDonnees'
+import { nomEleve } from '../lib/types'
+import { CLASSES, CRENEAUX, lireCreneaux, type Creneau } from '../../shared/scolaire'
+
+interface Total { eleve_id: string; prenom: string; initiale: string; classe: string; creneau: string | null; parties: number; points: number; justes: number; rang: number }
+interface ReponseQuiz {
+  banque: { classe: string; n: number; neuves: number }[]
+  sessions: { id: string; code: string; creneau: string | null; statut: string; cree_le: string; par: string; joueurs: number }[]
+  totaux: Total[]; a_preparer: string[]
+}
+const ONGLETS = ['jouer', 'classement', 'parties'] as const
+type Choix = Creneau | 'tous'
+const nomCreneau = (c: string | null) => c && c in CRENEAUX ? CRENEAUX[c as Creneau].label : 'Tous les créneaux'
+
+/** Le quiz en direct : lancer une partie par créneau, la banque de questions, les classements. */
+export default function Quiz() {
+  const [onglet, setOnglet] = useTabParam<typeof ONGLETS[number]>('jouer', ONGLETS)
+  const { donnees: d, erreur, recharger } = useDonnees<ReponseQuiz>('/quiz')
+  const [creneau, setCreneau] = useState<Choix>('g1')
+  const [envoi, setEnvoi] = useState(false)
+  const [message, setMessage] = useState<string | null>(null)
+  const naviguer = useNavigate()
+  const puce = (actif: boolean) => cx('min-h-[44px] rounded-lg border-2 px-3 text-body-sm font-semibold transition-colors duration-court', actif ? 'border-accent bg-accent/10 text-accent' : 'border-line/20 bg-card text-muted')
+  const Creneaux = ({ avecTous = true }: { avecTous?: boolean }) => (
+    <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Créneau">
+      {([...Object.keys(CRENEAUX), ...(avecTous ? ['tous'] : [])] as Choix[]).map(c => (
+        <button key={c} type="button" aria-pressed={creneau === c} className={puce(creneau === c)} onClick={() => setCreneau(c)}>{c === 'tous' ? 'Tous' : CRENEAUX[c].label}</button>
+      ))}
+    </div>
+  )
+
+  return (
+    <Page>
+      <PageHeader section="quiz" subtitle="Les élèves jouent sur leur téléphone en scannant le QR code. Les questions suivent leurs classes, et les bonnes réponses comptent dans les points." />
+      <Tabs value={onglet} onChange={setOnglet} tabs={[{ id: 'jouer', label: 'Jouer' }, { id: 'classement', label: 'Classement' }, { id: 'parties', label: 'Parties' }]} />
+      {erreur && <Erreur>{erreur}</Erreur>}
+      {!d ? <Chargement /> : onglet === 'jouer' ? (
+        <>
+          <Block title="Lancer une partie">
+            <Creneaux />
+            <Button variant="primary" disabled={envoi} onClick={async () => {
+              setEnvoi(true)
+              try { const r = await api.post<{ id: string }>('/quiz/sessions', { creneau: creneau === 'tous' ? null : creneau }); naviguer(`/quiz/${r.id}`) }
+              catch (e) { setMessage((e as Error).message); setEnvoi(false) }
+            }}><Gamepad2 size={18} aria-hidden /> Lancer le quiz</Button>
+            <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom. 10 questions de 20 secondes.</p>
+          </Block>
+          <Block title="Les questions prêtes" aside={`${d.banque.reduce((s, b) => s + b.n, 0)} en tout`}>
+            {d.banque.length ? (
+              <ul className="mb-4 flex flex-wrap gap-2">
+                {[...d.banque].sort((a, b) => CLASSES.indexOf(a.classe as never) - CLASSES.indexOf(b.classe as never)).map(b => (
+                  <li key={b.classe} className="rounded-full bg-sunken px-3 py-1 text-body-sm text-ink">{b.classe} <b>{b.n}</b>{b.neuves < b.n && <span className="text-muted"> ({b.neuves} jamais posées)</span>}</li>
+                ))}
+              </ul>
+            ) : <p className="mb-4 text-body text-muted">Aucune question pour l’instant.</p>}
+            <p className="mb-3 text-body-sm text-muted">Le Mac fait écrire par Claude une trentaine de questions pour les classes du créneau, d’après la bibliothèque, dans toutes leurs matières. Un seul passage, qui compte sur l’abonnement : à demander quand il en manque.</p>
+            <Button disabled={envoi || d.a_preparer.includes(creneau)} onClick={async () => {
+              await api.post('/quiz/preparer', { creneau }); setMessage(`Demandé au Mac pour ${nomCreneau(creneau === 'tous' ? null : creneau)}.`); void recharger()
+            }}>{d.a_preparer.includes(creneau) ? 'Déjà demandé, le Mac s’en occupe' : `Préparer des questions (${creneau === 'tous' ? 'tous' : CRENEAUX[creneau].label})`}</Button>
+            {message && <p className="mt-2 text-body-sm text-success" aria-live="polite">{message}</p>}
+          </Block>
+        </>
+      ) : onglet === 'classement' ? (
+        <>
+          <Creneaux />
+          {(() => {
+            const l = d.totaux.filter(t => creneau === 'tous' || lireCreneaux(t.creneau).includes(creneau))
+            const rangs = l.map(t => l.findIndex(x => x.points === t.points) + 1)
+            return !l.length ? <Vide>Pas encore de partie jouée.</Vide> : (
+              <ol className="divide-y divide-line/10">
+                {l.map((t, i) => (
+                  <li key={t.eleve_id}>
+                    <Row to={`/eleves/${t.eleve_id}`} label={nomEleve(t)} icon={<span className="w-7 text-right font-semibold tabular-nums text-muted">{rangs[i]}</span>}
+                      detail={<span className="flex items-center gap-2"><ClasseChip classe={t.classe} /> {t.parties} partie{t.parties > 1 ? 's' : ''} · {t.justes} bonnes réponses</span>}
+                      value={<span className="font-semibold tabular-nums text-ink">{t.points}</span>} />
+                  </li>
+                ))}
+              </ol>
+            )
+          })()}
+        </>
+      ) : (
+        !d.sessions.length ? <Vide>Aucune partie pour l’instant.</Vide> : (
+          <ul className="divide-y divide-line/10">
+            {d.sessions.map(s => (
+              <li key={s.id}><Row to={`/quiz/${s.id}`} label={`${dateCourte(s.cree_le.slice(0, 10))} · ${nomCreneau(s.creneau)}`}
+                detail={`${s.joueurs} joueur${s.joueurs > 1 ? 's' : ''} · lancée par ${s.par}`} value={s.statut === 'fin' ? 'Classement' : 'En cours'} /></li>
+            ))}
+          </ul>
+        )
+      )}
+    </Page>
+  )
+}

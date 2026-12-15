@@ -461,6 +461,22 @@ async function lireCopies(c) {
   await noter('copies', debut, resultat)
 }
 
+/** Des questions pour le quiz en direct, demandées par un bénévole (« Préparer des questions »). */
+async function preparerQuiz(creneau) {
+  const debut = Date.now()
+  const dossier = `travail/quiz-${creneau}-${debut}`
+  mkdirSync(join(racine, dossier), { recursive: true })
+  const ctx = await appel(`/agent/quiz/contexte${creneau === 'tous' ? '' : `?creneau=${creneau}`}`)
+  writeFileSync(join(racine, dossier, 'contexte-quiz.json'), JSON.stringify(ctx, null, 2))
+  const resultat = await claude(
+    `Écris des questions pour le quiz en direct de Taleem en suivant .claude/skills/taleem-quiz/SKILL.md, ` +
+    `pour le créneau ${creneau}. Tout est dans ${dossier}/contexte-quiz.json. Travaille dans ${dossier}/ et dépose avec ` +
+    `node outils/taleem.mjs quiz ${dossier}/questions.json --creneau ${creneau}. Termine par une ligne de résumé.`,
+    `questions du quiz (${creneau})`, undefined, MODELES.fiche, debut,
+  )
+  await noter('quiz', debut, resultat)
+}
+
 /** Les formes de mini-jeux : la première colonne du tableau de latex/jeux.md. */
 export function formesDeJeux(texte = readFileSync(join(racine, 'latex', 'jeux.md'), 'utf8')) {
   return texte.split('\n').filter(l => /^\|\s*[^|-]/.test(l)).map(l => l.split('|')[1].trim()).filter(n => n && n !== 'Jeu')
@@ -571,6 +587,11 @@ async function tour() {
   const places = EN_MEME_TEMPS - demandes - tachesDeFond()
   for (const d of aLancer(t.demandes, clesOccupees(), places)) {
     void lancer(`demande:${d.id}|eleve:${d.eleve_id}`, `fiche pour ${d.prenom}`, () => traiterDemande(d))
+  }
+  // Des questions de quiz demandées par un bénévole : comme une demande, une à la fois.
+  const quiz = (t.quiz ?? []).find(cr => !enCours.has(`quiz:${cr}`))
+  if (quiz && !estLaSeance() && EN_MEME_TEMPS - demandes - tachesDeFond() > 0 && ![...enCours.keys()].some(k => k.startsWith('quiz:'))) {
+    void lancer(`quiz:${quiz}`, `questions du quiz (${quiz})`, () => preparerQuiz(quiz))
   }
   // Le reste, un à la fois, seulement quand aucune demande n'attend ni ne tourne.
   if (t.demandes.length || enCours.size) return

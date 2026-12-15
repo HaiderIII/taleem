@@ -15,6 +15,9 @@ import Ressources from './pages/Ressources'
 import Stats from './pages/Stats'
 import Points from './pages/Points'
 import PhotoFiche from './pages/PhotoFiche'
+import Quiz from './pages/Quiz'
+import QuizEcran from './pages/QuizEcran'
+import Jouer from './pages/Jouer'
 import { Page, Vide } from './components/ui'
 
 export default function App() {
@@ -22,11 +25,15 @@ export default function App() {
     <SessionProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="jouer/:code" element={<Jouer />} />
+          <Route path="jouer" element={<Jouer />} />
           <Route element={<Layout />}>
             <Route index element={<Jour />} />
             <Route path="presences" element={<Presences />} />
             <Route path="comportement" element={<Comportement />} />
 <Route path="points" element={<Points />} />
+<Route path="quiz" element={<Quiz />} />
+<Route path="quiz/:id" element={<QuizEcran />} />
 <Route path="f" element={<PhotoFiche />} />
 <Route path="f/:code" element={<PhotoFiche />} />
             <Route path="eleves" element={<Eleves />} />
