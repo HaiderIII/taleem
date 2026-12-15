@@ -30,18 +30,22 @@ export function repartition(n: number): Repartition {
 }
 export const DUREE_QUESTION_S = 20
 
-export interface QuestionBanque { id: string; classe: string; matiere: string; theme?: string; jouee: number; jouee_le?: string | null }
+export interface QuestionBanque { id: string; classe: string; matiere: string; theme?: string; notion?: string; jouee: number; jouee_le?: string | null }
 
 /** Une bonne réponse vaut 500 points, plus un bonus de rapidité jusqu'à 500 (1000 tout de suite, 500 à la fin) ; 0 si faux. */
 export const POINTS_BONNE = 500
 export const BONUS_RAPIDITE = 500
+const rangClasse = (c: string) => CLASSES.indexOf(c as Classe)
+
+/** Bonus d'une bonne réponse à une question d'une classe au-dessus de la sienne. */
+export const BONUS_NIVEAU = 250
+export const auDessus = (classeQuestion: string, classeEleve: string) => rangClasse(classeQuestion) > rangClasse(classeEleve) && rangClasse(classeEleve) >= 0
 export function pointsReponse(juste: boolean, ms: number, dureeS = DUREE_QUESTION_S) {
   if (!juste) return 0
   const t = Math.min(1, Math.max(0, ms / (dureeS * 1000)))
   return POINTS_BONNE + Math.round(BONUS_RAPIDITE * (1 - t))
 }
 
-const rangClasse = (c: string) => CLASSES.indexOf(c as Classe)
 
 /** Le niveau moyen des joueurs (rang dans CLASSES), arrondi. */
 export function niveauMoyen(classes: string[]) {
@@ -59,7 +63,9 @@ const groupe = (q: QuestionBanque): keyof Repartition =>
  * moins posées d'abord. Puis l'ordre est bien mélangé : les groupes alternent dans un ordre
  * tiré au hasard, jamais deux questions du même groupe ni de la même matière d'affilée.
  */
-export function choisirQuestions(banque: QuestionBanque[], classes: string[], nb: Repartition = PARTIE, hasard = Math.random): string[] {
+export function choisirQuestions(banque: QuestionBanque[], classes: string[], nb: Repartition = PARTIE, hasard = Math.random, aRevoir: string[] = []): string[] {
+  // Les notions ratées récemment par les joueurs passent devant (répétition espacée).
+  const revoir = new Set(aRevoir.map(x => x.toLowerCase()))
   const cible = niveauMoyen(classes)
   if (cible < 0 || !banque.length) return []
   const usure = (q: QuestionBanque) => q.jouee * 1e13 + (q.jouee_le ? Date.parse(q.jouee_le) : 0)
@@ -71,7 +77,7 @@ export function choisirQuestions(banque: QuestionBanque[], classes: string[], nb
       const recentes = out.slice(-2).map(q => q.matiere)
       const libres = banque.filter(q => !prises.has(q.id) && rangClasse(q.classe) >= 0 && groupe(q) === g)
       if (!libres.length) break
-      const cout = (q: QuestionBanque) => distance(q) + (recentes.includes(q.matiere) ? 2 : 0) + hasard() * 0.5
+      const cout = (q: QuestionBanque) => distance(q) + (recentes.includes(q.matiere) ? 2 : 0) + hasard() * 0.5 - (q.notion && revoir.has(q.notion.toLowerCase()) ? 3 : 0)
       const q = libres.sort((a, b) => cout(a) - cout(b) || usure(a) - usure(b))[0]
       prises.add(q.id); out.push(q)
     }

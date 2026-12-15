@@ -28,7 +28,9 @@ de l'islam** :
 
 - **Culture de l'islam** (`theme: "islam"`) : voir la partie 4.
 - **Cours** (`theme: "cours"`, `matiere` : maths, francais, histoire, svt, physique,
-  anglais…) : le programme de la classe visée, vu normalement à cette date ou les années
+  anglais…, et **`notion`** : le chapitre, nom court du programme, « Fractions », « Passé
+  composé », « La Révolution française » ; la même notion sous plusieurs formes est
+  bienvenue : la date dans une question, le personnage dans une autre) : le programme de la classe visée, vu normalement à cette date ou les années
   d'avant, d'après la bibliothèque (`node outils/ressources.mjs chercher …`, `source` :
   « <id> p. <n> »). **Seulement ce qui se répond de tête en 20 secondes** : une
   définition, une règle, du vocabulaire, une conjugaison, une date, une carte, une unité,

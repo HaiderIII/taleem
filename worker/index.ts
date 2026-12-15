@@ -16,7 +16,7 @@ import {
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
 import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
-import { DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, pointsReponse, repartition } from '../shared/quiz'
+import { BONUS_NIVEAU, auDessus, DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, pointsReponse, repartition } from '../shared/quiz'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
 import {
   calculerStats, debutPeriode, estGenre, lirePeriode, mediane, SEMAINES,
@@ -117,7 +117,7 @@ app.get('/jeu/:code', async c => {
       .bind(p.id, qid, moi.eleve_id).first<{ choix: number; juste: number; points: number; ms: number }>()
     if (q) out.question = { matiere: q.matiere, classe: q.classe, theme: q.theme, image_url: q.image_url, enonce: q.enonce, choix: JSON.parse(q.choix),
       ...(p.statut === 'correction' ? { bonne: q.bonne, explication: q.explication } : {}) }
-    out.reponse = rep ? { choix: rep.choix, ...(p.statut === 'correction' ? { juste: !!rep.juste, points: rep.points, ms: rep.ms } : {}) } : null
+    out.reponse = rep ? { choix: rep.choix, ...(p.statut === 'correction' ? { juste: !!rep.juste, points: rep.points, ms: rep.ms, bonus: !!rep.juste && !!q && !!mien && auDessus(q.classe, mien.classes[0]) } : {}) } : null
   }
   if (p.statut === 'fin') out.podium = scores.slice(0, 3).map(x => ({ noms: x.noms, avatar: x.avatar, points: x.points, rang: x.rang }))
   return c.json(out)
@@ -161,17 +161,18 @@ app.post('/jeu/:code/repondre', async c => {
   const db = c.env.DB, p = await partieDuCode(db, c.req.param('code'))
   if (!p || p.statut !== 'question' || !p.debut_q) return refus(c, 409, 'Trop tard pour cette question.')
   const b = await corpsJson(c)
-  const { results: membres } = await db.prepare('SELECT eleve_id FROM quiz_joueurs WHERE jeton = ? AND session_id = ?').bind(String(b.jeton ?? ''), p.id).all<{ eleve_id: string }>()
+  const { results: membres } = await db.prepare('SELECT j.eleve_id, e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id WHERE j.jeton = ? AND j.session_id = ?').bind(String(b.jeton ?? ''), p.id).all<{ eleve_id: string; classe: string }>()
   if (!membres.length) return refus(c, 403, 'Rejoins d’abord la partie.')
   const qid = (JSON.parse(p.questions) as string[])[p.rang]
-  const q = await db.prepare('SELECT bonne, choix FROM quiz_questions WHERE id = ?').bind(qid).first<{ bonne: number; choix: string }>()
+  const q = await db.prepare('SELECT bonne, choix, classe FROM quiz_questions WHERE id = ?').bind(qid).first<{ bonne: number; choix: string; classe: string }>()
   const choix = Number(b.choix)
   if (!q || !Number.isInteger(choix) || choix < 0 || choix >= JSON.parse(q.choix).length) return refus(c, 400, 'Réponse inconnue.')
   const ms = Date.now() - Date.parse(p.debut_q)
   if (ms > p.duree_s * 1000 + 1500) return refus(c, 409, 'Temps écoulé.')
   const juste = choix === q.bonne
   await db.batch(membres.map(m => db.prepare(`INSERT OR IGNORE INTO quiz_reponses (session_id, question_id, eleve_id, choix, juste, ms, points) VALUES (?, ?, ?, ?, ?, ?, ?)`)
-    .bind(p.id, qid, m.eleve_id, choix, juste ? 1 : 0, ms, pointsReponse(juste, ms, p.duree_s))))
+    // Une bonne réponse à une question d'une classe au-dessus de la sienne : un bonus.
+    .bind(p.id, qid, m.eleve_id, choix, juste ? 1 : 0, ms, pointsReponse(juste, ms, p.duree_s) + (juste && auDessus(q.classe, m.classe) ? BONUS_NIVEAU : 0))))
   return c.json({ ok: true })
 })
 
@@ -387,12 +388,28 @@ async function dossier(db: D1Database, id: string) {
       WHERE t.id IN (SELECT travail_id FROM copies WHERE eleve_id = ?) ORDER BY t.date DESC, t.cree_le DESC LIMIT 40`).bind(id),
     db.prepare(`SELECT l.*, ${PHOTOS_LECON_JSON} AS photos FROM lecons l WHERE l.eleve_id = ? ORDER BY l.date DESC, l.cree_le DESC LIMIT 40`).bind(id),
   ])
+  // Le quiz : seulement les questions de sa classe (le suivi), et les bonnes réponses au-dessus (bonus).
+  const { results: quiz } = await db.prepare(`SELECT q.theme, q.matiere, q.notion, q.classe, q.enonce, q.choix, q.bonne, r.juste, r.ms, s.cree_le AS date
+    FROM quiz_reponses r JOIN quiz_questions q ON q.id = r.question_id JOIN quiz_sessions s ON s.id = r.session_id
+    WHERE r.eleve_id = ? ORDER BY s.cree_le DESC LIMIT 400`).bind(id)
+    .all<{ theme: string; matiere: string; notion: string; classe: string; enonce: string; choix: string; bonne: number; juste: number; ms: number; date: string }>()
+  const aSonNiveau = quiz.filter(x => x.classe === e.classe)
   return {
     eleve: eleveJson(e),
     notions: notions.results, comportements: comportements.results, presences: presences.results,
     copies: copies.results, fiches: fiches.results, demandes: demandes.results,
     travaux: (travaux.results as Record<string, unknown>[]).map(avecEnonces),
     lecons: (lecons.results as Record<string, unknown>[]).map(avecPhotos),
+    quiz: {
+      reponses: aSonNiveau.length, justes: aSonNiveau.filter(x => x.juste).length,
+      au_dessus_justes: quiz.filter(x => x.juste && auDessus(x.classe, e.classe)).length,
+      par_theme: Object.entries(aSonNiveau.reduce((m, x) => {
+        const k = x.theme === 'cours' ? `cours:${x.matiere}` : x.theme
+        const v = m[k] ?? { n: 0, justes: 0 }; v.n++; if (x.juste) v.justes++; m[k] = v; return m
+      }, {} as Record<string, { n: number; justes: number }>)).map(([cle, v]) => ({ cle, ...v })),
+      ratees: aSonNiveau.filter(x => !x.juste).slice(0, 20).map(x => ({ date: x.date.slice(0, 10), theme: x.theme, matiere: x.matiere,
+        notion: x.notion, enonce: x.enonce, reponse: (JSON.parse(x.choix) as string[])[x.bonne] })),
+    },
   }
 }
 
@@ -841,8 +858,17 @@ app.get('/quiz/sessions/:id', async c => {
 })
 
 async function banqueQuiz(db: D1Database) {
-  return (await db.prepare('SELECT id, classe, matiere, theme, jouee, jouee_le FROM quiz_questions')
-    .all<{ id: string; classe: string; matiere: string; theme: string; jouee: number; jouee_le: string | null }>()).results
+  return (await db.prepare('SELECT id, classe, matiere, theme, notion, jouee, jouee_le FROM quiz_questions')
+    .all<{ id: string; classe: string; matiere: string; theme: string; notion: string; jouee: number; jouee_le: string | null }>()).results
+}
+/** Les notions que les joueurs ont ratées à leur niveau ces 60 derniers jours : elles reviennent, sous une autre question. */
+async function notionsARevoir(db: D1Database, sessionId: string) {
+  const { results } = await db.prepare(`SELECT DISTINCT q.notion FROM quiz_reponses r JOIN quiz_questions q ON q.id = r.question_id
+    JOIN eleves e ON e.id = r.eleve_id JOIN quiz_sessions s ON s.id = r.session_id
+    WHERE r.juste = 0 AND q.notion <> '' AND q.classe = e.classe AND s.cree_le > ?
+      AND r.eleve_id IN (SELECT eleve_id FROM quiz_joueurs WHERE session_id = ?)`)
+    .bind(new Date(Date.now() - 60 * 864e5).toISOString(), sessionId).all<{ notion: string }>()
+  return results.map(x => x.notion)
 }
 /** Les classes de la partie : les joueurs déjà là, sinon les élèves du créneau. */
 async function classesPartie(db: D1Database, p: PartieLigne) {
@@ -870,7 +896,7 @@ app.post('/quiz/sessions/:id/tirer', async c => {
   const db = c.env.DB
   const p = await db.prepare('SELECT * FROM quiz_sessions WHERE id = ?').bind(c.req.param('id')).first<PartieLigne>()
   if (!p || p.statut !== 'attente') return refus(c, 409, 'La partie a déjà commencé.')
-  const ids = choisirQuestions(await banqueQuiz(db), await classesPartie(db, p), repartition(p.nombre))
+  const ids = choisirQuestions(await banqueQuiz(db), await classesPartie(db, p), repartition(p.nombre), Math.random, await notionsARevoir(db, p.id))
   if (!ids.length) return refus(c, 409, 'Pas encore de questions : demande-les au Mac (« Préparer des questions »).')
   await db.prepare('UPDATE quiz_sessions SET questions = ? WHERE id = ?').bind(JSON.stringify(ids), p.id).run()
   return c.json({ ok: true })
@@ -911,7 +937,7 @@ app.post('/quiz/sessions/:id/suivant', async c => {
     const { results: joueurs } = await db.prepare('SELECT e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id WHERE j.session_id = ?').bind(p.id).all<{ classe: string }>()
     if (!joueurs.length) return refus(c, 409, 'Personne n’a encore rejoint la partie.')
     // Les questions déjà tirées et relues par le bénévole, sinon un tirage maintenant.
-    if (!ids.length) ids = choisirQuestions(await banqueQuiz(db), joueurs.map(j => j.classe), repartition(p.nombre))
+    if (!ids.length) ids = choisirQuestions(await banqueQuiz(db), joueurs.map(j => j.classe), repartition(p.nombre), Math.random, await notionsARevoir(db, p.id))
     if (!ids.length) return refus(c, 409, 'Pas encore de questions : demande-les au Mac (« Préparer des questions »).')
     const quand = maintenant()
     await db.batch([
@@ -955,8 +981,8 @@ app.post('/agent/quiz/questions', async c => {
       || !Number.isInteger(bonne) || bonne < 0 || bonne >= choix.length) return refus(c, 400, `Question invalide : ${JSON.stringify(q).slice(0, 200)}`)
     // Une photo de Wikimedia Commons seulement (licence libre, crédit affiché).
     const image = typeof q.image_url === 'string' && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(q.image_url) ? q.image_url.slice(0, 500) : null
-    stmts.push(db(c).prepare('INSERT INTO quiz_questions (id, classe, matiere, theme, image_url, image_credit, enonce, choix, bonne, explication, source, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(nouvelId(), q.classe, q.matiere, theme, image, image ? texte(q.image_credit, 200) : '', texte(q.enonce, 400), JSON.stringify(choix), bonne, texte(q.explication, 400), texte(q.source, 200), maintenant()))
+    stmts.push(db(c).prepare('INSERT INTO quiz_questions (id, classe, matiere, theme, notion, image_url, image_credit, enonce, choix, bonne, explication, source, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(nouvelId(), q.classe, q.matiere, theme, texte(q.notion, 120), image, image ? texte(q.image_credit, 200) : '', texte(q.enonce, 400), JSON.stringify(choix), bonne, texte(q.explication, 400), texte(q.source, 200), maintenant()))
   }
   if (stmts.length) await c.env.DB.batch(stmts)
   if (typeof b.creneau === 'string') {
