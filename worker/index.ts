@@ -710,9 +710,9 @@ app.get('/points', async c => {
   ])
   // Le quiz : par partie, les points de ses réponses (100 à 50 par bonne réponse) et la place de son équipe.
   const { results: finies } = await db.prepare(`SELECT id, cree_le FROM quiz_sessions WHERE statut = 'fin' AND cree_le >= ?`).bind(depuis).all<{ id: string; cree_le: string }>()
-  const quiz: { eleve_id: string; date: string; points: number; rang: number }[] = []
+  const quiz: { eleve_id: string; date: string; rang: number; justes: number }[] = []
   for (const f of finies) {
-    for (const e of await scoresPartie(db, f.id)) for (const id of e.eleve_ids) quiz.push({ eleve_id: id, date: f.cree_le, points: e.points, rang: e.rang })
+    for (const e of await scoresPartie(db, f.id)) for (const id of e.eleve_ids) quiz.push({ eleve_id: id, date: f.cree_le, rang: e.rang, justes: e.justes })
   }
   const liste = eleves.results as { id: string; prenom: string; initiale: string; classe: string; filiere: string | null; creneau: string | null }[]
   const points = calculerPoints({
