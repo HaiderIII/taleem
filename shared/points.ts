@@ -14,7 +14,7 @@ export const FAMILLES = {
   travail:      { label: 'Travail',            mention: 'Mention travail',     aide: 'Fiche faite ou contrôle de leçon : 2 points, mini-jeu fini : 1, devoirs ou cours apportés : 1.' },
   qualite:      { label: 'Qualité du travail', mention: 'Mention travail soigné', aide: 'D’après la lecture des copies, pour son niveau : complet 1, soigné 1, réussi 2 (en progrès 1), erreurs corrigées 2.' },
   progres:      { label: 'Progrès',            mention: 'Mention progrès',     aide: 'Une notion difficile qui avance : 2 points, une notion acquise : 3, un contrôle de leçon refait mieux : 3, une note de l’école en hausse : 3.' },
-  quiz:         { label: 'Quiz',               mention: 'Mention quiz',        aide: 'Chaque bonne réponse au quiz : de 100 points (tout de suite) à 50 (à la dernière seconde), sans plafond.' },
+  quiz:         { label: 'Quiz',               mention: 'Mention quiz',        aide: 'Chaque bonne réponse au quiz : 500 points, plus un bonus de rapidité jusqu’à 500 (1000 tout de suite, 500 à la dernière seconde), sans plafond.' },
   attitude:     { label: 'Attitude',           mention: 'Mention attitude',    aide: 'Coché par le bénévole avec la couleur : persévérance 2, entraide 2, autonomie 1, curiosité 1.' },
 } as const
 export type Famille = keyof typeof FAMILLES
@@ -222,7 +222,7 @@ export function calculerPoints(d: DonneesPoints, depuis: string, horsPoints: str
     const parJour = new Map<string, number>()
     for (const x of [...g].sort((a, b) => a.date.localeCompare(b.date) || ORDRE.indexOf(a.famille) - ORDRE.indexOf(b.famille))) {
       const deja = parJour.get(x.date) ?? 0
-      // Le quiz a son propre barème (100 points par réponse) : hors du plafond du jour.
+      // Le quiz a son propre barème (500 à 1000 points par bonne réponse) : hors du plafond du jour.
       const pts = x.famille === 'quiz' ? x.points : Math.max(0, Math.min(x.points, PLAFOND_JOUR - deja))
       plafonne += x.points - pts
       if (!pts) continue

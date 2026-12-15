@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { choisirQuestions, classer, niveauMoyen, pointsReponse } from './quiz'
 
 describe('quiz en direct', () => {
-  it('donne de 100 à 50 points à une bonne réponse selon sa vitesse', () => {
-    expect(pointsReponse(true, 0)).toBe(100)
-    expect(pointsReponse(true, 10000)).toBe(75)
-    expect(pointsReponse(true, 20000)).toBe(50)
+  it('donne 500 points à une bonne réponse, plus jusqu’à 500 selon sa vitesse', () => {
+    expect(pointsReponse(true, 0)).toBe(1000)
+    expect(pointsReponse(true, 10000)).toBe(750)
+    expect(pointsReponse(true, 20000)).toBe(500)
     expect(pointsReponse(false, 100)).toBe(0)
   })
   it('vise le niveau moyen des joueurs', () => {

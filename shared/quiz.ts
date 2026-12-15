@@ -22,11 +22,13 @@ export const DUREE_QUESTION_S = 20
 
 export interface QuestionBanque { id: string; classe: string; matiere: string; theme?: string; jouee: number; jouee_le?: string | null }
 
-/** Points d'une réponse : 0 si faux ; juste, de 100 (tout de suite) à 50 (à la dernière seconde). */
+/** Une bonne réponse vaut 500 points, plus un bonus de rapidité jusqu'à 500 (1000 tout de suite, 500 à la fin) ; 0 si faux. */
+export const POINTS_BONNE = 500
+export const BONUS_RAPIDITE = 500
 export function pointsReponse(juste: boolean, ms: number, dureeS = DUREE_QUESTION_S) {
   if (!juste) return 0
   const t = Math.min(1, Math.max(0, ms / (dureeS * 1000)))
-  return Math.round(100 - 50 * t)
+  return POINTS_BONNE + Math.round(BONUS_RAPIDITE * (1 - t))
 }
 
 const rangClasse = (c: string) => CLASSES.indexOf(c as Classe)
