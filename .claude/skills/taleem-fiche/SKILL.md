@@ -313,8 +313,9 @@ dit en dernière ligne s'il y en a assez.
   les essentiels de la classe d'avant.
 - **Rien du tout** : uniquement le programme, comme ci-dessus.
 
-**La forme.** Un jeu de `latex/jeux.md` (la Course aux étoiles et le Code secret se
-prêtent bien au mélange), différent du précédent (`deja-fait.txt`), 10 à 20 minutes, une
+**La forme.** Celle que la consigne impose (« Forme imposée »), sinon un jeu de
+`latex/jeux.md` absent de ses derniers mini-jeux (`deja-fait.txt`). Dans `sources.json`,
+`format` vaut « jeu: <nom exact du jeu> ». 10 à 20 minutes, une
 page, ton de défi. Les questions viennent de la bibliothèque, comme toujours. Matière :
 toujours `plusieurs`. `--notion` : les chapitres révisés,
 courts (« Fractions, passé composé, Révolution »). `--resume` dit au bénévole ce que le jeu

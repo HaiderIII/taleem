@@ -402,8 +402,9 @@ export async function traiterDemande(d) {
       return void await noter('reprise', debut, { ok: true }, { demande_id: d.id, type: d.type, matiere: d.matiere })
     }
   }
+  let contexte = null
   if (!d.lecon_id) {
-    try { await preparerDossier(d.eleve_id, join(racine, dossier), d); await progres('dossier') }
+    try { contexte = await preparerDossier(d.eleve_id, join(racine, dossier), d); await progres('dossier') }
     catch (e) { journal('préparation :', e.message) }
   }
   const lecon = d.lecon_id
@@ -415,7 +416,7 @@ export async function traiterDemande(d) {
     `Élève ${d.eleve_id} (${d.prenom}, ${d.classe}${d.filiere ? ` ${d.filiere}` : ''}${d.niveau === 'difficulte' ? ', en difficulté : ressources de soutien' : d.niveau === 'avance' ? ', à l’aise : approfondissement' : ''}). ` +
     `Type : ${d.type}. Matière : ${d.matiere}. ` +
     `${d.lecon_id ? 'Leçon' : 'Notion'} : ${d.notion || (d.lecon_id ? 'voir les photos' : 'à choisir d’après son suivi')}. ` +
-    (d.type === 'jeu' && !d.notion ? `Mini-jeu sans notion donnée : suis la partie « Le mini-jeu de fin de séance » du skill (annee.txt). ` : '') +
+    (d.type === 'jeu' && !d.notion ? `Mini-jeu sans notion donnée : suis la partie « Le mini-jeu de fin de séance » du skill (annee.txt). Forme imposée : ${formeImposee(contexte)} (latex/jeux.md). ` : '') +
     `Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` + lecon +
     (d.duree_min ? `Durée voulue : ${d.duree_min} minutes, la fiche doit l'occuper ce temps-là (partie « Une durée demandée » du skill, publier avec --duree ${d.duree_min}). ` : '') +
     (d.lecon_id ? '' : PREPARE(dossier)) +
@@ -460,13 +461,33 @@ async function lireCopies(c) {
   await noter('copies', debut, resultat)
 }
 
+/** Les formes de mini-jeux : la première colonne du tableau de latex/jeux.md. */
+export function formesDeJeux(texte = readFileSync(join(racine, 'latex', 'jeux.md'), 'utf8')) {
+  return texte.split('\n').filter(l => /^\|\s*[^|-]/.test(l)).map(l => l.split('|')[1].trim()).filter(n => n && n !== 'Jeu')
+}
+/**
+ * La forme d'un mini-jeu, tirée au sort parmi celles que l'élève n'a pas eues dans ses 8
+ * derniers mini-jeux (le format « jeu: <nom> » de leurs sources) : pas toujours la même.
+ */
+export function formeImposee(ctx, formes = formesDeJeux(), hasard = Math.random) {
+  const recentes = new Set((ctx?.fiches ?? []).filter(f => f.type === 'jeu').slice(0, 8).flatMap(f => {
+    try { return JSON.parse(f.sources ?? '[]').map(s => String(s.format ?? '')) } catch { return [] }
+  }).filter(x => x.toLowerCase().startsWith('jeu:')).map(x => x.slice(4).trim().toLowerCase()))
+  const libres = formes.filter(f => !recentes.has(f.toLowerCase()))
+  const choix = libres.length ? libres : formes
+  return choix[Math.floor(hasard() * choix.length)]
+}
+
 async function remplirReserve(r) {
   // La réserve, ce sont les fiches « déjà prêtes » de fin de séance : toujours des mini-jeux,
   // qui révisent ce qu'il a fait dans l'année (le programme de sa classe tant qu'il y a peu).
   const debut = Date.now()
   const dossier = `travail/reserve-${r.eleve_id}-${debut}`
-  try { await preparerDossier(r.eleve_id, join(racine, dossier)) } catch (e) { journal('préparation :', e.message) }
+  let ctx = null
+  try { ctx = await preparerDossier(r.eleve_id, join(racine, dossier)) } catch (e) { journal('préparation :', e.message) }
+  const forme = formeImposee(ctx)
   const resultat = await claude(
+    `Forme imposée : ${forme} (latex/jeux.md). ` +
     `Prépare un mini-jeu d'avance (réserve) pour l'élève Taleem ${r.eleve_id} (${r.prenom}, ${r.classe}${r.filiere ? ` ${r.filiere}` : ''}) en suivant ` +
     `.claude/skills/taleem-fiche/SKILL.md, sans demande. Type : jeu, partie « Le mini-jeu de fin de séance » du skill : ` +
     `lis annee.txt pour savoir quoi réviser, et deja-fait.txt pour changer de jeu. Mélange au moins 3 matières, matière plusieurs. ` +
