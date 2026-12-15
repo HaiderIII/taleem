@@ -22,16 +22,25 @@ la classe visée).
 
 ## 2. Combien, de quels thèmes
 
-Environ **45 questions** par passage :
-- **15 de culture de l'islam** (`theme: "islam"`) : voir la partie 4 ;
-- **20 de cours** (`theme: "cours"`, `matiere` : maths, francais, histoire, svt, physique,
-  anglais…) : les notions du programme de la classe visée, vues normalement à cette date
-  ou les années d'avant, d'après la bibliothèque (`node outils/ressources.mjs chercher …`,
-  `source` : « <id> p. <n> ») ;
-- **10 de culture générale et de sport** (`theme: "culture"` ou `"sport"`, `matiere:
-  "plusieurs"`) : ce qui intéresse des jeunes de cet âge (géographie du monde, inventions,
-  animaux, espace, langue française, records et règles des sports, grandes compétitions…).
-  `source` : la référence d'où vient le fait si on en a une, sinon vide.
+Une partie, c'est 5 questions de cours, 5 de culture de l'islam, 5 de culture générale ou
+de sport, mélangées. Écrire donc **15 questions de chaque** par passage (45 en tout) :
+
+- **Culture de l'islam** (`theme: "islam"`) : voir la partie 4.
+- **Cours** (`theme: "cours"`, `matiere` : maths, francais, histoire, svt, physique,
+  anglais…) : le programme de la classe visée, vu normalement à cette date ou les années
+  d'avant, d'après la bibliothèque (`node outils/ressources.mjs chercher …`, `source` :
+  « <id> p. <n> »). **Seulement ce qui se répond de tête en 20 secondes** : une
+  définition, une règle, du vocabulaire, une conjugaison, une date, une carte, une unité,
+  du calcul mental simple (« 7 × 8 », « la moitié de 3/4 »), « laquelle de ces phrases est
+  correcte ». **Jamais** une équation à résoudre, un calcul en plusieurs étapes, une
+  démonstration, un problème à lire : ça ne marche pas en quiz.
+- **Culture générale et sport** (`theme: "culture"` ou `"sport"`, `matiere: "plusieurs"`) :
+  **hors de l'école**, ce qui intéresse des jeunes de cet âge : animaux et nature, espace,
+  corps humain et santé, inventions et technologie, géographie du monde (pays, capitales,
+  drapeaux, montagnes, fleuves), langues du monde, records, cuisine du monde, monuments,
+  jeux de logique ; pour le sport, les règles, les records, les grandes compétitions, les
+  sports du monde. Varier les sujets d'une question à l'autre. `source` : la référence du
+  fait si on en a une, sinon vide.
 
 ## 3. Ce qu'il ne faut jamais mettre
 
@@ -62,8 +71,8 @@ Dans le doute sur un fait, ne pas poser la question.
 ## 5. La forme
 
 - QCM à 4 réponses (ou vrai/faux à 2 réponses, `["Vrai", "Faux"]`), une seule juste.
-- Énoncé de 120 caractères au plus, réponses de 40 au plus. Pas de calcul qui demande un
-  brouillon : du calcul mental, une règle, un mot, une date, une définition.
+- Énoncé de 120 caractères au plus, réponses de 40 au plus : se lit et se comprend en
+  5 secondes, se répond de tête (voir la partie 2).
 - Les mauvaises réponses sont plausibles, jamais absurdes ni moqueuses.
 - La bonne réponse change de place (`bonne` : 0 à 3, réparti).
 - `explication` : une phrase qui dit pourquoi, pour la correction à l'écran.

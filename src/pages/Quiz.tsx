@@ -51,7 +51,7 @@ export default function Quiz() {
               try { const r = await api.post<{ id: string }>('/quiz/sessions', { creneau: creneau === 'tous' ? null : creneau }); naviguer(`/quiz/${r.id}`) }
               catch (e) { setMessage((e as Error).message); setEnvoi(false) }
             }}><Gamepad2 size={18} aria-hidden /> Lancer le quiz</Button>
-            <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom (deux par téléphone si besoin). 15 questions de 20 secondes, dont 5 sur la culture de l’islam.</p>
+            <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom (deux par téléphone si besoin). 15 questions de 20 secondes : 5 de cours, 5 de culture de l’islam, 5 de culture générale ou de sport.</p>
           </Block>
           <Block title="Les questions prêtes" aside={`${d.banque.reduce((s, b) => s + b.n, 0)} en tout`}>
             {d.banque.length ? (Object.keys(THEMES) as Theme[]).map(t => {

@@ -14,10 +14,10 @@ export const THEMES = {
 export type Theme = keyof typeof THEMES
 export const estTheme = (t: unknown): t is Theme => typeof t === 'string' && t in THEMES
 
-/** Une partie : 5 questions sur la culture de l'islam et 10 autres (cours surtout, culture, sport). */
-export const QUESTIONS_ISLAM = 5
-export const QUESTIONS_AUTRES = 10
-export const QUESTIONS_PAR_PARTIE = QUESTIONS_ISLAM + QUESTIONS_AUTRES
+/** Une partie : 5 de cours, 5 de culture de l'islam, 5 de culture générale ou de sport. */
+export interface Repartition { cours: number; islam: number; culture: number }
+export const PARTIE: Repartition = { cours: 5, islam: 5, culture: 5 }
+export const QUESTIONS_PAR_PARTIE = PARTIE.cours + PARTIE.islam + PARTIE.culture
 export const DUREE_QUESTION_S = 20
 
 export interface QuestionBanque { id: string; classe: string; matiere: string; theme?: string; jouee: number; jouee_le?: string | null }
@@ -37,44 +37,58 @@ export function niveauMoyen(classes: string[]) {
   return r.length ? Math.round(r.reduce((s, x) => s + x, 0) / r.length) : -1
 }
 
+/** Le groupe d'une question pour la répartition : la culture générale et le sport vont ensemble. */
+const groupe = (q: QuestionBanque): keyof Repartition =>
+  q.theme === 'islam' ? 'islam' : q.theme === 'culture' || q.theme === 'sport' ? 'culture' : 'cours'
+
 /**
  * Les questions d'une partie, au niveau moyen des joueurs (une classe au-dessus coûte plus
- * qu'une en dessous) : 5 de culture de l'islam, glissées une sur trois, et 10 autres où
- * le cours domine, avec de la culture générale et du sport ; les moins posées d'abord.
+ * qu'une en dessous), réparties par groupe (cours, islam, culture générale et sport), les
+ * moins posées d'abord. Puis l'ordre est bien mélangé : les groupes alternent dans un ordre
+ * tiré au hasard, jamais deux questions du même groupe ni de la même matière d'affilée.
  */
-export function choisirQuestions(banque: QuestionBanque[], classes: string[], nIslam = QUESTIONS_ISLAM, nAutres = QUESTIONS_AUTRES): string[] {
+export function choisirQuestions(banque: QuestionBanque[], classes: string[], nb: Repartition = PARTIE, hasard = Math.random): string[] {
   const cible = niveauMoyen(classes)
   if (cible < 0 || !banque.length) return []
   const usure = (q: QuestionBanque) => q.jouee * 1e13 + (q.jouee_le ? Date.parse(q.jouee_le) : 0)
   const distance = (q: QuestionBanque) => { const d = rangClasse(q.classe) - cible; return d > 0 ? d * 3 : -d * 2 }
   const prises = new Set<string>()
-  const tirer = (filtre: (q: QuestionBanque) => boolean, n: number) => {
+  const tirer = (g: keyof Repartition, n: number) => {
     const out: QuestionBanque[] = []
     for (let i = 0; i < n; i++) {
-      const recents = out.slice(-2).map(q => q.matiere)
-      const libres = banque.filter(q => !prises.has(q.id) && rangClasse(q.classe) >= 0 && filtre(q))
+      const recentes = out.slice(-2).map(q => q.matiere)
+      const libres = banque.filter(q => !prises.has(q.id) && rangClasse(q.classe) >= 0 && groupe(q) === g)
       if (!libres.length) break
-      const q = libres.sort((a, b) => (distance(a) + (recents.includes(a.matiere) ? 2 : 0)) - (distance(b) + (recents.includes(b.matiere) ? 2 : 0)) || usure(a) - usure(b))[0]
+      const cout = (q: QuestionBanque) => distance(q) + (recentes.includes(q.matiere) ? 2 : 0) + hasard() * 0.5
+      const q = libres.sort((a, b) => cout(a) - cout(b) || usure(a) - usure(b))[0]
       prises.add(q.id); out.push(q)
     }
     return out
   }
-  const theme = (q: QuestionBanque) => estTheme(q.theme) ? q.theme : 'cours'
-  const islam = tirer(q => theme(q) === 'islam', nIslam)
-  // Les autres : deux de cours pour une de culture ou de sport.
-  const autres: QuestionBanque[] = []
-  for (let i = 0; i < nAutres; i++) {
-    const voulu = i % 3 === 2 ? (q: QuestionBanque) => theme(q) === 'culture' || theme(q) === 'sport' : (q: QuestionBanque) => theme(q) === 'cours'
-    const pris = tirer(voulu, 1)
-    autres.push(...(pris.length ? pris : tirer(x => theme(x) !== 'islam', 1)))
+  const piles = (Object.keys(nb) as (keyof Repartition)[]).map(g => tirer(g, nb[g]))
+  // Un groupe manque de questions : on complète avec les autres, sauf l'islam qui garde son compte.
+  const manque = (Object.keys(nb) as (keyof Repartition)[]).reduce((s, g, k) => s + (g === 'islam' ? 0 : nb[g] - piles[k].length), 0)
+  for (let k = 0, reste = manque; reste > 0 && k < piles.length; k++) {
+    const g = (Object.keys(nb) as (keyof Repartition)[])[k]
+    if (g === 'islam') continue
+    const plus = tirer(g, reste); piles[k].push(...plus); reste -= plus.length
   }
-  // Une question de l'islam toutes les trois.
-  const out: string[] = []
-  while (islam.length || autres.length) {
-    for (let k = 0; k < 2 && autres.length; k++) out.push(autres.shift()!.id)
-    if (islam.length) out.push(islam.shift()!.id)
+  // Mélange : à chaque tour, une question par groupe dans un ordre au hasard, sans jamais
+  // reprendre le groupe ni la matière de la question d'avant.
+  const out: QuestionBanque[] = []
+  while (piles.some(p => p.length)) {
+    const ordre = piles.map((_, k) => k).filter(k => piles[k].length).sort(() => hasard() - 0.5)
+    // Le tour d'après ne commence pas par le groupe qui a fini le tour d'avant.
+    const dernier = out.length ? piles.findIndex((_, k) => (Object.keys(nb) as (keyof Repartition)[])[k] === groupe(out[out.length - 1])) : -1
+    if (ordre.length > 1 && ordre[0] === dernier) [ordre[0], ordre[1]] = [ordre[1], ordre[0]]
+    for (const k of ordre) {
+      const avant = out[out.length - 1]
+      let i = piles[k].findIndex(q => !avant || (groupe(q) !== groupe(avant) && q.matiere !== avant.matiere))
+      if (i < 0) i = 0
+      out.push(...piles[k].splice(i, 1))
+    }
   }
-  return out
+  return out.map(q => q.id)
 }
 
 /** Le classement d'une liste de scores : les ex aequo ont le même rang. */
