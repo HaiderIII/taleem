@@ -1667,6 +1667,36 @@
       "corrige": "non",
       "origine": "Autre",
       "ajoute_le": "2026-12-08"
+    },
+    {
+      "id": "martinique-hgemc-6e-5e",
+      "titre": "Livret de révisions d'histoire-géo-EMC de la 6e vers la 5e (collège, académie de Martinique, 2025)",
+      "url": "https://site.ac-martinique.fr/clg-fernanddonatien/wp-content/uploads/sites/53/2025/07/Livret-de-revisions-HGEMC-6e-vers-la-5e-2025-nv.pdf",
+      "matiere": "histoire",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Autre",
+      "ajoute_le": "2026-12-14"
+    },
+    {
+      "id": "renoir-livret-5e",
+      "titre": "Livret de vacances pour la rentrée en 5e (collège Renoir, Chatou, académie de Versailles, 2021)",
+      "url": "https://clg-renoir-chatou.ac-versailles.fr/IMG/pdf/livret_de_vacances_rentree_en_5eme_2021.pdf",
+      "matiere": "maths",
+      "classes": [
+        "6e",
+        "5e"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Autre",
+      "ajoute_le": "2026-12-14"
     }
   ]
 }
