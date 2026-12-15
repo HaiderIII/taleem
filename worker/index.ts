@@ -767,7 +767,7 @@ app.post('/fiches/:id/copies', async c => {
 app.get('/quiz', async c => {
   const db = c.env.DB
   const [banque, sessions, totaux, flag] = await Promise.all([
-    db.prepare(`SELECT theme, classe, COUNT(*) AS n, SUM(jouee = 0) AS neuves FROM quiz_questions GROUP BY theme, classe`).all(),
+    db.prepare(`SELECT theme, classe, matiere, COUNT(*) AS n, SUM(jouee = 0) AS neuves FROM quiz_questions GROUP BY theme, classe, matiere`).all(),
     db.prepare(`SELECT s.id, s.code, s.creneau, s.statut, s.cree_le, s.par, (SELECT COUNT(*) FROM quiz_joueurs j WHERE j.session_id = s.id) AS joueurs
       FROM quiz_sessions s ORDER BY s.cree_le DESC LIMIT 40`).all(),
     db.prepare(`SELECT e.id AS eleve_id, e.prenom, e.initiale, e.classe, e.creneau, COUNT(DISTINCT j.session_id) AS parties,

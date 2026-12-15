@@ -7,12 +7,12 @@ import { api } from '../lib/api'
 import { dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve } from '../lib/types'
-import { CLASSES, CRENEAUX, lireCreneaux, type Creneau } from '../../shared/scolaire'
+import { CLASSES, CRENEAUX, MATIERES, estMatiere, lireCreneaux, type Creneau } from '../../shared/scolaire'
 import { LONGUEURS, LONGUEUR_DEFAUT, THEMES, repartition, type Theme } from '../../shared/quiz'
 
 interface Total { eleve_id: string; prenom: string; initiale: string; classe: string; creneau: string | null; parties: number; points: number; justes: number; rang: number }
 interface ReponseQuiz {
-  banque: { theme: string; classe: string; n: number; neuves: number }[]
+  banque: { theme: string; classe: string; matiere: string; n: number; neuves: number }[]
   sessions: { id: string; code: string; creneau: string | null; statut: string; cree_le: string; par: string; joueurs: number }[]
   totaux: Total[]; a_preparer: string[]
 }
@@ -63,11 +63,29 @@ export default function Quiz() {
           </Block>
           <Block title="Les questions prêtes" aside={`${d.banque.reduce((s, b) => s + b.n, 0)} en tout`}>
             {d.banque.length ? (Object.keys(THEMES) as Theme[]).map(t => {
-              const l = d.banque.filter(b => (b.theme || 'cours') === t).sort((a, b) => CLASSES.indexOf(a.classe as never) - CLASSES.indexOf(b.classe as never))
-              return l.length > 0 && (
-                <div key={t} className="mb-3">
-                  <p className="mb-1 text-label font-semibold text-ink">{THEMES[t]} <span className="font-normal text-muted">({l.reduce((s, b) => s + b.n, 0)})</span></p>
-                  <ul className="flex flex-wrap gap-2">{l.map(b => <li key={b.classe} className="rounded-full bg-sunken px-3 py-1 text-body-sm text-ink">{b.classe} <b>{b.n}</b></li>)}</ul>
+              const l = d.banque.filter(b => (b.theme || 'cours') === t)
+              if (!l.length) return null
+              // Par classe (les matières additionnées), dans l'ordre de l'école.
+              const parClasse = (x: typeof l) => [...x.reduce((m, b) => m.set(b.classe, (m.get(b.classe) ?? 0) + b.n), new Map<string, number>())]
+                .sort((a, b) => CLASSES.indexOf(a[0] as never) - CLASSES.indexOf(b[0] as never))
+              const pastilles = (x: typeof l) => <ul className="flex flex-wrap gap-2">{parClasse(x).map(([c, n]) => <li key={c} className="rounded-full bg-sunken px-3 py-1 text-body-sm text-ink">{c} <b>{n}</b></li>)}</ul>
+              const matieres = t === 'cours' ? [...new Set(l.map(b => b.matiere))].sort((a, b) => (estMatiere(a) ? MATIERES[a] : a).localeCompare(estMatiere(b) ? MATIERES[b] : b, 'fr')) : []
+              return (
+                <div key={t} className="mb-4">
+                  <p className="mb-1.5 text-label font-semibold text-ink">{THEMES[t]} <span className="font-normal text-muted">({l.reduce((s, b) => s + b.n, 0)})</span></p>
+                  {t !== 'cours' ? pastilles(l) : (
+                    <div className="space-y-2 border-l-2 border-line/15 pl-3">
+                      {matieres.map(m => {
+                        const lm = l.filter(b => b.matiere === m)
+                        return (
+                          <div key={m}>
+                            <p className="mb-1 text-body-sm font-semibold text-ink">{estMatiere(m) ? MATIERES[m] : m} <span className="font-normal text-muted">({lm.reduce((s, b) => s + b.n, 0)})</span></p>
+                            {pastilles(lm)}
+                          </div>
+                        )
+                      })}
+                    </div>
+                  )}
                 </div>
               )
             }) : <p className="mb-4 text-body text-muted">Aucune question pour l’instant.</p>}
