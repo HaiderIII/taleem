@@ -8,12 +8,12 @@ import { nomEleve } from '../lib/types'
 /** Ce que renvoie /api/jeu/<code> pour un élève. */
 interface EtatJeu {
   statut: 'attente' | 'question' | 'correction' | 'fin'; rang: number; total: number; duree_s: number; debut_q: string | null
-  moi: { prenom: string; initiale: string } | null
+  moi: { noms: string } | null
   eleves?: { id: string; prenom: string; initiale: string; classe: string }[]
   score?: number; place?: number | null; joueurs?: number
-  question?: { matiere: string; classe: string; enonce: string; choix: string[]; bonne?: number; explication?: string }
+  question?: { matiere: string; classe: string; theme?: string; enonce: string; choix: string[]; bonne?: number; explication?: string }
   reponse?: { choix: number; juste?: boolean; points?: number; ms?: number } | null
-  podium?: { prenom: string; initiale: string; points: number; rang: number }[]
+  podium?: { noms: string; points: number; rang: number }[]
 }
 
 async function jeu<T>(chemin: string, corps?: unknown): Promise<T> {
@@ -37,6 +37,7 @@ export default function Jouer() {
   const [e, setE] = useState<EtatJeu | null>(null)
   const [erreur, setErreur] = useState<string | null>(null)
   const [envoi, setEnvoi] = useState(false)
+  const [choisis, setChoisis] = useState<string[]>([])
 
   const charger = useCallback(async () => {
     if (!code) return
@@ -64,32 +65,41 @@ export default function Jouer() {
     return (
       <Cadre>
         <h1 className="mb-1 text-title font-semibold text-ink">Qui es-tu ?</h1>
-        <p className="mb-4 text-body-sm text-muted">Appuie sur ton prénom.</p>
+        <p className="mb-4 text-body-sm text-muted">Appuie sur ton prénom. Vous êtes deux sur ce téléphone ? Choisissez les deux.</p>
         {erreur && <Erreur>{erreur}</Erreur>}
-        <ul className="grid gap-2">
-          {(e.eleves ?? []).map(x => (
-            <li key={x.id}>
-              <button type="button" disabled={envoi} onClick={async () => {
-                setEnvoi(true)
-                try { const r = await jeu<{ jeton: string }>(`${code}/rejoindre`, { eleve_id: x.id }); try { localStorage.setItem(cle, r.jeton) } catch { /* privé */ } setJeton(r.jeton) }
-                catch (y) { setErreur((y as Error).message) } finally { setEnvoi(false) }
-              }} className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl border-2 border-line/15 bg-card px-4 text-left active:scale-[.98]">
-                <span className="text-body font-semibold text-ink">{nomEleve(x)}</span><ClasseChip classe={x.classe} />
-              </button>
-            </li>
-          ))}
+        <ul className="mb-24 grid gap-2">
+          {(e.eleves ?? []).map(x => {
+            const oui = choisis.includes(x.id)
+            return (
+              <li key={x.id}>
+                <button type="button" aria-pressed={oui} onClick={() => setChoisis(l => oui ? l.filter(y => y !== x.id) : l.length >= 2 ? [l[1], x.id] : [...l, x.id])}
+                  className={`flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl border-2 px-4 text-left active:scale-[.98] ${oui ? 'border-accent bg-accent/10' : 'border-line/15 bg-card'}`}>
+                  <span className="text-body font-semibold text-ink">{oui ? '✓ ' : ''}{nomEleve(x)}</span><ClasseChip classe={x.classe} />
+                </button>
+              </li>
+            )
+          })}
         </ul>
+        {choisis.length > 0 && (
+          <div className="fixed inset-x-0 bottom-0 border-t border-line/10 bg-card p-4">
+            <Button variant="primary" className="mx-auto flex w-full max-w-md" disabled={envoi} onClick={async () => {
+              setEnvoi(true)
+              try { const r = await jeu<{ jeton: string }>(`${code}/rejoindre`, { eleve_ids: choisis }); try { localStorage.setItem(cle, r.jeton) } catch { /* privé */ } setJeton(r.jeton) }
+              catch (y) { setErreur((y as Error).message) } finally { setEnvoi(false) }
+            }}>{choisis.length === 2 ? 'C’est nous, on joue à deux' : 'C’est moi'}</Button>
+          </div>
+        )}
       </Cadre>
     )
   }
 
   const q = e.question
   return (
-    <Cadre haut={<p className="flex justify-between text-body-sm text-muted"><span className="font-semibold text-ink">{nomEleve(e.moi)}</span><span>{e.score ?? 0} points{e.place ? ` · ${e.place === 1 ? '1er' : `${e.place}e`} sur ${e.joueurs}` : ''}</span></p>}>
-      {e.statut === 'attente' && <Attente texte="Tu es dans la partie ! Le quiz commence bientôt." />}
+    <Cadre haut={<p className="flex justify-between text-body-sm text-muted"><span className="font-semibold text-ink">{e.moi.noms}</span><span>{e.score ?? 0} points{e.place ? ` · ${e.place === 1 ? '1er' : `${e.place}e`} sur ${e.joueurs}` : ''}</span></p>}>
+      {e.statut === 'attente' && <Attente texte="C’est bon, vous êtes dans la partie ! Le quiz commence bientôt." />}
       {e.statut === 'question' && q && (
         <>
-          <p className="mb-2 text-body-sm text-muted">Question {e.rang + 1} sur {e.total} · {q.matiere}</p>
+          <p className="mb-2 text-body-sm text-muted">Question {e.rang + 1} sur {e.total}{q.theme && q.theme !== 'cours' ? '' : ` · ${q.matiere}`}</p>
           <h1 className="mb-5 text-title font-semibold text-ink">{q.enonce}</h1>
           {e.reponse
             ? <Attente texte="Réponse envoyée ! Attends la correction." />
@@ -112,7 +122,7 @@ export default function Jouer() {
         <div className="text-center">
           <p className="text-display font-bold text-ink">{e.place === 1 ? '1er !' : `${e.place}e`}</p>
           <p className="mb-5 text-body text-muted">{e.score} points</p>
-          <ol className="space-y-1 text-body">{(e.podium ?? []).map(p => <li key={p.prenom + p.initiale}>{p.rang}. {nomEleve(p)} · {p.points}</li>)}</ol>
+          <ol className="space-y-1 text-body">{(e.podium ?? []).map(p => <li key={p.noms}>{p.rang}. {p.noms} · {p.points}</li>)}</ol>
         </div>
       )}
     </Cadre>

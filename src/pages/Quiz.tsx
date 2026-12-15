@@ -8,10 +8,11 @@ import { dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve } from '../lib/types'
 import { CLASSES, CRENEAUX, lireCreneaux, type Creneau } from '../../shared/scolaire'
+import { THEMES, type Theme } from '../../shared/quiz'
 
 interface Total { eleve_id: string; prenom: string; initiale: string; classe: string; creneau: string | null; parties: number; points: number; justes: number; rang: number }
 interface ReponseQuiz {
-  banque: { classe: string; n: number; neuves: number }[]
+  banque: { theme: string; classe: string; n: number; neuves: number }[]
   sessions: { id: string; code: string; creneau: string | null; statut: string; cree_le: string; par: string; joueurs: number }[]
   totaux: Total[]; a_preparer: string[]
 }
@@ -38,7 +39,7 @@ export default function Quiz() {
 
   return (
     <Page>
-      <PageHeader section="quiz" subtitle="Les élèves jouent sur leur téléphone en scannant le QR code. Les questions suivent leurs classes, et les bonnes réponses comptent dans les points." />
+      <PageHeader section="quiz" subtitle="Le quiz en direct : les élèves jouent sur leur téléphone en scannant le QR code. Les bonnes réponses rapides rapportent des points." />
       <Tabs value={onglet} onChange={setOnglet} tabs={[{ id: 'jouer', label: 'Jouer' }, { id: 'classement', label: 'Classement' }, { id: 'parties', label: 'Parties' }]} />
       {erreur && <Erreur>{erreur}</Erreur>}
       {!d ? <Chargement /> : onglet === 'jouer' ? (
@@ -50,17 +51,19 @@ export default function Quiz() {
               try { const r = await api.post<{ id: string }>('/quiz/sessions', { creneau: creneau === 'tous' ? null : creneau }); naviguer(`/quiz/${r.id}`) }
               catch (e) { setMessage((e as Error).message); setEnvoi(false) }
             }}><Gamepad2 size={18} aria-hidden /> Lancer le quiz</Button>
-            <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom. 10 questions de 20 secondes.</p>
+            <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom (deux par téléphone si besoin). 15 questions de 20 secondes, dont 5 sur la culture de l’islam.</p>
           </Block>
           <Block title="Les questions prêtes" aside={`${d.banque.reduce((s, b) => s + b.n, 0)} en tout`}>
-            {d.banque.length ? (
-              <ul className="mb-4 flex flex-wrap gap-2">
-                {[...d.banque].sort((a, b) => CLASSES.indexOf(a.classe as never) - CLASSES.indexOf(b.classe as never)).map(b => (
-                  <li key={b.classe} className="rounded-full bg-sunken px-3 py-1 text-body-sm text-ink">{b.classe} <b>{b.n}</b>{b.neuves < b.n && <span className="text-muted"> ({b.neuves} jamais posées)</span>}</li>
-                ))}
-              </ul>
-            ) : <p className="mb-4 text-body text-muted">Aucune question pour l’instant.</p>}
-            <p className="mb-3 text-body-sm text-muted">Le Mac fait écrire par Claude une trentaine de questions pour les classes du créneau, d’après la bibliothèque, dans toutes leurs matières. Un seul passage, qui compte sur l’abonnement : à demander quand il en manque.</p>
+            {d.banque.length ? (Object.keys(THEMES) as Theme[]).map(t => {
+              const l = d.banque.filter(b => (b.theme || 'cours') === t).sort((a, b) => CLASSES.indexOf(a.classe as never) - CLASSES.indexOf(b.classe as never))
+              return l.length > 0 && (
+                <div key={t} className="mb-3">
+                  <p className="mb-1 text-label font-semibold text-ink">{THEMES[t]} <span className="font-normal text-muted">({l.reduce((s, b) => s + b.n, 0)})</span></p>
+                  <ul className="flex flex-wrap gap-2">{l.map(b => <li key={b.classe} className="rounded-full bg-sunken px-3 py-1 text-body-sm text-ink">{b.classe} <b>{b.n}</b></li>)}</ul>
+                </div>
+              )
+            }) : <p className="mb-4 text-body text-muted">Aucune question pour l’instant.</p>}
+            <p className="mb-3 text-body-sm text-muted">Le Mac fait écrire par Claude une quarantaine de questions pour l’âge des élèves du créneau : cours, culture générale, sport et culture de l’islam. Un seul passage, qui compte sur l’abonnement : à demander quand il en manque.</p>
             <Button disabled={envoi || d.a_preparer.includes(creneau)} onClick={async () => {
               await api.post('/quiz/preparer', { creneau }); setMessage(`Demandé au Mac pour ${nomCreneau(creneau === 'tous' ? null : creneau)}.`); void recharger()
             }}>{d.a_preparer.includes(creneau) ? 'Déjà demandé, le Mac s’en occupe' : `Préparer des questions (${creneau === 'tous' ? 'tous' : CRENEAUX[creneau].label})`}</Button>

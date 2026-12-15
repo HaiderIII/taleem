@@ -133,9 +133,12 @@ describe('points de récompense', () => {
     expect(p.gains.some(g => g.date === '2026-12-06')).toBe(false)
     expect(p.total).toBe(4)  // deux présences, pas de série de trois
   })
-  it('quiz : participation, bonnes réponses, rapidité et podium', () => {
+  it('quiz : les points de la partie, hors plafond du jour', () => {
     const d = vide()
-    d.quiz = [{ eleve_id: 'a', date: '2026-12-13T15:00:00Z', justes: 7, rapides: 4, rang: 1 }]
-    expect(points(d).familles.quiz).toBe(1 + 5 + 3 + 2)
+    d.quiz = [{ eleve_id: 'a', date: '2026-12-13T15:00:00Z', points: 840, rang: 1 }]
+    d.presences = [{ eleve_id: 'a', date: '2026-12-13', statut: 'present' }]
+    const p = points(d)
+    expect(p.familles.quiz).toBe(840)          // sans plafond
+    expect(p.familles.assiduite).toBe(2)       // le reste garde le sien
   })
 })
