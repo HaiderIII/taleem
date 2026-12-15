@@ -14,7 +14,7 @@ export const FAMILLES = {
   travail:      { label: 'Travail',            mention: 'Mention travail',     aide: 'Fiche faite ou contrôle de leçon : 2 points, mini-jeu fini : 1, devoirs ou cours apportés : 1.' },
   qualite:      { label: 'Qualité du travail', mention: 'Mention travail soigné', aide: 'D’après la lecture des copies, pour son niveau : complet 1, soigné 1, réussi 2 (en progrès 1), erreurs corrigées 2.' },
   progres:      { label: 'Progrès',            mention: 'Mention progrès',     aide: 'Une notion difficile qui avance : 2 points, une notion acquise : 3, un contrôle de leçon refait mieux : 3, une note de l’école en hausse : 3.' },
-  quiz:         { label: 'Quiz',               mention: 'Mention quiz',        aide: 'Chaque bonne réponse au quiz : 500 points, plus un bonus de rapidité jusqu’à 500 (1000 tout de suite, 500 à la dernière seconde), sans plafond.' },
+  quiz:         { label: 'Quiz',               mention: 'Mention quiz',        aide: 'Chaque partie de quiz : 2 points. Le 1er : 3 de plus, le 2e : 2, le 3e : 1.' },
   attitude:     { label: 'Attitude',           mention: 'Mention attitude',    aide: 'Coché par le bénévole avec la couleur : persévérance 2, entraide 2, autonomie 1, curiosité 1.' },
 } as const
 export type Famille = keyof typeof FAMILLES
@@ -60,7 +60,7 @@ export interface DonneesPoints {
     origine?: string | null; note_ecole?: string | null; qualite?: string | QualiteCopie | null
   }[]
   notions: { eleve_id: string; matiere: string; notion: string; avant: string | null; apres: string; date: string }[]
-  quiz?: { eleve_id: string; date: string; points: number; rang: number }[]
+  quiz?: { eleve_id: string; date: string; rang: number; justes?: number }[]
 }
 
 export interface Gain { date: string; famille: Famille; points: number; quoi: string }
@@ -208,9 +208,11 @@ export function calculerPoints(d: DonneesPoints, depuis: string, horsPoints: str
     else if (n.avant === 'difficile' && n.apres === 'en_cours') gagner(n.eleve_id, n.date, 'progres', 2, `Avance : ${n.notion}`)
   }
 
-  // Le quiz en direct : les points de ses réponses (bonne réponse et vitesse), sans plafond.
+  // Le quiz en direct : 2 points par partie, et le podium (3, 2, 1), avec au moins une bonne réponse.
   for (const q of d.quiz ?? []) {
-    gagner(q.eleve_id, q.date, 'quiz', q.points, `Partie de quiz (${q.rang === 1 ? '1re' : `${q.rang}e`} place)`)
+    gagner(q.eleve_id, q.date, 'quiz', 2, 'Partie de quiz')
+    const podium = [0, 3, 2, 1][q.rang] ?? 0
+    if (podium && (q.justes ?? 1) > 0) gagner(q.eleve_id, q.date, 'quiz', podium, `Quiz : ${q.rang === 1 ? '1re' : `${q.rang}e`} place`)
   }
 
   // Le plafond par jour, puis les totaux.
@@ -222,7 +224,7 @@ export function calculerPoints(d: DonneesPoints, depuis: string, horsPoints: str
     const parJour = new Map<string, number>()
     for (const x of [...g].sort((a, b) => a.date.localeCompare(b.date) || ORDRE.indexOf(a.famille) - ORDRE.indexOf(b.famille))) {
       const deja = parJour.get(x.date) ?? 0
-      // Le quiz a son propre barème (500 à 1000 points par bonne réponse) : hors du plafond du jour.
+      // Le quiz est hors du plafond du jour : une partie ne prend pas la place de la présence.
       const pts = x.famille === 'quiz' ? x.points : Math.max(0, Math.min(x.points, PLAFOND_JOUR - deja))
       plafonne += x.points - pts
       if (!pts) continue
