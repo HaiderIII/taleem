@@ -12,7 +12,7 @@ interface Score { jeton: string; eleve_ids: string[]; noms: string; classes: str
 interface Partie {
   id: string; code: string; creneau: string | null; statut: 'attente' | 'question' | 'correction' | 'fin'; rang: number; total: number
   debut_q: string | null; duree_s: number; reponses: number; scores: Score[]
-  question: { matiere: string; classe: string; theme: string; enonce: string; choix: string[]; bonne: number; explication: string; source: string } | null
+  question: { matiere: string; classe: string; theme: string; image_url: string | null; image_credit: string; enonce: string; choix: string[]; bonne: number; explication: string; source: string } | null
 }
 const ICONE_THEME = { cours: BookOpen, culture: Globe2, sport: Dumbbell, islam: MoonStar }
 
@@ -88,14 +88,24 @@ export default function QuizEcran() {
             <h1 className="text-display font-semibold leading-tight text-ink">{q.enonce}</h1>
           </div>
           <div className="mb-5 grid grid-cols-[5rem_1fr_5rem] items-center gap-4">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-display font-bold text-white" aria-label="secondes restantes">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#1F6FEB] text-display font-bold text-white" aria-label="secondes restantes">
               {p.statut === 'question' ? Math.ceil(reste) : '✓'}
             </div>
-            <div className="mx-auto flex aspect-[16/9] w-full max-w-md flex-col items-center justify-center gap-2 rounded-xl bg-sunken">
-              <Icone aria-hidden className="h-16 w-16 text-accent" strokeWidth={1.5} />
-              <span className="flex items-center gap-2 text-body font-semibold text-ink">{THEMES[theme]}{theme === 'cours' && estMatiere(q.matiere) && <MatiereChip matiere={q.matiere} />}</span>
-              <span className="text-body-sm text-muted">niveau {q.classe}</span>
-            </div>
+            {q.image_url ? (
+              <figure className="mx-auto w-full max-w-xl">
+                <img src={q.image_url} alt="" className="aspect-[16/9] w-full rounded-xl bg-sunken object-cover" />
+                <figcaption className="mt-1 flex justify-between gap-2 text-micro text-muted">
+                  <span className="flex items-center gap-1.5">{THEMES[theme]}{theme === 'cours' && estMatiere(q.matiere) && <MatiereChip matiere={q.matiere} />} · niveau {q.classe}</span>
+                  {q.image_credit && <span className="truncate">Photo : {q.image_credit}</span>}
+                </figcaption>
+              </figure>
+            ) : (
+              <div className="mx-auto flex aspect-[16/9] w-full max-w-md flex-col items-center justify-center gap-2 rounded-xl bg-sunken">
+                <Icone aria-hidden className="h-16 w-16 text-accent" strokeWidth={1.5} />
+                <span className="flex items-center gap-2 text-body font-semibold text-ink">{THEMES[theme]}{theme === 'cours' && estMatiere(q.matiere) && <MatiereChip matiere={q.matiere} />}</span>
+                <span className="text-body-sm text-muted">niveau {q.classe}</span>
+              </div>
+            )}
             <div className="text-center"><p className="text-display font-bold text-ink">{p.reponses}</p><p className="text-body-sm text-muted">réponse{p.reponses > 1 ? 's' : ''}</p></div>
           </div>
           <QuizReponses grand choix={q.choix} bonne={p.statut === 'correction' ? q.bonne : undefined} />

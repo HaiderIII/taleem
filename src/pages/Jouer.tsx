@@ -11,7 +11,7 @@ interface EtatJeu {
   moi: { noms: string } | null
   eleves?: { id: string; prenom: string; initiale: string; classe: string }[]
   score?: number; place?: number | null; joueurs?: number
-  question?: { matiere: string; classe: string; theme?: string; enonce: string; choix: string[]; bonne?: number; explication?: string }
+  question?: { matiere: string; classe: string; theme?: string; image_url?: string | null; enonce: string; choix: string[]; bonne?: number; explication?: string }
   reponse?: { choix: number; juste?: boolean; points?: number; ms?: number } | null
   podium?: { noms: string; points: number; rang: number }[]
 }
@@ -100,7 +100,8 @@ export default function Jouer() {
       {e.statut === 'question' && q && (
         <>
           <p className="mb-2 text-body-sm text-muted">Question {e.rang + 1} sur {e.total}{q.theme && q.theme !== 'cours' ? '' : ` · ${q.matiere}`}</p>
-          <h1 className="mb-5 text-title font-semibold text-ink">{q.enonce}</h1>
+          <h1 className="mb-4 text-title font-semibold text-ink">{q.enonce}</h1>
+          {q.image_url && <img src={q.image_url} alt="" className="mb-4 aspect-[16/9] w-full rounded-xl bg-sunken object-cover" />}
           {e.reponse
             ? <Attente texte="Réponse envoyée ! Attends la correction." />
             : <QuizReponses grand choix={q.choix} desactive={envoi} onChoisir={async i => {
