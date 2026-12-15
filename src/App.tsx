@@ -17,6 +17,7 @@ import Points from './pages/Points'
 import PhotoFiche from './pages/PhotoFiche'
 import Quiz from './pages/Quiz'
 import QuizEcran from './pages/QuizEcran'
+import QuizQuestions from './pages/QuizQuestions'
 import Jouer from './pages/Jouer'
 import { Page, Vide } from './components/ui'
 
@@ -34,6 +35,7 @@ export default function App() {
 <Route path="points" element={<Points />} />
 <Route path="quiz" element={<Quiz />} />
 <Route path="quiz/:id" element={<QuizEcran />} />
+<Route path="quiz/:id/questions" element={<QuizQuestions />} />
 <Route path="f" element={<PhotoFiche />} />
 <Route path="f/:code" element={<PhotoFiche />} />
             <Route path="eleves" element={<Eleves />} />
