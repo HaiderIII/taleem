@@ -15,6 +15,7 @@ import {
   PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, derniereSeance, ecrireCreneaux, estCreneau, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
+import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
 import { DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, pointsReponse, repartition } from '../shared/quiz'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
 import {
@@ -96,9 +97,9 @@ app.get('/jeu/:code', async c => {
   const jeton = c.req.query('jeton') ?? ''
   const scores = jeton ? await scoresPartie(db, p.id) : []
   const mien = scores.find(x => x.jeton === jeton)
-  const moi = mien ? { eleve_id: mien.eleve_ids[0], noms: mien.noms } : null
+  const moi = mien ? { eleve_id: mien.eleve_ids[0], noms: mien.noms, avatar: mien.avatar } : null
   const ids = JSON.parse(p.questions) as string[]
-  const base = { statut: p.statut, rang: p.rang, total: ids.length, duree_s: p.duree_s, debut_q: p.debut_q, moi: moi ? { noms: moi.noms } : null }
+  const base = { statut: p.statut, rang: p.rang, total: ids.length, duree_s: p.duree_s, debut_q: p.debut_q, moi: moi ? { noms: moi.noms, avatar: moi.avatar } : null }
   if (!moi) {
     if (p.statut === 'fin') return c.json(base)
     // Choisir son prénom : les élèves du créneau (tous si la partie n'a pas de créneau).
@@ -118,7 +119,7 @@ app.get('/jeu/:code', async c => {
       ...(p.statut === 'correction' ? { bonne: q.bonne, explication: q.explication } : {}) }
     out.reponse = rep ? { choix: rep.choix, ...(p.statut === 'correction' ? { juste: !!rep.juste, points: rep.points, ms: rep.ms } : {}) } : null
   }
-  if (p.statut === 'fin') out.podium = scores.slice(0, 3)
+  if (p.statut === 'fin') out.podium = scores.slice(0, 3).map(x => ({ noms: x.noms, avatar: x.avatar, points: x.points, rang: x.rang }))
   return c.json(out)
 })
 
@@ -138,8 +139,22 @@ app.post('/jeu/:code/rejoindre', async c => {
     }
   }
   const jeton = crypto.randomUUID(), quand = maintenant()
-  await db.batch(ids.map(id => db.prepare('INSERT INTO quiz_joueurs (session_id, eleve_id, jeton, cree_le) VALUES (?, ?, ?, ?)').bind(p.id, id, jeton, quand)))
+  // Une image de profil au hasard, d'un animal pas encore pris dans la partie.
+  const { results: pris } = await db.prepare('SELECT DISTINCT avatar FROM quiz_joueurs WHERE session_id = ? AND avatar IS NOT NULL').bind(p.id).all<{ avatar: string }>()
+  const avatar = avatarHasard(pris.map(x => x.avatar))
+  await db.batch(ids.map(id => db.prepare('INSERT INTO quiz_joueurs (session_id, eleve_id, jeton, avatar, cree_le) VALUES (?, ?, ?, ?, ?)').bind(p.id, id, jeton, avatar, quand)))
   return c.json({ jeton })
+})
+
+/** Changer son image de profil (animal et accessoire). */
+app.post('/jeu/:code/avatar', async c => {
+  const db = c.env.DB, p = await partieDuCode(db, c.req.param('code'))
+  if (!p) return refus(c, 404, 'Partie introuvable.')
+  const b = await corpsJson(c)
+  const a = lireAvatar(b.avatar)
+  if (!a) return refus(c, 400, 'Image inconnue.')
+  const r = await db.prepare('UPDATE quiz_joueurs SET avatar = ? WHERE jeton = ? AND session_id = ?').bind(ecrireAvatar(a), String(b.jeton ?? ''), p.id).run()
+  return r.meta.changes ? c.json({ ok: true }) : refus(c, 403, 'Rejoins d’abord la partie.')
 })
 
 app.post('/jeu/:code/repondre', async c => {
@@ -166,19 +181,19 @@ app.post('/jeu/:code/repondre', async c => {
  */
 async function scoresPartie(db: D1Database, sessionId: string) {
   const [membres, reps] = await db.batch([
-    db.prepare(`SELECT j.jeton, j.eleve_id, e.prenom, e.initiale, e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id
+    db.prepare(`SELECT j.jeton, j.eleve_id, j.avatar, e.prenom, e.initiale, e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id
       WHERE j.session_id = ? ORDER BY j.cree_le, e.prenom`).bind(sessionId),
     db.prepare('SELECT eleve_id, SUM(points) AS points, SUM(juste) AS justes FROM quiz_reponses WHERE session_id = ? GROUP BY eleve_id').bind(sessionId),
   ])
   const parEleve = new Map((reps.results as { eleve_id: string; points: number; justes: number }[]).map(x => [x.eleve_id, x]))
-  const equipes = new Map<string, { jeton: string; eleve_ids: string[]; noms: string; classes: string[]; points: number; justes: number }>()
-  for (const m of membres.results as { jeton: string; eleve_id: string; prenom: string; initiale: string; classe: string }[]) {
+  const equipes = new Map<string, { jeton: string; eleve_ids: string[]; noms: string; classes: string[]; avatar: string | null; points: number; justes: number }>()
+  for (const m of membres.results as { jeton: string; eleve_id: string; avatar: string | null; prenom: string; initiale: string; classe: string }[]) {
     const nom = `${m.prenom}${m.initiale ? ` ${m.initiale}.` : ''}`
     const e = equipes.get(m.jeton)
     if (e) { e.eleve_ids.push(m.eleve_id); e.noms += ` & ${nom}`; e.classes.push(m.classe) }
     else {
       const r = parEleve.get(m.eleve_id)
-      equipes.set(m.jeton, { jeton: m.jeton, eleve_ids: [m.eleve_id], noms: nom, classes: [m.classe], points: r?.points ?? 0, justes: r?.justes ?? 0 })
+      equipes.set(m.jeton, { jeton: m.jeton, eleve_ids: [m.eleve_id], noms: nom, classes: [m.classe], avatar: m.avatar, points: r?.points ?? 0, justes: r?.justes ?? 0 })
     }
   }
   return classer([...equipes.values()])

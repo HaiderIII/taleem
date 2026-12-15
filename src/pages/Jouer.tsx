@@ -2,18 +2,19 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Button, Erreur, Input } from '../components/ui'
 import QuizReponses from '../components/QuizReponses'
+import AvatarJeu, { ChoixAvatar } from '../components/AvatarJeu'
 import { ClasseChip } from '../components/Teintes'
 import { nomEleve } from '../lib/types'
 
 /** Ce que renvoie /api/jeu/<code> pour un élève. */
 interface EtatJeu {
   statut: 'attente' | 'question' | 'correction' | 'fin'; rang: number; total: number; duree_s: number; debut_q: string | null
-  moi: { noms: string } | null
+  moi: { noms: string; avatar: string | null } | null
   eleves?: { id: string; prenom: string; initiale: string; classe: string }[]
   score?: number; place?: number | null; joueurs?: number
   question?: { matiere: string; classe: string; theme?: string; image_url?: string | null; enonce: string; choix: string[]; bonne?: number; explication?: string }
   reponse?: { choix: number; juste?: boolean; points?: number; ms?: number } | null
-  podium?: { noms: string; points: number; rang: number }[]
+  podium?: { noms: string; avatar: string | null; points: number; rang: number }[]
 }
 
 async function jeu<T>(chemin: string, corps?: unknown): Promise<T> {
@@ -38,6 +39,7 @@ export default function Jouer() {
   const [erreur, setErreur] = useState<string | null>(null)
   const [envoi, setEnvoi] = useState(false)
   const [choisis, setChoisis] = useState<string[]>([])
+  const [changer, setChanger] = useState(false)
 
   const charger = useCallback(async () => {
     if (!code) return
@@ -95,8 +97,19 @@ export default function Jouer() {
 
   const q = e.question
   return (
-    <Cadre haut={<p className="flex justify-between text-body-sm text-muted"><span className="font-semibold text-ink">{e.moi.noms}</span><span>{e.score ?? 0} points{e.place ? ` · ${e.place === 1 ? '1er' : `${e.place}e`} sur ${e.joueurs}` : ''}</span></p>}>
-      {e.statut === 'attente' && <Attente texte="C’est bon, vous êtes dans la partie ! Le quiz commence bientôt." />}
+    <Cadre haut={<p className="flex items-center justify-between gap-3 text-body-sm text-muted"><button type="button" onClick={() => setChanger(true)} disabled={e.statut !== 'attente'} className="flex items-center gap-2 text-left" aria-label="Changer mon image"><AvatarJeu avatar={e.moi.avatar} taille={40} /><span className="font-semibold text-ink">{e.moi.noms}</span></button><span>{e.score ?? 0} points{e.place ? ` · ${e.place === 1 ? '1er' : `${e.place}e`} sur ${e.joueurs}` : ''}</span></p>}>
+      {e.statut === 'attente' && (changer ? (
+        <ChoixAvatar avatar={e.moi.avatar} envoi={envoi} onChoisir={async a => {
+          setEnvoi(true)
+          try { await jeu(`${code}/avatar`, { jeton, avatar: a }); await charger(); setChanger(false) } catch (y) { setErreur((y as Error).message) } finally { setEnvoi(false) }
+        }} />
+      ) : (
+        <div className="text-center">
+          <div className="mb-3 flex justify-center"><AvatarJeu avatar={e.moi.avatar} taille={120} /></div>
+          <Button onClick={() => setChanger(true)}>Changer mon image</Button>
+          <Attente texte="C’est bon, vous êtes dans la partie ! Le quiz commence bientôt." />
+        </div>
+      ))}
       {e.statut === 'question' && q && (
         <>
           <p className="mb-2 text-body-sm text-muted">Question {e.rang + 1} sur {e.total}{q.theme && q.theme !== 'cours' ? '' : ` · ${q.matiere}`}</p>
@@ -123,7 +136,7 @@ export default function Jouer() {
         <div className="text-center">
           <p className="text-display font-bold text-ink">{e.place === 1 ? '1er !' : `${e.place}e`}</p>
           <p className="mb-5 text-body text-muted">{e.score} points</p>
-          <ol className="space-y-1 text-body">{(e.podium ?? []).map(p => <li key={p.noms}>{p.rang}. {p.noms} · {p.points}</li>)}</ol>
+          <ol className="space-y-1 text-body">{(e.podium ?? []).map(p => <li key={p.noms} className="flex items-center justify-center gap-2">{p.rang}. <AvatarJeu avatar={p.avatar} taille={28} /> {p.noms} · {p.points}</li>)}</ol>
         </div>
       )}
     </Cadre>
@@ -131,7 +144,13 @@ export default function Jouer() {
 }
 
 function Cadre({ children, haut }: { children: React.ReactNode; haut?: React.ReactNode }) {
-  return <main className="mx-auto min-h-screen max-w-md px-5 py-6">{haut && <div className="mb-6">{haut}</div>}{children}</main>
+  return (
+    <main className="mx-auto flex min-h-screen max-w-md flex-col px-5 py-6">
+      {haut && <div className="mb-6">{haut}</div>}
+      <div className="flex-1">{children}</div>
+      <p className="mt-8 text-center text-micro text-muted">Images : OpenMoji, CC BY-SA 4.0</p>
+    </main>
+  )
 }
 function Attente({ texte }: { texte: string }) {
   return <div className="py-10 text-center"><div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-accent/20 border-t-accent" aria-hidden /><p className="text-title text-ink">{texte}</p></div>

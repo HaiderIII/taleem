@@ -48,3 +48,15 @@ describe('quiz en direct', () => {
     expect(repartition(30)).toEqual({ cours: 13, culture: 13, islam: 4 })
   })
 })
+
+import { avatarHasard, lireAvatar } from './avatars'
+describe('avatars du quiz', () => {
+  it('lit et refuse', () => {
+    expect(lireAvatar('lion+couronne')).toEqual({ animal: 'lion', accessoire: 'couronne' })
+    expect(lireAvatar('cochon')).toBeNull()
+  })
+  it('évite les animaux déjà pris', () => {
+    const pris = ['lion', 'chat+couronne']
+    for (let i = 0; i < 50; i++) expect(['lion', 'chat']).not.toContain(avatarHasard(pris).split('+')[0])
+  })
+})

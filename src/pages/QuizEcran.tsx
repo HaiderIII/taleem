@@ -3,12 +3,13 @@ import { Link, useParams } from 'react-router-dom'
 import { BookOpen, Dumbbell, Globe2, MoonStar } from 'lucide-react'
 import { Button, Erreur, Page } from '../components/ui'
 import QuizReponses from '../components/QuizReponses'
+import AvatarJeu from '../components/AvatarJeu'
 import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { CRENEAUX, estCreneau, estMatiere } from '../../shared/scolaire'
 import { THEMES, estTheme } from '../../shared/quiz'
 
-interface Score { jeton: string; eleve_ids: string[]; noms: string; classes: string[]; points: number; justes: number; rang: number }
+interface Score { jeton: string; eleve_ids: string[]; noms: string; classes: string[]; avatar: string | null; points: number; justes: number; rang: number }
 interface Partie {
   id: string; code: string; creneau: string | null; statut: 'attente' | 'question' | 'correction' | 'fin'; rang: number; total: number
   debut_q: string | null; duree_s: number; nombre: number; reponses: number; scores: Score[]
@@ -73,7 +74,7 @@ export default function QuizEcran() {
           <div>
             <h1 className="mb-3 text-title font-semibold text-ink">{p.scores.length} téléphone{p.scores.length > 1 ? 's' : ''}</h1>
             <ul className="mb-6 flex flex-wrap gap-2">
-              {p.scores.map(s => <li key={s.jeton} className="flex items-center gap-2 rounded-full bg-sunken px-3 py-1.5 text-body font-semibold text-ink">{s.noms} {[...new Set(s.classes)].map(c => <ClasseChip key={c} classe={c} />)}</li>)}
+              {p.scores.map(s => <li key={s.jeton} className="flex items-center gap-2 rounded-full bg-sunken py-1 pl-1 pr-3 text-body font-semibold text-ink"><AvatarJeu avatar={s.avatar} taille={40} />{s.noms} {[...new Set(s.classes)].map(c => <ClasseChip key={c} classe={c} />)}</li>)}
             </ul>
             <Button variant="primary" disabled={!p.scores.length} onClick={() => void suivant()} className="w-full sm:w-auto">Commencer</Button>
             <p className="mt-2 text-body-sm text-muted">{p.nombre} questions au niveau moyen des joueurs, en cours, culture générale et culture de l’islam, mélangées.</p>
@@ -131,6 +132,7 @@ export default function QuizEcran() {
           <div className="mx-auto mb-8 grid max-w-2xl grid-cols-3 items-end gap-3 text-center">
             {[1, 0, 2].map(i => p.scores[i] && (
               <div key={i}>
+                <AvatarJeu avatar={p.scores[i].avatar} taille={i === 0 ? 88 : 64} className="mx-auto mb-1" />
                 <p className="text-body font-semibold text-ink">{p.scores[i].noms}</p>
                 <p className="text-body-sm text-muted">{p.scores[i].points} points</p>
                 <div className={`mt-2 flex items-start justify-center rounded-t-xl pt-2 text-display font-bold text-white ${i === 0 ? 'h-32 bg-accent' : i === 1 ? 'h-24 bg-jeu' : 'h-16 bg-orange'}`}>{p.scores[i].rang}</div>
@@ -151,6 +153,7 @@ function Classement({ scores }: { scores: Score[] }) {
       {scores.map(s => (
         <li key={s.jeton} className="flex items-center gap-3 py-2">
           <span className="w-7 text-right font-semibold tabular-nums text-muted">{s.rang}</span>
+          <AvatarJeu avatar={s.avatar} taille={32} />
           <span className="flex-1 text-body font-semibold text-ink">{s.noms}</span>
           <span className="text-body-sm text-muted">{s.justes} juste{s.justes > 1 ? 's' : ''}</span>
           <span className="w-16 text-right font-semibold tabular-nums text-ink">{s.points}</span>
