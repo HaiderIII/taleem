@@ -8,7 +8,7 @@ import { dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve } from '../lib/types'
 import { CLASSES, CRENEAUX, lireCreneaux, type Creneau } from '../../shared/scolaire'
-import { THEMES, type Theme } from '../../shared/quiz'
+import { LONGUEURS, LONGUEUR_DEFAUT, THEMES, repartition, type Theme } from '../../shared/quiz'
 
 interface Total { eleve_id: string; prenom: string; initiale: string; classe: string; creneau: string | null; parties: number; points: number; justes: number; rang: number }
 interface ReponseQuiz {
@@ -26,6 +26,7 @@ export default function Quiz() {
   const { donnees: d, erreur, recharger } = useDonnees<ReponseQuiz>('/quiz')
   const [creneau, setCreneau] = useState<Choix>('g1')
   const [envoi, setEnvoi] = useState(false)
+  const [nombre, setNombre] = useState<number>(LONGUEUR_DEFAUT)
   const [message, setMessage] = useState<string | null>(null)
   const naviguer = useNavigate()
   const puce = (actif: boolean) => cx('min-h-[44px] rounded-lg border-2 px-3 text-body-sm font-semibold transition-colors duration-court', actif ? 'border-accent bg-accent/10 text-accent' : 'border-line/20 bg-card text-muted')
@@ -46,12 +47,19 @@ export default function Quiz() {
         <>
           <Block title="Lancer une partie">
             <Creneaux />
+            <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label="Nombre de questions">
+              {LONGUEURS.map(n => (
+                <button key={n} type="button" aria-pressed={nombre === n} className={puce(nombre === n)} onClick={() => setNombre(n)}>
+                  {n} questions <span className="font-normal">· {Math.round(n * 35 / 60)} min</span>
+                </button>
+              ))}
+            </div>
             <Button variant="primary" disabled={envoi} onClick={async () => {
               setEnvoi(true)
-              try { const r = await api.post<{ id: string }>('/quiz/sessions', { creneau: creneau === 'tous' ? null : creneau }); naviguer(`/quiz/${r.id}`) }
+              try { const r = await api.post<{ id: string }>('/quiz/sessions', { creneau: creneau === 'tous' ? null : creneau, nombre }); naviguer(`/quiz/${r.id}`) }
               catch (e) { setMessage((e as Error).message); setEnvoi(false) }
             }}><Gamepad2 size={18} aria-hidden /> Lancer le quiz</Button>
-            <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom (deux par téléphone si besoin). 15 questions de 20 secondes : 5 de cours, 5 de culture de l’islam, 5 de culture générale ou de sport.</p>
+            <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom (deux par téléphone si besoin). Questions de 20 secondes : {repartition(nombre).cours} de cours, {repartition(nombre).culture} de culture générale ou de sport, {repartition(nombre).islam} de culture de l’islam.</p>
           </Block>
           <Block title="Les questions prêtes" aside={`${d.banque.reduce((s, b) => s + b.n, 0)} en tout`}>
             {d.banque.length ? (Object.keys(THEMES) as Theme[]).map(t => {

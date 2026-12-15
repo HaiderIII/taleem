@@ -15,7 +15,7 @@ import {
   PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, derniereSeance, ecrireCreneaux, estCreneau, estDate, estFiliere, estMatiere, lireDuree,
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
-import { DUREE_QUESTION_S, choisirQuestions, classer, codePartie, estTheme, pointsReponse } from '../shared/quiz'
+import { DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, pointsReponse, repartition } from '../shared/quiz'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
 import {
   calculerStats, debutPeriode, estGenre, lirePeriode, mediane, SEMAINES,
@@ -87,7 +87,7 @@ async function partieDuCode(db: D1Database, code: string) {
   return db.prepare(`SELECT * FROM quiz_sessions WHERE code = ? AND cree_le > ? ORDER BY cree_le DESC LIMIT 1`)
     .bind(code, new Date(Date.now() - 3 * 3600e3).toISOString()).first<PartieLigne>()
 }
-interface PartieLigne { id: string; code: string; creneau: string | null; statut: string; questions: string; rang: number; debut_q: string | null; duree_s: number; cree_le: string; par: string }
+interface PartieLigne { id: string; code: string; creneau: string | null; statut: string; questions: string; rang: number; debut_q: string | null; duree_s: number; nombre: number; cree_le: string; par: string }
 const LIKE_CRENEAU = `(',' || COALESCE(e.creneau, '') || ',') LIKE ?`
 
 app.get('/jeu/:code', async c => {
@@ -791,8 +791,9 @@ app.post('/quiz/preparer', async c => {
 app.post('/quiz/sessions', async c => {
   const b = await corpsJson(c)
   const id = nouvelId(), code = codePartie()
-  await c.env.DB.prepare('INSERT INTO quiz_sessions (id, code, creneau, duree_s, par, cree_le) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(id, code, estCreneau(b.creneau) ? b.creneau : null, DUREE_QUESTION_S, c.get('qui'), maintenant()).run()
+  const nombre = (LONGUEURS as readonly number[]).includes(Number(b.nombre)) ? Number(b.nombre) : LONGUEUR_DEFAUT
+  await c.env.DB.prepare('INSERT INTO quiz_sessions (id, code, creneau, duree_s, nombre, par, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, code, estCreneau(b.creneau) ? b.creneau : null, DUREE_QUESTION_S, nombre, c.get('qui'), maintenant()).run()
   return c.json({ id, code }, 201)
 })
 
@@ -841,7 +842,7 @@ app.post('/quiz/sessions/:id/tirer', async c => {
   const db = c.env.DB
   const p = await db.prepare('SELECT * FROM quiz_sessions WHERE id = ?').bind(c.req.param('id')).first<PartieLigne>()
   if (!p || p.statut !== 'attente') return refus(c, 409, 'La partie a déjà commencé.')
-  const ids = choisirQuestions(await banqueQuiz(db), await classesPartie(db, p))
+  const ids = choisirQuestions(await banqueQuiz(db), await classesPartie(db, p), repartition(p.nombre))
   if (!ids.length) return refus(c, 409, 'Pas encore de questions : demande-les au Mac (« Préparer des questions »).')
   await db.prepare('UPDATE quiz_sessions SET questions = ? WHERE id = ?').bind(JSON.stringify(ids), p.id).run()
   return c.json({ ok: true })
@@ -882,7 +883,7 @@ app.post('/quiz/sessions/:id/suivant', async c => {
     const { results: joueurs } = await db.prepare('SELECT e.classe FROM quiz_joueurs j JOIN eleves e ON e.id = j.eleve_id WHERE j.session_id = ?').bind(p.id).all<{ classe: string }>()
     if (!joueurs.length) return refus(c, 409, 'Personne n’a encore rejoint la partie.')
     // Les questions déjà tirées et relues par le bénévole, sinon un tirage maintenant.
-    if (!ids.length) ids = choisirQuestions(await banqueQuiz(db), joueurs.map(j => j.classe))
+    if (!ids.length) ids = choisirQuestions(await banqueQuiz(db), joueurs.map(j => j.classe), repartition(p.nombre))
     if (!ids.length) return refus(c, 409, 'Pas encore de questions : demande-les au Mac (« Préparer des questions »).')
     const quand = maintenant()
     await db.batch([

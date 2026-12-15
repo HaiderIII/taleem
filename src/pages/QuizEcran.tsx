@@ -11,7 +11,7 @@ import { THEMES, estTheme } from '../../shared/quiz'
 interface Score { jeton: string; eleve_ids: string[]; noms: string; classes: string[]; points: number; justes: number; rang: number }
 interface Partie {
   id: string; code: string; creneau: string | null; statut: 'attente' | 'question' | 'correction' | 'fin'; rang: number; total: number
-  debut_q: string | null; duree_s: number; reponses: number; scores: Score[]
+  debut_q: string | null; duree_s: number; nombre: number; reponses: number; scores: Score[]
   question: { matiere: string; classe: string; theme: string; image_url: string | null; image_credit: string; enonce: string; choix: string[]; bonne: number; explication: string; source: string } | null
 }
 const ICONE_THEME = { cours: BookOpen, culture: Globe2, sport: Dumbbell, islam: MoonStar }
@@ -76,7 +76,7 @@ export default function QuizEcran() {
               {p.scores.map(s => <li key={s.jeton} className="flex items-center gap-2 rounded-full bg-sunken px-3 py-1.5 text-body font-semibold text-ink">{s.noms} {[...new Set(s.classes)].map(c => <ClasseChip key={c} classe={c} />)}</li>)}
             </ul>
             <Button variant="primary" disabled={!p.scores.length} onClick={() => void suivant()} className="w-full sm:w-auto">Commencer</Button>
-            <p className="mt-2 text-body-sm text-muted">15 questions au niveau moyen des joueurs : 5 de cours, 5 de culture de l’islam, 5 de culture générale ou de sport, mélangées.</p>
+            <p className="mt-2 text-body-sm text-muted">{p.nombre} questions au niveau moyen des joueurs, en cours, culture générale et culture de l’islam, mélangées.</p>
             <p className="mt-4 text-body-sm text-muted">Voir et changer les questions avant de lancer (sur ton téléphone, pas sur l’écran projeté) :</p>
             <Link to={`/quiz/${id}/questions`} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Les questions de la partie</Link>
           </div>
