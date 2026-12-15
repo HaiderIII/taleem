@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCheck } from 'lucide-react'
 import { Block, Button, Chargement, Choix, Erreur, Page, PageHeader, Pastille, Repli, Select, Tabs, Textarea, Vide, TON_COULEUR, useTabParam } from '../components/ui'
@@ -88,20 +88,34 @@ function Seance() {
 }
 
 function FicheEleve({ e, date, majLocale }: { e: LigneSeance; date: string; majLocale: (c: Couleur | null, n: string) => void }) {
-  const [note, setNote] = useState(e.note ?? '')
+  // La note se garde dans le téléphone pendant la frappe et part 2 s après la dernière lettre
+  // (audit TAL-16) : fermer l'onglet ou verrouiller le téléphone ne la perd plus.
+  const brouillon = `taleem.note.${e.id}.${date}`
+  const [note, setNote] = useState(() => { try { return localStorage.getItem(brouillon) ?? e.note ?? '' } catch { return e.note ?? '' } })
   const [qualites, setQualites] = useState<string[]>(e.qualites ?? [])
   const [etat, setEtat] = useState<'' | 'envoi' | 'ok' | string>('')
+  const vue = useRef(e.note ?? '')   // la note telle qu'on l'a trouvée : si elle a changé entre-temps, on prévient
+  const [conflit, setConflit] = useState<{ note: string; par: string } | null>(null)
 
-  async function enregistrer(couleur: Couleur | null, texte: string, q = qualites) {
+  async function enregistrer(couleur: Couleur | null, texte: string, q = qualites, forcer = false) {
     majLocale(couleur, texte)
     setEtat('envoi')
     try {
-      await api.put('/comportements', { eleve_id: e.id, date, couleur, note: texte, qualites: q })
-      setEtat('ok')
+      await api.put('/comportements', { eleve_id: e.id, date, couleur, note: texte, qualites: q, ...(forcer ? {} : { note_vue: vue.current }) })
+      vue.current = texte; setConflit(null); setEtat('ok')
+      try { localStorage.removeItem(brouillon) } catch { /* rien */ }
     } catch (err) {
-      setEtat((err as Error).message)
+      const x = err as Error & { donnees?: { conflit?: { note: string; par: string } } }
+      if (x.donnees?.conflit) { setConflit(x.donnees.conflit); setEtat('') } else setEtat(x.message)
     }
   }
+  useEffect(() => {
+    if (note === vue.current) return
+    try { localStorage.setItem(brouillon, note) } catch { /* rien */ }
+    const t = setTimeout(() => void enregistrer(e.couleur, note), 2000)
+    return () => clearTimeout(t)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [note])
 
   return (
     <Block title={<Link to={`/eleves/${e.id}`} className="inline-flex items-center gap-3 text-ink no-underline hover:text-accent"><Avatar prenom={e.prenom} classe={e.classe} />{nomEleve(e)} <ClasseChip classe={e.classe} filiere={e.filiere} /></Link>}
@@ -127,9 +141,20 @@ function FicheEleve({ e, date, majLocale }: { e: LigneSeance; date: string; majL
         </div>
         <label className="block">
           <span className="mb-1.5 block text-label font-semibold">Pour le prochain bénévole</span>
-          <Textarea rows={2} value={note} onChange={ev => setNote(ev.target.value)} onBlur={() => note !== (e.note ?? '') && void enregistrer(e.couleur, note)}
+          <Textarea rows={2} value={note} onChange={ev => setNote(ev.target.value)} onBlur={() => note !== vue.current && void enregistrer(e.couleur, note)}
             placeholder="Ce qui a été fait, où ça bloque, ce qui a marché, ce qui reste à finir…" maxLength={2000} />
         </label>
+        {conflit && (
+          <div className="rounded-lg bg-attention/10 p-3 text-body-sm" role="alert">
+            <p className="font-semibold text-attention">{conflit.par} a écrit une autre note entre-temps :</p>
+            <p className="my-1 whitespace-pre-line text-ink">{conflit.note || '(vide)'}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button onClick={() => { vue.current = conflit.note; setNote(conflit.note); setConflit(null); try { localStorage.removeItem(brouillon) } catch { /* rien */ } }}>Garder la sienne</Button>
+              <Button onClick={() => { const n = `${conflit.note}\n${note}`.trim(); vue.current = conflit.note; setNote(n); void enregistrer(e.couleur, n, qualites, true) }}>Mettre les deux</Button>
+              <Button variant="ghost" onClick={() => void enregistrer(e.couleur, note, qualites, true)}>Garder la mienne</Button>
+            </div>
+          </div>
+        )}
         {etat && etat !== 'envoi' && etat !== 'ok' && <Erreur>Pas enregistré : {etat}</Erreur>}
       </div>
     </Block>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { LayoutGrid, LogOut, X } from 'lucide-react'
 import { SECTIONS, sectionPour } from '../lib/sections'
@@ -97,22 +97,35 @@ export default function Layout() {
 
 /** Toutes les sections en grand, depuis le bas de l'écran (téléphone). */
 function PanneauPlus({ onFermer, onDeconnecter }: { onFermer: () => void; onDeconnecter: () => void }) {
+  const boite = useRef<HTMLDivElement>(null)
+  const fermer = useRef(onFermer)
+  fermer.current = onFermer
+  // Le focus entre dans le panneau, y reste (Tab boucle) et revient au bouton « Plus » ensuite.
   useEffect(() => {
-    const echap = (e: KeyboardEvent) => e.key === 'Escape' && onFermer()
-    window.addEventListener('keydown', echap)
+    const avant = document.activeElement as HTMLElement | null
+    boite.current?.querySelector<HTMLElement>('[data-premier]')?.focus()
+    const touche = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return fermer.current()
+      if (e.key !== 'Tab' || !boite.current) return
+      const l = [...boite.current.querySelectorAll<HTMLElement>('a[href], button:not([tabindex="-1"])')]
+      const [premier, dernier] = [l[0], l[l.length - 1]]
+      if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier?.focus() }
+      else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier?.focus() }
+    }
+    window.addEventListener('keydown', touche)
     document.body.style.overflow = 'hidden'
-    return () => { window.removeEventListener('keydown', echap); document.body.style.overflow = '' }
-  }, [onFermer])
+    return () => { window.removeEventListener('keydown', touche); document.body.style.overflow = ''; avant?.focus() }
+  }, [])
 
   return (
-    <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Toutes les sections">
-      <button aria-label="Fermer" onClick={onFermer} className="absolute inset-0 bg-ink/30 motion-safe:animate-[fondu_160ms_ease-out]" />
+    <div ref={boite} className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Toutes les sections">
+      <button aria-label="Fermer" tabIndex={-1} onClick={onFermer} className="absolute inset-0 bg-ink/30 motion-safe:animate-[fondu_160ms_ease-out]" />
       <div className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-bg px-5 pt-3 shadow-xl motion-safe:animate-[monte_280ms_cubic-bezier(.2,.7,.2,1)]"
         style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}>
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line/20" aria-hidden />
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-title font-semibold text-ink">Toutes les sections</h2>
-          <button onClick={onFermer} aria-label="Fermer" className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-sunken">
+          <button data-premier onClick={onFermer} aria-label="Fermer" className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-sunken">
             <X size={20} aria-hidden />
           </button>
         </div>

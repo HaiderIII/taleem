@@ -115,5 +115,10 @@ export function classer<T extends { points: number }>(l: T[]): (T & { rang: numb
   return tries.map(x => ({ ...x, rang: tries.findIndex(y => y.points === x.points) + 1 }))
 }
 
-/** Un code de partie : 5 chiffres. */
-export const codePartie = (hasard = Math.random) => String(Math.floor(hasard() * 90000) + 10000)
+/**
+ * Un code de partie : 6 caractères sans lettres qui se confondent (plus de 100 millions de
+ * possibilités, contre 90 000 pour 5 chiffres : on ne le devine plus en essayant).
+ */
+const ALPHABET_PARTIE = 'ACDEFHJKMNPRTUVWXY3479'
+export const codePartie = (hasard = Math.random) => Array.from({ length: 6 }, () => ALPHABET_PARTIE[Math.floor(hasard() * ALPHABET_PARTIE.length)]).join('')
+export const lireCodePartie = (v: unknown) => { const c = String(v ?? '').trim().toUpperCase(); return /^[A-Z0-9]{5,8}$/.test(c) ? c : null }

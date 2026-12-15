@@ -12,7 +12,7 @@ import { THEMES, estTheme } from '../../shared/quiz'
 interface Score { jeton: string; eleve_ids: string[]; noms: string; classes: string[]; avatar: string | null; points: number; justes: number; rang: number }
 interface Partie {
   id: string; code: string; creneau: string | null; statut: 'attente' | 'question' | 'correction' | 'fin'; rang: number; total: number
-  debut_q: string | null; duree_s: number; nombre: number; reponses: number; scores: Score[]
+  debut_q: string | null; duree_s: number; nombre: number; reponses: number; scores: Score[]; reste_ms: number
   question: { matiere: string; classe: string; theme: string; image_url: string | null; image_credit: string; enonce: string; choix: string[]; bonne: number; explication: string; source: string } | null
 }
 const ICONE_THEME = { cours: BookOpen, culture: Globe2, sport: Dumbbell, islam: MoonStar }
@@ -31,8 +31,10 @@ export default function QuizEcran() {
   const [maintenant, setMaintenant] = useState(Date.now())
   const avance = useRef('')
 
+  // Le chrono vient du serveur (reste_ms) : on le décompte depuis la réception, pas avec l'heure du téléphone.
+  const recu = useRef(Date.now())
   const charger = useCallback(async () => {
-    try { setP(await api.get<Partie>(`/quiz/sessions/${id}`)) } catch (e) { setErreur((e as Error).message) }
+    try { const x = await api.get<Partie>(`/quiz/sessions/${id}`); recu.current = Date.now(); setP(x) } catch (e) { setErreur((e as Error).message) }
   }, [id])
   useEffect(() => { void charger(); const t = setInterval(charger, 1200); return () => clearInterval(t) }, [charger])
   useEffect(() => { const t = setInterval(() => setMaintenant(Date.now()), 250); return () => clearInterval(t) }, [])
@@ -41,11 +43,17 @@ export default function QuizEcran() {
     void import('qrcode').then(m => m.default.toString(`${location.origin}/jouer/${p.code}`, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' })).then(setQr)
   }, [p?.code])
 
+  // Avancer depuis l'état vu par cet écran : un double appui ou un deuxième écran ne sautent
+  // plus la correction, le serveur ignore l'avance déjà faite.
+  const [envoi, setEnvoi] = useState(false)
   const suivant = useCallback(async () => {
-    try { setErreur(null); await api.post(`/quiz/sessions/${id}/suivant`); await charger() } catch (e) { setErreur((e as Error).message) }
-  }, [id, charger])
+    if (!p) return
+    setEnvoi(true)
+    try { setErreur(null); await api.post(`/quiz/sessions/${id}/suivant`, { statut: p.statut, rang: p.rang }); await charger() }
+    catch (e) { setErreur((e as Error).message) } finally { setEnvoi(false) }
+  }, [id, charger, p])
 
-  const reste = p?.debut_q ? Math.max(0, p.duree_s - (maintenant - Date.parse(p.debut_q)) / 1000) : 0
+  const reste = p && p.statut === 'question' ? Math.max(0, p.reste_ms - (maintenant - recu.current)) / 1000 : 0
   useEffect(() => {
     if (!p || p.statut !== 'question') return
     if ((reste <= 0 || (p.scores.length > 0 && p.reponses >= p.scores.length)) && avance.current !== `${p.rang}`) { avance.current = `${p.rang}`; void suivant() }
@@ -59,13 +67,13 @@ export default function QuizEcran() {
   const Icone = ICONE_THEME[theme]
 
   return (
-    <div className={cx('flex h-[100dvh] flex-col bg-bg px-[3vw] py-[2vh]', p.statut === 'attente' ? 'overflow-y-auto md:overflow-hidden' : 'overflow-hidden')}>
+    <main className={cx('flex h-[100dvh] flex-col bg-bg px-[3vw] py-[2vh]', p.statut === 'attente' ? 'overflow-y-auto md:overflow-hidden' : 'overflow-hidden')}>
       <div className="mb-[1.5vh] flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-body-sm">
-        <Link to="/quiz" className="font-semibold text-accent">← Jeux</Link>
+        <Link to="/quiz" className="inline-flex min-h-[44px] items-center font-semibold text-accent">← Jeux</Link>
         <span className="text-muted">Quiz{p.creneau && estCreneau(p.creneau) ? ` · ${CRENEAUX[p.creneau].label}` : ''} · code <b className="font-mono text-ink">{p.code}</b></span>
         <span className="ml-auto" />
-        {p.statut !== 'fin' && <button type="button" className="text-muted hover:text-ink" onClick={() => { if (confirm('Finir la partie maintenant ?')) void api.post(`/quiz/sessions/${id}/finir`).then(charger) }}>Finir la partie</button>}
-        <button type="button" onClick={pleinEcran} className="inline-flex items-center gap-1.5 font-semibold text-accent"><Expand size={16} aria-hidden /> Plein écran</button>
+        {p.statut !== 'fin' && <button type="button" className="inline-flex min-h-[44px] items-center text-muted hover:text-ink" onClick={() => { if (confirm('Finir la partie maintenant ?')) void api.post(`/quiz/sessions/${id}/finir`).then(charger) }}>Finir la partie</button>}
+        <button type="button" onClick={pleinEcran} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-accent"><Expand size={16} aria-hidden /> Plein écran</button>
       </div>
       {erreur && <Erreur>{erreur}</Erreur>}
 
@@ -82,7 +90,7 @@ export default function QuizEcran() {
             <ul className="mb-[3vh] flex flex-wrap gap-2">
               {p.scores.map(s => <li key={s.jeton} className="flex items-center gap-2 rounded-full bg-sunken py-1 pl-1 pr-3 text-body font-semibold text-ink"><AvatarJeu avatar={s.avatar} taille={40} />{s.noms} {[...new Set(s.classes)].map(c => <ClasseChip key={c} classe={c} />)}</li>)}
             </ul>
-            <Button variant="primary" disabled={!p.scores.length} onClick={() => void suivant()}>Commencer</Button>
+            <Button variant="primary" disabled={!p.scores.length || envoi} onClick={() => void suivant()}>Commencer</Button>
             <p className="mt-2 text-body-sm text-muted">{p.nombre} questions au niveau moyen des joueurs.{' '}
               <Link to={`/quiz/${id}/questions`} target="_blank" rel="noreferrer" className="font-semibold text-accent">Voir et changer les questions</Link> (sur ton téléphone, pas sur l’écran projeté).</p>
           </div>
@@ -121,7 +129,7 @@ export default function QuizEcran() {
             <div className="text-center">
               {p.statut === 'question'
                 ? <><p className="text-[5vh] font-bold leading-none text-ink">{p.reponses}</p><p className="text-[1.8vh] text-muted">réponse{p.reponses > 1 ? 's' : ''}</p></>
-                : <Button variant="primary" onClick={() => void suivant()}>{p.rang + 1 >= p.total ? 'Podium' : 'Suivante'}</Button>}
+                : <Button variant="primary" disabled={envoi} onClick={() => void suivant()}>{p.rang + 1 >= p.total ? 'Podium' : 'Suivante'}</Button>}
             </div>
           </div>
           <div className="shrink-0"><QuizReponses ecran choix={q.choix} bonne={p.statut === 'correction' ? q.bonne : undefined} /></div>
@@ -159,6 +167,6 @@ export default function QuizEcran() {
           </ol>
         </div>
       )}
-    </div>
+    </main>
   )
 }
