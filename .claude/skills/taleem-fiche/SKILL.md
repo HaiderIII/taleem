@@ -272,7 +272,8 @@ Selon le type :
   elle ; sans notion (réserve, « Devoirs finis »), voir « Le mini-jeu de fin de séance »
   plus bas. Il doit avoir une solution, et une seule quand c'est le principe du jeu : la
   vérifier en la calculant toi-même avant de publier (chemin du labyrinthe, mot du code
-  secret, grille).
+  secret, grille). **La forme ne doit jamais trahir la réponse** (voir `latex/jeux.md`) :
+  relire le jeu comme un élève qui ne réfléchirait pas, et s'assurer qu'il ne peut pas finir ainsi.
 - **quiz** : 8 à 12 questions rapides (vrai/faux, QCM, réponse courte).
 - **evaluation** : 4 à 6 items qui couvrent la notion, du plus simple au plus complet.
 - **melange** (matière `plusieurs`) : pour l'élève qui a fini ses devoirs et s'ennuie.

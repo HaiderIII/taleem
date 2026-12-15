@@ -31,6 +31,8 @@ Le corrigé donne la solution.
 | Anagrammes et mots en désordre | orthographe, vocabulaire, langues | remettre les lettres dans l'ordre ; un indice par mot. |
 | Message codé | conjugaison, calcul, anglais | un alphabet chiffré (César, symboles) : décoder une phrase, puis en coder une. |
 | Qui suis-je ? | histoire, sciences, géographie, grammaire | 3 indices par devinette, du plus difficile au plus facile ; moins d'indices, plus de points. |
-| Le bon chemin | toutes les notions | une suite de questions où chaque réponse dit vers quelle case aller (A ou B) ; un seul chemin mène à l'arrivée. |
+| Le bon chemin | toutes les notions | un parcours de cases numérotées ; **la réponse donne la case suivante**, sans que la forme la trahisse : pour un calcul, le résultat est le numéro de la case (« va à la case qui porte ton résultat ») ; pour un QCM, chaque réponse, bonne ou mauvaise, envoie vers une case, jamais « Impasse » écrit à côté. Les mauvaises réponses mènent à des cases pièges qui ressemblent aux autres (une question, ou « Oups : retourne à la case 3 »). Mélanger les numéros pour qu'on ne devine pas l'ordre. |
+
+**La forme d'un jeu ne doit jamais donner la réponse** : pas de mot comme « Impasse » ou « Faux » à côté d'un choix, pas de chemin qui se devine au dessin, pas de case piège reconnaissable, pas de lettres du code secret qu'on peut deviner sans calculer. Vérifier avant de publier : un élève qui répondrait au hasard ou qui suivrait la forme ne doit pas pouvoir finir.
 
 Varier d'une fois à l'autre : le veilleur impose la forme d'un mini-jeu sans notion (« Forme imposée »), tirée parmi celles que l'élève n'a pas eues récemment. Noter dans `sources.json` le `format` « jeu: <nom du jeu> » (le nom exact de cette liste) : c'est ce qui permet la rotation.
