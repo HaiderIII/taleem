@@ -35,11 +35,16 @@ de sport, mélangées. Écrire donc **15 questions de chaque** par passage (45 e
   correcte ». **Jamais** une équation à résoudre, un calcul en plusieurs étapes, une
   démonstration, un problème à lire : ça ne marche pas en quiz.
 - **Culture générale et sport** (`theme: "culture"` ou `"sport"`, `matiere: "plusieurs"`) :
-  **hors de l'école**, ce qui intéresse des jeunes de cet âge : animaux et nature, espace,
-  corps humain et santé, inventions et technologie, géographie du monde (pays, capitales,
-  drapeaux, montagnes, fleuves), langues du monde, records, cuisine du monde, monuments,
-  jeux de logique ; pour le sport, les règles, les records, les grandes compétitions, les
-  sports du monde. Varier les sujets d'une question à l'autre. `source` : la référence du
+  **hors de l'école**, ce qui intéresse des jeunes de cet âge. Varier les sujets d'une
+  question à l'autre et d'un passage à l'autre :
+  - **drapeaux** (« À quel pays est ce drapeau ? », avec la photo du drapeau) et **capitales** ;
+  - **histoire** : grandes civilisations (Égypte, Rome, Chine, empires musulmans, Mali),
+    grandes découvertes, inventions qui ont changé le monde, monuments et leur époque ;
+  - géographie du monde : pays, continents, océans, montagnes, fleuves, déserts, records ;
+  - animaux et nature, espace et planètes, corps humain et santé, météo et climat ;
+  - sciences du quotidien, technologie et inventeurs, langues du monde, cuisine du monde ;
+  - logique et devinettes courtes ;
+  - sport : règles, records, grandes compétitions, sports du monde, vocabulaire du sport. `source` : la référence du
   fait si on en a une, sinon vide.
 
 ## 3. Ce qu'il ne faut jamais mettre
