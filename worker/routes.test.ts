@@ -1,0 +1,160 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import worker, { type Env } from './index'
+import { d1Memoire } from './essais/d1'
+import { routeDuMac } from './mac'
+import { aujourdhui, derniereSeance } from '../shared/scolaire'
+
+/**
+ * Les routes corrigées après l'audit (TAL-14) : le vrai Worker, sur une base en mémoire
+ * avec toutes les migrations. Une régression sur ces correctifs fait échouer la CI.
+ */
+let db: ReturnType<typeof d1Memoire>
+let env: Env
+const ctx = { waitUntil: () => {}, passThroughOnException: () => {}, props: {} } as unknown as ExecutionContext
+
+beforeEach(() => {
+  db = d1Memoire()
+  env = { DB: db as unknown as D1Database, ASSETS: {} as Fetcher, TALEEM_CODE: 'code-essai', TALEEM_SECRET: 'secret-essai', TALEEM_AGENT_TOKEN: 'jeton-mac', PAUSE_ERREUR_MS: 0 }
+})
+
+interface Reponse { status: number; json: any; cookie: string | null }
+async function appel(methode: string, chemin: string, o: { corps?: unknown; cookie?: string; jeton?: string; ip?: string } = {}): Promise<Reponse> {
+  const h: Record<string, string> = { 'cf-connecting-ip': o.ip ?? '10.0.0.1' }
+  if (o.corps !== undefined) h['content-type'] = 'application/json'
+  if (o.cookie) h.cookie = o.cookie
+  if (o.jeton) h.authorization = `Bearer ${o.jeton}`
+  const r = await worker.fetch(new Request(`https://taleem.test/api${chemin}`, { method: methode, headers: h, body: o.corps === undefined ? undefined : JSON.stringify(o.corps) }), env, ctx)
+  const t = await r.text()
+  let json: unknown = t
+  try { json = JSON.parse(t) } catch { /* texte */ }
+  return { status: r.status, json, cookie: r.headers.get('set-cookie')?.split(';')[0] ?? null }
+}
+async function connexion(prenom = 'Amina') {
+  const r = await appel('POST', '/session', { corps: { prenom, code: 'code-essai' } })
+  expect(r.status).toBe(200)
+  return r.cookie!
+}
+async function eleve(cookie: string, prenom = 'Yanis', creneau?: string) {
+  const r = await appel('POST', '/eleves', { cookie, corps: { prenom, initiale: 'B', classe: '5e', ...(creneau ? { creneau: [creneau] } : {}) } })
+  expect(r.status).toBe(201)
+  return r.json.id as string
+}
+
+describe('connexion (TAL-08, TAL-09)', () => {
+  it('se déconnecter ferme la session côté serveur', async () => {
+    const cookie = await connexion()
+    expect((await appel('GET', '/eleves', { cookie })).status).toBe(200)
+    expect((await appel('DELETE', '/session', { cookie })).status).toBe(200)
+    expect((await appel('GET', '/eleves', { cookie })).status).toBe(401)
+  })
+  it('changer le code déconnecte tout le monde', async () => {
+    const cookie = await connexion()
+    env.TALEEM_CODE = 'nouveau-code'
+    expect((await appel('GET', '/eleves', { cookie })).status).toBe(401)
+  })
+  it('8 erreurs bloquent ce prénom, pas les autres bénévoles du même wifi', async () => {
+    for (let i = 0; i < 8; i++) expect((await appel('POST', '/session', { corps: { prenom: 'Karim', code: 'faux' } })).status).toBe(401)
+    expect((await appel('POST', '/session', { corps: { prenom: 'Karim', code: 'code-essai' } })).status).toBe(429)
+    await connexion('Amina')
+  })
+  it('30 erreurs bloquent l’adresse, quel que soit le prénom', async () => {
+    for (let i = 0; i < 30; i++) await appel('POST', '/session', { corps: { prenom: `Essai${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26))}`, code: 'faux' } })
+    expect((await appel('POST', '/session', { corps: { prenom: 'Amina', code: 'code-essai' } })).status).toBe(429)
+    expect((await appel('POST', '/session', { corps: { prenom: 'Amina', code: 'code-essai' }, ip: '10.0.0.2' })).status).toBe(200)
+  })
+})
+
+describe('jeton du Mac (TAL-12)', () => {
+  it('ouvre /agent, ferme la liste des élèves et les effacements', async () => {
+    expect((await appel('GET', '/agent/travail', { jeton: 'jeton-mac' })).status).toBe(200)
+    expect((await appel('GET', '/eleves', { jeton: 'jeton-mac' })).status).toBe(403)
+    expect((await appel('DELETE', '/eleves/x', { jeton: 'jeton-mac' })).status).toBe(403)
+    expect((await appel('GET', '/agent/travail', { jeton: 'mauvais' })).status).toBe(401)
+  })
+  it('liste exacte des routes hors /agent', () => {
+    expect(routeDuMac('GET', '/api/copies/abc/image')).toBe(true)
+    expect(routeDuMac('PATCH', '/api/fiches/abc')).toBe(true)
+    expect(routeDuMac('DELETE', '/api/fiches/abc')).toBe(false)
+    expect(routeDuMac('GET', '/api/agents')).toBe(false)
+  })
+  it('la réserve ne se calcule que si le veilleur la demande', async () => {
+    const cookie = await connexion()
+    await eleve(cookie)
+    expect((await appel('GET', '/agent/travail', { jeton: 'jeton-mac' })).json.reserve).toHaveLength(1)
+    expect((await appel('GET', '/agent/travail?reserve=0', { jeton: 'jeton-mac' })).json.reserve).toHaveLength(0)
+  })
+})
+
+describe('appel et saisies (TAL-02, TAL-03, TAL-07, TAL-16, TAL-20)', () => {
+  it('l’appel part en lot et signale les élèves inconnus', async () => {
+    const cookie = await connexion(), id = await eleve(cookie), date = derniereSeance(aujourdhui())
+    const r = await appel('PUT', '/presences/lot', { cookie, corps: { date, presences: [{ eleve_id: id, statut: 'present' }, { eleve_id: 'inconnu', statut: 'absent' }] } })
+    expect(r.json.inconnus).toEqual(['inconnu'])
+    expect(await db.prepare('SELECT statut FROM presences WHERE eleve_id = ?').bind(id).first('statut')).toBe('present')
+  })
+  it('refuse les dates impossibles ou futures et les élèves inconnus', async () => {
+    const cookie = await connexion(), id = await eleve(cookie)
+    expect((await appel('PUT', '/presences', { cookie, corps: { eleve_id: id, date: '2099-02-31', statut: 'present' } })).status).toBe(400)
+    expect((await appel('PUT', '/presences/lot', { cookie, corps: { date: '2099-01-01', presences: [] } })).status).toBe(400)
+    expect((await appel('PUT', '/presences', { cookie, corps: { eleve_id: 'inconnu', date: aujourdhui(), statut: 'present' } })).status).toBe(404)
+  })
+  it('ne remplace pas en silence la note d’un autre bénévole', async () => {
+    const a = await connexion('Amina'), b = await connexion('Karim'), id = await eleve(a), date = aujourdhui()
+    expect((await appel('PUT', '/comportements', { cookie: a, corps: { eleve_id: id, date, note: 'Note A', note_vue: '' } })).status).toBe(200)
+    const r = await appel('PUT', '/comportements', { cookie: b, corps: { eleve_id: id, date, note: 'Note B', note_vue: '' } })
+    expect(r.status).toBe(409)
+    expect(r.json.conflit).toEqual({ note: 'Note A', par: 'Amina' })
+    expect((await appel('PUT', '/comportements', { cookie: b, corps: { eleve_id: id, date, note: 'Note A\nNote B', note_vue: 'Note A' } })).status).toBe(200)
+  })
+  it('supprimer ce qui n’existe pas répond 404', async () => {
+    const cookie = await connexion()
+    expect((await appel('DELETE', '/copies/inconnue', { cookie })).status).toBe(404)
+  })
+  it('la tâche du lundi ne note absents que les créneaux où l’appel a commencé', async () => {
+    const cookie = await connexion(), date = derniereSeance(aujourdhui())
+    const la = await eleve(cookie, 'Lina', 'g1'), pasLa = await eleve(cookie, 'Sami', 'g1'), autre = await eleve(cookie, 'Nour', 'g3')
+    await appel('PUT', '/presences/lot', { cookie, corps: { date, presences: [{ eleve_id: la, statut: 'present' }] } })
+    // Inscrits avant la séance (un élève inscrit après n'est pas noté absent).
+    await db.prepare("UPDATE eleves SET cree_le = '2026-09-01T00:00:00Z'").run()
+    let attente: Promise<unknown> = Promise.resolve()
+    await worker.scheduled!({} as ScheduledController, env, { ...ctx, waitUntil: (p: Promise<unknown>) => { attente = p } } as ExecutionContext)
+    await attente
+    const statut = (id: string) => db.prepare('SELECT statut FROM presences WHERE eleve_id = ? AND date = ?').bind(id, date).first('statut')
+    expect(await statut(pasLa)).toBe('absent')
+    expect(await statut(autre)).toBeNull()
+  })
+})
+
+describe('quiz en direct (TAL-01, TAL-04)', () => {
+  async function partie() {
+    const cookie = await connexion(), id = await eleve(cookie)
+    for (let i = 0; i < 3; i++) {
+      await db.prepare(`INSERT INTO quiz_questions (id, classe, matiere, enonce, choix, bonne, cree_le) VALUES (?, '5e', 'maths', ?, '["a","b"]', 0, '2026-01-01')`).bind(`q${i}`, `Question ${i}`).run()
+    }
+    const p = (await appel('POST', '/quiz/sessions', { cookie, corps: { nombre: 15 } })).json as { id: string; code: string }
+    expect(p.code).toMatch(/^[A-Z0-9]{6}$/)
+    expect((await appel('POST', `/jeu/${p.code}/rejoindre`, { corps: { eleve_id: id } })).status).toBe(200)
+    return { cookie, id, ...p }
+  }
+  const etat = (id: string) => db.prepare('SELECT statut, rang FROM quiz_sessions WHERE id = ?').bind(id).first<{ statut: string; rang: number }>()
+
+  it('deux « Suivant » vus depuis le même état n’avancent qu’une fois', async () => {
+    const p = await partie()
+    await Promise.all([1, 2].map(() => appel('POST', `/quiz/sessions/${p.id}/suivant`, { cookie: p.cookie, corps: { statut: 'attente', rang: -1 } })))
+    expect(await etat(p.id)).toEqual({ statut: 'question', rang: 0 })
+    await Promise.all([1, 2].map(() => appel('POST', `/quiz/sessions/${p.id}/suivant`, { cookie: p.cookie, corps: { statut: 'question', rang: 0 } })))
+    expect(await etat(p.id)).toEqual({ statut: 'correction', rang: 0 })
+  })
+  it('après le début : plus de prénoms ni d’inscription', async () => {
+    const p = await partie()
+    const autre = await eleve(p.cookie, 'Ilyes')
+    expect((await appel('GET', `/jeu/${p.code}`)).json.eleves?.length).toBeGreaterThan(0)
+    await appel('POST', `/quiz/sessions/${p.id}/suivant`, { cookie: p.cookie, corps: { statut: 'attente', rang: -1 } })
+    expect((await appel('GET', `/jeu/${p.code}`)).json.eleves ?? []).toHaveLength(0)
+    expect((await appel('POST', `/jeu/${p.code}/rejoindre`, { corps: { eleve_id: autre } })).status).toBe(409)
+  })
+  it('les codes faux en série sont freinés', async () => {
+    for (let i = 0; i < 20; i++) expect((await appel('GET', '/jeu/ZZZZZZ')).status).toBe(404)
+    expect((await appel('GET', '/jeu/ZZZZZZ')).status).toBe(429)
+  })
+})

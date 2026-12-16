@@ -43,7 +43,7 @@ cookie signé (`shared/session.ts`).
 - Skills : `.claude/skills/taleem-fiche/` (fabriquer une fiche) et
   `.claude/skills/taleem-copies/` (lire les copies, notions, profil).
 - LaTeX : `latex/taleem.cls`, exemples dans `latex/exemples/`, idées de jeux dans
-  `latex/jeux.md`. Compiler avec `tectonic -X compile`. Brouillons dans `travail/`
+  `latex/jeux.md`. Compiler avec `node outils/compiler.mjs travail/<id>/enonce.tex` (vérifie les fichiers appelés, puis `tectonic --untrusted`). Brouillons dans `travail/`
   (ignoré par git).
 - Bibliothèque : les exercices des fiches viennent **uniquement** des PDF de
   `ressources/bibliotheque.json` (catalogue versionné ; PDF et texte sur le Mac, hors git).

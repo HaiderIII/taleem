@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCheck, ChevronLeft, ChevronRight, UserPlus } from 'lucide-react'
 import { Block, Button, Champ, Chargement, Choix, Erreur, Input, Page, PageHeader, Repli, Select, Tabs, Vide, cx, useTabParam } from '../components/ui'
 import DateSeance from '../components/DateSeance'
 import { Avatar, ClasseChip } from '../components/Teintes'
 import { api } from '../lib/api'
+import { envoyerFile, lireFile, mettreEnFile, type File } from '../lib/fileAppel'
 import { aujourdhui, dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe, type LigneSeance } from '../lib/types'
@@ -40,31 +41,16 @@ function Appel() {
   // Les pointages partent par une file gardée dans le téléphone (audit TAL-02) : un seul envoi
   // pour tout ce qui attend, et ce qui n'est pas parti (réseau coupé) repart tout seul au retour
   // du réseau. L'écran dit combien attendent : il ne fait plus croire que l'appel est enregistré.
-  const cle = `taleem.appel.${date}`
-  const lire = useCallback((): Record<string, Presence | null> => { try { return JSON.parse(localStorage.getItem(cle) ?? '{}') } catch { return {} } }, [cle])
-  const [enAttente, setEnAttente] = useState<Record<string, Presence | null>>(lire)
-  useEffect(() => setEnAttente(lire()), [lire])
-  const envoi = useRef(false)
-  const envoyer = useCallback(async () => {
-    const file = lire()
-    if (envoi.current || !Object.keys(file).length) return
-    envoi.current = true
-    try {
-      await api.put('/presences/lot', { date, presences: Object.entries(file).map(([eleve_id, statut]) => ({ eleve_id, statut })) })
-      // Ce qui a été pointé pendant l'envoi reste dans la file pour le prochain.
-      const apres = lire()
-      for (const [id, st] of Object.entries(file)) if (apres[id] === st) delete apres[id]
-      localStorage.setItem(cle, JSON.stringify(apres)); setEnAttente(apres); setEchec(null)
-    } catch (e) {
-      setEchec((e as Error).message)
-    } finally { envoi.current = false }
-  }, [cle, date, lire])
+  const lire = useCallback(() => lireFile(date), [date])
+  const [enAttente, setEnAttente] = useState<File>(lire)
+  const envoyer = useCallback(async () => setEchec(await envoyerFile(date)), [date])
   useEffect(() => {
-    void envoyer()
-    const t = setInterval(() => void envoyer(), 15000)
-    window.addEventListener('online', envoyer)
-    return () => { clearInterval(t); window.removeEventListener('online', envoyer) }
-  }, [envoyer])
+    setEnAttente(lire())
+    const maj = () => setEnAttente(lire())
+    window.addEventListener('taleem-appel', maj)
+    return () => window.removeEventListener('taleem-appel', maj)
+  }, [lire])
+  useEffect(() => { void envoyer() }, [envoyer])
   // Les pointages pas encore partis restent à l'écran après un rechargement.
   useEffect(() => {
     const file = lire()
@@ -73,20 +59,17 @@ function Appel() {
     }
   }, [donnees, lire, setDonnees])
 
-  function mettreEnFile(changements: Record<string, Presence | null>) {
-    const file = { ...lire(), ...changements }
-    try { localStorage.setItem(cle, JSON.stringify(file)) } catch { /* navigation privée : envoi direct */ }
-    setEnAttente(file)
+  function pointerTous(changements: File) {
     setDonnees(l => l?.map(e => e.id in changements ? { ...e, presence: changements[e.id] } : e) ?? null)
-    void envoyer()
+    void mettreEnFile(date, changements).then(setEchec)
   }
-  const pointer = (id: string, statut: Presence | null) => mettreEnFile({ [id]: statut })
+  const pointer = (id: string, statut: Presence | null) => pointerTous({ [id]: statut })
 
   // Le cas courant : tout le monde est là. Un geste, puis on corrige les exceptions.
   const tous = false
   function tousPresents(parmi?: string[]) {
     const aPointer = donnees?.filter(e => !e.presence && (!parmi || parmi.includes(e.id))) ?? []
-    mettreEnFile(Object.fromEntries(aPointer.map(e => [e.id, 'present' as Presence])))
+    pointerTous(Object.fromEntries(aPointer.map(e => [e.id, 'present' as Presence])))
   }
   const nonEnregistres = Object.keys(enAttente).length
 
@@ -102,7 +85,7 @@ function Appel() {
       {erreur && <Erreur>{erreur}</Erreur>}
       {nonEnregistres > 0 && (
         <p className="mb-4 rounded-lg bg-attention/10 px-4 py-3 text-body-sm font-semibold text-attention" role="status">
-          {nonEnregistres} pointage{nonEnregistres > 1 ? 's' : ''} pas encore enregistré{nonEnregistres > 1 ? 's' : ''}{echec ? ` (${echec})` : ''} : ils partiront tout seuls au retour du réseau. Garde la page ouverte.
+          {nonEnregistres} pointage{nonEnregistres > 1 ? 's' : ''} pas encore enregistré{nonEnregistres > 1 ? 's' : ''}{echec ? ` (${echec})` : ''} : ils partiront tout seuls au retour du réseau, même depuis une autre page du site.
         </p>
       )}
       {!donnees ? <Chargement /> : donnees.length === 0 ? (

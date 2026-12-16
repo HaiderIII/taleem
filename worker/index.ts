@@ -17,6 +17,7 @@ import {
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
 import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
+import { routeDuMac } from './mac'
 import { BONUS_NIVEAU, auDessus, DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, lireCodePartie, pointsReponse, repartition } from '../shared/quiz'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
 import {
@@ -30,6 +31,8 @@ export interface Env {
   TALEEM_CODE?: string
   TALEEM_SECRET?: string
   TALEEM_AGENT_TOKEN?: string
+  /** Pause après un mauvais code (800 ms ; 0 dans les essais). */
+  PAUSE_ERREUR_MS?: number
 }
 
 type Vars = { qui: string; agent: boolean }
@@ -88,11 +91,15 @@ app.post('/session', async c => {
   const b = await corpsJson(c)
   const prenom = nettoyerPrenom(b.prenom)
   if (!prenom) return refus(c, 400, 'Écris ton prénom.')
-  const cleIp = `connexion:${ipDe(c)}`
-  if (await freiner(c.env.DB, cleIp, 8, 600, false)) return refus(c, 429, 'Trop d’essais : réessaie dans 10 minutes.')
+  // Deux freins : 8 erreurs par prénom et par adresse (un bénévole qui se trompe ne bloque
+  // pas tout le wifi de l'association), 30 par adresse quel que soit le prénom.
+  const ip = ipDe(c), clePrenom = `connexion:${ip}:${prenom.toLowerCase()}`, cleIp = `connexion:${ip}`
+  if (await freiner(c.env.DB, clePrenom, 8, 600, false) || await freiner(c.env.DB, cleIp, 30, 600, false))
+    return refus(c, 429, 'Trop d’essais : réessaie dans 10 minutes.')
   if (!egal(texte(b.code, 200), TALEEM_CODE)) {
-    await freiner(c.env.DB, cleIp, 8, 600)
-    await new Promise(r => setTimeout(r, 800)) // freine aussi les essais en série
+    await freiner(c.env.DB, clePrenom, 8, 600)
+    await freiner(c.env.DB, cleIp, 30, 600)
+    await new Promise(r => setTimeout(r, c.env.PAUSE_ERREUR_MS ?? 800)) // freine aussi les essais en série
     return refus(c, 401, 'Ce code n’est pas le bon.')
   }
   setCookie(c, COOKIE, await creerJeton(prenom, cleSession(c.env)), {
@@ -101,7 +108,19 @@ app.post('/session', async c => {
   return c.json({ prenom })
 })
 
-app.delete('/session', c => {
+/** Empreinte d'un cookie de session : ce qui est gardé d'une session fermée. */
+async function empreinte(cookie: string) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(cookie))
+  return [...new Uint8Array(h)].map(o => o.toString(16).padStart(2, '0')).join('')
+}
+
+// Se déconnecter ferme la session aussi côté serveur : le même cookie, rejoué, est refusé.
+app.delete('/session', async c => {
+  const cookie = getCookie(c, COOKIE)
+  if (cookie) {
+    await c.env.DB.prepare('INSERT OR IGNORE INTO sessions_fermees (empreinte, jusqua) VALUES (?, ?)')
+      .bind(await empreinte(cookie), Math.floor(Date.now() / 1000) + Math.max(0, resteJeton(cookie))).run()
+  }
   deleteCookie(c, COOKIE, { path: '/' })
   return c.json({ ok: true })
 })
@@ -248,12 +267,16 @@ app.use('*', async (c, next) => {
   const auth = c.req.header('authorization')
   const jeton = auth?.startsWith('Bearer ') ? auth.slice(7) : null
   if (jeton && c.env.TALEEM_AGENT_TOKEN && egal(jeton, c.env.TALEEM_AGENT_TOKEN)) {
+    // Le jeton du Mac n'ouvre que ce dont ses outils ont besoin (audit TAL-12).
+    if (!routeDuMac(c.req.method, c.req.path)) return refus(c, 403, 'Route fermée au jeton du Mac.')
     c.set('qui', 'Claude'); c.set('agent', true)
     return next()
   }
   const cookie = getCookie(c, COOKIE)
   const prenom = c.env.TALEEM_SECRET ? await lireJeton(cookie, cleSession(c.env)) : null
-  if (!prenom) return refus(c, 401, 'Connecte-toi.')
+  if (!prenom || !cookie) return refus(c, 401, 'Connecte-toi.')
+  if (await c.env.DB.prepare('SELECT 1 FROM sessions_fermees WHERE empreinte = ?').bind(await empreinte(cookie)).first())
+    return refus(c, 401, 'Connecte-toi.')
   // Renouvelé à l'usage : un bénévole qui vient chaque semaine reste connecté.
   if (cookie && resteJeton(cookie) < RENOUVELER_S) {
     setCookie(c, COOKIE, await creerJeton(prenom, cleSession(c.env)), {
@@ -1260,6 +1283,7 @@ app.post('/agent/pouls', async c => {
 app.get('/agent/travail', async c => {
   const db = c.env.DB
   const quiz = (await lireEtat<string[]>(db, 'quiz_a_preparer')) ?? []
+  const avecReserve = c.req.query('reserve') !== '0'
   const [demandes, copies, reserve] = await db.batch([
     db.prepare(`SELECT d.*, e.prenom, e.classe, e.filiere, e.niveau, e.fiches_aerees FROM demandes d JOIN eleves e ON e.id = d.eleve_id
       WHERE d.statut = 'en_attente' ORDER BY d.urgent DESC, d.cree_le`),
@@ -1267,10 +1291,13 @@ app.get('/agent/travail', async c => {
       FROM copies c JOIN eleves e ON e.id = c.eleve_id WHERE c.analyse IS NULL GROUP BY c.eleve_id`),
     // La réserve compte aussi les fiches ouvertes (« imprimée ») mais pas encore faites : regarder
     // une fiche ne doit pas en faire fabriquer une autre. La suivante part quand elle est « Faite ».
-    db.prepare(`SELECT e.id AS eleve_id, e.prenom, e.classe, e.filiere, e.niveau,
-        (SELECT COUNT(*) FROM fiches f WHERE f.eleve_id = e.id AND f.statut IN ('reserve', 'imprimee')) AS n,
-        (SELECT json_group_array(type) FROM fiches f WHERE f.eleve_id = e.id AND f.statut IN ('reserve', 'imprimee')) AS types
-      FROM eleves e WHERE e.actif = 1`),
+    // Un seul passage sur l'index fiches_eleve ; rien du tout quand le veilleur n'en a pas besoin.
+    avecReserve
+      ? db.prepare(`SELECT e.id AS eleve_id, e.prenom, e.classe, e.filiere, e.niveau, COUNT(f.id) AS n,
+          CASE WHEN COUNT(f.id) THEN json_group_array(f.type) ELSE '[]' END AS types
+        FROM eleves e LEFT JOIN fiches f ON f.eleve_id = e.id AND f.statut IN ('reserve', 'imprimee')
+        WHERE e.actif = 1 GROUP BY e.id`)
+      : db.prepare('SELECT 1 WHERE 0'),
   ])
   return c.json({
     demandes: demandes.results, copies: copies.results, quiz,
@@ -1556,6 +1583,8 @@ async function absentsDuLendemain(db: D1Database, date: string) {
 
 export default {
   fetch: (req: Request, env: Env, ctx: ExecutionContext) => app.fetch(req, env, ctx),
-  scheduled: (_ev: ScheduledController, env: Env, ctx: ExecutionContext) =>
-    ctx.waitUntil(absentsDuLendemain(env.DB, derniereSeance(aujourdhui()))),
+  scheduled: (_ev: ScheduledController, env: Env, ctx: ExecutionContext) => ctx.waitUntil(Promise.all([
+    absentsDuLendemain(env.DB, derniereSeance(aujourdhui())),
+    env.DB.prepare('DELETE FROM sessions_fermees WHERE jusqua < ?').bind(Math.floor(Date.now() / 1000)).run(),
+  ])),
 } satisfies ExportedHandler<Env>

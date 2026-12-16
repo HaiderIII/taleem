@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { LayoutGrid, LogOut, X } from 'lucide-react'
+import { envoyerTout } from '../lib/fileAppel'
 import { SECTIONS, sectionPour } from '../lib/sections'
 import { useSession } from '../lib/session'
 import { useApparition } from '../lib/apparition'
@@ -14,6 +15,12 @@ import { cx } from './ui'
  *   - ordinateur : les sections en haut, toutes visibles.
  */
 export default function Layout() {
+  // Les pointages de l'appel qui n'ont pas pu partir repartent d'ici, quelle que soit la page.
+  useEffect(() => {
+    const t = setInterval(() => void envoyerTout(), 15000)
+    window.addEventListener('online', envoyerTout)
+    return () => { clearInterval(t); window.removeEventListener('online', envoyerTout) }
+  }, [])
   const { prenom, pret, deconnecter } = useSession()
   const location = useLocation()
   const [plus, setPlus] = useState(false)

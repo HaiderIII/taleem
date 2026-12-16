@@ -28,6 +28,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { appel, dejaFait, faitCetteAnnee } from './taleem.mjs'
 import { chercher, classeAvant } from './ressources.mjs'
+import { compiler } from './compiler.mjs'
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
 const env = (k, d) => process.env[k] ?? lireEnvAgent()[k] ?? d
@@ -170,7 +171,7 @@ export function etapeDe(outil, entree = {}) {
   if (cmd.includes('ressources.mjs') || /(^|\/)ressources\/(pdf|texte|index)\//.test(fichier) || /\/biblio\/|bibliotheque\.txt$/.test(fichier)) return 'sources'
   if (outil === 'Bash') {
     if (cmd.includes('taleem.mjs publier')) return 'depot'
-    if (cmd.includes('tectonic')) return 'pdf'
+    if (cmd.includes('compiler.mjs') || cmd.includes('tectonic')) return 'pdf'
     if (cmd.includes('taleem.mjs analyse') || cmd.includes('taleem.mjs copies')) return 'copie'
     if (/taleem\.mjs (contexte|lecon)/.test(cmd)) return 'dossier'
     return null
@@ -233,12 +234,14 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
       '-p', consigne,
       // Pas de serveurs MCP ni d'historique de session : un démarrage plus court.
       '--strict-mcp-config', '--no-session-persistence',
-      '--permission-mode', 'acceptEdits',
+      // Une liste de ce qui est permis (audit TAL-12) : tout le reste est refusé sans question.
+      // Lire dans ce dépôt, écrire seulement ses brouillons (travail/, ressources/index/),
+      // compiler par outils/compiler.mjs (LaTeX vérifié, tectonic --untrusted).
+      '--permission-mode', 'dontAsk',
       '--allowedTools',
-      'Bash(node outils/taleem.mjs:*)', 'Bash(node outils/ressources.mjs:*)', 'Bash(tectonic:*)', 'Bash(mkdir:*)', 'Bash(cd:*)', 'Bash(ls:*)',
-      'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebSearch',
-      // Claude écrit ses brouillons (travail/, ressources/index/) : jamais le code du site,
-      // ses outils ou ses consignes, et il ne lit ni les secrets ni les clés du Mac.
+      'Bash(node outils/taleem.mjs:*)', 'Bash(node outils/ressources.mjs:*)', 'Bash(node outils/compiler.mjs:*)', 'Bash(mkdir -p travail/*)',
+      'Read(./**)', 'Glob(./**)', 'Grep(./**)', 'Edit(./travail/**)', 'Edit(./ressources/index/**)', 'Write(./travail/**)', 'Write(./ressources/index/**)', 'WebSearch',
+      // En plus : jamais le code du site, ses outils ou ses consignes, ni les secrets.
       '--disallowedTools',
       'Edit(./src/**)', 'Edit(./worker/**)', 'Edit(./shared/**)', 'Edit(./outils/**)', 'Edit(./migrations/**)',
       'Edit(./.claude/**)', 'Edit(./.github/**)', 'Edit(./latex/taleem.cls)', 'Edit(./package.json)', 'Edit(./wrangler.jsonc)',
@@ -327,10 +330,7 @@ async function reprendreCours(d, f, dossier, progres) {
     if (!tex.includes('\\fiche{')) return false
     writeFileSync(join(dossier, 'enonce.tex'), tex)
     await progres('pdf')
-    const ok = await new Promise(r => {
-      const p = spawn('tectonic', ['-X', 'compile', 'enonce.tex'], { cwd: dossier })
-      p.on('close', code => r(code === 0)); p.on('error', () => r(false))
-    })
+    const { ok } = await compiler(join(dossier, 'enonce.tex'))
     if (!ok || !existsSync(join(dossier, 'enonce.pdf'))) { journal(`reprise du cours : le PDF ne compile pas, Claude refait la fiche`); return false }
     await progres('depot')
     const fd = new FormData()
@@ -588,7 +588,10 @@ const clesOccupees = () => [...enCours.keys()].flatMap(k => k.split('|'))
 
 async function tour() {
   if (pauseJusqua > Date.now()) return
-  const t = await appel('/agent/travail')
+  // La réserve ne se demande au site que si elle peut servir (audit TAL-05 : c'est la
+  // requête la plus lourde de la boucle).
+  const reserveUtile = reserveDuJour() < RESERVE_PAR_JOUR && !estLaSeance() && !economie()
+  const t = await appel(`/agent/travail${reserveUtile ? '' : '?reserve=0'}`)
   const demandes = [...enCours.keys()].filter(k => k.startsWith('demande:')).length
   // Une tâche de fond (réserve, copies) occupe une place tant qu'elle tourne.
   const places = EN_MEME_TEMPS - demandes - tachesDeFond()
