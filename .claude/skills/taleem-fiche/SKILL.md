@@ -362,7 +362,7 @@ section « Sources » : pour chaque exercice, le titre de la ressource et la pag
 L'élève attend devant le bénévole : il doit avoir sa feuille au plus vite. Le corrigé ne
 sert au bénévole qu'une fois l'élève au travail.
 
-1. Écrire `enonce.tex`, compiler (`cd travail/<id> && tectonic -X compile enonce.tex`),
+1. Écrire `enonce.tex`, compiler (`node outils/compiler.mjs travail/<id>/enonce.tex` : vérifie que le .tex n'appelle aucun fichier hors du dépôt, puis tectonic ; `tectonic` direct n'est pas permis),
    relire le PDF une fois (rien ne déborde, pas de page presque vide, cases et lignes à
    leur place, **chaque blanc à compléter a de la place pour écrire**, le nombre de pages
    suit la durée) ; corriger seulement si c'est nécessaire.
