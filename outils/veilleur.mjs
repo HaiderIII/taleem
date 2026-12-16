@@ -588,7 +588,10 @@ const clesOccupees = () => [...enCours.keys()].flatMap(k => k.split('|'))
 
 async function tour() {
   if (pauseJusqua > Date.now()) return
-  const t = await appel('/agent/travail')
+  // La réserve ne se demande au site que si elle peut servir (audit TAL-05 : c'est la
+  // requête la plus lourde de la boucle).
+  const reserveUtile = reserveDuJour() < RESERVE_PAR_JOUR && !estLaSeance() && !economie()
+  const t = await appel(`/agent/travail${reserveUtile ? '' : '?reserve=0'}`)
   const demandes = [...enCours.keys()].filter(k => k.startsWith('demande:')).length
   // Une tâche de fond (réserve, copies) occupe une place tant qu'elle tourne.
   const places = EN_MEME_TEMPS - demandes - tachesDeFond()
