@@ -88,10 +88,14 @@ app.post('/session', async c => {
   const b = await corpsJson(c)
   const prenom = nettoyerPrenom(b.prenom)
   if (!prenom) return refus(c, 400, 'Écris ton prénom.')
-  const cleIp = `connexion:${ipDe(c)}`
-  if (await freiner(c.env.DB, cleIp, 8, 600, false)) return refus(c, 429, 'Trop d’essais : réessaie dans 10 minutes.')
+  // Deux freins : 8 erreurs par prénom et par adresse (un bénévole qui se trompe ne bloque
+  // pas tout le wifi de l'association), 30 par adresse quel que soit le prénom.
+  const ip = ipDe(c), clePrenom = `connexion:${ip}:${prenom.toLowerCase()}`, cleIp = `connexion:${ip}`
+  if (await freiner(c.env.DB, clePrenom, 8, 600, false) || await freiner(c.env.DB, cleIp, 30, 600, false))
+    return refus(c, 429, 'Trop d’essais : réessaie dans 10 minutes.')
   if (!egal(texte(b.code, 200), TALEEM_CODE)) {
-    await freiner(c.env.DB, cleIp, 8, 600)
+    await freiner(c.env.DB, clePrenom, 8, 600)
+    await freiner(c.env.DB, cleIp, 30, 600)
     await new Promise(r => setTimeout(r, 800)) // freine aussi les essais en série
     return refus(c, 401, 'Ce code n’est pas le bon.')
   }

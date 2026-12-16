@@ -84,7 +84,7 @@ function Filtres<T extends string>({ label, valeur, onChange, options }: {
         <Bouton actif={!valeur} onClick={() => onChange(null)}>{label} : tous</Bouton>
         {options.map(o => (
           <Bouton key={o.id} actif={valeur === o.id} onClick={() => onChange(valeur === o.id ? null : o.id)} desactive={!o.n && valeur !== o.id}>
-            {o.label} <span className="opacity-70">{o.n}</span>
+            {o.label} <span className="font-normal">{o.n}</span>
           </Bouton>
         ))}
       </div>
