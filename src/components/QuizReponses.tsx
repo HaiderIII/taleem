@@ -13,8 +13,10 @@ export const FORMES: { nom: string; icone: LucideIcon; fond: string; texte: stri
 ]
 
 /** Les réponses en grandes tuiles pleines (2 × 2). En correction, la bonne reste, les autres s'effacent. */
-export default function QuizReponses({ choix, onChoisir, bonne, choisie, grand = false, ecran = false, desactive = false }: {
+export default function QuizReponses({ choix, onChoisir, bonne, choisie, grand = false, ecran = false, desactive = false, anime = false }: {
   choix: string[]; onChoisir?: (i: number) => void; bonne?: number; choisie?: number | null; grand?: boolean; ecran?: boolean; desactive?: boolean
+  /** Les tuiles arrivent l'une après l'autre ; la bonne rebondit à la correction. */
+  anime?: boolean
 }) {
   const corrige = bonne !== undefined
   return (
@@ -33,9 +35,10 @@ export default function QuizReponses({ choix, onChoisir, bonne, choisie, grand =
           ecran ? 'min-h-[64px] py-2 md:h-[11vh] md:min-h-[56px] md:py-0' : grand ? 'min-h-[96px]' : 'min-h-[76px]',
           corrige && i !== bonne && 'opacity-25',
           corrige && i === bonne && 'ring-4 ring-success ring-offset-2',
+          anime && corrige && i === bonne && 'jeu-pop',
           choisie === i && 'ring-4 ring-ink/40 ring-offset-2')
         return (
-          <li key={i}>
+          <li key={i} className={anime && !corrige ? 'jeu-entre' : undefined} style={anime && !corrige ? { animationDelay: `${i * 90}ms` } : undefined}>
             {onChoisir
               ? <button type="button" disabled={desactive} onClick={() => onChoisir(i)} className={cx(classes, 'active:scale-[.97] disabled:cursor-default')}>{contenu}</button>
               : <div className={classes}>{contenu}</div>}

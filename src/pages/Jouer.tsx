@@ -1,14 +1,16 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Button, Erreur, Input } from '../components/ui'
 import QuizReponses from '../components/QuizReponses'
 import AvatarJeu, { ChoixAvatar } from '../components/AvatarJeu'
 import { ClasseChip } from '../components/Teintes'
 import { nomEleve } from '../lib/types'
+import Confettis from '../components/Confettis'
+import { deverrouiller, sons } from '../lib/sons'
 
 /** Ce que renvoie /api/jeu/<code> pour un élève. */
 interface EtatJeu {
-  statut: 'attente' | 'question' | 'correction' | 'fin'; rang: number; total: number; duree_s: number; debut_q: string | null
+  statut: 'attente' | 'question' | 'correction' | 'fin'; rang: number; total: number; duree_s: number; debut_q: string | null; reste_ms?: number
   moi: { noms: string; avatar: string | null } | null
   eleves?: { id: string; prenom: string; initiale: string; classe: string }[]
   score?: number; place?: number | null; joueurs?: number
@@ -47,6 +49,29 @@ export default function Jouer() {
     catch (x) { setErreur((x as Error).message) }
   }, [code, jeton])
   useEffect(() => { void charger(); const t = setInterval(charger, 2000); return () => clearInterval(t) }, [charger])
+
+  // Le temps qui reste (donné par le serveur), pour la barre du décompte.
+  const recu = useRef({ quand: Date.now(), reste: 0 })
+  useEffect(() => { recu.current = { quand: Date.now(), reste: e?.reste_ms ?? 0 } }, [e])
+  const [maintenant, setMaintenant] = useState(Date.now())
+  useEffect(() => { const t = setInterval(() => setMaintenant(Date.now()), 200); return () => clearInterval(t) }, [])
+  const reste = e?.statut === 'question' ? Math.max(0, recu.current.reste - (maintenant - recu.current.quand)) / 1000 : 0
+
+  // Un son et une vibration à la correction (une fois par question).
+  const corrigee = useRef('')
+  useEffect(() => {
+    if (e?.statut !== 'correction' || corrigee.current === `${e.rang}`) return
+    corrigee.current = `${e.rang}`
+    if (e.reponse?.juste) { sons.bonne(); navigator.vibrate?.(80) } else { sons.mauvaise(); navigator.vibrate?.([60, 60, 60]) }
+  }, [e])
+
+  // À la fin, le téléphone attend que l'écran ait dévoilé le podium.
+  const [devoile, setDevoile] = useState(false)
+  useEffect(() => {
+    if (e?.statut !== 'fin') { setDevoile(false); return }
+    const t = setTimeout(() => setDevoile(true), 5600)
+    return () => clearTimeout(t)
+  }, [e?.statut])
 
   if (!code) {
     return (
@@ -113,28 +138,37 @@ export default function Jouer() {
       {e.statut === 'question' && q && (
         <>
           <p className="mb-2 text-body-sm text-muted">Question {e.rang + 1} sur {e.total}{q.theme && q.theme !== 'cours' ? '' : ` · ${q.matiere}`}</p>
-          <h1 className="mb-4 text-title font-semibold text-ink">{q.enonce}</h1>
+          <div className="mb-3 h-2.5 overflow-hidden rounded-full bg-white/15" role="timer" aria-label={`${Math.ceil(reste)} secondes`}>
+            <div className={`h-full rounded-full transition-[width] duration-200 ease-linear ${reste <= 10 ? 'jeu-lueur bg-[#FF5A6E]' : 'bg-white'}`} style={{ width: `${Math.min(100, (reste / (e.duree_s || 20)) * 100)}%` }} />
+          </div>
+          {reste <= 10 && reste > 0 && !e.reponse && <p key={`s${Math.ceil(reste)}`} className="jeu-battement mb-1 text-display font-bold text-[#FF8A98]">{Math.ceil(reste)}</p>}
+          <h1 key={`q${e.rang}`} className="jeu-pop mb-4 text-title font-semibold text-ink">{q.enonce}</h1>
           {q.image_url && <img src={q.image_url} alt="" className="mb-4 aspect-[16/9] w-full rounded-xl bg-sunken object-cover" />}
           {e.reponse
             ? <Attente texte="Réponse envoyée ! Attends la correction." />
-            : <QuizReponses grand choix={q.choix} desactive={envoi} onChoisir={async i => {
-                setEnvoi(true)
+            : <QuizReponses key={`r${e.rang}`} anime grand choix={q.choix} desactive={envoi} onChoisir={async i => {
+                deverrouiller(); setEnvoi(true)
                 try { await jeu(`${code}/repondre`, { jeton, choix: i }); await charger() } catch (y) { setErreur((y as Error).message) } finally { setEnvoi(false) }
               }} />}
           {erreur && <Erreur>{erreur}</Erreur>}
         </>
       )}
       {e.statut === 'correction' && q && (
-        <div className="text-center">
-          <p className={`mb-2 text-display font-bold ${e.reponse?.juste ? 'text-success' : 'text-attention'}`}>{e.reponse?.juste ? `Bravo ! +${e.reponse.points}` : e.reponse ? 'Raté' : 'Pas de réponse'}</p>
+        <div key={e.rang} className="text-center">
+          {e.reponse?.juste && <Confettis n={30} />}
+          <p className={`mb-2 text-display font-bold ${e.reponse?.juste ? 'jeu-pop text-[#5BE38A]' : 'jeu-secoue text-[#FF8A98]'}`}>{e.reponse?.juste ? `Bravo ! +${e.reponse.points}` : e.reponse ? 'Raté' : 'Pas de réponse'}</p>
           {e.reponse?.bonus && <p className="mb-1 text-body font-semibold text-success">Bonus : une question d’une classe au-dessus, +250 !</p>}
           {e.reponse?.juste && e.reponse.ms !== undefined && <p className="text-body text-ink">En {(e.reponse.ms / 1000).toFixed(1).replace('.', ',')} s{e.reponse.ms < 5000 ? ' : réponse rapide, bonus dans les points !' : ''}</p>}
           {!e.reponse?.juste && q.bonne !== undefined && <p className="text-body text-ink">La bonne réponse : <b>{q.choix[q.bonne]}</b></p>}
           {q.explication && <p className="mt-3 text-body-sm text-muted">{q.explication}</p>}
+          <p className="jeu-entre mt-6 rounded-xl bg-white/10 px-4 py-3 text-title font-semibold">Ton score : {e.score} points</p>
+          <p className="mt-2 text-body-sm text-muted">Le classement reste secret jusqu’au podium.</p>
         </div>
       )}
-      {e.statut === 'fin' && (
-        <div className="text-center">
+      {e.statut === 'fin' && !devoile && <Attente texte="Regarde l’écran : le podium arrive…" />}
+      {e.statut === 'fin' && devoile && (
+        <div className="jeu-pop text-center">
+          {e.place !== null && e.place !== undefined && e.place <= 3 && <Confettis />}
           <p className="text-display font-bold text-ink">{e.place === 1 ? '1er !' : `${e.place}e`}</p>
           <p className="mb-5 text-body text-muted">{e.score} points</p>
           <ol className="space-y-1 text-body">{(e.podium ?? []).map(p => <li key={p.noms} className="flex items-center justify-center gap-2">{p.rang}. <AvatarJeu avatar={p.avatar} taille={28} /> {p.noms} · {p.points}</li>)}</ol>
@@ -146,12 +180,14 @@ export default function Jouer() {
 
 function Cadre({ children, haut }: { children: React.ReactNode; haut?: React.ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col px-5 py-6">
-      {haut && <div className="mb-6">{haut}</div>}
-      <div className="flex-1">{children}</div>
-    </main>
+    <div className="fond-jeu min-h-screen">
+      <main className="mx-auto flex min-h-screen max-w-md flex-col px-5 py-6" onPointerDown={deverrouiller}>
+        {haut && <div className="mb-6">{haut}</div>}
+        <div className="flex-1">{children}</div>
+      </main>
+    </div>
   )
 }
 function Attente({ texte }: { texte: string }) {
-  return <div className="py-10 text-center"><div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-accent/20 border-t-accent" aria-hidden /><p className="text-title text-ink">{texte}</p></div>
+  return <div className="py-10 text-center"><div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-white/20 border-t-white" aria-hidden /><p className="text-title text-ink">{texte}</p></div>
 }
