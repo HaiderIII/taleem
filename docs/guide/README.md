@@ -9,6 +9,7 @@ inventés : aucune donnée réelle. À jour du 12/12/2026.
 | `1-se-connecter.pdf` à `8-les-points.pdf` | Les mêmes pages, une par fichier |
 | `taleem-guide.pptx` | La présentation (17 diapositives, vidéos intégrées) |
 | `1-se-connecter.mp4` à `6-les-points.mp4` | Les vidéos, format téléphone, sans son |
+| `7-le-quiz.mp4` | Le quiz de fin de séance : lancer la partie, l'élève rejoint et choisit son animal, répondre, podium (56 s) |
 
 Les gestes : se connecter et lire les notes, faire l'appel (groupes à plier), comportement,
 attitude et note pour le suivant, imprimer une fiche (et la marquer « Faite », ce qui fait
