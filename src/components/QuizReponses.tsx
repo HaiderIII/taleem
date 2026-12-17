@@ -23,14 +23,14 @@ export default function QuizReponses({ choix, onChoisir, bonne, choisie, grand =
         const F = FORMES[i]
         const contenu = (
           <>
-            <F.icone aria-hidden className={cx('shrink-0 fill-current', F.texte, ecran ? 'h-[5vh] w-[5vh]' : grand ? 'h-10 w-10' : 'h-8 w-8')} strokeWidth={1.5} />
-            <span className={cx('flex-1 text-left font-semibold', F.texte, ecran ? 'text-[clamp(1rem,3vh,2.25rem)] leading-tight' : grand ? 'text-title' : 'text-body')}>{t}</span>
+            <F.icone aria-hidden className={cx('shrink-0 fill-current', F.texte, ecran ? 'h-6 w-6 md:h-[5vh] md:w-[5vh]' : grand ? 'h-10 w-10' : 'h-8 w-8')} strokeWidth={1.5} />
+            <span className={cx('flex-1 text-left font-semibold', F.texte, ecran ? 'text-[1.05rem] leading-tight md:text-[clamp(1rem,3vh,2.25rem)]' : grand ? 'text-title' : 'text-body')}>{t}</span>
             {corrige && i === bonne && <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-title font-bold text-success" aria-label="bonne réponse">✓</span>}
             <span className="sr-only">({F.nom})</span>
           </>
         )
         const classes = cx('flex w-full items-center gap-4 rounded-xl p-4 shadow-sm transition-all duration-court', F.fond,
-          ecran ? 'h-[11vh] min-h-[56px] py-0' : grand ? 'min-h-[96px]' : 'min-h-[76px]',
+          ecran ? 'min-h-[64px] py-2 md:h-[11vh] md:min-h-[56px] md:py-0' : grand ? 'min-h-[96px]' : 'min-h-[76px]',
           corrige && i !== bonne && 'opacity-25',
           corrige && i === bonne && 'ring-4 ring-success ring-offset-2',
           choisie === i && 'ring-4 ring-ink/40 ring-offset-2')

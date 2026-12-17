@@ -73,7 +73,7 @@ export default function QuizEcran() {
         <span className="text-muted">Quiz{p.creneau && estCreneau(p.creneau) ? ` · ${CRENEAUX[p.creneau].label}` : ''} · code <b className="font-mono text-ink">{p.code}</b></span>
         <span className="ml-auto" />
         {p.statut !== 'fin' && <button type="button" className="inline-flex min-h-[44px] items-center text-muted hover:text-ink" onClick={() => { if (confirm('Finir la partie maintenant ?')) void api.post(`/quiz/sessions/${id}/finir`).then(charger) }}>Finir la partie</button>}
-        <button type="button" onClick={pleinEcran} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-accent"><Expand size={16} aria-hidden /> Plein écran</button>
+        <button type="button" onClick={pleinEcran} className="hidden min-h-[44px] items-center gap-1.5 font-semibold text-accent md:inline-flex"><Expand size={16} aria-hidden /> Plein écran</button>
       </div>
       {erreur && <Erreur>{erreur}</Erreur>}
 
@@ -101,13 +101,13 @@ export default function QuizEcran() {
         <>
           <div className="mb-[1.5vh] shrink-0 rounded-xl bg-card px-[2vw] py-[1.5vh] text-center shadow-sm ring-1 ring-line/10">
             <p className="text-[1.8vh] text-muted">Question {p.rang + 1} sur {p.total}</p>
-            <h1 className="text-[clamp(1.25rem,4.2vh,3rem)] font-semibold leading-tight text-ink">{q.enonce}</h1>
+            <h1 className="text-[clamp(1.1rem,2.6vh,1.4rem)] font-semibold leading-tight text-ink md:text-[clamp(1.25rem,4.2vh,3rem)]">{q.enonce}</h1>
           </div>
-          <div className="mb-[1.5vh] grid min-h-0 flex-1 grid-cols-[minmax(0,12vh)_1fr_minmax(0,12vh)] items-center gap-[2vw]">
-            <div className={cx('flex aspect-square w-full items-center justify-center rounded-full text-[5vh] font-bold text-white', p.statut === 'question' ? 'bg-[#1F6FEB]' : 'bg-success')} aria-label="secondes restantes">
+          <div className="mb-[1.5vh] grid min-h-0 flex-1 grid-cols-2 grid-rows-[auto_minmax(0,1fr)] items-center gap-2 md:grid-cols-[minmax(0,12vh)_1fr_minmax(0,12vh)] md:grid-rows-1 md:gap-[2vw]">
+            <div className={cx('flex aspect-square h-14 items-center justify-center justify-self-start rounded-full text-2xl font-bold text-white md:h-auto md:w-full md:justify-self-auto md:text-[5vh]', p.statut === 'question' ? 'bg-[#1F6FEB]' : 'bg-success')} aria-label="secondes restantes">
               {p.statut === 'question' ? Math.ceil(reste) : '✓'}
             </div>
-            <div className="flex h-full min-h-0 flex-col items-center justify-center">
+            <div className="col-span-2 row-start-2 flex h-full min-h-0 flex-col items-center justify-center md:col-span-1 md:col-start-2 md:row-start-1">
               {p.statut === 'correction' && q.explication ? (
                 <div className="max-w-3xl rounded-xl bg-success/10 px-[2vw] py-[2vh] text-center">
                   <p className="text-[2.6vh] text-ink">{q.explication}</p>
@@ -116,7 +116,7 @@ export default function QuizEcran() {
               ) : q.image_url ? (
                 <figure className="flex h-full min-h-0 flex-col items-center">
                   <img src={q.image_url} alt="" className="min-h-0 flex-1 rounded-xl object-contain" />
-                  {q.image_credit && <figcaption className="mt-1 shrink-0 truncate text-[1.4vh] text-muted">Photo : {q.image_credit}</figcaption>}
+                  {q.image_credit && <figcaption className="mt-1 max-w-full shrink-0 truncate text-[1.4vh] text-muted">Photo : {q.image_credit}</figcaption>}
                 </figure>
               ) : (
                 <div className="flex h-full max-h-[30vh] w-full max-w-xl flex-col items-center justify-center gap-2 rounded-xl bg-sunken">
@@ -126,9 +126,9 @@ export default function QuizEcran() {
                 </div>
               )}
             </div>
-            <div className="text-center">
+            <div className="col-start-2 row-start-1 justify-self-end text-center md:col-start-3 md:justify-self-auto">
               {p.statut === 'question'
-                ? <><p className="text-[5vh] font-bold leading-none text-ink">{p.reponses}</p><p className="text-[1.8vh] text-muted">réponse{p.reponses > 1 ? 's' : ''}</p></>
+                ? <p className="flex items-baseline gap-1.5 md:block"><span className="text-2xl font-bold leading-none text-ink md:block md:text-[5vh]">{p.reponses}</span><span className="text-body-sm text-muted md:text-[1.8vh]">réponse{p.reponses > 1 ? 's' : ''}</span></p>
                 : <Button variant="primary" disabled={envoi} onClick={() => void suivant()}>{p.rang + 1 >= p.total ? 'Podium' : 'Suivante'}</Button>}
             </div>
           </div>
