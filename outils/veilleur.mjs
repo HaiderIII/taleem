@@ -226,6 +226,15 @@ const ORDRE = ['dossier', 'lecon', 'sources', 'copie', 'ecriture', 'pdf', 'relec
  * Lance Claude Code sans fenêtre dans le dépôt, avec seulement les outils utiles.
  * `surEtape` reçoit chaque étape plus avancée que la précédente (voir etapeDe).
  */
+/**
+ * Ce que Claude doit savoir de ses permissions : sans cela, un seul refus (un « | head », un
+ * « cat ») lui fait croire que tout le shell est fermé, et il abandonne la fiche.
+ */
+const REGLES_SHELL = `Permissions de cette session (automatique, personne pour valider) :
+- Commandes shell permises, et seulement elles : node outils/taleem.mjs …, node outils/ressources.mjs …, node outils/compiler.mjs travail/<id>/enonce.tex, mkdir -p travail/…, cd, ls, pwd. Lance-les depuis la racine du dépôt, une commande simple à la fois : pas de pipe (| head, | grep), pas de cat, head, tail, grep, wc, tectonic, python.
+- Pour lire un fichier : l'outil Read (avec offset et limit pour un extrait) ; pour chercher : Glob et Grep. Pour écrire : Write ou Edit, seulement dans travail/ et ressources/index/.
+- Une commande refusée ne veut pas dire que le shell est fermé : refais-la sous une forme permise (sans pipe, sans cd devant, ou avec Read/Grep) et continue. N'abandonne jamais la tâche pour une permission ; n'en demande pas, personne ne répondra.`
+
 function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche, origine = Date.now()) {
   return new Promise(resolve => {
     const dossier = join(racine, 'travail')
@@ -239,7 +248,7 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
       // compiler par outils/compiler.mjs (LaTeX vérifié, tectonic --untrusted).
       '--permission-mode', 'dontAsk',
       '--allowedTools',
-      'Bash(node outils/taleem.mjs:*)', 'Bash(node outils/ressources.mjs:*)', 'Bash(node outils/compiler.mjs:*)', 'Bash(mkdir -p travail/*)',
+      'Bash(node outils/taleem.mjs:*)', 'Bash(node outils/ressources.mjs:*)', 'Bash(node outils/compiler.mjs:*)', 'Bash(mkdir -p travail/*)', 'Bash(cd:*)', 'Bash(ls:*)', 'Bash(pwd)',
       'Read(./**)', 'Glob(./**)', 'Grep(./**)', 'Edit(./travail/**)', 'Edit(./ressources/index/**)', 'Write(./travail/**)', 'Write(./ressources/index/**)', 'WebSearch',
       // En plus : jamais le code du site, ses outils ou ses consignes, ni les secrets.
       '--disallowedTools',
@@ -247,6 +256,7 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
       'Edit(./.claude/**)', 'Edit(./.github/**)', 'Edit(./latex/taleem.cls)', 'Edit(./package.json)', 'Edit(./wrangler.jsonc)',
       'Edit(./.env*)', 'Edit(./.dev.vars)', 'Read(./.env*)', 'Read(./.dev.vars)',
       'Read(~/.ssh/**)', 'Read(~/.aws/**)', 'Read(~/.config/**)', 'Read(~/Library/**)', 'Read(~/.claude/**)',
+      '--append-system-prompt', REGLES_SHELL,
       '--output-format', 'stream-json', '--verbose',
     ]
     if (modele) args.push('--model', modele)
@@ -266,7 +276,11 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
       for (const l of lignes) {
         let ev
         try { ev = JSON.parse(l) } catch { continue }
-        if (ev.type === 'result') { sortie += String(ev.result ?? ''); mesures = mesuresDe(ev) }
+        if (ev.type === 'result') {
+          sortie += String(ev.result ?? ''); mesures = mesuresDe(ev)
+          // Ce que les permissions ont refusé : à lire dans le journal si une fiche échoue.
+          for (const r of ev.permission_denials ?? []) journal(`refusé : ${r.tool_name} ${JSON.stringify(r.tool_input ?? {}).slice(0, 200)}`)
+        }
         if (ev.type === 'rate_limit_event') noterUtilisation(ev.rate_limit_info)
         if (ev.type !== 'assistant') continue
         for (const b of ev.message?.content ?? []) {
