@@ -149,7 +149,8 @@ app.get('/jeu/:code', async c => {
   const mien = scores.find(x => x.jeton === jeton)
   const moi = mien ? { eleve_id: mien.eleve_ids[0], noms: mien.noms, avatar: mien.avatar } : null
   const ids = JSON.parse(p.questions) as string[]
-  const base = { statut: p.statut, rang: p.rang, total: ids.length, duree_s: p.duree_s, debut_q: p.debut_q, moi: moi ? { noms: moi.noms, avatar: moi.avatar } : null }
+  const reste_ms = p.statut === 'question' && p.debut_q ? Math.max(0, Date.parse(p.debut_q) + p.duree_s * 1000 - Date.now()) : 0
+  const base = { statut: p.statut, rang: p.rang, total: ids.length, duree_s: p.duree_s, debut_q: p.debut_q, reste_ms, moi: moi ? { noms: moi.noms, avatar: moi.avatar } : null }
   if (!moi) {
     // La liste des prénoms seulement tant que la partie attend ses joueurs.
     if (p.statut !== 'attente') return c.json(base)
@@ -159,7 +160,8 @@ app.get('/jeu/:code', async c => {
       ORDER BY e.prenom COLLATE NOCASE`).bind(...(p.creneau ? [`%,${p.creneau},%`] : []), p.id).all()
     return c.json({ ...base, eleves: results })
   }
-  const out: Record<string, unknown> = { ...base, score: mien?.points ?? 0, place: mien?.rang ?? null, joueurs: scores.length }
+  // Chacun voit son score, jamais celui des autres ni sa place : tout se découvre au podium.
+  const out: Record<string, unknown> = { ...base, score: mien?.points ?? 0, place: p.statut === 'fin' ? mien?.rang ?? null : null, joueurs: scores.length }
   const qid = ids[p.rang]
   if (qid && (p.statut === 'question' || p.statut === 'correction')) {
     const q = await db.prepare('SELECT id, matiere, classe, theme, image_url, enonce, choix, bonne, explication FROM quiz_questions WHERE id = ?').bind(qid)

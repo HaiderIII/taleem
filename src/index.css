@@ -110,3 +110,35 @@
 .coche-rond { animation: coche-rond .45s cubic-bezier(.2,.9,.3,1.2) both }
 .coche-trait { stroke-dasharray: 48; animation: coche-trait .35s .3s ease-out both }
 @media (prefers-reduced-motion: reduce) { .coche-rond, .coche-trait { animation: none } }
+
+/* ── Le quiz : fond violet (aucune couleur des réponses), textes clairs dessus, cartes
+   blanches qui gardent l'encre normale. ── */
+.fond-jeu {
+  --ink: 255 255 255; --muted: 221 214 250; --subtle: 200 190 240; --line: 255 255 255;
+  --accent: 255 255 255; --on-accent: 59 31 130;
+  background: radial-gradient(120% 90% at 50% 0%, #4b2a9a 0%, #2b1666 55%, #1d0f47 100%);
+  color: rgb(var(--ink));
+}
+.fond-jeu :is(.bg-card, .bg-sunken, .bg-white) {
+  --ink: 20 30 56; --muted: 74 84 110; --subtle: 100 110 134; --line: 20 30 56;
+  --accent: 35 72 184; --on-accent: 255 255 255;
+  color: rgb(var(--ink));
+}
+@keyframes jeu-pop { 0% { transform: scale(.6); opacity: 0 } 70% { transform: scale(1.05); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes jeu-entre { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes jeu-battement { 0% { transform: scale(1.3) } 100% { transform: scale(1) } }
+@keyframes jeu-secoue { 0%, 100% { transform: none } 20%, 60% { transform: translateX(-10px) } 40%, 80% { transform: translateX(10px) } }
+@keyframes jeu-barre { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes jeu-lueur { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0) } 50% { box-shadow: 0 0 0 12px rgba(255, 255, 255, .35) } }
+@keyframes jeu-confetti { from { transform: translateY(-5vh) rotate(0) } to { transform: translateY(110vh) rotate(720deg) } }
+.jeu-pop { animation: jeu-pop .45s cubic-bezier(.2, .9, .3, 1.2) both }
+.jeu-entre { animation: jeu-entre .4s ease-out both }
+.jeu-battement { display: inline-block; animation: jeu-battement .9s ease-out }
+.jeu-secoue { animation: jeu-secoue .45s ease-in-out }
+.jeu-barre { transform-origin: bottom; animation: jeu-barre .7s cubic-bezier(.2, .9, .3, 1.1) both }
+.jeu-lueur { animation: jeu-lueur 1s ease-in-out infinite }
+.confetti { position: fixed; top: -20px; width: 10px; height: 16px; border-radius: 2px; pointer-events: none; z-index: 50; animation: jeu-confetti linear both }
+@media (prefers-reduced-motion: reduce) {
+  .jeu-pop, .jeu-entre, .jeu-battement, .jeu-secoue, .jeu-barre, .jeu-lueur { animation: none }
+  .confetti { display: none }
+}
