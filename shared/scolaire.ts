@@ -140,12 +140,13 @@ export const TYPES_FICHE = {
   exercices:  { label: 'Exercices',  aide: 'Une fiche d’exercices à son niveau, avec le corrigé à part pour le bénévole.' },
   jeu:        { label: 'Mini-jeu',   aide: 'Un jeu papier pour la fin de séance : il révise ce que l’élève a fait dans l’année (ou la notion choisie). Labyrinthe, mots croisés, code secret…' },
   quiz:       { label: 'Quiz',       aide: 'Des questions rapides pour vérifier ce qui est retenu.' },
-  evaluation: { label: 'Évaluation', aide: 'Un petit bilan pour savoir où en est l’élève sur une notion.' },
+  evaluation: { label: 'Évaluation', aide: 'Un contrôle comme en classe sur une notion : des questions de cours d’abord, puis de vrais exercices de contrôle.' },
+  bac_blanc:  { label: 'Bac blanc',  aide: 'De vrais sujets de bac (Métropole, Polynésie, Asie, Centres étrangers, Amériques…) sur le thème choisi, en temps limité. La source de chaque exercice est écrite sur la fiche. Pour l’instant : maths de terminale.' },
   melange:    { label: 'Mélange',    aide: 'Quand les devoirs sont finis : un peu de tout à son niveau (calcul, français, histoire, sciences, énigmes), pour le plaisir.' },
   cours:      { label: 'Cours et méthodes', aide: 'À donner à l’élève pour réviser à la maison : en rouge la leçon à savoir par cœur, en vert les méthodes pour réussir les exercices. Une fiche par chapitre.' },
   // Ces deux-là partent d'une leçon photographiée (page Leçon), pas du formulaire.
   // (Le cours peut aussi partir d'une leçon : il en reprend alors les mots.)
-  controle:   { label: 'Contrôle de leçon', aide: 'Une interrogation sur la leçon à apprendre, d’après la photo de la leçon.', lecon: true },
+  controle:   { label: 'Contrôle de leçon', aide: 'D’après la photo de la leçon : des questions de cours d’abord, puis de vrais exercices de contrôle.', lecon: true },
   memo:       { label: 'Mémo',       aide: 'L’essentiel de la leçon sur une page, avec des astuces pour retenir et ce qui a été raté.', lecon: true },
 } as const
 export type TypeFiche = keyof typeof TYPES_FICHE
