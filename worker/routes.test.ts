@@ -207,3 +207,22 @@ describe('notes de comportement confinées', () => {
     expect((await appel('GET', `/seance?date=${date}&notes=1`, { cookie })).json[0].note).toBe('Note sensible')
   })
 })
+
+describe('question ajoutée à une partie précise', () => {
+  it('elle entre dans la partie en attente, à la place d’une question du même groupe', async () => {
+    const cookie = await connexion('Amina')
+    await eleve(cookie)
+    for (let i = 0; i < 20; i++) await db.prepare(`INSERT INTO quiz_questions (id, classe, matiere, theme, enonce, choix, bonne, cree_le) VALUES (?, '5e', 'plusieurs', 'culture', ?, '["a","b"]', 0, '2026-01-01')`).bind(`c${i}`, `Q${i}`).run()
+    const p = (await appel('POST', '/quiz/sessions', { cookie, corps: { nombre: 15 } })).json
+    await appel('POST', `/quiz/sessions/${p.id}/tirer`, { cookie })
+    const avant = JSON.parse((await db.prepare('SELECT questions FROM quiz_sessions WHERE id = ?').bind(p.id).first('questions')) as string)
+    const fd = new FormData()
+    for (const [k, v] of Object.entries({ enonce: 'Ma question ?', choix0: 'Oui', choix1: 'Non', bonne: '0', label: 'culture', classe: '5e', partie: p.id })) fd.set(k, v)
+    const r = await worker.fetch(new Request('https://taleem.test/api/quiz/questions', { method: 'POST', headers: { cookie }, body: fd }), env, ctx)
+    const { id, dans_la_partie } = await r.json() as { id: string; dans_la_partie: boolean }
+    expect(dans_la_partie).toBe(true)
+    const apres = JSON.parse((await db.prepare('SELECT questions FROM quiz_sessions WHERE id = ?').bind(p.id).first('questions')) as string)
+    expect(apres).toContain(id)
+    expect(apres.length).toBe(Math.min(15, avant.length + 1)) // ajoutée s’il reste de la place, sinon à la place d’une autre
+  })
+})

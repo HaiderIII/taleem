@@ -61,7 +61,7 @@ export default function Quiz() {
             }}><Gamepad2 size={18} aria-hidden /> Lancer le quiz</Button>
             <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom (deux par téléphone si besoin). Questions de 20 secondes : {repartition(nombre).cours} de cours, {repartition(nombre).culture} de culture générale ou de sport, {repartition(nombre).islam} de culture de l’islam.</p>
           </Block>
-          <Block title="Les questions prêtes" aside={<Link to="/quiz/banque" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Voir les {d.banque.reduce((s, b) => s + b.n, 0)} questions</Link>}>
+          <Block title="Les questions prêtes" aside={<span className="flex flex-wrap justify-end gap-x-4"><Link to="/quiz/banque/nouvelle" className="inline-flex min-h-[44px] items-center font-semibold text-accent">+ Ajouter une question</Link><Link to="/quiz/banque" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Voir les {d.banque.reduce((s, b) => s + b.n, 0)} questions</Link></span>}>
             {d.banque.length ? (Object.keys(THEMES) as Theme[]).map(t => {
               const l = d.banque.filter(b => (b.theme || 'cours') === t)
               if (!l.length) return null
