@@ -31,7 +31,7 @@ export default function Comportement() {
 
 function Seance() {
   const [date, setDate] = useState(() => derniereSeance())
-  const { donnees, erreur, setDonnees } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
+  const { donnees, erreur, setDonnees } = useDonnees<LigneSeance[]>(`/seance?date=${date}&notes=1`)
   const presents = donnees?.filter(e => e.presence === 'present' || e.presence === 'retard') ?? []
   const liste = presents.length ? presents : donnees ?? []
   const sansCouleur = liste.filter(e => !e.couleur)
