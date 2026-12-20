@@ -7,6 +7,7 @@ import { ClasseChip } from '../components/Teintes'
 import { nomEleve } from '../lib/types'
 import Confettis from '../components/Confettis'
 import { deverrouiller, sons } from '../lib/sons'
+import { suivreFin } from '../lib/chrono'
 
 /** Ce que renvoie /api/jeu/<code> pour un élève. */
 interface EtatJeu {
@@ -43,19 +44,22 @@ export default function Jouer() {
   const [choisis, setChoisis] = useState<string[]>([])
   const [changer, setChanger] = useState(false)
 
+  const chrono = useRef(suivreFin())
   const charger = useCallback(async () => {
     if (!code) return
-    try { setE(await jeu<EtatJeu>(`${code}?jeton=${encodeURIComponent(jeton)}`)); setErreur(null) }
+    const envoye = Date.now()
+    try {
+      const x = await jeu<EtatJeu>(`${code}?jeton=${encodeURIComponent(jeton)}`)
+      chrono.current.noter(`${x.statut}:${x.rang}`, x.reste_ms ?? 0, envoye, Date.now()); setE(x); setErreur(null)
+    }
     catch (x) { setErreur((x as Error).message) }
   }, [code, jeton])
   useEffect(() => { void charger(); const t = setInterval(charger, 2000); return () => clearInterval(t) }, [charger])
 
-  // Le temps qui reste (donné par le serveur), pour la barre du décompte.
-  const recu = useRef({ quand: Date.now(), reste: 0 })
-  useEffect(() => { recu.current = { quand: Date.now(), reste: e?.reste_ms ?? 0 } }, [e])
+  // Le temps qui reste (donné par le serveur, voir lib/chrono), pour la barre du décompte.
   const [maintenant, setMaintenant] = useState(Date.now())
   useEffect(() => { const t = setInterval(() => setMaintenant(Date.now()), 200); return () => clearInterval(t) }, [])
-  const reste = e?.statut === 'question' ? Math.max(0, recu.current.reste - (maintenant - recu.current.quand)) / 1000 : 0
+  const reste = e?.statut === 'question' ? chrono.current.reste(maintenant) : 0
 
   // Un son et une vibration à la correction (une fois par question).
   const corrigee = useRef('')
