@@ -519,11 +519,14 @@ app.get('/seance', async c => {
     LEFT JOIN comportements k ON k.eleve_id = e.id AND k.date = ?1
     WHERE e.actif = 1
     ORDER BY e.prenom COLLATE NOCASE`).bind(date).all<Record<string, unknown> & { matieres: string; precedente: string | null }>()
-  return c.json(results.map(r => ({
-    ...r, matieres: JSON.parse(r.matieres || '[]'),
-    qualites: JSON.parse(String(r.qualites ?? '[]')),
-    precedente: r.precedente ? JSON.parse(r.precedente) : null,
-  })))
+  // Les notes de comportement peuvent être sensibles : seulement pour l'onglet Comportement
+  // (?notes=1) et la fiche de l'élève. Ailleurs, juste le fait qu'il y a quelque chose à lire.
+  const avecNotes = c.req.query('notes') === '1'
+  return c.json(results.map(r => {
+    const prec = r.precedente ? JSON.parse(r.precedente) as { date: string; couleur: string | null; note: string; par: string } : null
+    const base = { ...r, matieres: JSON.parse(r.matieres || '[]'), qualites: JSON.parse(String(r.qualites ?? '[]')), note_a_lire: !!prec && (!!prec.note || prec.couleur === 'rouge') }
+    return avecNotes ? { ...base, precedente: prec } : { ...base, note: null, precedente: prec && { ...prec, note: '' } }
+  }))
 })
 
 app.put('/presences', async c => {

@@ -196,3 +196,14 @@ describe('questions des bénévoles et remarques', () => {
     expect(l.remarques[0]).toMatchObject({ par: 'Amina', pertinence: 'pertinent', decision: 'a_faire' })
   })
 })
+
+describe('notes de comportement confinées', () => {
+  it('la séance ne donne la note qu’à l’onglet Comportement (?notes=1)', async () => {
+    const cookie = await connexion(), id = await eleve(cookie), date = aujourdhui()
+    await appel('PUT', '/comportements', { cookie, corps: { eleve_id: id, date, couleur: 'orange', note: 'Note sensible' } })
+    const sans = (await appel('GET', `/seance?date=${date}`, { cookie })).json[0]
+    expect(sans.note).toBeNull()
+    expect(JSON.stringify(sans)).not.toContain('Note sensible')
+    expect((await appel('GET', `/seance?date=${date}&notes=1`, { cookie })).json[0].note).toBe('Note sensible')
+  })
+})

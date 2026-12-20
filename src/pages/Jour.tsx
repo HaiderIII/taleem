@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { Camera, ClipboardCheck, FileText, ScanLine, Smile } from 'lucide-react'
 import { Block, Chargement, Erreur, LienBouton, Page, PageHeader, Vide } from '../components/ui'
 import MacStatut, { type Etat } from '../components/MacStatut'
-import NotePassation from '../components/NotePassation'
 import { Avatar, ClasseChip } from '../components/Teintes'
 import { aujourdhui, dateLongue } from '../lib/dates'
 import { NOM_JOUR_SEANCE, derniereSeance, estJourDeSeance, joursEntre, prochaineSeance } from '../../shared/scolaire'
@@ -24,7 +23,7 @@ export default function Jour() {
   const pourLaSeance = seance ? donnees : avant.donnees
   const pointes = donnees?.filter(e => e.presence).length ?? 0
   const presents = seance ? donnees?.filter(e => e.presence === 'present' || e.presence === 'retard') ?? [] : []
-  const aLire = (presents.length ? presents : pourLaSeance ?? []).filter(e => e.precedente?.note || e.precedente?.couleur === 'rouge')
+  const aLire = (presents.length ? presents : pourLaSeance ?? []).filter(e => e.note_a_lire)
   const reserve = donnees?.reduce((s, e) => s + e.reserve, 0) ?? 0
   // Pendant la séance : où en sont les couleurs, les fiches que le Mac prépare, les copies photographiées.
   const colores = presents.filter(e => e.couleur).length
@@ -60,14 +59,16 @@ export default function Jour() {
           </Block>
           <Block title={seance ? 'À savoir aujourd’hui' : `À savoir pour ${NOM_JOUR_SEANCE}`} aside={presents.length ? 'élèves présents' : 'tous les élèves'}>
             {!pourLaSeance ? <Chargement /> : aLire.length === 0 ? <Vide>Aucune note laissée à la dernière séance.</Vide> : (
-              <ul className="space-y-5">
-                {aLire.map(e => (
-                  <li key={e.id} className="apparait">
-                    <Link to={`/eleves/${e.id}`} className="mb-2 inline-flex items-center gap-3 text-body font-semibold text-ink no-underline hover:text-accent"><Avatar prenom={e.prenom} classe={e.classe} />{nomEleve(e)} <ClasseChip classe={e.classe} filiere={e.filiere} /></Link>
-                    <NotePassation n={e.precedente!} />
-                  </li>
-                ))}
-              </ul>
+              <>
+                <p className="mb-3 text-body-sm text-muted">Une note a été laissée pour eux à la dernière séance. Elle se lit dans leur fiche ou dans Comportement.</p>
+                <ul className="space-y-2">
+                  {aLire.map(e => (
+                    <li key={e.id} className="apparait">
+                      <Link to={`/eleves/${e.id}`} className="flex min-h-[48px] items-center gap-3 text-body font-semibold text-ink no-underline hover:text-accent"><Avatar prenom={e.prenom} classe={e.classe} />{nomEleve(e)} <ClasseChip classe={e.classe} filiere={e.filiere} /><span className="ml-auto text-body-sm font-semibold text-accent">Lire la note</span></Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </Block>
           <Block title="Fabrication des fiches">

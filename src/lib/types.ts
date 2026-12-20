@@ -12,6 +12,8 @@ export interface LigneSeance {
   presence: Presence | null; couleur: Couleur | null; note: string | null; note_par: string | null
   qualites?: string[]
   precedente: { date: string; couleur: Couleur | null; note: string; par: string } | null
+  /** Une note ou un rouge à la dernière séance (la note elle-même : onglet Comportement et fiche de l'élève). */
+  note_a_lire: boolean
   reserve: number
 }
 
