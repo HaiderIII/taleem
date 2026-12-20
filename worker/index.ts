@@ -18,7 +18,8 @@ import {
 import { lireCode } from '../shared/code'
 import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
 import { routeDuMac } from './mac'
-import { BONUS_NIVEAU, auDessus, DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, lireCodePartie, pointsReponse, repartition } from '../shared/quiz'
+import { DECISIONS, GENRES_REMARQUE, PERTINENCES } from '../shared/remarques'
+import { THEMES, type Theme, BONUS_NIVEAU, auDessus, DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, lireCodePartie, pointsReponse, repartition } from '../shared/quiz'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
 import {
   calculerStats, debutPeriode, estGenre, lirePeriode, mediane, SEMAINES,
@@ -33,6 +34,8 @@ export interface Env {
   TALEEM_AGENT_TOKEN?: string
   /** Pause après un mauvais code (800 ms ; 0 dans les essais). */
   PAUSE_ERREUR_MS?: number
+  /** Qui décide des remarques (Faiz par défaut). */
+  TALEEM_DECIDEUR?: string
 }
 
 type Vars = { qui: string; agent: boolean }
@@ -174,6 +177,13 @@ app.get('/jeu/:code', async c => {
   }
   if (p.statut === 'fin') out.podium = scores.slice(0, 3).map(x => ({ noms: x.noms, avatar: x.avatar, points: x.points, rang: x.rang }))
   return c.json(out)
+})
+
+/** Une photo de question ajoutée par un bénévole (publique : les téléphones des élèves l'affichent). */
+app.get('/jeu/photos/:id', async c => {
+  const r = await c.env.DB.prepare('SELECT mime, image FROM quiz_photos WHERE id = ?').bind(c.req.param('id')).first<{ mime: string; image: ArrayBuffer }>()
+  if (!r) return refus(c, 404, 'Photo introuvable.')
+  return new Response(r.image, { headers: { 'content-type': r.mime, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' } })
 })
 
 app.post('/jeu/:code/rejoindre', async c => {
@@ -922,9 +932,43 @@ app.get('/quiz', async c => {
 
 /** Toute la banque de questions du quiz, pour la relire (page « La banque de questions »). */
 app.get('/quiz/questions', async c => {
-  const { results } = await c.env.DB.prepare(`SELECT id, theme, classe, matiere, enonce, choix, bonne, explication, source, image_url, image_credit, jouee, jouee_le, cree_le
+  const { results } = await c.env.DB.prepare(`SELECT id, theme, classe, matiere, enonce, choix, bonne, explication, source, image_url, image_credit, jouee, jouee_le, cree_le, par
     FROM quiz_questions ORDER BY cree_le DESC`).all<Record<string, unknown> & { choix: string }>()
   return c.json(results.map(q => ({ ...q, choix: JSON.parse(q.choix) })))
+})
+
+/**
+ * Un bénévole ajoute une question : énoncé, 2 à 4 propositions, la bonne, un label (une
+ * matière, ou « non scolaire » : culture, sport, culture de l'islam), le niveau, une photo
+ * facultative. Son prénom et la date restent sur la question (traçage), jamais dans le jeu.
+ */
+app.post('/quiz/questions', async c => {
+  const f = await c.req.formData().catch(() => null)
+  if (!f) return refus(c, 400, 'Demande incomplète.')
+  const lu = (k: string, max = 400) => texte(f.get(k), max)
+  const choix = [0, 1, 2, 3].map(i => lu(`choix${i}`, 120)).filter(Boolean)
+  const bonne = Number(f.get('bonne')), label = lu('label', 30), classe = lu('classe', 10)
+  const theme = label in THEMES && label !== 'cours' ? label as Theme : 'cours'
+  const matiere = theme === 'cours' ? label : 'plusieurs'
+  if (!lu('enonce')) return refus(c, 400, 'Écris la question.')
+  if (choix.length < 2) return refus(c, 400, 'Il faut au moins deux propositions.')
+  if (new Set(choix.map(x => x.toLowerCase())).size !== choix.length) return refus(c, 400, 'Deux propositions sont identiques.')
+  if (!Number.isInteger(bonne) || bonne < 0 || bonne >= choix.length) return refus(c, 400, 'Coche la bonne réponse.')
+  if (!estMatiere(matiere)) return refus(c, 400, 'Choisis un label (matière, non scolaire…).')
+  if (!CLASSES.includes(classe as never)) return refus(c, 400, 'Choisis le niveau.')
+  const db = c.env.DB, id = nouvelId(), quand = maintenant()
+  let image: string | null = null
+  const photo = f.get('photo')
+  if (photo instanceof File && photo.size) {
+    if (!MIMES_PHOTO.includes(photo.type) || photo.size > PHOTO_MAX_OCTETS || !(await vraieImage(photo))) return refus(c, 400, 'La photo n’est pas une image valable (JPEG, PNG ou WebP).')
+    const pid = nouvelId()
+    await db.prepare('INSERT INTO quiz_photos (id, mime, image, cree_le) VALUES (?, ?, ?, ?)').bind(pid, photo.type, await photo.arrayBuffer(), quand).run()
+    image = `/api/jeu/photos/${pid}`
+  }
+  await db.prepare(`INSERT INTO quiz_questions (id, classe, matiere, theme, image_url, image_credit, enonce, choix, bonne, explication, source, cree_le, par)
+    VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, ?, 'Ajoutée par un bénévole', ?, ?)`)
+    .bind(id, classe, matiere, theme, image, lu('enonce'), JSON.stringify(choix), bonne, lu('explication'), quand, c.get('qui')).run()
+  return c.json({ id }, 201)
 })
 
 /** Retirer une question de la banque (fausse, mal posée, gênante). */
@@ -1282,11 +1326,51 @@ app.post('/agent/pouls', async c => {
   return c.json({ ok: true })
 })
 
+// ── Remarques des bénévoles sur le site : Claude répond, Faiz décide ──
+
+app.get('/remarques', async c => {
+  const { results } = await c.env.DB.prepare('SELECT * FROM remarques ORDER BY cree_le DESC LIMIT 200').all()
+  return c.json({ remarques: results, decideur: estDecideur(c) })
+})
+app.post('/remarques', async c => {
+  const b = await corpsJson(c)
+  const t = texte(b.texte, 2000)
+  if (!(typeof b.genre === 'string' && b.genre in GENRES_REMARQUE)) return refus(c, 400, 'Bug ou idée ?')
+  if (t.length < 10) return refus(c, 400, 'Décris un peu plus (10 caractères au moins).')
+  const id = nouvelId()
+  await c.env.DB.prepare('INSERT INTO remarques (id, genre, texte, page, par, cree_le) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(id, b.genre, t, texte(b.page, 40) || null, c.get('qui'), maintenant()).run()
+  return c.json({ id }, 201)
+})
+/** Seul Faiz décide (TALEEM_DECIDEUR) : on le fait, on ne le fait pas, ou on revient sur la décision. */
+const estDecideur = (c: C) => !c.get('agent') && c.get('qui').toLowerCase() === (c.env.TALEEM_DECIDEUR ?? 'Faiz').toLowerCase()
+app.post('/remarques/:id/decision', async c => {
+  if (!estDecideur(c)) return refus(c, 403, 'C’est Faiz qui décide.')
+  const b = await corpsJson(c)
+  const d = b.decision === null ? null : typeof b.decision === 'string' && b.decision in DECISIONS ? b.decision : undefined
+  if (d === undefined) return refus(c, 400, 'Décision inconnue.')
+  const r = await c.env.DB.prepare('UPDATE remarques SET decision = ?, decide_le = ? WHERE id = ?').bind(d, d ? maintenant() : null, c.req.param('id')).run()
+  return r.meta.changes ? c.json({ ok: true }) : refus(c, 404, 'Remarque introuvable.')
+})
+
+app.get('/agent/remarques', async c => {
+  const { results } = await c.env.DB.prepare('SELECT id, genre, texte, page, par, cree_le FROM remarques WHERE reponse IS NULL ORDER BY cree_le LIMIT 20').all()
+  return c.json(results)
+})
+app.post('/agent/remarques/:id/reponse', async c => {
+  const b = await corpsJson(c)
+  const r = texte(b.reponse, 4000)
+  if (!r || !(typeof b.pertinence === 'string' && b.pertinence in PERTINENCES)) return refus(c, 400, 'Réponse et pertinence attendues.')
+  const res = await c.env.DB.prepare('UPDATE remarques SET reponse = ?, pertinence = ?, repondu_le = ? WHERE id = ?')
+    .bind(r, b.pertinence, maintenant(), c.req.param('id')).run()
+  return res.meta.changes ? c.json({ ok: true }) : refus(c, 404, 'Remarque introuvable.')
+})
+
 app.get('/agent/travail', async c => {
   const db = c.env.DB
   const quiz = (await lireEtat<string[]>(db, 'quiz_a_preparer')) ?? []
   const avecReserve = c.req.query('reserve') !== '0'
-  const [demandes, copies, reserve] = await db.batch([
+  const [demandes, copies, reserve, remarques] = await db.batch([
     db.prepare(`SELECT d.*, e.prenom, e.classe, e.filiere, e.niveau, e.fiches_aerees FROM demandes d JOIN eleves e ON e.id = d.eleve_id
       WHERE d.statut = 'en_attente' ORDER BY d.urgent DESC, d.cree_le`),
     db.prepare(`SELECT c.eleve_id, e.prenom, COUNT(*) AS n, MAX(c.cree_le) AS derniere
@@ -1300,9 +1384,10 @@ app.get('/agent/travail', async c => {
         FROM eleves e LEFT JOIN fiches f ON f.eleve_id = e.id AND f.statut IN ('reserve', 'imprimee')
         WHERE e.actif = 1 GROUP BY e.id`)
       : db.prepare('SELECT 1 WHERE 0'),
+    db.prepare('SELECT id, genre, texte, page, par, cree_le FROM remarques WHERE reponse IS NULL ORDER BY cree_le LIMIT 5'),
   ])
   return c.json({
-    demandes: demandes.results, copies: copies.results, quiz,
+    demandes: demandes.results, copies: copies.results, quiz, remarques: remarques.results,
     reserve: (reserve.results as Record<string, unknown>[]).map(r => ({ ...r, types: JSON.parse(String((r as { types?: string }).types ?? '[]')) })),
   })
 })

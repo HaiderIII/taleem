@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Trash2 } from 'lucide-react'
-import { Button, Chargement, Erreur, Input, Page, PageHeader, Select, Vide, cx } from '../components/ui'
+import { Plus, Trash2 } from 'lucide-react'
+import { Button, Chargement, Erreur, Input, LienBouton, Page, PageHeader, Select, Vide, cx } from '../components/ui'
 import { FORMES } from '../components/QuizReponses'
 import { api } from '../lib/api'
 import { dateCourte } from '../lib/dates'
@@ -11,7 +11,7 @@ import { CLASSES, MATIERES, estMatiere } from '../../shared/scolaire'
 
 interface Q {
   id: string; theme: string; classe: string; matiere: string; enonce: string; choix: string[]; bonne: number; explication: string; source: string
-  image_url: string | null; image_credit: string; jouee: number; jouee_le: string | null; cree_le: string
+  image_url: string | null; image_credit: string; jouee: number; jouee_le: string | null; cree_le: string; par: string
 }
 const PAR_PAGE = 30
 
@@ -41,7 +41,8 @@ export default function QuizBanque() {
     <Page>
       <div className="mb-4"><Link to="/quiz" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">← Jeux</Link></div>
       <PageHeader section="quiz" title="La banque de questions"
-        subtitle="Toutes les questions prêtes pour les prochains quiz, avec leurs bonnes réponses : à relire sur ton téléphone, pas sur l’écran projeté." />
+        subtitle="Toutes les questions prêtes pour les prochains quiz, avec leurs bonnes réponses : à relire sur ton téléphone, pas sur l’écran projeté."
+        actions={<LienBouton to="/quiz/banque/nouvelle" variant="primary"><Plus size={18} aria-hidden /> Ajouter une question</LienBouton>} />
       {erreur && <Erreur>{erreur}</Erreur>}
       {echec && <Erreur>{echec}</Erreur>}
       {!donnees ? <Chargement /> : (
@@ -71,6 +72,7 @@ export default function QuizBanque() {
                   <li key={x.id} className="rounded-xl border border-line/15 bg-card p-4">
                     <p className="mb-1 text-body-sm text-muted">
                       {THEMES[t]}{t === 'cours' && estMatiere(x.matiere) ? ` · ${MATIERES[x.matiere]}` : ''} · niveau {x.classe}
+                      {' · '}ajoutée par {x.par} le {dateCourte(x.cree_le.slice(0, 10))}
                       {' · '}{x.jouee ? `posée ${x.jouee} fois${x.jouee_le ? `, la dernière le ${dateCourte(x.jouee_le.slice(0, 10))}` : ''}` : 'jamais posée'}
                     </p>
                     <div className="flex gap-3">
