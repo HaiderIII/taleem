@@ -76,12 +76,18 @@ illisible ou coupée, le dire dans le résumé et ne poser que des questions sur
 lit. Si la leçon est entièrement illisible : `echec` avec une phrase simple (« La photo
 est floue : reprends-la de plus près, à plat »).
 
-**Contrôle de leçon** (`controle`) : une interrogation de 10 à 15 minutes, une page, sur
-10 points, comme en classe :
-- d'abord la restitution (définitions, règle, formule, dates, vocabulaire : « Que dit la
-  leçon sur… ? », un texte à trous, relier, vrai/faux) ;
-- puis 1 ou 2 applications directes, comme les exemples de la leçon ;
-- barème indiqué à chaque question. Assez de place pour répondre.
+**Contrôle de leçon** (`controle`) : un contrôle comme en classe, 20 à 30 minutes, sur
+20 points, en deux parties titrées :
+- **Partie 1, Questions de cours** (environ 6 points sur 20) : la restitution de la leçon
+  (définitions, règle, propriété, formule, dates, vocabulaire : « Énonce… », « Que dit la
+  leçon sur… ? », texte à trous, relier, vrai/faux justifié), avec les mots de la leçon ;
+- **Partie 2, Exercices** (environ 14 points) : 2 ou 3 vrais exercices de contrôle, pas de
+  simples applications : plusieurs questions qui s'enchaînent, une situation à traiter, de
+  la plus facile à la plus exigeante, comme un professeur les pose en contrôle. Seulement
+  sur ce que la leçon contient ; les prendre si possible dans la bibliothèque (partie 2 :
+  `chercher` sur la notion, de préférence des sujets de contrôle ou d'évaluation), sinon
+  les écrire sur ce modèle ;
+- barème à chaque question. Assez de place pour répondre.
 - Un 2e contrôle sur la même leçon reprend surtout ce qui a été raté au 1er (voir les
   analyses de ses réponses), avec d'autres formulations, et vérifie le reste en bref.
 Corrigé : les réponses attendues avec le barème, ce que chaque question vérifie, et
@@ -101,6 +107,43 @@ comment noter une réponse à moitié juste.
   des astuces justes et courantes, aucune invention fausse). En bas, « Vérifie-toi » : 3
   questions courtes, les réponses dans le corrigé.
 - Ton simple et encourageant, du niveau de sa classe, une page.
+
+## 1 quater. L'évaluation (type `evaluation`)
+
+Même forme que le contrôle de leçon (partie 1 bis) : **Partie 1, Questions de cours**,
+puis **Partie 2, Exercices** de vrais exercices de contrôle, sur 20 points, sur la notion
+demandée et le programme de sa classe (sans photo de leçon : le cours de référence est
+celui de sa classe, voir son dossier et la bibliothèque).
+
+## 1 quinquies. Le bac blanc (type `bac_blanc`)
+
+Seulement de **vrais sujets de bac**, tels qu'ils ont été posés : la bibliothèque en garde
+les sujets officiels et leurs corrigés (APMEP), de tous les centres d'examen (Métropole,
+Polynésie, Asie, Centres étrangers, Amérique du Nord et du Sud, Nouvelle-Calédonie,
+Madagascar, Antilles-Guyane…), entrée `type: annale-bac` :
+
+```bash
+node outils/ressources.mjs chercher "<thème donné par le bénévole>" --type annale-bac --max 15
+node outils/ressources.mjs page <id> <n>        # lire l'exercice en entier
+```
+
+- **Le thème du bénévole est la limite** (`notion`, `consignes`) : ne prendre que des
+  exercices qui portent sur ce thème (un exercice qui mélange plusieurs chapitres n'entre
+  que si l'essentiel est dans le thème). Varier les centres et les années.
+- **Recopier les exercices tels quels** : énoncé, questions, figures (les redessiner en
+  TikZ ou reprendre l'image de la page, `page <id> <n> --image`), et le barème d'origine
+  s'il est donné. On ne réécrit pas un sujet de bac : on le compose.
+- **Le temps** : un exercice de bac compte pour environ 45 à 60 minutes. Avec une durée
+  demandée, autant d'exercices qu'elle en permet (au moins un) ; sans durée, deux.
+- **La source sur la fiche de l'élève**, sous le titre de chaque exercice, en petit :
+  `\hfill{\small\itshape Bac spécialité maths 2024, Métropole (juin, jour 1), exercice 3}`,
+  et en tête de fiche une ligne « Sujets officiels du baccalauréat, recopiés tels quels ».
+  Les mêmes dans `sources.json` (id de la ressource et page).
+- **Le corrigé** suit le corrigé APMEP de chaque sujet (le `corrige` de la ressource) :
+  le lire, le vérifier, et le rédiger pour le bénévole avec le barème et les erreurs
+  fréquentes. La source du corrigé aussi.
+- Titre de la fiche : « Bac blanc : <thème> » ; consignes de l'épreuve en tête
+  (calculatrice autorisée ou non, comme sur le sujet d'origine).
 
 ## 1 ter. La fiche de cours (type `cours`)
 

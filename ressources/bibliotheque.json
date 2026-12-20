@@ -1697,6 +1697,2624 @@
       "corrige": "non",
       "origine": "Autre",
       "ajoute_le": "2026-12-14"
+    },
+    {
+      "id": "eduscol-dosage-16042",
+      "titre": "Dosage par étalonnage, gamme étalon (Eduscol)",
+      "url": "https://eduscol.education.fr/document/16042/download",
+      "matiere": "physique",
+      "classes": [
+        "1re"
+      ],
+      "public": "classe",
+      "type": "exercices",
+      "corrige": "non",
+      "origine": "Autre",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-polynesie-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Polynésie, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Polynesie_1_mai_2022_Lognonne_FH-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-polynesie-mai-j1",
+      "titre": "Bac spécialité maths 2022, Polynésie, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/spe_polynesie_1_4_mai_2022_dv_fh_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-polynesie-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-polynesie-mai-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Polynésie, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/corrige__spe_polynesie_2_5_mai_2022_fk.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-polynesie-mai-j2",
+      "titre": "Bac spécialité maths 2022, Polynésie, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/spe_Polynesie_2_6_mai_2022_DV_2-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-polynesie-mai-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-metropole-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Métropole, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Spe1_metropole_1_11_mai_2022_RR-3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-metropole-mai-j1",
+      "titre": "Bac spécialité maths 2022, Métropole, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Metropole_1_11_mai_2022_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-metropole-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-metropole-mai-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Métropole, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_metropole_2_12_mai_2022_DV-3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-metropole-mai-j2",
+      "titre": "Bac spécialité maths 2022, Métropole, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/spe_metropole_12_mai_2022_dv.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-metropole-mai-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-centres-etrangers-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Centres étrangers, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Etranger_spe_1_11__mai_2022_DV-3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-centres-etrangers-mai-j1",
+      "titre": "Bac spécialité maths 2022, Centres étrangers, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_centres_etrangers_1_11_mai_2022_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-centres-etrangers-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-centres-etrangers-mai-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Centres étrangers, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Spe_Etranger_2_12_mai_2022_RR-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-centres-etrangers-mai-j2",
+      "titre": "Bac spécialité maths 2022, Centres étrangers, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Etranger_2_12_mai_2022_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-centres-etrangers-mai-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-asie-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Asie, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Asie_spe_17_mai_2022_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-asie-mai-j1",
+      "titre": "Bac spécialité maths 2022, Asie, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Asie_spe_17_mai_2022_J1_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-asie-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-asie-mai-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Asie, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Asie_spe_18_mai_2022_DV_2-3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-asie-mai-j2",
+      "titre": "Bac spécialité maths 2022, Asie, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/asie_spe_18_mai_2022_j2_dv.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-asie-mai-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-madagascar-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Madagascar, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Madagascar_J1_mai_2022_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-madagascar-mai-j1",
+      "titre": "Bac spécialité maths 2022, Madagascar, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Madagascar_spe_18_mai_2022_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-madagascar-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-madagascar-mai-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Madagascar, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Spe_Madagascar_spe_19_mai_2022_RR-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-madagascar-mai-j2",
+      "titre": "Bac spécialité maths 2022, Madagascar, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Madagascar_spe_19_mai_2022_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-madagascar-mai-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-amerique-du-nord-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Amérique du Nord, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Spe1_Amerique_Nord_1_18_mai_2022_RR-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-amerique-du-nord-mai-j1",
+      "titre": "Bac spécialité maths 2022, Amérique du Nord, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/amerique_nord_spe_18_mai_2022_dv.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-amerique-du-nord-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-amerique-du-nord-mai-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Spe_Amerique_Nord_21_19_mai_2022_RR-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-amerique-du-nord-mai-j2",
+      "titre": "Bac spécialité maths 2022, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Amerique_Nord_spe_19_mai_2022_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-amerique-du-nord-mai-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-polynesie-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Polynésie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Polynesie_spe_J1_sept_2022_FH-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-polynesie-septembre-j1",
+      "titre": "Bac spécialité maths 2022, Polynésie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Polynesie_spe_J1_sept_2022_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-polynesie-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-metropole-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Métropole, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_Metropole_J1_sept_2022_DV_2-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-metropole-septembre-j1",
+      "titre": "Bac spécialité maths 2022, Métropole, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_spe_Metropole_J1_sept_2022_DV_2-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-metropole-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-metropole-septembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Métropole, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Bac_spe_Metropole_J2_sept_2022_FH-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-metropole-septembre-j2",
+      "titre": "Bac spécialité maths 2022, Métropole, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_spe_Metropole_J2_sept_2022_DV_2-3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-metropole-septembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-amerique-du-sud-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Amérique du Sud, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/corrige_spe_amerique_sud_26_sept_2022_fh.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-amerique-du-sud-septembre-j1",
+      "titre": "Bac spécialité maths 2022, Amérique du Sud, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/spe_amerique_sud_26_sept_2022_dv.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-amerique-du-sud-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-amerique-du-sud-septembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Amérique du Sud, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_Am-_SudJ2_sept_2022_DV_2-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-amerique-du-sud-septembre-j2",
+      "titre": "Bac spécialité maths 2022, Amérique du Sud, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/spe_amerique_sud_27_sept_2022_dv.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-amerique-du-sud-septembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-nouvelle-caledonie-octobre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Nouvelle-Calédonie, octobre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/corrige_J1_caledonie_26_10_2022_dv.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-nouvelle-caledonie-octobre-j1",
+      "titre": "Bac spécialité maths 2022, Nouvelle-Calédonie, octobre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/caledonie_spe_26_10_2022J1_dv.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-nouvelle-caledonie-octobre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-nouvelle-caledonie-octobre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2022, Nouvelle-Calédonie, octobre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/corrige_caledonie_j2_27_10_2022_dv.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2022-nouvelle-caledonie-octobre-j2",
+      "titre": "Bac spécialité maths 2022, Nouvelle-Calédonie, octobre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/caledonie_spe_27_10_2022_J2_dv.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2022-nouvelle-caledonie-octobre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-madagascar-mars-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Madagascar, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Etranger_spe_1_13_mars_2023_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-madagascar-mars-j1",
+      "titre": "Bac spécialité maths 2023, Madagascar, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_spe_Madagascar_DV_13_mars_2023_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-madagascar-mars-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-madagascar-mars-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Madagascar, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Etranger_spe_2_14_mars_2023_VT.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-madagascar-mars-j2",
+      "titre": "Bac spécialité maths 2023, Madagascar, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_spe_DV_madagascar_J2_14_mars_2023.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-madagascar-mars-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-mars-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Métropole, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Metropole_spe_J1_20_mars_2023_FH_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-mars-j1",
+      "titre": "Bac spécialité maths 2023, Métropole, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Metropole_spe_J1_20_mars_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-metropole-mars-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-mars-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Métropole, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Metropole_J2_21_mars_2023_FH_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-mars-j2",
+      "titre": "Bac spécialité maths 2023, Métropole, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Metropole_J2_21_mars_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-metropole-mars-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-centres-etrangers-mars-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Centres étrangers, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Europe_J1_21_mars_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-centres-etrangers-mars-j1",
+      "titre": "Bac spécialité maths 2023, Centres étrangers, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Etranger_EuropeJ1_21_mars_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-centres-etrangers-mars-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-centres-etrangers-mars-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Centres étrangers, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_Europe_22_mars_2023_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-centres-etrangers-mars-j2",
+      "titre": "Bac spécialité maths 2023, Centres étrangers, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Etranger_Europe_J2_22_mars_2023-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-centres-etrangers-mars-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-asie-mars-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Asie, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__Asie_spe_J1_23_mars_2023_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-asie-mars-j1",
+      "titre": "Bac spécialité maths 2023, Asie, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Asie_spe_J1_23_mars_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-asie-mars-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-asie-mars-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Asie, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Asie_J2_24_mars_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-asie-mars-j2",
+      "titre": "Bac spécialité maths 2023, Asie, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_spe_Asie_J2_24_mars_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-asie-mars-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-amerique-du-nord-mars-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Amérique du Nord, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Amerique_N_J1_27_mars_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-amerique-du-nord-mars-j1",
+      "titre": "Bac spécialité maths 2023, Amérique du Nord, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_spe_Ame_rique_N_J1_27_mars.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-amerique-du-nord-mars-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-la-reunion-mars-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Métropole-La Réunion, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_La_Reunion_spe_J1_28_mars_2023_FH_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-la-reunion-mars-j1",
+      "titre": "Bac spécialité maths 2023, Métropole-La Réunion, mars, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/La_Reunion_spe_J1_28_mars_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-metropole-la-reunion-mars-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-amerique-du-nord-mars-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Amérique du Nord, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Bac_spe_Amerique_Nord_J2_28_mars_2023_FH.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-amerique-du-nord-mars-j2",
+      "titre": "Bac spécialité maths 2023, Amérique du Nord, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_spe_Amerique_Nord_J2_DV_28_mars_2023.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-amerique-du-nord-mars-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-la-reunion-mars-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Métropole-La Réunion, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_La_Reunion_J2_29_mars_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-la-reunion-mars-j2",
+      "titre": "Bac spécialité maths 2023, Métropole-La Réunion, mars, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/La_Reunion_spe_J2_DV_29_mars_2023.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-metropole-la-reunion-mars-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-nouvelle-caledonie-session-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Nouvelle-Calédonie, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_EDS-2023-NC_sujet1_SD.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-nouvelle-caledonie-session-j1",
+      "titre": "Bac spécialité maths 2023, Nouvelle-Calédonie, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Caledonie_J1_28_08_23_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-nouvelle-caledonie-session-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-nouvelle-caledonie-session-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Nouvelle-Calédonie, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Caledonie_spe_J2_29_08_23_FH.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-nouvelle-caledonie-session-j2",
+      "titre": "Bac spécialité maths 2023, Nouvelle-Calédonie, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Caledonie_spe_J2_29_08_23_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-nouvelle-caledonie-session-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Métropole, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_J1_spe_11_sept_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-septembre-j1",
+      "titre": "Bac spécialité maths 2023, Métropole, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_J1_11_9_2023_Metropole_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-metropole-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-la-reunion-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Métropole-La Réunion, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corr_Spe_Metropole_Reunion_12_sept_23_FH.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-metropole-la-reunion-septembre-j1",
+      "titre": "Bac spécialité maths 2023, Métropole-La Réunion, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_Spe_Metropole_Reunion_FK_12_septembre_2023.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-metropole-la-reunion-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-polynesie-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Polynésie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Spe_Polynesie_sept_2023_FH.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-polynesie-septembre-j1",
+      "titre": "Bac spécialité maths 2023, Polynésie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Polynesie_sept_2023.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-polynesie-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-amerique-du-sud-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Amérique du Sud, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_J1_Am_Sud_26_9_2023_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-amerique-du-sud-septembre-j1",
+      "titre": "Bac spécialité maths 2023, Amérique du Sud, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_J1_Ameri_Sud_26_9_2023_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-amerique-du-sud-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-amerique-du-sud-septembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2023, Amérique du Sud, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corr_Spe_J2_Am_du_Sud_27_9_2023_DV_3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2023-amerique-du-sud-septembre-j2",
+      "titre": "Bac spécialité maths 2023, Amérique du Sud, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_J2_Am_du_Sud_27_9_2023_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2023-amerique-du-sud-septembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-amerique-du-nord-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Amérique du Nord, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_Amerique_Nord_J1_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-amerique-du-nord-mai-j1",
+      "titre": "Bac spécialité maths 2024, Amérique du Nord, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Amerique_Nord21_05_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-amerique-du-nord-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-amerique-du-nord-mai-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_Amerique_Nord_22_05_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-amerique-du-nord-mai-j2",
+      "titre": "Bac spécialité maths 2024, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe__Ame_rique_Nord_J2_22_mai_2024.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-amerique-du-nord-mai-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-centres-etrangers-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Centres étrangers, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Spe_cialite_centre_e_trangers_groupe_1_jour_1_5_juin_24_.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-centres-etrangers-mai-j1",
+      "titre": "Bac spécialité maths 2024, Centres étrangers, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Etranger_J1_spe_5_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-centres-etrangers-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-centres-etrangers-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Centres étrangers, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Etranger_spe_J2_6_06_2024_FK_VT.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-centres-etrangers-juin-j2",
+      "titre": "Bac spécialité maths 2024, Centres étrangers, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Etranger_spe_J2_6_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-centres-etrangers-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-centres-etrangers-juillet-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Centres étrangers, juillet, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__Spe_Centres_e_trangers_J1bis_07_06_2024.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-centres-etrangers-juillet-j1",
+      "titre": "Bac spécialité maths 2024, Centres étrangers, juillet, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Suede_7_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-centres-etrangers-juillet-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-asie-juin-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Asie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__Asie_spe_J1_24_mars_2024_VT_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-asie-juin-j1",
+      "titre": "Bac spécialité maths 2024, Asie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Asie_J1_10_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-asie-juin-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-asie-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Asie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Spe_Asie_11_06_2024_VT.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-asie-juin-j2",
+      "titre": "Bac spécialité maths 2024, Asie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Asie_11_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-asie-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-juin-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Métropole, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige-spe_J1_Metropole_19_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-juin-j1",
+      "titre": "Bac spécialité maths 2024, Métropole, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Metropole_J1_spe_19_06_2024_VTFK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-metropole-juin-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-juin-j2-b-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/CorrigeSpe_Metropole_J1_secours_19_06_2024_DV_3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-juin-j2-b",
+      "titre": "Bac spécialité maths 2024, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_MetropoleJ1devoile_19_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-metropole-juin-j2-b-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__Me_tropole_J2_spe_20_06_2024_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-juin-j2",
+      "titre": "Bac spécialité maths 2024, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Me_tropole_J2_spe_20_06_2024_VTFK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-metropole-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-juin-j2-2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_Metro_devoile_20_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-juin-j2-2",
+      "titre": "Bac spécialité maths 2024, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Metropole_devoile_J2_20_06_2024_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-metropole-juin-j2-2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-polynesie-juin-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Polynésie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_PolynesieJ1_19_06_2024_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-polynesie-juin-j1",
+      "titre": "Bac spécialité maths 2024, Polynésie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Polynesie_J1_19_06_2024_DV__2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-polynesie-juin-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-polynesie-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Polynésie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_bis_Polynesie_20_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-polynesie-juin-j2",
+      "titre": "Bac spécialité maths 2024, Polynésie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Polynesie_J2_20_06_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-polynesie-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-polynesie-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Polynésie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Spe_Polynesie_9_09_2024_FH.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-polynesie-septembre-j1",
+      "titre": "Bac spécialité maths 2024, Polynésie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_Polynesie_9_09_2024_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-polynesie-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Métropole, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrrige_Spe_J1_Metropole_11_09_2024_FH.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-septembre-j1",
+      "titre": "Bac spécialité maths 2024, Métropole, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_J1_Metropole_11_09_2024_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-metropole-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-septembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Métropole, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_J2_12_09_2024_Metro_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-metropole-septembre-j2",
+      "titre": "Bac spécialité maths 2024, Métropole, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Spe_J2_12_09_2024_Metropole_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-metropole-septembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-amerique-du-sud-novembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Amérique du Sud, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Am_du_Sud_21_11_2024_DVFHYM.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-amerique-du-sud-novembre-j1",
+      "titre": "Bac spécialité maths 2024, Amérique du Sud, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/SpeJ1_21_11_2024_Ameri_Sud_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-amerique-du-sud-novembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-amerique-du-sud-novembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2024, Amérique du Sud, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_SpeJ2_22_11_2024_Am_du_Sud_FHDV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2024-amerique-du-sud-novembre-j2",
+      "titre": "Bac spécialité maths 2024, Amérique du Sud, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/SpeJ2_22_11_2024_Am_du_Sud_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2024-amerique-du-sud-novembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-nord-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Amérique du Nord, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Ame_rique_du_Nord_J1_spe_21_05_2025_FK_VT.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-nord-mai-j1",
+      "titre": "Bac spécialité maths 2025, Amérique du Nord, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Ame_rique_du_Nord_J1_spe_21_05_2025_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-amerique-du-nord-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-nord-mai-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Am_du_Nord_J2_2025_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-nord-mai-j2",
+      "titre": "Bac spécialité maths 2025, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Amerique_du_Nord_J2_spe_22_05_2025_DV_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-amerique-du-nord-mai-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-nord-mai-j2-2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__Ame_rique_du_Nord_J2_secours_spe_22_05_2025_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-nord-mai-j2-2",
+      "titre": "Bac spécialité maths 2025, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Amerique_du_Nord_J2_secours_spe_22_05_2025_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-amerique-du-nord-mai-j2-2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-asie-juin-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Asie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__Asie_J1_11_06_2025_VTFK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-asie-juin-j1",
+      "titre": "Bac spécialité maths 2025, Asie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Asie_spe_J1_11_06_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-asie-juin-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-asie-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Asie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_bis_Asie_spe_J2_12_06_2025_BS.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-asie-juin-j2",
+      "titre": "Bac spécialité maths 2025, Asie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Asie_speJ2_12_06_2025_VTFK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-asie-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-centres-etrangers-juin-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Centres étrangers, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__centre_etranger_J1_12_06_2025_VT.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-centres-etrangers-juin-j1",
+      "titre": "Bac spécialité maths 2025, Centres étrangers, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Etranger_spe_J1_12_06_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-centres-etrangers-juin-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-centres-etrangers-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Centres étrangers, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Etranger_spe_J2_13_06_2025__RRoux.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-centres-etrangers-juin-j2",
+      "titre": "Bac spécialité maths 2025, Centres étrangers, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Etranger_spe_J2_13_06_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-centres-etrangers-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-metropole-juin-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Métropole, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__Me_tropole_spe_J1_17_06_2025_VTFK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-metropole-juin-j1",
+      "titre": "Bac spécialité maths 2025, Métropole, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Metro_J1_17_06_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-metropole-juin-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-metropole-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_spe_Metropole_18_06_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-metropole-juin-j2",
+      "titre": "Bac spécialité maths 2025, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Metropole__spe_J2_18_06_2025_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-metropole-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-polynesie-juin-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Polynésie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__Polynesie_spe_J1_17_06_2025_VTFK_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-polynesie-juin-j1",
+      "titre": "Bac spécialité maths 2025, Polynésie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Polynesie_spe_J1_17_06_2025_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-polynesie-juin-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-polynesie-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Polynésie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Polynesie_spe_J2_18_06_2025_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-polynesie-juin-j2",
+      "titre": "Bac spécialité maths 2025, Polynésie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Polynesie_spe_J2_18_06_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-polynesie-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-polynesie-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Polynésie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Polynesie_spe_J1_02_09_2025_FH.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-polynesie-septembre-j1",
+      "titre": "Bac spécialité maths 2025, Polynésie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Polynesie_spe_J1_02_09_2025_FK_VT_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-polynesie-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-asie-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Asie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Asie_spe_J1_05_09_2025_FH.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-asie-septembre-j1",
+      "titre": "Bac spécialité maths 2025, Asie, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Asie_spe_J1_05_09_2025_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-asie-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-metropole-septembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Métropole, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige__Metropole_J1_sept_2025_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-metropole-septembre-j1",
+      "titre": "Bac spécialité maths 2025, Métropole, septembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Metropole_J1_sept_2025_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-metropole-septembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-metropole-septembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Métropole, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Metropole_spe_J2_10_09_2025_AP3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-metropole-septembre-j2",
+      "titre": "Bac spécialité maths 2025, Métropole, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Metropole_J2_sept_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-metropole-septembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-sud-novembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Amérique du Sud, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Ameri_du_Sud_J1__13_11_2025_FH-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-sud-novembre-j1",
+      "titre": "Bac spécialité maths 2025, Amérique du Sud, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Ameri_du_Sud_J1__13_11_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-amerique-du-sud-novembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-sud-novembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Amérique du Sud, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Am_du_Sud_J2_nov_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-amerique-du-sud-novembre-j2",
+      "titre": "Bac spécialité maths 2025, Amérique du Sud, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Ame_du_Sud_J2_14_11_2025_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-amerique-du-sud-novembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-nouvelle-caledonie-novembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Nouvelle-Calédonie, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_general_spe_J1_Corrige_19-11-2026_Nlle-Caledonie_SD-2-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-nouvelle-caledonie-novembre-j1",
+      "titre": "Bac spécialité maths 2025, Nouvelle-Calédonie, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Caledonie_J1_20_11_2025_DV_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-nouvelle-caledonie-novembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-nouvelle-caledonie-novembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2025, Nouvelle-Calédonie, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_EDS_NC_sujet2-21-11_2025_SD_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2025-nouvelle-caledonie-novembre-j2",
+      "titre": "Bac spécialité maths 2025, Nouvelle-Calédonie, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_general_spe_J2_20-11-2026_Nouvelle-Caledonie_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2025-nouvelle-caledonie-novembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-amerique-du-nord-mai-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Amérique du Nord, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_general_Specialite_corrige_J1_Amerique__du_Nord_2026_VT-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-amerique-du-nord-mai-j1",
+      "titre": "Bac spécialité maths 2026, Amérique du Nord, mai, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Amerique_du_Nord_J1_spe_20_05_2026_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-amerique-du-nord-mai-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-amerique-du-nord-mai-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Amerique_du_Nord_J2_21_05_2026_VT_FH_2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-amerique-du-nord-mai-j2",
+      "titre": "Bac spécialité maths 2026, Amérique du Nord, mai, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Amerique_du_Nord_21_05_2026_DV-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-amerique-du-nord-mai-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-asie-session-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Asie, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_BAC_Specialite_2026_J1_Asie_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-asie-session-j1",
+      "titre": "Bac spécialité maths 2026, Asie, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_Specialite_Sujet_2026_J1_Asie_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-asie-session-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-asie-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Asie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Corrige_2026-06-10_Asie_FP-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-asie-juin-j2",
+      "titre": "Bac spécialité maths 2026, Asie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_Spe_J2_Asie_juin_2026_FK.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-asie-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-centres-etrangers-session-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Centres étrangers, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_Specialite_Corrige_2026_J1_Centres_Etrangers_VT_v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-centres-etrangers-session-j1",
+      "titre": "Bac spécialité maths 2026, Centres étrangers, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_Specialite_Sujet_2026_J1_Centres_Etrangers_FK-v3-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-centres-etrangers-session-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-centres-etrangers-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Centres étrangers, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Corrige_2026-06-11_Centres-etrangers_VT-v3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-centres-etrangers-juin-j2",
+      "titre": "Bac spécialité maths 2026, Centres étrangers, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Sujet_2026-06-11_Centres-etrangers_FK-v4.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-centres-etrangers-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-antilles-guyane-juin-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Antilles-Guyane, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J1_Corrige_2026_06_16_Antilles-Guyane_VT-v1.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-antilles-guyane-juin-j1",
+      "titre": "Bac spécialité maths 2026, Antilles-Guyane, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_generale_specialite_J1_Sujet_2026-06-16_Antilles-Guyane_DV-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-antilles-guyane-juin-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-antilles-guyane-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Antilles-Guyane, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Corrige_2026-06-17_Antilles-Guyane_VT-v3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-antilles-guyane-juin-j2",
+      "titre": "Bac spécialité maths 2026, Antilles-Guyane, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Sujet_2026-06-17_Antilles-Guyane_FK-v1.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-antilles-guyane-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-polynesie-juin-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Polynésie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/CorrigeBac_spe_Polynesie_J1__16_06_2026_FH-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-polynesie-juin-j1",
+      "titre": "Bac spécialité maths 2026, Polynésie, juin, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Bac_spe_Polynesie_J1_16_06_2026_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-polynesie-juin-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-polynesie-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Polynésie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Corrige_2026-06-17_Polynesie_DV-v1.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-polynesie-juin-j2",
+      "titre": "Bac spécialité maths 2026, Polynésie, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_general_specialite_J2_Sujet_17-06-2026_Polynesie_DV-v3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-polynesie-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-metropole-session-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Métropole, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_General_Specialite_Corrige_J1_metropole_FK-v3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-metropole-session-j1",
+      "titre": "Bac spécialité maths 2026, Métropole, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_General_Specialite_Sujet_J1_metropole_FK-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-metropole-session-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-metropole-juin-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Corrige_2026-06-17_Metropole_FK-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-metropole-juin-j2",
+      "titre": "Bac spécialité maths 2026, Métropole, juin, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_2026-06-17_Metropole_FK-v4.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-metropole-juin-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-metropole-session-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Métropole, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Corrige_Metropole_J1_spe_8_sept_2026_FB.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-metropole-session-j2",
+      "titre": "Bac spécialité maths 2026, Métropole, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/Metropole_J_spe_8osep_2026.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-metropole-session-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-metropole-septembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Métropole, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Corrige_2026-09-09_Metropole_LB-v3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-metropole-septembre-j2",
+      "titre": "Bac spécialité maths 2026, Métropole, septembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Sujet_2025-09-09_Metropole_DV-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-metropole-septembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-amerique-du-sud-novembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Amérique du Sud, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J1_Corrige_2026-11-12_AmDuSud_ES-3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-amerique-du-sud-novembre-j1",
+      "titre": "Bac spécialité maths 2026, Amérique du Sud, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J1_Sujet_2026-11-12_Amerique-du-Sud_DV-v6-2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-amerique-du-sud-novembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-amerique-du-sud-novembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Amérique du Sud, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Corrige_2026-11-13_AmDuSud_AP-4.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-amerique-du-sud-novembre-j2",
+      "titre": "Bac spécialité maths 2026, Amérique du Sud, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_specialite_J2_Sujet_2026-11-13_Amerique-du-Sud_DV-v2.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-amerique-du-sud-novembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-nouvelle-caledonie-novembre-j1-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Nouvelle-Calédonie, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_general_spe_J1_Corrige_19-11-2026_Nlle-Caledonie_SD-4.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-nouvelle-caledonie-novembre-j1",
+      "titre": "Bac spécialité maths 2026, Nouvelle-Calédonie, novembre, jour 1 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_generale_spe_J1_19-11-2026_Nouvelle-Caledonie_SD.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-nouvelle-caledonie-novembre-j1-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-nouvelle-caledonie-novembre-j2-corrige",
+      "titre": "Corrigé : Bac spécialité maths 2026, Nouvelle-Calédonie, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_general_spe_J2_corrige_20-11-2026_Nouvelle-Caledonie_FH_3.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "corrige",
+      "corrige": "inclus",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
+    },
+    {
+      "id": "bac-spe-maths-2026-nouvelle-caledonie-novembre-j2",
+      "titre": "Bac spécialité maths 2026, Nouvelle-Calédonie, novembre, jour 2 (APMEP)",
+      "url": "https://www.apmep.fr/IMG/pdf/BAC_general_spe_J2_20-11-2026_Nouvelle-Caledonie_DV.pdf",
+      "matiere": "maths",
+      "classes": [
+        "Tle"
+      ],
+      "public": "classe",
+      "type": "annale-bac",
+      "corrige": "bac-spe-maths-2026-nouvelle-caledonie-novembre-j2-corrige",
+      "origine": "APMEP",
+      "ajoute_le": "2026-12-20"
     }
   ]
 }

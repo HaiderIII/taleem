@@ -1213,8 +1213,11 @@ app.post('/demandes', async c => {
   if (!(typeof b.type === 'string' && b.type in TYPES_FICHE)) return refus(c, 400, 'Choisis le type de fiche.')
   if ('lecon' in TYPES_FICHE[b.type as keyof typeof TYPES_FICHE]) return refus(c, 400, 'Ce type de fiche part d’une leçon photographiée.')
   if (!estMatiere(b.matiere)) return refus(c, 400, 'Choisis la matière.')
-  const e = await c.env.DB.prepare('SELECT id FROM eleves WHERE id = ?').bind(b.eleve_id).first()
+  const e = await c.env.DB.prepare('SELECT id, classe FROM eleves WHERE id = ?').bind(b.eleve_id).first<{ id: string; classe: string }>()
   if (!e) return refus(c, 404, 'Élève introuvable.')
+  // Le bac blanc pioche dans les vrais sujets de la bibliothèque : maths de terminale pour l'instant.
+  if (b.type === 'bac_blanc' && (e.classe !== 'Tle' || b.matiere !== 'maths'))
+    return refus(c, 400, 'Les bacs blancs existent pour l’instant en maths de terminale (vrais sujets de 2022 à 2026).')
   const id = nouvelId()
   if (b.duree_min != null && lireDuree(b.duree_min) === null) return refus(c, 400, `Durée : entre ${DUREE_MIN} et ${DUREE_MAX} minutes.`)
   // Une fiche de cours par chapitre : si la même attend déjà, on ne la demande pas deux fois.

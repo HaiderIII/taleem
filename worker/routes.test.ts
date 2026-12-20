@@ -226,3 +226,14 @@ describe('question ajoutée à une partie précise', () => {
     expect(apres.length).toBe(Math.min(15, avant.length + 1)) // ajoutée s’il reste de la place, sinon à la place d’une autre
   })
 })
+
+describe('bac blanc', () => {
+  it('seulement en maths de terminale', async () => {
+    const cookie = await connexion()
+    const cinquieme = await eleve(cookie)
+    const tle = (await appel('POST', '/eleves', { cookie, corps: { prenom: 'Maya', initiale: 'T', classe: 'Tle' } })).json.id
+    expect((await appel('POST', '/demandes', { cookie, corps: { eleve_id: cinquieme, type: 'bac_blanc', matiere: 'maths', notion: 'suites' } })).status).toBe(400)
+    expect((await appel('POST', '/demandes', { cookie, corps: { eleve_id: tle, type: 'bac_blanc', matiere: 'physique', notion: 'ondes' } })).status).toBe(400)
+    expect((await appel('POST', '/demandes', { cookie, corps: { eleve_id: tle, type: 'bac_blanc', matiere: 'maths', notion: 'suites' } })).status).toBe(201)
+  })
+})
