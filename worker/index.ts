@@ -971,6 +971,24 @@ app.post('/quiz/questions', async c => {
   await db.prepare(`INSERT INTO quiz_questions (id, classe, matiere, theme, image_url, image_credit, enonce, choix, bonne, explication, source, cree_le, par)
     VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, ?, 'Ajoutée par un bénévole', ?, ?)`)
     .bind(id, classe, matiere, theme, image, lu('enonce'), JSON.stringify(choix), bonne, lu('explication'), quand, c.get('qui')).run()
+  // Ajoutée depuis une partie pas encore commencée : elle y entre tout de suite, à la place
+  // d'une question tirée du même groupe (cours, culture et sport, islam), sinon de la dernière.
+  const partie = lu('partie', 40)
+  if (partie) {
+    const p = await db.prepare('SELECT * FROM quiz_sessions WHERE id = ?').bind(partie).first<PartieLigne>()
+    if (!p || p.statut !== 'attente') return c.json({ id, dans_la_partie: false }, 201)
+    const banque = await banqueQuiz(db)
+    let ids = JSON.parse(p.questions) as string[]
+    if (!ids.length) ids = choisirQuestions(banque.filter(q => q.id !== id), await classesPartie(db, p), repartition(p.nombre), Math.random, await notionsARevoir(db, p.id))
+    const groupe = (t: string) => t === 'islam' ? 'islam' : t === 'culture' || t === 'sport' ? 'culture' : 'cours'
+    if (ids.length < p.nombre) ids.push(id)
+    else {
+      const k = ids.map(x => banque.find(q => q.id === x)).findLastIndex(q => q && groupe(q.theme) === groupe(theme))
+      ids[k >= 0 ? k : ids.length - 1] = id
+    }
+    await db.prepare('UPDATE quiz_sessions SET questions = ? WHERE id = ?').bind(JSON.stringify(ids), p.id).run()
+    return c.json({ id, dans_la_partie: true }, 201)
+  }
   return c.json({ id }, 201)
 })
 

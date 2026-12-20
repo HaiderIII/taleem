@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { RefreshCw, Shuffle, Trash2 } from 'lucide-react'
-import { Block, Button, Chargement, Erreur, Page, PageHeader, Vide } from '../components/ui'
+import { Plus, RefreshCw, Shuffle, Trash2 } from 'lucide-react'
+import { Block, Button, Chargement, Erreur, LienBouton, Page, PageHeader, Vide } from '../components/ui'
 import { FORMES } from '../components/QuizReponses'
 import { api } from '../lib/api'
 import { useDonnees } from '../lib/useDonnees'
@@ -42,6 +42,7 @@ export default function QuizQuestions() {
                 <Shuffle size={18} aria-hidden /> {envoi === 'tirer' ? 'Tirage…' : d.questions.length ? 'Tout retirer au sort' : 'Tirer les questions'}
               </Button>
               <p className="mt-2 text-body-sm text-muted">Au niveau moyen des élèves déjà dans la partie (ou de ceux du créneau s’il n’y a encore personne). « Commencer » gardera ces questions.</p>
+              <div className="mt-4"><LienBouton to={`/quiz/banque/nouvelle?partie=${id}`}><Plus size={18} aria-hidden /> Ajouter ma question à cette partie</LienBouton></div>
             </Block>
           )}
           {!d.questions.length ? <Vide>Pas encore de questions tirées pour cette partie.</Vide> : (

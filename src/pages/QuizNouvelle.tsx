@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Check, ImagePlus, Plus } from 'lucide-react'
 import { Block, Button, Champ, Erreur, Input, Page, PageHeader, Select, Textarea, cx } from '../components/ui'
 import { FORMES } from '../components/QuizReponses'
@@ -16,6 +16,10 @@ const MATIERES_QUIZ = (Object.keys(MATIERES) as (keyof typeof MATIERES)[]).filte
  * question dans la banque (traçage) ; dans le jeu, rien de tout ça n'apparaît.
  */
 export default function QuizNouvelle() {
+  // Depuis une partie (« Ajouter une question à cette partie ») : elle y entre directement.
+  const [params] = useSearchParams()
+  const partie = params.get('partie')
+  const naviguer = useNavigate()
   const [enonce, setEnonce] = useState('')
   const [choix, setChoix] = useState(['', '', '', ''])
   const [bonne, setBonne] = useState<number | null>(null)
@@ -41,7 +45,9 @@ export default function QuizNouvelle() {
       gardees.forEach((x, k) => fd.set(`choix${k}`, x.c))
       fd.set('bonne', String(gardees.findIndex(x => x.i === bonne)))
       if (photo) fd.set('photo', new File([await reduirePhoto(photo, 1280)], 'photo.jpg', { type: 'image/jpeg' }))
+      if (partie) fd.set('partie', partie)
       await api.form('/quiz/questions', fd)
+      if (partie) { naviguer(`/quiz/${partie}/questions`); return }
       setAjoutees(n => n + 1)
       setEnonce(''); setChoix(['', '', '', '']); setBonne(null); setExplication(''); setPhoto(null)
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -50,9 +56,11 @@ export default function QuizNouvelle() {
 
   return (
     <Page>
-      <div className="mb-4"><Link to="/quiz/banque" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">← La banque de questions</Link></div>
-      <PageHeader section="quiz" title="Ajouter une question"
-        subtitle="Elle rejoint la banque et peut sortir dans les prochains quiz. Ton prénom et la date restent dans la banque, pas dans le jeu." />
+      <div className="mb-4"><Link to={partie ? `/quiz/${partie}/questions` : '/quiz/banque'} className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">{partie ? '← Les questions de la partie' : '← La banque de questions'}</Link></div>
+      <PageHeader section="quiz" title={partie ? 'Ajouter une question à la partie' : 'Ajouter une question'}
+        subtitle={partie
+          ? 'Elle entre dans cette partie à la place d’une question tirée au sort, et reste dans la banque pour les prochains quiz. Ton prénom et la date restent dans la banque, pas dans le jeu.'
+          : 'Elle rejoint la banque et peut sortir dans les prochains quiz. Ton prénom et la date restent dans la banque, pas dans le jeu.'} />
       {ajoutees > 0 && <p className="mb-4 flex items-center gap-2 rounded-lg bg-success/10 px-4 py-3 text-body font-semibold text-success"><Check size={18} aria-hidden /> {ajoutees === 1 ? 'Question ajoutée.' : `${ajoutees} questions ajoutées.`} Tu peux en écrire une autre.</p>}
       <form onSubmit={ajouter}>
         <Block>
@@ -103,7 +111,7 @@ export default function QuizNouvelle() {
         </Block>
         {erreur && <Erreur>{erreur}</Erreur>}
         <Button type="submit" variant="primary" className="w-full sm:w-auto" disabled={envoi || !enonce.trim() || remplies < 2 || bonne === null || !choix[bonne]?.trim() || !label || !classe}>
-          <Plus size={18} aria-hidden /> {envoi ? 'Ajout…' : 'Ajouter la question'}
+          <Plus size={18} aria-hidden /> {envoi ? 'Ajout…' : partie ? 'Ajouter à la partie' : 'Ajouter la question'}
         </Button>
       </form>
     </Page>
