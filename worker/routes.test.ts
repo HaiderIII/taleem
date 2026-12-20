@@ -158,3 +158,41 @@ describe('quiz en direct (TAL-01, TAL-04)', () => {
     expect((await appel('GET', '/jeu/ZZZZZZ')).status).toBe(429)
   })
 })
+
+describe('questions des bénévoles et remarques', () => {
+  async function form(cookie: string, champs: Record<string, string | Blob>) {
+    const fd = new FormData()
+    for (const [k, v] of Object.entries(champs)) fd.set(k, v)
+    const r = await worker.fetch(new Request('https://taleem.test/api/quiz/questions', { method: 'POST', headers: { cookie, 'cf-connecting-ip': '10.0.0.1' }, body: fd }), env, ctx)
+    return { status: r.status, json: await r.json() as any }
+  }
+  const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0])
+
+  it('un bénévole ajoute une question avec photo ; son prénom reste dans la banque, pas dans le jeu', async () => {
+    const cookie = await connexion('Amina')
+    const r = await form(cookie, { enonce: 'Capitale du Maroc ?', choix0: 'Rabat', choix1: 'Fès', bonne: '0', label: 'culture', classe: '5e', photo: new File([PNG], 'p.png', { type: 'image/png' }) })
+    expect(r.status).toBe(201)
+    const q = (await appel('GET', '/quiz/questions', { cookie })).json.find((x: any) => x.id === r.json.id)
+    expect(q).toMatchObject({ par: 'Amina', theme: 'culture', matiere: 'plusieurs', bonne: 0 })
+    const photo = await worker.fetch(new Request(`https://taleem.test${q.image_url}`), env, ctx)
+    expect(photo.status).toBe(200)
+    expect(photo.headers.get('content-type')).toBe('image/png')
+  })
+  it('refuse une question incomplète ou une fausse photo', async () => {
+    const cookie = await connexion()
+    expect((await form(cookie, { enonce: 'Q ?', choix0: 'A', bonne: '0', label: 'maths', classe: '5e' })).status).toBe(400)
+    expect((await form(cookie, { enonce: 'Q ?', choix0: 'A', choix1: 'a', bonne: '0', label: 'maths', classe: '5e' })).status).toBe(400)
+    expect((await form(cookie, { enonce: 'Q ?', choix0: 'A', choix1: 'B', bonne: '0', label: 'maths', classe: '5e', photo: new File(['<html>'], 'p.png', { type: 'image/png' }) })).status).toBe(400)
+  })
+  it('remarque : Claude répond, seul Faiz décide', async () => {
+    const amina = await connexion('Amina'), faiz = await connexion('Faiz')
+    const { json: { id } } = await appel('POST', '/remarques', { cookie: amina, corps: { genre: 'bug', texte: 'Le chrono bloque parfois.', page: 'Jeux' } })
+    expect((await appel('GET', '/agent/travail?reserve=0', { jeton: 'jeton-mac' })).json.remarques[0].id).toBe(id)
+    expect((await appel('POST', `/agent/remarques/${id}/reponse`, { jeton: 'jeton-mac', corps: { reponse: 'Merci Amina…', pertinence: 'pertinent' } })).status).toBe(200)
+    expect((await appel('POST', `/remarques/${id}/decision`, { cookie: amina, corps: { decision: 'a_faire' } })).status).toBe(403)
+    expect((await appel('POST', `/remarques/${id}/decision`, { cookie: faiz, corps: { decision: 'a_faire' } })).status).toBe(200)
+    const l = (await appel('GET', '/remarques', { cookie: faiz })).json
+    expect(l.decideur).toBe(true)
+    expect(l.remarques[0]).toMatchObject({ par: 'Amina', pertinence: 'pertinent', decision: 'a_faire' })
+  })
+})

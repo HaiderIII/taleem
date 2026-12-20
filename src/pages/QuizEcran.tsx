@@ -8,6 +8,7 @@ import Confettis from '../components/Confettis'
 import { changerSon, deverrouiller, sonActif, sons } from '../lib/sons'
 import { ClasseChip, MatiereChip } from '../components/Teintes'
 import { api } from '../lib/api'
+import { suivreFin } from '../lib/chrono'
 import { CRENEAUX, estCreneau, estMatiere } from '../../shared/scolaire'
 import { THEMES, estTheme } from '../../shared/quiz'
 
@@ -34,9 +35,10 @@ export default function QuizEcran() {
   const avance = useRef('')
 
   // Le chrono vient du serveur (reste_ms) : on le décompte depuis la réception, pas avec l'heure du téléphone.
-  const recu = useRef(Date.now())
+  const chrono = useRef(suivreFin())
   const charger = useCallback(async () => {
-    try { const x = await api.get<Partie>(`/quiz/sessions/${id}`); recu.current = Date.now(); setP(x) } catch (e) { setErreur((e as Error).message) }
+    const envoye = Date.now()
+    try { const x = await api.get<Partie>(`/quiz/sessions/${id}`); chrono.current.noter(`${x.statut}:${x.rang}`, x.reste_ms, envoye, Date.now()); setP(x) } catch (e) { setErreur((e as Error).message) }
   }, [id])
   useEffect(() => { void charger(); const t = setInterval(charger, 1200); return () => clearInterval(t) }, [charger])
   useEffect(() => { const t = setInterval(() => setMaintenant(Date.now()), 250); return () => clearInterval(t) }, [])
@@ -55,7 +57,7 @@ export default function QuizEcran() {
     catch (e) { setErreur((e as Error).message) } finally { setEnvoi(false) }
   }, [id, charger, p])
 
-  const reste = p && p.statut === 'question' ? Math.max(0, p.reste_ms - (maintenant - recu.current)) / 1000 : 0
+  const reste = p && p.statut === 'question' ? chrono.current.reste(maintenant) : 0
   const seconde = Math.ceil(reste), urgent = p?.statut === 'question' && seconde <= 10
 
   // Les sons : tic des 10 dernières secondes, buzzer à zéro, la réponse qui apparaît.

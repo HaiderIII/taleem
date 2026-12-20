@@ -100,6 +100,14 @@ cookie signé (`shared/session.ts`).
   créneau, les élèves la rejoignent sans compte sur `/jouer/<code>` (routes publiques `/api/jeu/*`) ;
   questions tirées d'une banque selon leurs classes. La banque se remplit seulement à la demande
   (« Préparer des questions » → veilleur → skill `taleem-quiz`). Points : famille « quiz ».
+- Questions des bénévoles : « Ajouter une question » dans la banque (`/quiz/banque/nouvelle`, `POST /quiz/questions`) :
+  propositions, bonne réponse, label (matière ou hors école : culture, sport, islam), niveau, photo facultative
+  (`quiz_photos`, servie par `/api/jeu/photos/<id>`). `quiz_questions.par` garde qui l'a ajoutée (« Claude » pour
+  le Mac) ; la banque l'affiche, le jeu jamais.
+- Remarques (onglet Remarques, table `remarques`) : un bénévole signale un bug ou une idée (prénom et date gardés).
+  Le veilleur la fait lire à Claude hors séance (`repondreRemarque`, `taleem.mjs remarque`), qui vérifie dans le
+  code et répond gentiment mais impartialement, avec une pertinence. Seul Faiz décide (`TALEEM_DECIDEUR`) :
+  « On le fait » ou « On ne le fait pas » ; l'implémentation se fait ensuite avec lui.
 - Code des fiches : `taleem.mjs publier` appose sur chaque fiche à rapporter (pas les cours ni
   les mémos) un code de 5 caractères : un QR code par feuille (cadre d'en-tête sur la 1re,
   marge du haut ensuite, toujours « TALEEM:<code>:<feuille> » : 21 × 21 carrés, lisible sur une

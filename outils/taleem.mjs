@@ -31,6 +31,8 @@
  *                                                          enregistre ce que Claude a lu sur une copie
  *   node outils/taleem.mjs fiche-statut <fiche> faite|archivee
  *   node outils/taleem.mjs image <recherche> [--n 8]      photos libres (Wikimedia Commons) pour le quiz
+ *   node outils/taleem.mjs remarques                       les remarques des bénévoles sans réponse
+ *   node outils/taleem.mjs remarque <id> <reponse.md> --pertinence pertinent|a_preciser|deja_possible|non_retenu
  *   node outils/taleem.mjs quiz <questions.json> [--creneau g1|g2|g3|tous]
  *                                                          dépose des questions du quiz en direct (skill taleem-quiz)
  *   node outils/taleem.mjs pouls ["ce que fait le Mac"]
@@ -404,6 +406,13 @@ const commandes = {
   },
 
   async 'quiz-sans-image'(o) { afficher(await appel(`/agent/quiz/sans-image?n=${Number(o.n) || 50}`)) },
+
+  /** Les remarques des bénévoles qui attendent la réponse de Claude. */
+  async remarques() { afficher(await appel('/agent/remarques')) },
+  /** Répondre à une remarque : node outils/taleem.mjs remarque <id> <reponse.md> --pertinence pertinent|a_preciser|deja_possible|non_retenu */
+  async remarque(o) {
+    afficher(await appel(`/agent/remarques/${o._[0]}/reponse`, json('POST', { reponse: lire(o._[1]), pertinence: o.pertinence })))
+  },
 
   async 'quiz-images'(o) {
     const images = JSON.parse(lire(o._[0]))
