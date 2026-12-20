@@ -74,22 +74,22 @@ export default function Layout() {
       {/* Téléphone : la barre du bas. */}
       <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-40 border-t border-line/10 bg-bg/95 backdrop-blur-sm md:hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <div className="mx-auto grid max-w-lg grid-cols-5">
+        <div className="mx-auto flex max-w-lg justify-between px-1">
           {SECTIONS.filter(s => s.bas).map(s => (
             <NavLink key={s.id} to={s.to} end={s.to === '/'}
-              className={({ isActive }) => cx('flex min-h-[60px] flex-col items-center justify-center gap-1 no-underline', isActive ? 'text-accent' : 'text-muted')}>
+              className={({ isActive }) => cx('flex min-h-[60px] min-w-[56px] flex-auto flex-col items-center justify-center gap-1 px-1 max-[350px]:min-w-0 max-[350px]:px-0 no-underline', isActive ? 'text-accent' : 'text-muted')}>
               {({ isActive }) => (
                 <>
                   <span className={cx('flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-court', isActive && 'bg-accent/10')}>
                     <s.icon size={20} strokeWidth={isActive ? 2.3 : 1.9} aria-hidden />
                   </span>
-                  <span className={cx('text-micro', isActive ? 'font-semibold' : 'font-medium')}>{s.court}</span>
+                  <span className={cx('whitespace-nowrap text-micro', isActive ? 'font-semibold' : 'font-medium')}>{s.court}</span>
                 </>
               )}
             </NavLink>
           ))}
           <button onClick={() => setPlus(true)} aria-haspopup="dialog" aria-expanded={plus}
-            className={cx('flex min-h-[60px] flex-col items-center justify-center gap-1', dansPlus ? 'text-accent' : 'text-muted')}>
+            className={cx('flex min-h-[60px] min-w-[56px] flex-auto flex-col items-center justify-center gap-1 px-1 max-[350px]:min-w-0 max-[350px]:px-0', dansPlus ? 'text-accent' : 'text-muted')}>
             <span className={cx('flex h-7 w-12 items-center justify-center rounded-full', dansPlus && 'bg-accent/10')}>
               <LayoutGrid size={20} strokeWidth={dansPlus ? 2.3 : 1.9} aria-hidden />
             </span>

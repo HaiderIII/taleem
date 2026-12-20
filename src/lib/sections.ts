@@ -12,10 +12,10 @@ export interface Section { id: SectionId; to: string; label: string; court: stri
 export const SECTIONS: Section[] = [
   { id: 'jour',         to: '/',             label: 'Aujourd’hui',  court: 'Accueil', icon: Sun,            bas: true,  aide: 'La séance du jour, les notes à lire' },
   { id: 'presences',    to: '/presences',    label: 'Présences',    court: 'Appel',   icon: ClipboardCheck, bas: true,  aide: 'Faire l’appel, l’assiduité du mois' },
-  { id: 'comportement', to: '/comportement', label: 'Comportement', court: 'Comportement', icon: Smile,     bas: false, aide: 'Couleur et note pour le prochain bénévole' },
-  { id: 'eleves',       to: '/eleves',       label: 'Élèves',       court: 'Élèves',  icon: Users,          bas: true,  aide: 'Le dossier de chaque élève, ses leçons' },
-  { id: 'travaux',      to: '/travaux',      label: 'Travaux',      court: 'Travaux', icon: Camera,         bas: false, aide: 'Les photos de ce qu’ils ont fait en classe' },
   { id: 'fiches',       to: '/fiches',       label: 'Fiches',       court: 'Fiches',  icon: FileText,       bas: true,  aide: 'Les fiches à imprimer, en demander une' },
+  { id: 'comportement', to: '/comportement', label: 'Comportement', court: 'Comportement', icon: Smile,     bas: true, aide: 'Couleur et note pour le prochain bénévole' },
+  { id: 'eleves',       to: '/eleves',       label: 'Élèves',       court: 'Élèves',  icon: Users,          bas: false,  aide: 'Le dossier de chaque élève, ses leçons' },
+  { id: 'travaux',      to: '/travaux',      label: 'Travaux',      court: 'Travaux', icon: Camera,         bas: false, aide: 'Les photos de ce qu’ils ont fait en classe' },
   { id: 'quiz',         to: '/quiz',         label: 'Jeux',         court: 'Jeux',    icon: Gamepad2,       bas: false, aide: 'Quiz en direct sur les téléphones, et d’autres jeux' },
   { id: 'points',       to: '/points',       label: 'Points',       court: 'Points',  icon: Award,          bas: false, aide: 'Les points de l’année et les mentions (bénévoles)' },
   { id: 'ressources',   to: '/ressources',   label: 'Ressources',   court: 'Ressources', icon: Library,     bas: false, aide: 'Programmes, livrets de lycées, jeux' },
