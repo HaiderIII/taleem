@@ -92,7 +92,9 @@ est floue : reprends-la de plus près, à plat »).
   morceau d'exercice si l'exercice entier est trop long ; en 3e, un vrai exercice de brevet
   (`--type annale-brevet`) ; plus jeune (6e à 4e) ou sans vrai exercice sur la notion, un
   exercice écrit **à la manière** du brevet ou du bac (documents, consignes, verbes et
-  barème d'examen), à son niveau. Sous le titre, la source en petit (« Brevet 2024, maths,
+  barème d'examen), à son niveau. Chercher les sujets d'examen **sans `--classe`** : ils
+  sont rangés en 3e, 1re ou terminale ; un exercice de brevet sur une notion de 4e (Pythagore,
+  puissances…) convient très bien à un élève de 4e. Sous le titre, la source en petit (« Brevet 2024, maths,
   Métropole, exercice 4 ») ou « sur le modèle du brevet » ;
 - barème à chaque question. Assez de place pour répondre.
 - Un 2e contrôle sur la même leçon reprend surtout ce qui a été raté au 1er (voir les
