@@ -130,6 +130,16 @@ node outils/ressources.mjs chercher "<thème donné par le bénévole>" --type a
 node outils/ressources.mjs page <id> <n>        # lire l'exercice en entier
 ```
 
+**Brevet hors maths (français, histoire-géographie-EMC, sciences) : peu de vrais sujets.**
+La bibliothèque n'en a qu'un petit échantillon (`--type annale-brevet`), dont les sujets de
+référence 2026 d'Éduscol, au nouveau format. Si un vrai sujet porte sur le thème, le
+prendre tel quel. Sinon, écrire un sujet **à la manière du brevet** : lire d'abord le
+modèle de la matière (de préférence le sujet de référence 2026) et en reprendre exactement
+la forme (parties, types de questions, barème, durée, consignes, documents), avec des
+documents et des textes réels et sourcés (bibliothèque, textes libres de droits). Sur la
+fiche, en tête : « Sujet sur le modèle du brevet (sujet de référence 2026, Éduscol) »,
+jamais « sujet officiel » ; chaque document garde sa source.
+
 S'il n'y a aucun sujet de cette matière pour sa classe (une matière sans épreuve finale,
 comme une langue vivante en voie générale) : `echec` avec une phrase simple qui le dit et
 propose une évaluation à la place.

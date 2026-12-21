@@ -32893,6 +32893,188 @@
       "corrige": "non",
       "origine": "sujetdebac.fr",
       "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-reference-2026-francais-1",
+      "titre": "Brevet, sujet de référence 2026 (nouveau format), français, n° 1 (Éduscol)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-francais-serie-generale-n01-129664.pdf",
+      "matiere": "francais",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-reference-2026-histoire-geo-emc-1",
+      "titre": "Brevet, sujet de référence 2026 (nouveau format), histoire-géographie-EMC, n° 1 (Éduscol)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-histoire-geographie-emc-serie-generale-n01-129670.pdf",
+      "matiere": "histoire",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-reference-2026-svt-preambule",
+      "titre": "Brevet, sujet de référence 2026 (nouveau format), SVT, préambule (Éduscol)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/dnb-sujet-de-reference-svt-preambule-129688.pdf",
+      "matiere": "svt",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2025-francais-redaction",
+      "titre": "Brevet 2025, français, rédaction (Éduscol)",
+      "url": "https://eduscol.education.fr/document/68088/download",
+      "matiere": "francais",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2022-francais-redaction-amerique-nord",
+      "titre": "Brevet 2022, français, rédaction, Amérique du Nord (Éduscol)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/22genfrran1pdf-98085.pdf",
+      "matiere": "francais",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2021-francais-redaction-metropole",
+      "titre": "Brevet 2021, français, rédaction, Métropole (Éduscol)",
+      "url": "https://eduscol.education.fr/document/39686/download",
+      "matiere": "francais",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2020-francais-comprehension-metropole",
+      "titre": "Brevet 2020, français, compréhension et grammaire, Métropole (Éduscol)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/20genfrqgcme1pdf-73608.pdf",
+      "matiere": "francais",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2025-histoire-geo-emc-antilles-guyane",
+      "titre": "Brevet 2025, histoire-géographie-EMC, Antilles-Guyane (Éduscol)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/25genhgemcag3pdf-117009.pdf",
+      "matiere": "histoire",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2021-histoire-geo-emc-amerique-nord",
+      "titre": "Brevet 2021, histoire-géographie-EMC, Amérique du Nord (Éduscol)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/21genhgemcan1pdf-98052.pdf",
+      "matiere": "histoire",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2025-sciences-metropole-1",
+      "titre": "Brevet 2025, sciences (physique-chimie et SVT), Métropole (Éduscol)",
+      "url": "https://eduscol.education.fr/document/68215/download",
+      "matiere": "physique",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2025-sciences-metropole-3",
+      "titre": "Brevet 2025, sciences (physique-chimie et SVT), Métropole, sujet 3 (Éduscol)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscmeag3pdf-117051.pdf",
+      "matiere": "physique",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2025-sciences-amerique-nord",
+      "titre": "Brevet 2025, sciences, Amérique du Nord (Éduscol)",
+      "url": "https://eduscol.education.fr/document/68116/download",
+      "matiere": "physique",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
+    },
+    {
+      "id": "brevet-2025-sciences-nouvelle-caledonie",
+      "titre": "Brevet 2025, sciences (technologie et physique-chimie), Nouvelle-Calédonie (Éduscol)",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/25genscnc1pdf-123497.pdf",
+      "matiere": "techno",
+      "classes": [
+        "3e"
+      ],
+      "public": "classe",
+      "type": "annale-brevet",
+      "corrige": "non",
+      "origine": "Ministère",
+      "ajoute_le": "2026-12-21"
     }
   ]
 }

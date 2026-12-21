@@ -62,8 +62,9 @@ cookie signé (`shared/session.ts`).
 - Annales (bac ou brevet blanc, type `bac_blanc`) : la bibliothèque garde les sujets officiels depuis 2021,
   `type: annale-bac` (1re et terminale, toutes matières à épreuve finale, séries techno par `filieres`) et
   `annale-brevet` (maths), avec leurs corrigés quand ils existent : APMEP pour les maths, sujetdebac.fr pour le
-  reste. Scripts de collecte hors git : `travail/annales/` (`collecter.mjs`, `ajouter.sh`). Le brevet hors maths
-  manque : Éduscol refuse les requêtes automatiques.
+  reste. Scripts de collecte hors git : `travail/annales/` (`collecter.mjs`, `ajouter.sh`). Brevet hors maths :
+  un échantillon (13 sujets Éduscol, dont les sujets de référence 2026) sert de modèle ; Éduscol refuse les
+  requêtes automatiques sur ses pages de liste, pas sur les liens directs des documents.
 - Sources pédagogiques : `ressources/sources.md`. La page Ressources du site lit
   `src/data/ressources.ts` : seulement des adresses vérifiées, avec leur origine.
 - Fiches de cours (`cours`) : une par chapitre, que l'élève garde pour réviser chez lui
