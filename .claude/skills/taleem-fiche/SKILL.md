@@ -76,17 +76,24 @@ illisible ou coupée, le dire dans le résumé et ne poser que des questions sur
 lit. Si la leçon est entièrement illisible : `echec` avec une phrase simple (« La photo
 est floue : reprends-la de plus près, à plat »).
 
-**Contrôle de leçon** (`controle`) : un contrôle comme en classe, 20 à 30 minutes, sur
-20 points, en deux parties titrées :
-- **Partie 1, Questions de cours** (environ 6 points sur 20) : la restitution de la leçon
+**Contrôle de leçon** (`controle`) : un contrôle comme en classe, 30 à 40 minutes, sur
+20 points, en trois parties titrées :
+- **Partie 1, Questions de cours** (environ 5 points sur 20) : la restitution de la leçon
   (définitions, règle, propriété, formule, dates, vocabulaire : « Énonce… », « Que dit la
   leçon sur… ? », texte à trous, relier, vrai/faux justifié), avec les mots de la leçon ;
-- **Partie 2, Exercices** (environ 14 points) : 2 ou 3 vrais exercices de contrôle, pas de
+- **Partie 2, Exercices** (environ 10 points) : 2 vrais exercices de contrôle, pas de
   simples applications : plusieurs questions qui s'enchaînent, une situation à traiter, de
   la plus facile à la plus exigeante, comme un professeur les pose en contrôle. Seulement
   sur ce que la leçon contient ; les prendre si possible dans la bibliothèque (partie 2 :
   `chercher` sur la notion, de préférence des sujets de contrôle ou d'évaluation), sinon
   les écrire sur ce modèle ;
+- **Partie 3, Exercice type examen** (environ 5 points) : pour habituer l'élève aux questions
+  d'examen. Au lycée, un vrai exercice de bac (`--type annale-bac`) sur la notion, ou un
+  morceau d'exercice si l'exercice entier est trop long ; en 3e, un vrai exercice de brevet
+  (`--type annale-brevet`) ; plus jeune (6e à 4e) ou sans vrai exercice sur la notion, un
+  exercice écrit **à la manière** du brevet ou du bac (documents, consignes, verbes et
+  barème d'examen), à son niveau. Sous le titre, la source en petit (« Brevet 2024, maths,
+  Métropole, exercice 4 ») ou « sur le modèle du brevet » ;
 - barème à chaque question. Assez de place pour répondre.
 - Un 2e contrôle sur la même leçon reprend surtout ce qui a été raté au 1er (voir les
   analyses de ses réponses), avec d'autres formulations, et vérifie le reste en bref.
@@ -111,7 +118,8 @@ comment noter une réponse à moitié juste.
 ## 1 quater. L'évaluation (type `evaluation`)
 
 Même forme que le contrôle de leçon (partie 1 bis) : **Partie 1, Questions de cours**,
-puis **Partie 2, Exercices** de vrais exercices de contrôle, sur 20 points, sur la notion
+**Partie 2, Exercices** de vrais exercices de contrôle, puis **Partie 3, Exercice type
+examen**, sur 20 points, sur la notion
 demandée et le programme de sa classe (sans photo de leçon : le cours de référence est
 celui de sa classe, voir son dossier et la bibliothèque).
 
