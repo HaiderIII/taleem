@@ -59,6 +59,11 @@ cookie signé (`shared/session.ts`).
   pas de redite d'une fiche à l'autre. Une demande peut porter une durée (`duree_min`).
 - Élève : `filiere` au lycée (STMG, STI2D, bac pro, CAP…), `niveau` (en difficulté, au
   niveau, à l'aise) et `fiches_aerees` guident le choix des ressources et la mise en page.
+- Annales (bac ou brevet blanc, type `bac_blanc`) : la bibliothèque garde les sujets officiels depuis 2021,
+  `type: annale-bac` (1re et terminale, toutes matières à épreuve finale, séries techno par `filieres`) et
+  `annale-brevet` (maths), avec leurs corrigés quand ils existent : APMEP pour les maths, sujetdebac.fr pour le
+  reste. Scripts de collecte hors git : `travail/annales/` (`collecter.mjs`, `ajouter.sh`). Le brevet hors maths
+  manque : Éduscol refuse les requêtes automatiques.
 - Sources pédagogiques : `ressources/sources.md`. La page Ressources du site lit
   `src/data/ressources.ts` : seulement des adresses vérifiées, avec leur origine.
 - Fiches de cours (`cours`) : une par chapitre, que l'élève garde pour réviser chez lui

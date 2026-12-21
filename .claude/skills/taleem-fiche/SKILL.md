@@ -115,17 +115,24 @@ puis **Partie 2, Exercices** de vrais exercices de contrôle, sur 20 points, sur
 demandée et le programme de sa classe (sans photo de leçon : le cours de référence est
 celui de sa classe, voir son dossier et la bibliothèque).
 
-## 1 quinquies. Le bac blanc (type `bac_blanc`)
+## 1 quinquies. Le bac ou brevet blanc (type `bac_blanc`)
 
-Seulement de **vrais sujets de bac**, tels qu'ils ont été posés : la bibliothèque en garde
-les sujets officiels et leurs corrigés (APMEP), de tous les centres d'examen (Métropole,
-Polynésie, Asie, Centres étrangers, Amérique du Nord et du Sud, Nouvelle-Calédonie,
-Madagascar, Antilles-Guyane…), entrée `type: annale-bac` :
+Seulement de **vrais sujets d'examen**, tels qu'ils ont été posés : la bibliothèque en garde
+les sujets officiels depuis 2021 (et leurs corrigés quand ils existent), de tous les centres
+(Métropole, Polynésie, Asie, Centres étrangers dont l'Afrique, Amérique du Nord et du Sud,
+Nouvelle-Calédonie, Madagascar, Antilles-Guyane…) : `type: annale-brevet` pour la 3e,
+`type: annale-bac` pour la 1re (français, maths anticipées) et la terminale (spécialités,
+philosophie, séries technologiques : `--filiere` de l'élève). Sources : APMEP (maths),
+sujetdebac.fr (toutes les matières du bac).
 
 ```bash
-node outils/ressources.mjs chercher "<thème donné par le bénévole>" --type annale-bac --max 15
+node outils/ressources.mjs chercher "<thème donné par le bénévole>" --type annale-bac --matiere <m> --classe <classe> [--filiere <f>] --max 15
 node outils/ressources.mjs page <id> <n>        # lire l'exercice en entier
 ```
+
+S'il n'y a aucun sujet de cette matière pour sa classe (une matière sans épreuve finale,
+comme une langue vivante en voie générale) : `echec` avec une phrase simple qui le dit et
+propose une évaluation à la place.
 
 - **Le thème du bénévole est la limite** (`notion`, `consignes`) : ne prendre que des
   exercices qui portent sur ce thème (un exercice qui mélange plusieurs chapitres n'entre
@@ -139,9 +146,14 @@ node outils/ressources.mjs page <id> <n>        # lire l'exercice en entier
   `\hfill{\small\itshape Bac spécialité maths 2024, Métropole (juin, jour 1), exercice 3}`,
   et en tête de fiche une ligne « Sujets officiels du baccalauréat, recopiés tels quels ».
   Les mêmes dans `sources.json` (id de la ressource et page).
-- **Le corrigé** suit le corrigé APMEP de chaque sujet (le `corrige` de la ressource) :
-  le lire, le vérifier, et le rédiger pour le bénévole avec le barème et les erreurs
-  fréquentes. La source du corrigé aussi.
+- **Le corrigé** suit le corrigé de la ressource s'il existe (`corrige`) : le lire, le
+  vérifier, et le rédiger pour le bénévole avec le barème et les erreurs fréquentes. Sans
+  corrigé (beaucoup de sujets hors maths) : l'écrire, avec ce qu'un correcteur attend
+  (pour une dissertation ou un commentaire : la problématique possible, un plan, les
+  connaissances attendues). La source du corrigé aussi.
+- La source s'écrit avec l'examen, l'année, le centre et l'exercice : `Bac 2025, spécialité
+  SES, Centres étrangers Afrique (jour 1), exercice 2`, `Brevet 2024, maths, Métropole,
+  exercice 4`.
 - Titre de la fiche : « Bac blanc : <thème> » ; consignes de l'épreuve en tête
   (calculatrice autorisée ou non, comme sur le sujet d'origine).
 

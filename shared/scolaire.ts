@@ -141,7 +141,7 @@ export const TYPES_FICHE = {
   jeu:        { label: 'Mini-jeu',   aide: 'Un jeu papier pour la fin de séance : il révise ce que l’élève a fait dans l’année (ou la notion choisie). Labyrinthe, mots croisés, code secret…' },
   quiz:       { label: 'Quiz',       aide: 'Des questions rapides pour vérifier ce qui est retenu.' },
   evaluation: { label: 'Évaluation', aide: 'Un contrôle comme en classe sur une notion : des questions de cours d’abord, puis de vrais exercices de contrôle.' },
-  bac_blanc:  { label: 'Bac blanc',  aide: 'De vrais sujets de bac (Métropole, Polynésie, Asie, Centres étrangers, Amériques…) sur le thème choisi, en temps limité. La source de chaque exercice est écrite sur la fiche. Pour l’instant : maths de terminale.' },
+  bac_blanc:  { label: 'Bac ou brevet blanc', aide: 'De vrais sujets d’examen (Métropole, Polynésie, Asie, Centres étrangers dont l’Afrique, Amériques…) sur le thème choisi, en temps limité : le brevet en 3e, les épreuves de 1re et de terminale au lycée. La source de chaque exercice est écrite sur la fiche.' },
   melange:    { label: 'Mélange',    aide: 'Quand les devoirs sont finis : un peu de tout à son niveau (calcul, français, histoire, sciences, énigmes), pour le plaisir.' },
   cours:      { label: 'Cours et méthodes', aide: 'À donner à l’élève pour réviser à la maison : en rouge la leçon à savoir par cœur, en vert les méthodes pour réussir les exercices. Une fiche par chapitre.' },
   // Ces deux-là partent d'une leçon photographiée (page Leçon), pas du formulaire.

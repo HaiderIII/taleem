@@ -228,12 +228,12 @@ describe('question ajoutée à une partie précise', () => {
 })
 
 describe('bac blanc', () => {
-  it('seulement en maths de terminale', async () => {
+  it('seulement en 3e, 1re ou terminale', async () => {
     const cookie = await connexion()
     const cinquieme = await eleve(cookie)
     const tle = (await appel('POST', '/eleves', { cookie, corps: { prenom: 'Maya', initiale: 'T', classe: 'Tle' } })).json.id
     expect((await appel('POST', '/demandes', { cookie, corps: { eleve_id: cinquieme, type: 'bac_blanc', matiere: 'maths', notion: 'suites' } })).status).toBe(400)
-    expect((await appel('POST', '/demandes', { cookie, corps: { eleve_id: tle, type: 'bac_blanc', matiere: 'physique', notion: 'ondes' } })).status).toBe(400)
+    expect((await appel('POST', '/demandes', { cookie, corps: { eleve_id: tle, type: 'bac_blanc', matiere: 'physique', notion: 'ondes' } })).status).toBe(201)
     expect((await appel('POST', '/demandes', { cookie, corps: { eleve_id: tle, type: 'bac_blanc', matiere: 'maths', notion: 'suites' } })).status).toBe(201)
   })
 })
