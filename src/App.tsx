@@ -22,6 +22,7 @@ const QuizQuestions = lazy(() => import('./pages/QuizQuestions'))
 const QuizBanque = lazy(() => import('./pages/QuizBanque'))
 const QuizNouvelle = lazy(() => import('./pages/QuizNouvelle'))
 const Remarques = lazy(() => import('./pages/Remarques'))
+const BonSens = lazy(() => import('./pages/BonSens'))
 const Jouer = lazy(() => import('./pages/Jouer'))
 import { Page, Vide } from './components/ui'
 import { Outlet } from 'react-router-dom'
@@ -56,6 +57,7 @@ export default function App() {
 <Route path="quiz/banque" element={<QuizBanque />} />
           <Route path="quiz/banque/nouvelle" element={<QuizNouvelle />} />
           <Route path="remarques" element={<Remarques />} />
+          <Route path="quiz/bon-sens" element={<BonSens />} />
 <Route path="f" element={<PhotoFiche />} />
 <Route path="f/:code" element={<PhotoFiche />} />
             <Route path="eleves" element={<Eleves />} />

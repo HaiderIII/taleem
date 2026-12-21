@@ -18,6 +18,7 @@ import {
 import { lireCode } from '../shared/code'
 import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
 import { routeDuMac } from './mac'
+import { carte, choisirMots, estMatiereBonSens, type MotBonSens } from '../shared/bonSens'
 import { DECISIONS, GENRES_REMARQUE, PERTINENCES } from '../shared/remarques'
 import { THEMES, type Theme, BONUS_NIVEAU, auDessus, DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, lireCodePartie, pointsReponse, repartition } from '../shared/quiz'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
@@ -990,6 +991,56 @@ app.post('/quiz/questions', async c => {
     return c.json({ id, dans_la_partie: true }, 201)
   }
   return c.json({ id }, 201)
+})
+
+// ── Le bon sens : un mot, trois définitions ; planches tirées sans Claude (shared/bonSens.ts) ──
+
+/** Combien de mots par matière et par classe : pour voir ce que la banque couvre. */
+app.get('/bon-sens/banque', async c => {
+  const { results } = await c.env.DB.prepare('SELECT matiere, classe, COUNT(*) AS n FROM bon_sens_mots GROUP BY matiere, classe').all()
+  return c.json(results)
+})
+
+/**
+ * La planche des élèves choisis par le bénévole : n cartes chacun, à son niveau. Même jour et
+ * mêmes élèves : même planche (on peut la réimprimer). Les mots joués un autre jour sont évités.
+ */
+app.post('/bon-sens/planche', async c => {
+  const b = await corpsJson(c)
+  const ids = Array.isArray(b.eleve_ids) ? [...new Set(b.eleve_ids.filter((x): x is string => typeof x === 'string'))].slice(0, 30) : []
+  const n = [8, 12, 16].includes(Number(b.n)) ? Number(b.n) : 8
+  if (!ids.length) return refus(c, 400, 'Choisis au moins un élève.')
+  const db = c.env.DB, jour = aujourdhui(), marques = ids.map(() => '?').join(',')
+  const [eleves, banque, joues] = await db.batch([
+    db.prepare(`SELECT id, prenom, initiale, classe, niveau, matieres FROM eleves WHERE id IN (${marques}) AND actif = 1`).bind(...ids),
+    db.prepare('SELECT id, mot, matiere, classe, bonne, fausse1, fausse2, exemple FROM bon_sens_mots'),
+    db.prepare(`SELECT eleve_id, mot_id FROM bon_sens_joues WHERE eleve_id IN (${marques}) AND date < ?`).bind(...ids, jour),
+  ])
+  const mots = banque.results as unknown as MotBonSens[]
+  const deja = (id: string) => new Set((joues.results as { eleve_id: string; mot_id: string }[]).filter(j => j.eleve_id === id).map(j => j.mot_id))
+  const paquets = (eleves.results as { id: string; prenom: string; initiale: string; classe: string; niveau: string; matieres: string }[]).map(e => {
+    const el = { ...e, matieres: JSON.parse(e.matieres || '[]') as string[] }
+    return { eleve: { id: e.id, prenom: e.prenom, initiale: e.initiale, classe: e.classe }, cartes: choisirMots(el, mots, deja(e.id), n, jour).map(m => carte(m, jour)) }
+  })
+  const notes = paquets.flatMap(p => p.cartes.map(k => db.prepare('INSERT OR IGNORE INTO bon_sens_joues (eleve_id, mot_id, date) VALUES (?, ?, ?)').bind(p.eleve.id, k.id, jour)))
+  if (notes.length) await db.batch(notes)
+  return c.json({ date: jour, paquets })
+})
+
+/** Le Mac remplit la banque : [{ mot, matiere, classe, bonne, fausse1, fausse2, exemple? }]. Les doublons sont ignorés. */
+app.post('/agent/bon-sens/mots', async c => {
+  const b = await corpsJson(c)
+  if (!Array.isArray(b.mots)) return refus(c, 400, 'mots[] attendu.')
+  const db = c.env.DB, quand = maintenant(), stmts = []
+  for (const m of b.mots as Record<string, unknown>[]) {
+    const champs = [texte(m.mot, 60), texte(m.bonne, 160), texte(m.fausse1, 160), texte(m.fausse2, 160)]
+    if (champs.some(x => !x) || !estMatiereBonSens(m.matiere) || !CLASSES.includes(m.classe as never) || new Set(champs.slice(1).map(x => x.toLowerCase())).size < 3)
+      return refus(c, 400, `Mot invalide : ${JSON.stringify(m).slice(0, 160)}`)
+    stmts.push(db.prepare(`INSERT OR IGNORE INTO bon_sens_mots (id, mot, matiere, classe, bonne, fausse1, fausse2, exemple, par, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Claude', ?)`)
+      .bind(nouvelId(), champs[0], m.matiere, m.classe, champs[1], champs[2], champs[3], texte(m.exemple, 200), quand))
+  }
+  const r = stmts.length ? await db.batch(stmts) : []
+  return c.json({ ok: true, ajoutes: r.reduce((s, x) => s + (x.meta.changes ?? 0), 0), recus: stmts.length })
 })
 
 /** Retirer une question de la banque (fausse, mal posée, gênante). */
