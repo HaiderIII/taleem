@@ -414,6 +414,9 @@ const commandes = {
     afficher(await appel(`/agent/remarques/${o._[0]}/reponse`, json('POST', { reponse: lire(o._[1]), pertinence: o.pertinence })))
   },
 
+  /** La banque du bon sens : node outils/taleem.mjs bon-sens <mots.json> */
+  async 'bon-sens'(o) { afficher(await appel('/agent/bon-sens/mots', json('POST', { mots: JSON.parse(lire(o._[0])) }))) },
+
   async 'quiz-images'(o) {
     const images = JSON.parse(lire(o._[0]))
     afficher(await appel('/agent/quiz/images', json('PUT', { images })))

@@ -237,3 +237,17 @@ describe('bac blanc', () => {
     expect((await appel('POST', '/demandes', { cookie, corps: { eleve_id: tle, type: 'bac_blanc', matiere: 'maths', notion: 'suites' } })).status).toBe(201)
   })
 })
+
+describe('le bon sens', () => {
+  it('planche à son niveau, la même toute la journée', async () => {
+    const cookie = await connexion(), id = await eleve(cookie)
+    const mots = Array.from({ length: 12 }, (_, i) => ({ mot: `word${i}`, matiere: 'anglais', classe: '5e', bonne: `vrai ${i}`, fausse1: `faux A ${i}`, fausse2: `faux B ${i}` }))
+    mots.push({ mot: 'trop dur', matiere: 'anglais', classe: 'Tle', bonne: 'v', fausse1: 'a', fausse2: 'b' })
+    expect((await appel('POST', '/agent/bon-sens/mots', { jeton: 'jeton-mac', corps: { mots } })).json.ajoutes).toBe(13)
+    const a = (await appel('POST', '/bon-sens/planche', { cookie, corps: { eleve_ids: [id], n: 8 } })).json
+    expect(a.paquets[0].cartes).toHaveLength(8)
+    expect(a.paquets[0].cartes.some((k: any) => k.mot === 'trop dur')).toBe(false)
+    const b = (await appel('POST', '/bon-sens/planche', { cookie, corps: { eleve_ids: [id], n: 8 } })).json
+    expect(b.paquets[0].cartes.map((k: any) => k.id)).toEqual(a.paquets[0].cartes.map((k: any) => k.id))
+  })
+})
