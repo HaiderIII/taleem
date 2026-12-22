@@ -39,7 +39,7 @@ export default function QuizBanque() {
 
   return (
     <Page>
-      <div className="mb-4"><Link to="/quiz" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">← Jeux</Link></div>
+      <div className="mb-4"><Link to="/quiz/direct" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">← Quiz en direct</Link></div>
       <PageHeader section="quiz" title="La banque de questions"
         subtitle="Toutes les questions prêtes pour les prochains quiz, avec leurs bonnes réponses : à relire sur ton téléphone, pas sur l’écran projeté."
         actions={<LienBouton to="/quiz/banque/nouvelle" variant="primary"><Plus size={18} aria-hidden /> Ajouter une question</LienBouton>} />

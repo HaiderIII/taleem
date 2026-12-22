@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Gamepad2 } from 'lucide-react'
-import { Block, Button, Chargement, Erreur, Page, PageHeader, Row, Tabs, Vide, cx, useTabParam } from '../components/ui'
+import { Gamepad2, History, Library, SquarePlus, Trophy } from 'lucide-react'
+import { Block, Button, Chargement, Erreur, Page, PageHeader, Row, Vide, cx, useTabParam } from '../components/ui'
+import TuileJeu, { type Tuile } from '../components/TuileJeu'
 import { ClasseChip } from '../components/Teintes'
 import { api } from '../lib/api'
 import { dateCourte } from '../lib/dates'
@@ -16,13 +17,24 @@ interface ReponseQuiz {
   sessions: { id: string; code: string; creneau: string | null; statut: string; cree_le: string; par: string; joueurs: number }[]
   totaux: Total[]; a_preparer: string[]
 }
+const GERER: Tuile[] = [
+  { to: '/quiz/banque/nouvelle', titre: 'Ajouter une question', detail: 'Écrire la tienne', icone: SquarePlus, teinte: 'quiz' },
+  { to: '/quiz/banque', titre: 'Toutes les questions', detail: 'Relire, retirer', icone: Library, teinte: 'quiz' },
+  { to: '/quiz/direct?tab=classement', titre: 'Classement', detail: 'Les points de chacun', icone: Trophy, teinte: 'quiz' },
+  { to: '/quiz/direct?tab=parties', titre: 'Parties', detail: 'Reprendre ou revoir', icone: History, teinte: 'quiz' },
+]
+const TITRES = {
+  jouer: ['Quiz en direct', 'Les élèves jouent sur leur téléphone en scannant le QR code. Les bonnes réponses rapides rapportent des points.'],
+  classement: ['Classement du quiz', 'Les points de chacun, toutes parties additionnées.'],
+  parties: ['Parties du quiz', 'Reprendre une partie en cours, ou revoir le classement d’une partie finie.'],
+} as const
 const ONGLETS = ['jouer', 'classement', 'parties'] as const
 type Choix = Creneau | 'tous'
 const nomCreneau = (c: string | null) => c && c in CRENEAUX ? CRENEAUX[c as Creneau].label : 'Tous les créneaux'
 
-/** Le quiz en direct : lancer une partie par créneau, la banque de questions, les classements. */
+/** Le quiz en direct : lancer une partie, puis les tuiles pour le gérer. Classement et parties : `?tab=`. */
 export default function Quiz() {
-  const [onglet, setOnglet] = useTabParam<typeof ONGLETS[number]>('jouer', ONGLETS)
+  const [onglet] = useTabParam<typeof ONGLETS[number]>('jouer', ONGLETS)
   const { donnees: d, erreur, recharger } = useDonnees<ReponseQuiz>('/quiz')
   const [creneau, setCreneau] = useState<Choix>('g1')
   const [envoi, setEnvoi] = useState(false)
@@ -40,9 +52,8 @@ export default function Quiz() {
 
   return (
     <Page>
-      <div className="mb-4"><Link to="/quiz" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">← Jeux</Link></div>
-      <PageHeader section="quiz" title="Quiz en direct" subtitle="Les élèves jouent sur leur téléphone en scannant le QR code. Les bonnes réponses rapides rapportent des points." />
-      <Tabs value={onglet} onChange={setOnglet} tabs={[{ id: 'jouer', label: 'Jouer' }, { id: 'classement', label: 'Classement' }, { id: 'parties', label: 'Parties' }]} />
+      <div className="mb-4"><Link to={onglet === 'jouer' ? '/quiz' : '/quiz/direct'} className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">{onglet === 'jouer' ? '← Jeux' : '← Quiz en direct'}</Link></div>
+      <PageHeader section="quiz" title={TITRES[onglet][0]} subtitle={TITRES[onglet][1]} />
       {erreur && <Erreur>{erreur}</Erreur>}
       {!d ? <Chargement /> : onglet === 'jouer' ? (
         <>
@@ -62,7 +73,11 @@ export default function Quiz() {
             }}><Gamepad2 size={18} aria-hidden /> Lancer le quiz</Button>
             <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom (deux par téléphone si besoin). Questions de 20 secondes : {repartition(nombre).cours} de cours, {repartition(nombre).culture} de culture générale ou de sport, {repartition(nombre).islam} de culture de l’islam.</p>
           </Block>
-          <Block title="Les questions prêtes" aside={<span className="flex flex-wrap justify-end gap-x-4"><Link to="/quiz/banque/nouvelle" className="inline-flex min-h-[44px] items-center font-semibold text-accent">+ Ajouter une question</Link><Link to="/quiz/banque" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Voir les {d.banque.reduce((s, b) => s + b.n, 0)} questions</Link></span>}>
+          <h2 className="mb-3 text-title font-semibold text-ink">Gérer le quiz</h2>
+          <ul className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {GERER.map(g => <li key={g.to}><TuileJeu {...g} /></li>)}
+          </ul>
+          <Block title="Les questions prêtes" aside={`${d.banque.reduce((s, b) => s + b.n, 0)} questions`}>
             {d.banque.length ? (Object.keys(THEMES) as Theme[]).map(t => {
               const l = d.banque.filter(b => (b.theme || 'cours') === t)
               if (!l.length) return null

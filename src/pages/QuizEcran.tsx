@@ -98,7 +98,7 @@ export default function QuizEcran() {
   return (
     <main onPointerDown={deverrouiller} className={cx('fond-jeu flex h-[100dvh] flex-col px-[3vw] py-[2vh]', p.statut === 'attente' ? 'overflow-y-auto md:overflow-hidden' : 'overflow-hidden')}>
       <div className="mb-[1.5vh] flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-body-sm">
-        <Link to="/quiz" className="inline-flex min-h-[44px] items-center font-semibold text-accent">← Jeux</Link>
+        <Link to="/quiz/direct" className="inline-flex min-h-[44px] items-center font-semibold text-accent">← Quiz en direct</Link>
         <span className="text-muted">Quiz{p.creneau && estCreneau(p.creneau) ? ` · ${CRENEAUX[p.creneau].label}` : ''} · code <b className="font-mono text-ink">{p.code}</b></span>
         <span className="ml-auto" />
         {p.statut !== 'fin' && <button type="button" className="inline-flex min-h-[44px] items-center text-muted hover:text-ink" onClick={() => { if (confirm('Finir la partie maintenant ?')) void api.post(`/quiz/sessions/${id}/finir`).then(charger) }}>Finir la partie</button>}
