@@ -250,6 +250,14 @@ describe('le bon sens', () => {
     const b = (await appel('POST', '/bon-sens/planche', { cookie, corps: { eleve_ids: [id], n: 8 } })).json
     expect(b.paquets[0].cartes.map((k: any) => k.id)).toEqual(a.paquets[0].cartes.map((k: any) => k.id))
   })
+  it('une langue choisie passe avant celles du dossier', async () => {
+    const cookie = await connexion(), id = await eleve(cookie)
+    const mots = ['anglais', 'espagnol'].flatMap(matiere => Array.from({ length: 10 }, (_, i) => ({ mot: `${matiere} ${i}`, matiere, classe: '5e', bonne: `v ${i}`, fausse1: `a ${i}`, fausse2: `b ${i}` })))
+    await appel('POST', '/agent/bon-sens/mots', { jeton: 'jeton-mac', corps: { mots } })
+    const r = (await appel('POST', '/bon-sens/planche', { cookie, corps: { eleve_ids: [id], n: 8, langue: 'espagnol' } })).json
+    expect(r.paquets[0].cartes.map((k: any) => k.matiere)).toEqual(Array(8).fill('espagnol'))
+    expect((await appel('POST', '/bon-sens/planche', { cookie, corps: { eleve_ids: [id], n: 8, langue: 'latin' } })).status).toBe(400)
+  })
   it('ses notions d’anglais font monter ou descendre les mots', async () => {
     const cookie = await connexion(), id = await eleve(cookie)
     const mots = ['CM2', '6e', '5e', '4e'].flatMap(classe => Array.from({ length: 10 }, (_, i) => ({ mot: `${classe} ${i}`, matiere: 'anglais', classe, bonne: `v ${i}`, fausse1: `a ${i}`, fausse2: `b ${i}` })))

@@ -116,6 +116,7 @@ cookie signé (`shared/session.ts`).
   découper en PDF, tirées sans Claude selon la classe, le niveau et les langues cochées de l'élève (anglais sinon).
   Niveau par langue : ses notions (au moins deux vues) d'abord, sinon `niveau` ; une classe plus bas ou plus haut.
   Langues seulement (anglais, espagnol, allemand) : la base garde des mots d'autres matières, que le site ignore.
+  Le bénévole peut imposer une langue à tous. Prononciation sous le mot : `shared/prononciations.ts`, à compléter pour tout mot ajouté.
   La banque se remplit avec `node outils/taleem.mjs bon-sens <mots.json>`.
 - Remarques (onglet Remarques, table `remarques`) : un bénévole signale un bug ou une idée (prénom et date gardés).
   Le veilleur la fait lire à Claude hors séance (`repondreRemarque`, `taleem.mjs remarque`), qui vérifie dans le
