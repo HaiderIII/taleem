@@ -100,6 +100,9 @@ cookie signé (`shared/session.ts`).
   notions (`notions_historique`). Bienveillants : jamais de points retirés, 12 par jour au
   plus, une mention par élève dans son meilleur domaine.
 
+- Dimanches sans soutien (vacances, fête) : notés sur l'accueil (`/sans-seance`, une ligne `etat` `sans_seance:<date>`),
+  lus par `useSansSeance()` et passés à `derniereSeance` / `prochaineSeance` / `seanceVoisine`. Refusé si l'appel a commencé ;
+  la tâche du lundi n'y note aucun absent.
 - Créneaux du dimanche (`eleves.creneau`, `CRENEAUX` dans `shared/scolaire.ts`) : Élèves, Appel,
   Comportement et Points sont rangés par créneau puis par classe (`parCreneauEtClasse`).
 - Onglet Jeux (`/quiz`, `src/pages/Jeux.tsx`) : un menu de tuiles, une couleur par jeu. Un nouveau jeu = une entrée

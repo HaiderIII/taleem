@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import worker, { type Env } from './index'
 import { d1Memoire } from './essais/d1'
 import { routeDuMac } from './mac'
-import { aujourdhui, derniereSeance } from '../shared/scolaire'
+import { aujourdhui, derniereSeance, prochaineSeance, seanceVoisine } from '../shared/scolaire'
 
 /**
  * Les routes corrigées après l'audit (TAL-14) : le vrai Worker, sur une base en mémoire
@@ -267,5 +267,48 @@ describe('le bon sens', () => {
     expect(await classes()).toEqual(['5e', '6e'])
     await noter('difficile'); expect(await classes()).toEqual(['6e', 'CM2'])
     await noter('acquis'); expect(await classes()).toEqual(['4e', '5e'])
+  })
+})
+
+describe('dimanche sans soutien', () => {
+  const lundi = async () => {
+    const attentes: Promise<unknown>[] = []
+    await worker.scheduled({} as ScheduledController, env, { ...ctx, waitUntil: (p: Promise<unknown>) => { attentes.push(p) } } as ExecutionContext)
+    await Promise.all(attentes)
+  }
+  it('se note, se relit et s’annule', async () => {
+    const cookie = await connexion()
+    const date = prochaineSeance()
+    expect((await appel('PUT', '/sans-seance', { cookie, corps: { date, sans: true } })).status).toBe(200)
+    expect((await appel('GET', '/sans-seance', { cookie })).json).toEqual([date])
+    expect((await appel('PUT', '/sans-seance', { cookie, corps: { date, sans: false } })).status).toBe(200)
+    expect((await appel('GET', '/sans-seance', { cookie })).json).toEqual([])
+  })
+  it('refuse un autre jour, et un dimanche où l’appel a commencé', async () => {
+    const cookie = await connexion(), id = await eleve(cookie), date = derniereSeance()
+    expect((await appel('PUT', '/sans-seance', { cookie, corps: { date: '2026-12-26', sans: true } })).status).toBe(400)
+    await appel('PUT', '/presences', { cookie, corps: { eleve_id: id, date, statut: 'present' } })
+    expect((await appel('PUT', '/sans-seance', { cookie, corps: { date, sans: true } })).status).toBe(409)
+  })
+  it('personne n’est noté absent le lendemain, même si un téléphone a pointé', async () => {
+    const cookie = await connexion(), date = derniereSeance()
+    const a = await eleve(cookie, 'Yanis'), b = await eleve(cookie, 'Lina')
+    db.prepare('UPDATE eleves SET cree_le = ?').bind('2020-01-01T00:00:00Z').run()
+    await appel('PUT', '/sans-seance', { cookie, corps: { date, sans: true } })
+    await appel('PUT', '/presences', { cookie, corps: { eleve_id: a, date, statut: 'present' } })
+    const lignes = async () => (await appel('GET', `/presences?debut=${date}&fin=${date}`, { cookie })).json
+    await lundi()
+    expect(await lignes()).toHaveLength(1)
+    // Le soutien remis, la règle habituelle reprend.
+    await appel('PUT', '/sans-seance', { cookie, corps: { date, sans: false } })
+    await lundi()
+    expect(await lignes()).toContainEqual(expect.objectContaining({ eleve_id: b, statut: 'absent' }))
+  })
+  it('les séances voisines sautent ce dimanche', () => {
+    const sans = ['2026-12-27']
+    expect(prochaineSeance('2026-12-22', sans)).toBe('2027-01-03')
+    expect(derniereSeance('2026-12-28', sans)).toBe('2026-12-20')
+    expect(seanceVoisine('2026-12-20', 1, sans)).toBe('2027-01-03')
+    expect(seanceVoisine('2027-01-03', -1, sans)).toBe('2026-12-20')
   })
 })

@@ -8,6 +8,7 @@ import NotePassation from '../components/NotePassation'
 import { api } from '../lib/api'
 import { aujourdhui, dateLongue, decaler } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
+import { useSansSeance } from '../lib/sansSeance'
 import { nomEleve, type LigneSeance } from '../lib/types'
 import { COULEURS, type Couleur, derniereSeance, parCreneauEtClasse } from '../../shared/scolaire'
 import { QUALITES, type Qualite } from '../../shared/points'
@@ -30,7 +31,9 @@ export default function Comportement() {
 }
 
 function Seance() {
-  const [date, setDate] = useState(() => derniereSeance())
+  const { sans } = useSansSeance()
+  const [choisie, setDate] = useState<string | null>(null)
+  const date = choisie ?? derniereSeance(aujourdhui(), sans)
   const { donnees, erreur, setDonnees } = useDonnees<LigneSeance[]>(`/seance?date=${date}&notes=1`)
   const presents = donnees?.filter(e => e.presence === 'present' || e.presence === 'retard') ?? []
   const liste = presents.length ? presents : donnees ?? []

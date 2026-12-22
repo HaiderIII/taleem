@@ -13,7 +13,7 @@ import {
 } from '../shared/session'
 import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
-  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, dateSaisie, derniereSeance, ecrireCreneaux, estCreneau, lireCreneaux, estDate, estImage, estFiliere, estMatiere, lireDuree,
+  PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, dateSaisie, derniereSeance, ecrireCreneaux, estCreneau, lireCreneaux, estDate, estImage, estFiliere, estMatiere, estJourDeSeance, joursEntre, lireDuree,
 } from '../shared/scolaire'
 import { lireCode } from '../shared/code'
 import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
@@ -528,6 +528,25 @@ app.get('/seance', async c => {
     const base = { ...r, matieres: JSON.parse(r.matieres || '[]'), qualites: JSON.parse(String(r.qualites ?? '[]')), note_a_lire: !!prec && (!!prec.note || prec.couleur === 'rouge') }
     return avecNotes ? { ...base, precedente: prec } : { ...base, note: null, precedente: prec && { ...prec, note: '' } }
   }))
+})
+
+// Les dimanches sans soutien : une ligne d'`etat` par date (deux bénévoles en même temps ne s'écrasent pas).
+const CLE_SANS_SEANCE = 'sans_seance:'
+app.get('/sans-seance', async c => {
+  const { results } = await c.env.DB.prepare('SELECT cle FROM etat WHERE cle >= ?1 AND cle < ?2 ORDER BY cle')
+    .bind(CLE_SANS_SEANCE, 'sans_seance;').all<{ cle: string }>()
+  return c.json(results.map(r => r.cle.slice(CLE_SANS_SEANCE.length)))
+})
+app.put('/sans-seance', async c => {
+  const b = await corpsJson(c)
+  if (!estDate(b.date) || typeof b.sans !== 'boolean') return refus(c, 400, 'Date invalide ou demande incomplète.')
+  if (!estJourDeSeance(b.date) || Math.abs(joursEntre(aujourdhui(), b.date)) > 400) return refus(c, 400, 'Choisis un dimanche.')
+  if (!b.sans) await c.env.DB.prepare('DELETE FROM etat WHERE cle = ?').bind(CLE_SANS_SEANCE + b.date).run()
+  else {
+    if (await c.env.DB.prepare('SELECT 1 FROM presences WHERE date = ? LIMIT 1').bind(b.date).first()) return refus(c, 409, 'L’appel de ce dimanche est déjà commencé : il y a eu soutien.')
+    await ecrireEtat(c.env.DB, CLE_SANS_SEANCE + b.date, { par: c.get('qui'), le: maintenant() })
+  }
+  return c.json({ ok: true })
 })
 
 app.put('/presences', async c => {
@@ -1728,6 +1747,7 @@ app.onError((err, c) => {
  * séance : vacances), et pas les élèves ajoutés après.
  */
 async function absentsDuLendemain(db: D1Database, date: string) {
+  if (await lireEtat(db, CLE_SANS_SEANCE + date)) return 0  // pas de soutien ce dimanche-là
   // Seulement les créneaux où l'appel a commencé : un créneau oublié ne devient pas absent
   // (audit TAL-03). Un élève de plusieurs créneaux compte si l'un d'eux a été pointé.
   const [eleves, pointes] = await db.batch([
