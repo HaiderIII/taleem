@@ -40,7 +40,8 @@ export default function Quiz() {
 
   return (
     <Page>
-      <PageHeader section="quiz" subtitle="Le quiz en direct : les élèves jouent sur leur téléphone en scannant le QR code. Les bonnes réponses rapides rapportent des points." />
+      <div className="mb-4"><Link to="/quiz" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">← Jeux</Link></div>
+      <PageHeader section="quiz" title="Quiz en direct" subtitle="Les élèves jouent sur leur téléphone en scannant le QR code. Les bonnes réponses rapides rapportent des points." />
       <Tabs value={onglet} onChange={setOnglet} tabs={[{ id: 'jouer', label: 'Jouer' }, { id: 'classement', label: 'Classement' }, { id: 'parties', label: 'Parties' }]} />
       {erreur && <Erreur>{erreur}</Erreur>}
       {!d ? <Chargement /> : onglet === 'jouer' ? (
@@ -60,9 +61,6 @@ export default function Quiz() {
               catch (e) { setMessage((e as Error).message); setEnvoi(false) }
             }}><Gamepad2 size={18} aria-hidden /> Lancer le quiz</Button>
             <p className="mt-2 text-body-sm text-muted">Un QR code s’affiche : les élèves le scannent et choisissent leur prénom (deux par téléphone si besoin). Questions de 20 secondes : {repartition(nombre).cours} de cours, {repartition(nombre).culture} de culture générale ou de sport, {repartition(nombre).islam} de culture de l’islam.</p>
-          </Block>
-          <Block title="Le bon sens" aside={<Link to="/quiz/bon-sens" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Créer des cartes</Link>}>
-            <p className="text-body-sm text-muted">Un mot d’anglais, d’espagnol ou d’allemand, trois définitions, une seule est la bonne : des cartes à imprimer pour jouer à deux, sans écran, chacun à son niveau.</p>
           </Block>
           <Block title="Les questions prêtes" aside={<span className="flex flex-wrap justify-end gap-x-4"><Link to="/quiz/banque/nouvelle" className="inline-flex min-h-[44px] items-center font-semibold text-accent">+ Ajouter une question</Link><Link to="/quiz/banque" className="inline-flex min-h-[44px] items-center font-semibold text-accent">Voir les {d.banque.reduce((s, b) => s + b.n, 0)} questions</Link></span>}>
             {d.banque.length ? (Object.keys(THEMES) as Theme[]).map(t => {

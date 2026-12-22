@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Chargement, Erreur, Page, PageHeader, Tabs, useTabParam } from '../components/ui'
 import FormDemande from '../components/FormDemande'
 import RangerFiches from '../components/RangerFiches'
@@ -7,11 +8,15 @@ import ListeDemandes from '../components/ListeDemandes'
 import { useDonnees } from '../lib/useDonnees'
 import type { Demande, Fiche } from '../lib/types'
 import { PASTILLE_NOUVELLE, useFichesVues } from '../lib/fichesVues'
+import { TYPES_FORMULAIRE } from '../../shared/scolaire'
 
 const ONGLETS = ['imprimer', 'demander', 'file', 'faites'] as const
 
 export default function Fiches() {
   const [onglet, setOnglet] = useTabParam<typeof ONGLETS[number]>('imprimer', ONGLETS)
+  // Depuis le menu des jeux (« Mini-jeu ») : ?type=jeu choisit déjà le type de la demande.
+  const [params] = useSearchParams()
+  const typeInitial = TYPES_FORMULAIRE.find(t => t === params.get('type'))
   const fiches = useDonnees<Fiche[]>('/fiches')
   const demandes = useDonnees<Demande[]>('/demandes')
   const enCours = demandes.donnees?.filter(d => d.statut === 'en_attente' || d.statut === 'en_cours' || d.statut === 'erreur') ?? []
@@ -48,7 +53,7 @@ export default function Fiches() {
       ]} />
       {fiches.erreur && <Erreur>{fiches.erreur}</Erreur>}
       {onglet === 'imprimer' && (fiches.donnees ? <RangerFiches fiches={aImprimer} onChange={recharger} vide="Aucune fiche prête pour l’instant." /> : <Chargement />)}
-      {onglet === 'demander' && <FormDemande onEnvoyee={() => { recharger(); setOnglet('file') }} />}
+      {onglet === 'demander' && <FormDemande typeInitial={typeInitial} onEnvoyee={() => { recharger(); setOnglet('file') }} />}
       {onglet === 'file' && (demandes.donnees ? (
         <>
           <ListeDemandes demandes={enCours} avecEleve onChange={recharger} />

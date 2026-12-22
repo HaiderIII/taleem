@@ -22,6 +22,7 @@ const QuizQuestions = lazy(() => import('./pages/QuizQuestions'))
 const QuizBanque = lazy(() => import('./pages/QuizBanque'))
 const QuizNouvelle = lazy(() => import('./pages/QuizNouvelle'))
 const Remarques = lazy(() => import('./pages/Remarques'))
+const Jeux = lazy(() => import('./pages/Jeux'))
 const BonSens = lazy(() => import('./pages/BonSens'))
 const Jouer = lazy(() => import('./pages/Jouer'))
 import { Page, Vide } from './components/ui'
@@ -52,7 +53,8 @@ export default function App() {
             <Route path="presences" element={<Presences />} />
             <Route path="comportement" element={<Comportement />} />
 <Route path="points" element={<Points />} />
-<Route path="quiz" element={<Quiz />} />
+            <Route path="quiz" element={<Jeux />} />
+            <Route path="quiz/direct" element={<Quiz />} />
 <Route path="quiz/:id/questions" element={<QuizQuestions />} />
 <Route path="quiz/banque" element={<QuizBanque />} />
           <Route path="quiz/banque/nouvelle" element={<QuizNouvelle />} />

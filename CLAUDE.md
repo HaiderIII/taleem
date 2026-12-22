@@ -102,7 +102,9 @@ cookie signé (`shared/session.ts`).
 
 - Créneaux du dimanche (`eleves.creneau`, `CRENEAUX` dans `shared/scolaire.ts`) : Élèves, Appel,
   Comportement et Points sont rangés par créneau puis par classe (`parCreneauEtClasse`).
-- Quiz en direct (onglet Quiz, `shared/quiz.ts`, tables `quiz_*`) : le bénévole lance une partie par
+- Onglet Jeux (`/quiz`, `src/pages/Jeux.tsx`) : un menu de tuiles, une couleur par jeu. Un nouveau jeu = une entrée
+  dans `JEUX`. Le mini-jeu ouvre la demande de fiche déjà réglée (`/fiches?tab=demander&type=jeu`).
+- Quiz en direct (`/quiz/direct`, `shared/quiz.ts`, tables `quiz_*`) : le bénévole lance une partie par
   créneau, les élèves la rejoignent sans compte sur `/jouer/<code>` (routes publiques `/api/jeu/*`) ;
   questions tirées d'une banque selon leurs classes. La banque se remplit seulement à la demande
   (« Préparer des questions » → veilleur → skill `taleem-quiz`). Points : famille « quiz ».
