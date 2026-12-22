@@ -265,12 +265,23 @@ const iso = (x: Date) => x.toISOString().slice(0, 10)
 const plusJours = (d: string, n: number) => { const x = midi(d); x.setUTCDate(x.getUTCDate() + n); return iso(x) }
 
 export const estJourDeSeance = (d: string) => midi(d).getUTCDay() === JOUR_SEANCE
+// `sans` : les dimanches sans soutien (vacances, fête), notés par les bénévoles sur l'accueil.
 /** La séance de ce jour, ou la dernière avant (le lundi : celle de la veille). */
-export const derniereSeance = (d: string = aujourdhui()) => plusJours(d, -((midi(d).getUTCDay() - JOUR_SEANCE + 7) % 7))
+export const derniereSeance = (d: string = aujourdhui(), sans: readonly string[] = []) => {
+  let s = plusJours(d, -((midi(d).getUTCDay() - JOUR_SEANCE + 7) % 7))
+  while (sans.includes(s)) s = plusJours(s, -7)
+  return s
+}
 /** La séance de ce jour, ou la prochaine. */
-export const prochaineSeance = (d: string = aujourdhui()) => plusJours(d, (JOUR_SEANCE - midi(d).getUTCDay() + 7) % 7)
+export const prochaineSeance = (d: string = aujourdhui(), sans: readonly string[] = []) => {
+  let s = plusJours(d, (JOUR_SEANCE - midi(d).getUTCDay() + 7) % 7)
+  while (sans.includes(s)) s = plusJours(s, 7)
+  return s
+}
 /** La séance d'avant ou d'après une date (d'un dimanche à l'autre). */
-export const seanceVoisine = (d: string, sens: 1 | -1) =>
-  sens < 0 ? derniereSeance(plusJours(d, -1)) : prochaineSeance(plusJours(d, 1))
+export const seanceVoisine = (d: string, sens: 1 | -1, sans: readonly string[] = []) =>
+  sens < 0 ? derniereSeance(plusJours(d, -1), sans) : prochaineSeance(plusJours(d, 1), sans)
+/** Les `n` prochains dimanches, avec ou sans soutien (celui du jour compris). */
+export const prochainsDimanches = (d: string = aujourdhui(), n = 4) => Array.from({ length: n }, (_, i) => plusJours(prochaineSeance(d), 7 * i))
 /** Jours entre deux dates (b - a). */
 export const joursEntre = (a: string, b: string) => Math.round((midi(b).getTime() - midi(a).getTime()) / 86_400_000)

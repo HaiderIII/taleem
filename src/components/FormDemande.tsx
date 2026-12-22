@@ -3,6 +3,7 @@ import { Button, Champ, Choix, Erreur, Input, Select, Textarea } from './ui'
 import MacStatut from './MacStatut'
 import { api } from '../lib/api'
 import { useDonnees } from '../lib/useDonnees'
+import { useSansSeance } from '../lib/sansSeance'
 import { nomEleve, type EleveListe, type Fiche } from '../lib/types'
 import ListeFiches from './ListeFiches'
 import { aujourdhui } from '../lib/dates'
@@ -39,7 +40,8 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
   // Une fiche de cours n'a pas de durée : c'est l'élève qui la garde pour réviser.
   const cours = type === 'cours'
   // Le jour de séance, l'élève est là : la fiche est pour tout de suite. Une fiche de cours, elle, part à la maison.
-  const seance = estJourDeSeance(aujourdhui())
+  const { sans } = useSansSeance()
+  const seance = estJourDeSeance(aujourdhui()) && !sans.includes(aujourdhui())
   const pourTouteSuite = urgent ?? (seance && !cours)
   const minutes = duree === 'libre' || cours ? null : Number(duree)
   const pretes = (reserve.donnees ?? []).filter(f =>

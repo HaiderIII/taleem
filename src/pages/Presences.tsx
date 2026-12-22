@@ -8,6 +8,7 @@ import { api } from '../lib/api'
 import { envoyerFile, lireFile, mettreEnFile, type File } from '../lib/fileAppel'
 import { aujourdhui, dateCourte } from '../lib/dates'
 import { useDonnees } from '../lib/useDonnees'
+import { useSansSeance } from '../lib/sansSeance'
 import { nomEleve, type EleveListe, type LigneSeance } from '../lib/types'
 import { CLASSES, FILIERES, PRESENCES, cycle, parCreneauEtClasse, type Filiere, type Presence, derniereSeance } from '../../shared/scolaire'
 
@@ -34,7 +35,9 @@ export default function Presences() {
 }
 
 function Appel() {
-  const [date, setDate] = useState(() => derniereSeance())
+  const { sans } = useSansSeance()
+  const [choisie, setDate] = useState<string | null>(null)
+  const date = choisie ?? derniereSeance(aujourdhui(), sans)
   const { donnees, erreur, setDonnees, recharger } = useDonnees<LigneSeance[]>(`/seance?date=${date}`)
   const [echec, setEchec] = useState<string | null>(null)
 
