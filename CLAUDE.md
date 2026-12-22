@@ -112,6 +112,7 @@ cookie signé (`shared/session.ts`).
   le Mac) ; la banque l'affiche, le jeu jamais.
 - Le bon sens (`/quiz/bon-sens`, `shared/bonSens.ts`, tables `bon_sens_*`) : un mot, trois définitions ; cartes à
   découper en PDF, tirées sans Claude selon la classe, le niveau et les langues cochées de l'élève (anglais sinon).
+  Niveau par langue : ses notions (au moins deux vues) d'abord, sinon `niveau` ; une classe plus bas ou plus haut.
   Langues seulement (anglais, espagnol, allemand) : la base garde des mots d'autres matières, que le site ignore.
   La banque se remplit avec `node outils/taleem.mjs bon-sens <mots.json>`.
 - Remarques (onglet Remarques, table `remarques`) : un bénévole signale un bug ou une idée (prénom et date gardés).

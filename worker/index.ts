@@ -1011,15 +1011,16 @@ app.post('/bon-sens/planche', async c => {
   const n = [8, 12, 16].includes(Number(b.n)) ? Number(b.n) : 8
   if (!ids.length) return refus(c, 400, 'Choisis au moins un élève.')
   const db = c.env.DB, jour = aujourdhui(), marques = ids.map(() => '?').join(',')
-  const [eleves, banque, joues] = await db.batch([
+  const [eleves, banque, joues, notions] = await db.batch([
     db.prepare(`SELECT id, prenom, initiale, classe, niveau, matieres FROM eleves WHERE id IN (${marques}) AND actif = 1`).bind(...ids),
     db.prepare('SELECT id, mot, matiere, classe, bonne, fausse1, fausse2, exemple FROM bon_sens_mots'),
     db.prepare(`SELECT eleve_id, mot_id FROM bon_sens_joues WHERE eleve_id IN (${marques}) AND date < ?`).bind(...ids, jour),
+    db.prepare(`SELECT eleve_id, matiere, etat FROM notions WHERE eleve_id IN (${marques})`).bind(...ids),
   ])
   const mots = banque.results as unknown as MotBonSens[]
   const deja = (id: string) => new Set((joues.results as { eleve_id: string; mot_id: string }[]).filter(j => j.eleve_id === id).map(j => j.mot_id))
   const paquets = (eleves.results as { id: string; prenom: string; initiale: string; classe: string; niveau: string; matieres: string }[]).map(e => {
-    const el = { ...e, matieres: JSON.parse(e.matieres || '[]') as string[] }
+    const el = { ...e, matieres: JSON.parse(e.matieres || '[]') as string[], notions: (notions.results as { eleve_id: string; matiere: string; etat: string }[]).filter(x => x.eleve_id === e.id) }
     return { eleve: { id: e.id, prenom: e.prenom, initiale: e.initiale, classe: e.classe }, cartes: choisirMots(el, mots, deja(e.id), n, jour).map(m => carte(m, jour)) }
   })
   const notes = paquets.flatMap(p => p.cartes.map(k => db.prepare('INSERT OR IGNORE INTO bon_sens_joues (eleve_id, mot_id, date) VALUES (?, ?, ?)').bind(p.eleve.id, k.id, jour)))

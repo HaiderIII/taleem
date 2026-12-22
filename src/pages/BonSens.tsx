@@ -75,7 +75,7 @@ export default function BonSens() {
           {echec && <Erreur>{echec}</Erreur>}
           {manque && <p className="mb-3 rounded-lg bg-now/20 px-4 py-3 text-body-sm text-ink">{manque}</p>}
           <Button variant="primary" disabled={!choisis.length || envoi} onClick={() => void imprimer()}><Printer size={18} aria-hidden /> {envoi ? 'Préparation…' : 'Créer les cartes à imprimer'}</Button>
-          <p className="mt-2 text-body-sm text-muted">Un PDF : les règles, puis les cartes de chaque élève. Le même jour, les mêmes élèves donnent les mêmes cartes ; la fois suivante, d’autres mots. Les langues sont celles cochées dans les matières de l’élève ; sans langue cochée, c’est l’anglais.</p>
+          <p className="mt-2 text-body-sm text-muted">Un PDF : les règles, puis les cartes de chaque élève. Le même jour, les mêmes élèves donnent les mêmes cartes ; la fois suivante, d’autres mots. Les langues sont celles cochées dans les matières de l’élève ; sans langue cochée, c’est l’anglais. La difficulté suit ses notions dans chaque langue, sinon le niveau noté sur sa fiche.</p>
           <p className="mt-6 text-body-sm text-muted">La banque : {total} mots{banque?.length ? ` (${[...new Set(banque.map(b => b.matiere))].map(m => MATIERES_BON_SENS[m as keyof typeof MATIERES_BON_SENS] ?? m).join(', ')})` : ''}.</p>
         </>
       )}

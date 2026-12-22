@@ -250,4 +250,14 @@ describe('le bon sens', () => {
     const b = (await appel('POST', '/bon-sens/planche', { cookie, corps: { eleve_ids: [id], n: 8 } })).json
     expect(b.paquets[0].cartes.map((k: any) => k.id)).toEqual(a.paquets[0].cartes.map((k: any) => k.id))
   })
+  it('ses notions d’anglais font monter ou descendre les mots', async () => {
+    const cookie = await connexion(), id = await eleve(cookie)
+    const mots = ['CM2', '6e', '5e', '4e'].flatMap(classe => Array.from({ length: 10 }, (_, i) => ({ mot: `${classe} ${i}`, matiere: 'anglais', classe, bonne: `v ${i}`, fausse1: `a ${i}`, fausse2: `b ${i}` })))
+    await appel('POST', '/agent/bon-sens/mots', { jeton: 'jeton-mac', corps: { mots } })
+    const classes = async () => [...new Set((await appel('POST', '/bon-sens/planche', { cookie, corps: { eleve_ids: [id], n: 16 } })).json.paquets[0].cartes.map((k: any) => k.classe))].sort()
+    const noter = async (etat: string) => expect((await appel('PUT', '/agent/notions', { jeton: 'jeton-mac', corps: { eleve_id: id, notions: ['prétérit', 'vocabulaire'].map(notion => ({ matiere: 'anglais', notion, etat })) } })).status).toBe(200)
+    expect(await classes()).toEqual(['5e', '6e'])
+    await noter('difficile'); expect(await classes()).toEqual(['6e', 'CM2'])
+    await noter('acquis'); expect(await classes()).toEqual(['4e', '5e'])
+  })
 })
