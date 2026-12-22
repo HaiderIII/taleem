@@ -8,7 +8,7 @@ import { useDonnees } from '../lib/useDonnees'
 import { nomEleve, type EleveListe } from '../lib/types'
 import { pdfBonSens, type Paquet } from '../lib/pdfBonSens'
 import { CLASSES, CRENEAUX, lireCreneaux, type Creneau } from '../../shared/scolaire'
-import { MATIERES_BON_SENS } from '../../shared/bonSens'
+import { MATIERES_BON_SENS, type MatiereBonSens } from '../../shared/bonSens'
 
 const TAILLES = [8, 12, 16] as const
 
@@ -21,6 +21,7 @@ export default function BonSens() {
   const { donnees: banque } = useDonnees<{ matiere: string; classe: string; n: number }[]>('/bon-sens/banque')
   const [creneau, setCreneau] = useState<Creneau | 'tous'>('tous')
   const [choisis, setChoisis] = useState<string[]>([])
+  const [langue, setLangue] = useState<MatiereBonSens | null>(null)
   const [n, setN] = useState<number>(8)
   const [envoi, setEnvoi] = useState(false)
   const [echec, setEchec] = useState<string | null>(null)
@@ -29,6 +30,8 @@ export default function BonSens() {
   const liste = useMemo(() => (eleves ?? []).filter(e => e.actif && (creneau === 'tous' || lireCreneaux(e.creneau).includes(creneau)))
     .sort((a, b) => CLASSES.indexOf(a.classe as never) - CLASSES.indexOf(b.classe as never) || a.prenom.localeCompare(b.prenom)), [eleves, creneau])
   const total = banque?.reduce((s, x) => s + x.n, 0) ?? 0
+  // Ceux qui n'ont pas la langue choisie dans leurs matières : on le dit, le bénévole décide.
+  const sansLangue = langue ? (eleves ?? []).filter(e => choisis.includes(e.id) && !e.matieres.includes(langue)) : []
   const basculer = (id: string) => setChoisis(l => l.includes(id) ? l.filter(x => x !== id) : [...l, id])
   const puce = (oui: boolean) => cx('min-h-[44px] rounded-lg border-2 px-3 text-body-sm font-semibold', oui ? 'border-accent bg-accent/10 text-accent' : 'border-line/20 bg-card text-muted')
 
@@ -37,9 +40,10 @@ export default function BonSens() {
     // La fenêtre s'ouvre tout de suite (sinon le téléphone la bloque), le PDF y arrive ensuite.
     const fenetre = window.open('', '_blank')
     try {
-      const r = await api.post<{ date: string; paquets: (Paquet & { eleve: { id: string } })[] }>('/bon-sens/planche', { eleve_ids: choisis, n })
+      const r = await api.post<{ date: string; paquets: (Paquet & { eleve: { id: string } })[] }>('/bon-sens/planche', { eleve_ids: choisis, n, langue })
       const courts = r.paquets.filter(p => p.cartes.length < n)
-      if (courts.length) setManque(`Pas assez de mots dans la banque pour ${courts.map(p => `${p.eleve.prenom} (${p.cartes.length} cartes)`).join(', ')}.`)
+      if (courts.length) setManque(`Pas assez de mots dans la banque pour ${courts.map(p => `${p.eleve.prenom} (${p.cartes.length} cartes)`).join(', ')}.${langue && langue !== 'anglais' ? ` Les mots ${langue === 'espagnol' ? 'd’espagnol' : 'd’allemand'} commencent en 5e.` : ''}`)
+      if (!r.paquets.some(p => p.cartes.length)) { fenetre?.close(); return }
       const url = URL.createObjectURL(await pdfBonSens(r.paquets.filter(p => p.cartes.length), r.date))
       if (fenetre) fenetre.location.href = url; else window.location.href = url
     } catch (e) { fenetre?.close(); setEchec((e as Error).message) } finally { setEnvoi(false) }
@@ -69,13 +73,20 @@ export default function BonSens() {
             </ul>
             {liste.length > 0 && <button type="button" className="mt-3 min-h-[44px] text-body-sm font-semibold text-accent" onClick={() => setChoisis(l => [...new Set([...l, ...liste.map(e => e.id)])])}>Tout le créneau</button>}
           </Block>
+          <Block title="Quelle langue ?">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Langue">
+              <button type="button" aria-pressed={!langue} className={puce(!langue)} onClick={() => setLangue(null)}>Celles de chaque élève</button>
+              {(Object.keys(MATIERES_BON_SENS) as MatiereBonSens[]).map(l => <button key={l} type="button" aria-pressed={langue === l} className={puce(langue === l)} onClick={() => setLangue(l)}>{MATIERES_BON_SENS[l]}</button>)}
+            </div>
+            {langue && sansLangue.length > 0 && <p className="mt-3 rounded-lg bg-now/20 px-4 py-3 text-body-sm text-ink">Tu peux créer les cartes, mais l’{langue} n’est pas coché dans les matières de : {sansLangue.map(nomEleve).join(', ')}</p>}
+          </Block>
           <Block title="Combien de cartes par élève ?">
             <div className="flex flex-wrap gap-2">{TAILLES.map(t => <button key={t} type="button" aria-pressed={n === t} className={puce(n === t)} onClick={() => setN(t)}>{t} cartes · {t / 8} page{t > 8 ? 's' : ''}</button>)}</div>
           </Block>
           {echec && <Erreur>{echec}</Erreur>}
           {manque && <p className="mb-3 rounded-lg bg-now/20 px-4 py-3 text-body-sm text-ink">{manque}</p>}
           <Button variant="primary" disabled={!choisis.length || envoi} onClick={() => void imprimer()}><Printer size={18} aria-hidden /> {envoi ? 'Préparation…' : 'Créer les cartes à imprimer'}</Button>
-          <p className="mt-2 text-body-sm text-muted">Un PDF : les règles, puis les cartes de chaque élève. Le même jour, les mêmes élèves donnent les mêmes cartes ; la fois suivante, d’autres mots. Les langues sont celles cochées dans les matières de l’élève ; sans langue cochée, c’est l’anglais. La difficulté suit ses notions dans chaque langue, sinon le niveau noté sur sa fiche.</p>
+          <p className="mt-2 text-body-sm text-muted">Un PDF : les règles, puis les cartes de chaque élève. Le même jour, les mêmes élèves donnent les mêmes cartes ; la fois suivante, d’autres mots. Chaque mot porte sa prononciation, la syllabe forte en majuscules. Avec « Celles de chaque élève », les langues sont celles cochées dans ses matières ; sans langue cochée, c’est l’anglais. La difficulté suit ses notions dans chaque langue, sinon le niveau noté sur sa fiche.</p>
           <p className="mt-6 text-body-sm text-muted">La banque : {total} mots{banque?.length ? ` (${[...new Set(banque.map(b => b.matiere))].map(m => MATIERES_BON_SENS[m as keyof typeof MATIERES_BON_SENS] ?? m).join(', ')})` : ''}.</p>
         </>
       )}

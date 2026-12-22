@@ -1,5 +1,6 @@
 import type { Carte } from '../../shared/bonSens'
 import { MATIERES_BON_SENS } from '../../shared/bonSens'
+import { PRONONCIATIONS, SONS } from '../../shared/prononciations'
 
 export interface Paquet { eleve: { prenom: string; initiale: string; classe: string }; cartes: Carte[] }
 
@@ -11,7 +12,7 @@ const MM = 72 / 25.4
 
 /**
  * Le PDF du bon sens : une page de règles, puis le paquet de chaque élève (8 cartes par page
- * A4, traits de découpe). Chaque carte : la langue, le mot, trois définitions A, B, C, « pour
+ * A4, traits de découpe). Chaque carte : la langue, le mot, sa prononciation, trois définitions A, B, C, « pour
  * <prénom> » (celui qui doit deviner), et la réponse en bas, pour le lecteur.
  * Polices standard (Helvetica) : les caractères hors de leur jeu sont remplacés.
  */
@@ -55,6 +56,10 @@ export async function pdfBonSens(paquets: Paquet[], date: string): Promise<Blob>
   ].entries()) ecrire(`${i + 1}. ${r}`, f, 12, encre, 6)
   ecrire('Variante bluff (à partir de la 4e)', g, 15, encre, 14)
   ecrire('Avant de lire, le lecteur invente une quatrième définition, fausse mais crédible, et la glisse parmi les trois autres. Si l’autre la choisit, le lecteur gagne 1 point. Inventer une fausse définition qui a l’air vraie oblige à bien comprendre le mot.', f, 12, encre, 6)
+  ecrire('Bien prononcer', g, 15, encre, 14)
+  ecrire('Sous chaque mot, sa prononciation écrite à la française : lis toutes les lettres, et appuie sur la syllabe en MAJUSCULES.', f, 12, encre, 6)
+  for (const l of (Object.keys(SONS) as (keyof typeof SONS)[]).filter(x => paquets.some(p => p.cartes.some(k => k.matiere === x))))
+    ecrire(`${MATIERES_BON_SENS[l]}. ${SONS[l]}`, f, 11, encre, 4)
   ecrire(`Planche du ${date.split('-').reverse().join('/')} : ${paquets.map(p => `${p.eleve.prenom} ${p.eleve.initiale}.`).join(', ')}`, it, 10, gris, 18)
 
   // Les cartes : 2 colonnes × 4 rangées par page, chaque élève sur ses propres pages.
@@ -75,14 +80,18 @@ export async function pdfBonSens(paquets: Paquet[], date: string): Promise<Blob>
       let t = 21
       while (t > 12 && g.widthOfTextAtSize(propre(k.mot), t) > cw - 16) t--
       page.drawText(propre(k.mot), { x: x + (cw - g.widthOfTextAtSize(propre(k.mot), t)) / 2, y: yh - 40, size: t, font: g, color: encre })
-      let yy = yh - 58
+      const dit = propre(PRONONCIATIONS[k.matiere][k.mot] ?? '')
+      if (dit) page.drawText(dit, { x: x + (cw - f.widthOfTextAtSize(dit, 10)) / 2, y: yh - 55, size: 10, font: f, color: rgb(r, v, b) })
+      let yy = yh - (dit ? 71 : 58)
       k.choix.forEach((d, j) => {
         const l = lignes(d, f, 10.5, cw - 30)
         page.drawText('ABC'[j], { x: x + 8, y: yy, size: 11, font: g, color: rgb(r, v, b) })
         for (const ligne of l.slice(0, 3)) { page.drawText(ligne, { x: x + 22, y: yy, size: 10.5, font: f, color: encre }); yy -= 13 }
         yy -= 4
       })
-      if (k.exemple && yy > yh - ch + 28) for (const ligne of lignes(`Ex. : ${k.exemple}`, it, 7.5, cw - 16).slice(0, 2)) { page.drawText(ligne, { x: x + 8, y: yy, size: 7.5, font: it, color: gris }); yy -= 9 }
+      // L'exemple entier, s'il reste la place au-dessus de la réponse ; jamais coupé.
+      const ex = k.exemple ? lignes(`Ex. : ${k.exemple}`, it, 7.5, cw - 16) : []
+      if (yy - 9 * (ex.length - 1) > yh - ch + 14) for (const ligne of ex) { page.drawText(ligne, { x: x + 8, y: yy, size: 7.5, font: it, color: gris }); yy -= 9 }
       page.drawText(`Réponse : ${'ABC'[k.bonne]}`, { x: x + cw - 8 - g.widthOfTextAtSize(`Réponse : ${'ABC'[k.bonne]}`, 8), y: yh - ch + 7, size: 8, font: g, color: gris })
     })
   }
