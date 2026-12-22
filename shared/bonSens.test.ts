@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { carte, choisirMots, classeVisee, type MotBonSens } from './bonSens'
+import { carte, choisirMots, classeVisee, niveauLangue, type MotBonSens } from './bonSens'
 
 const mot = (id: string, matiere: MotBonSens['matiere'], classe: string): MotBonSens => ({ id, mot: id, matiere, classe, bonne: `vrai ${id}`, fausse1: 'f1', fausse2: 'f2', exemple: '' })
 const banque = [
@@ -30,7 +30,23 @@ describe('le bon sens', () => {
     expect(l.every(m => m.matiere === 'espagnol')).toBe(true)
   })
   it('en difficulté : la classe d’avant', () => {
-    expect(classeVisee({ ...lina, niveau: 'difficulte' })).toBe('6e')
+    expect(classeVisee({ ...lina, niveau: 'difficulte' }, 'anglais')).toBe('6e')
+  })
+  it('à l’aise : son année et celle d’après, sans dépasser la terminale', () => {
+    expect(classeVisee({ ...lina, niveau: 'avance' }, 'anglais')).toBe('4e')
+    expect(classeVisee({ ...lina, classe: 'Tle', niveau: 'avance' }, 'anglais')).toBe('Tle')
+  })
+  it('les notions de chaque langue passent avant le niveau général, à partir de deux', () => {
+    const n = (matiere: string, ...etats: string[]) => etats.map(etat => ({ matiere, etat }))
+    const e = { ...lina, niveau: 'avance', notions: [...n('anglais', 'difficile', 'difficile', 'acquis'), ...n('espagnol', 'difficile', 'non_vu'), ...n('maths', 'difficile', 'difficile')] }
+    expect(niveauLangue(e, 'anglais')).toBe('difficulte')
+    expect(niveauLangue(e, 'espagnol')).toBe('avance')
+    expect(niveauLangue({ ...lina, notions: n('anglais', 'acquis', 'acquis', 'en_cours') }, 'anglais')).toBe('avance')
+    expect(niveauLangue({ ...lina, notions: n('anglais', 'acquis', 'difficile') }, 'anglais')).toBe('classe')
+  })
+  it('en difficulté l’année où la langue commence : les mots de cette année', () => {
+    const l = choisirMots({ ...lina, niveau: 'difficulte', matieres: ['espagnol'] }, banque, new Set(), 8, 'g')
+    expect(l).toHaveLength(8)
   })
   it('la bonne définition est à la place annoncée', () => {
     const c = carte(banque[0], 'g')
