@@ -3,11 +3,9 @@ import { CLASSES } from './scolaire'
 /**
  * « Le bon sens » : un mot, trois définitions, une seule bonne. Tout est déterministe : le même
  * jour, les mêmes élèves donnent la même planche (on peut la réimprimer), sans appel à Claude.
+ * Seulement les langues (choix de Faiz, 22/12) : les notions de cours ont déjà le quiz et les fiches.
  */
-export const MATIERES_BON_SENS = {
-  anglais: 'Anglais', espagnol: 'Espagnol', allemand: 'Allemand', francais: 'Français',
-  maths: 'Maths', histoire: 'Histoire-géo', svt: 'SVT', physique: 'Physique-chimie',
-} as const
+export const MATIERES_BON_SENS = { anglais: 'Anglais', espagnol: 'Espagnol', allemand: 'Allemand' } as const
 export type MatiereBonSens = keyof typeof MATIERES_BON_SENS
 export const estMatiereBonSens = (m: unknown): m is MatiereBonSens => typeof m === 'string' && m in MATIERES_BON_SENS
 
@@ -31,16 +29,16 @@ export function classeVisee(e: EleveBonSens): string {
 }
 
 /**
- * Les mots d'un élève : de ses matières (toutes s'il n'en a aucune du jeu), de sa classe visée
+ * Les mots d'un élève : des langues de ses matières (l'anglais s'il n'en a aucune : on ne lui donne
+ * jamais une langue qu'il n'apprend peut-être pas), de sa classe visée
  * ou de l'année d'avant (du vocabulaire qu'il doit connaître), pas déjà joués s'il en reste
- * assez, en alternant les matières. L'ordre vient de l'empreinte (graine + élève + mot).
+ * assez, en alternant les langues. L'ordre vient de l'empreinte (graine + élève + mot).
  */
 export function choisirMots(e: EleveBonSens, banque: MotBonSens[], dejaJoues: Set<string>, n: number, graine: string): MotBonSens[] {
   const vise = rang(classeVisee(e))
-  const siennes = e.matieres.filter(estMatiereBonSens)
-  const aSonNiveau = banque.filter(m => { const r = rang(m.classe); return r >= 0 && r <= vise && r >= vise - 1 })
-  let candidats = aSonNiveau.filter(m => !siennes.length || siennes.includes(m.matiere))
-  if (candidats.length < n) candidats = aSonNiveau
+  const cochees = e.matieres.filter(estMatiereBonSens)
+  const siennes: MatiereBonSens[] = cochees.length ? cochees : ['anglais']
+  const candidats = banque.filter(m => { const r = rang(m.classe); return siennes.includes(m.matiere) && r >= 0 && r <= vise && r >= vise - 1 })
   const neufs = candidats.filter(m => !dejaJoues.has(m.id))
   const pool = neufs.length >= n ? neufs : candidats
   const ordre = (m: MotBonSens) => empreinte(`${graine}|${e.id}|${m.id}`)

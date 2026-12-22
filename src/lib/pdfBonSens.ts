@@ -3,16 +3,15 @@ import { MATIERES_BON_SENS } from '../../shared/bonSens'
 
 export interface Paquet { eleve: { prenom: string; initiale: string; classe: string }; cartes: Carte[] }
 
-/** Une couleur par matière pour le bandeau des cartes (pas celles des réponses du quiz). */
+/** Une couleur par langue pour le bandeau des cartes (pas celles des réponses du quiz). */
 const TEINTES: Record<string, [number, number, number]> = {
-  anglais: [0.24, 0.35, 0.67], espagnol: [0.72, 0.33, 0.13], allemand: [0.33, 0.33, 0.38], francais: [0.55, 0.22, 0.47],
-  maths: [0.14, 0.45, 0.55], histoire: [0.55, 0.42, 0.18], svt: [0.2, 0.5, 0.25], physique: [0.42, 0.3, 0.65],
+  anglais: [0.24, 0.35, 0.67], espagnol: [0.72, 0.33, 0.13], allemand: [0.33, 0.33, 0.38],
 }
 const MM = 72 / 25.4
 
 /**
  * Le PDF du bon sens : une page de règles, puis le paquet de chaque élève (8 cartes par page
- * A4, traits de découpe). Chaque carte : la matière, le mot, trois définitions A, B, C, « pour
+ * A4, traits de découpe). Chaque carte : la langue, le mot, trois définitions A, B, C, « pour
  * <prénom> » (celui qui doit deviner), et la réponse en bas, pour le lecteur.
  * Polices standard (Helvetica) : les caractères hors de leur jeu sont remplacés.
  */

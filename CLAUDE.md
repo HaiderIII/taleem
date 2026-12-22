@@ -110,6 +110,10 @@ cookie signé (`shared/session.ts`).
   propositions, bonne réponse, label (matière ou hors école : culture, sport, islam), niveau, photo facultative
   (`quiz_photos`, servie par `/api/jeu/photos/<id>`). `quiz_questions.par` garde qui l'a ajoutée (« Claude » pour
   le Mac) ; la banque l'affiche, le jeu jamais.
+- Le bon sens (`/quiz/bon-sens`, `shared/bonSens.ts`, tables `bon_sens_*`) : un mot, trois définitions ; cartes à
+  découper en PDF, tirées sans Claude selon la classe, le niveau et les langues cochées de l'élève (anglais sinon).
+  Langues seulement (anglais, espagnol, allemand) : la base garde des mots d'autres matières, que le site ignore.
+  La banque se remplit avec `node outils/taleem.mjs bon-sens <mots.json>`.
 - Remarques (onglet Remarques, table `remarques`) : un bénévole signale un bug ou une idée (prénom et date gardés).
   Le veilleur la fait lire à Claude hors séance (`repondreRemarque`, `taleem.mjs remarque`), qui vérifie dans le
   code et répond gentiment mais impartialement, avec une pertinence. Seul Faiz décide (`TALEEM_DECIDEUR`) :
