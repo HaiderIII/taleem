@@ -14,7 +14,7 @@ const TAILLES = [8, 12, 16] as const
 
 /**
  * Le bon sens : le bénévole coche les élèves qui jouent, le site tire les mots de chacun
- * (sa classe, ses matières, son niveau ; sans Claude) et fabrique le PDF des cartes à découper.
+ * (sa classe, ses langues, son niveau ; sans Claude) et fabrique le PDF des cartes à découper.
  */
 export default function BonSens() {
   const { donnees: eleves, erreur } = useDonnees<EleveListe[]>('/eleves')
@@ -49,7 +49,7 @@ export default function BonSens() {
     <Page>
       <div className="mb-4"><Link to="/quiz" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">← Jeux</Link></div>
       <PageHeader section="quiz" title="Le bon sens"
-        subtitle="Un mot, trois définitions, une seule est la bonne. Des cartes à découper pour jouer à deux en fin de séance, chacun à son niveau : vocabulaire de langues et mots de cours." />
+        subtitle="Un mot, trois définitions, une seule est la bonne. Des cartes à découper pour jouer à deux en fin de séance, chacun à son niveau : du vocabulaire d’anglais, d’espagnol et d’allemand." />
       {erreur && <Erreur>{erreur}</Erreur>}
       {!eleves ? <Chargement /> : (
         <>
@@ -75,7 +75,7 @@ export default function BonSens() {
           {echec && <Erreur>{echec}</Erreur>}
           {manque && <p className="mb-3 rounded-lg bg-now/20 px-4 py-3 text-body-sm text-ink">{manque}</p>}
           <Button variant="primary" disabled={!choisis.length || envoi} onClick={() => void imprimer()}><Printer size={18} aria-hidden /> {envoi ? 'Préparation…' : 'Créer les cartes à imprimer'}</Button>
-          <p className="mt-2 text-body-sm text-muted">Un PDF : les règles, puis les cartes de chaque élève. Le même jour, les mêmes élèves donnent les mêmes cartes ; la fois suivante, d’autres mots.</p>
+          <p className="mt-2 text-body-sm text-muted">Un PDF : les règles, puis les cartes de chaque élève. Le même jour, les mêmes élèves donnent les mêmes cartes ; la fois suivante, d’autres mots. Les langues sont celles cochées dans les matières de l’élève ; sans langue cochée, c’est l’anglais.</p>
           <p className="mt-6 text-body-sm text-muted">La banque : {total} mots{banque?.length ? ` (${[...new Set(banque.map(b => b.matiere))].map(m => MATIERES_BON_SENS[m as keyof typeof MATIERES_BON_SENS] ?? m).join(', ')})` : ''}.</p>
         </>
       )}

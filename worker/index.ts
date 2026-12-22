@@ -18,7 +18,7 @@ import {
 import { lireCode } from '../shared/code'
 import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
 import { routeDuMac } from './mac'
-import { carte, choisirMots, estMatiereBonSens, type MotBonSens } from '../shared/bonSens'
+import { MATIERES_BON_SENS, carte, choisirMots, estMatiereBonSens, type MotBonSens } from '../shared/bonSens'
 import { DECISIONS, GENRES_REMARQUE, PERTINENCES } from '../shared/remarques'
 import { THEMES, type Theme, BONUS_NIVEAU, auDessus, DUREE_QUESTION_S, LONGUEURS, LONGUEUR_DEFAUT, choisirQuestions, classer, codePartie, estTheme, lireCodePartie, pointsReponse, repartition } from '../shared/quiz'
 import { calculerPoints, estQualite, mentions, rentree, type DonneesPoints, type QualiteCopie } from '../shared/points'
@@ -995,10 +995,10 @@ app.post('/quiz/questions', async c => {
 
 // ── Le bon sens : un mot, trois définitions ; planches tirées sans Claude (shared/bonSens.ts) ──
 
-/** Combien de mots par matière et par classe : pour voir ce que la banque couvre. */
+/** Combien de mots par langue et par classe : pour voir ce que la banque couvre. */
 app.get('/bon-sens/banque', async c => {
-  const { results } = await c.env.DB.prepare('SELECT matiere, classe, COUNT(*) AS n FROM bon_sens_mots GROUP BY matiere, classe').all()
-  return c.json(results)
+  const { results } = await c.env.DB.prepare('SELECT matiere, classe, COUNT(*) AS n FROM bon_sens_mots GROUP BY matiere, classe').all<{ matiere: string }>()
+  return c.json(results.filter(r => r.matiere in MATIERES_BON_SENS))
 })
 
 /**

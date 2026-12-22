@@ -4,24 +4,30 @@ import { carte, choisirMots, classeVisee, type MotBonSens } from './bonSens'
 const mot = (id: string, matiere: MotBonSens['matiere'], classe: string): MotBonSens => ({ id, mot: id, matiere, classe, bonne: `vrai ${id}`, fausse1: 'f1', fausse2: 'f2', exemple: '' })
 const banque = [
   ...Array.from({ length: 10 }, (_, i) => mot(`en5-${i}`, 'anglais', '5e')),
-  ...Array.from({ length: 10 }, (_, i) => mot(`ma5-${i}`, 'maths', '5e')),
+  ...Array.from({ length: 10 }, (_, i) => mot(`es5-${i}`, 'espagnol', '5e')),
   ...Array.from({ length: 10 }, (_, i) => mot(`en6-${i}`, 'anglais', '6e')),
   ...Array.from({ length: 10 }, (_, i) => mot(`en3-${i}`, 'anglais', '3e')),
 ]
-const lina = { id: 'lina', classe: '5e', niveau: 'classe', matieres: ['anglais', 'maths'] }
+const lina = { id: 'lina', classe: '5e', niveau: 'classe', matieres: ['anglais', 'espagnol', 'maths'] }
 
 describe('le bon sens', () => {
   it('même graine, même planche', () => {
     expect(choisirMots(lina, banque, new Set(), 8, '2026-12-21')).toEqual(choisirMots(lina, banque, new Set(), 8, '2026-12-21'))
   })
-  it('sa classe ou celle d’avant, jamais plus haut, et les matières alternent', () => {
+  it('sa classe ou celle d’avant, jamais plus haut, et les langues alternent', () => {
     const l = choisirMots(lina, banque, new Set(), 8, 'g')
     expect(l.every(m => ['5e', '6e'].includes(m.classe))).toBe(true)
-    expect(l.filter(m => m.matiere === 'maths').length).toBe(4)
+    expect(l.filter(m => m.matiere === 'espagnol').length).toBe(4)
   })
   it('évite les mots déjà joués tant qu’il en reste', () => {
-    const deja = new Set(banque.filter(m => m.id.startsWith('ma5')).map(m => m.id))
+    const deja = new Set(banque.filter(m => m.id.startsWith('es5')).map(m => m.id))
     expect(choisirMots(lina, banque, deja, 8, 'g').some(m => deja.has(m.id))).toBe(false)
+  })
+  it('jamais une langue pas cochée, même s’il manque des mots ; sans langue, l’anglais', () => {
+    expect(choisirMots({ ...lina, matieres: ['maths'] }, banque, new Set(), 16, 'g').every(m => m.matiere === 'anglais')).toBe(true)
+    const l = choisirMots({ ...lina, matieres: ['espagnol'] }, banque, new Set(), 16, 'g')
+    expect(l).toHaveLength(10)
+    expect(l.every(m => m.matiere === 'espagnol')).toBe(true)
   })
   it('en difficulté : la classe d’avant', () => {
     expect(classeVisee({ ...lina, niveau: 'difficulte' })).toBe('6e')
