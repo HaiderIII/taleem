@@ -1066,9 +1066,15 @@ app.post('/agent/bon-sens/mots', async c => {
   return c.json({ ok: true, ajoutes: r.reduce((s, x) => s + (x.meta.changes ?? 0), 0), recus: stmts.length })
 })
 
+/** Effacer une question et, si un bénévole y avait mis une photo, cette photo (elle est publique). */
+const effacerQuestion = (db: D1Database, id: string) => [
+  db.prepare("DELETE FROM quiz_photos WHERE '/api/jeu/photos/' || id = (SELECT image_url FROM quiz_questions WHERE id = ?)").bind(id),
+  db.prepare('DELETE FROM quiz_questions WHERE id = ?').bind(id),
+]
+
 /** Retirer une question de la banque (fausse, mal posée, gênante). */
 app.delete('/quiz/questions/:id', async c => {
-  const res = await c.env.DB.prepare('DELETE FROM quiz_questions WHERE id = ?').bind(c.req.param('id')).run()
+  const [, res] = await c.env.DB.batch(effacerQuestion(c.env.DB, c.req.param('id')))
   if (!res.meta.changes) return refus(c, 404, 'Déjà supprimé ou introuvable.')
   return c.json({ ok: true })
 })
@@ -1173,7 +1179,7 @@ app.post('/quiz/sessions/:id/remplacer', async c => {
     { cours: g === 'cours' ? 1 : 0, islam: g === 'islam' ? 1 : 0, culture: g === 'culture' ? 1 : 0 })
   if (nouvelle) ids[i] = nouvelle; else ids.splice(i, 1)
   const stmts = [db.prepare('UPDATE quiz_sessions SET questions = ? WHERE id = ?').bind(JSON.stringify(ids), p.id)]
-  if (b.retirer === true && ancienne) stmts.push(db.prepare('DELETE FROM quiz_questions WHERE id = ?').bind(ancienne.id))
+  if (b.retirer === true && ancienne) stmts.push(...effacerQuestion(db, ancienne.id))
   await db.batch(stmts)
   return c.json({ ok: true, remplacee: !!nouvelle })
 })

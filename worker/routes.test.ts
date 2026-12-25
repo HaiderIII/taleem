@@ -177,6 +177,13 @@ describe('questions des bénévoles et remarques', () => {
     const photo = await worker.fetch(new Request(`https://taleem.test${q.image_url}`), env, ctx)
     expect(photo.status).toBe(200)
     expect(photo.headers.get('content-type')).toBe('image/png')
+    // La question supprimée emporte sa photo, et seulement la sienne (audit N-02).
+    const autre = await form(cookie, { enonce: 'Capitale du Sénégal ?', choix0: 'Dakar', choix1: 'Thiès', bonne: '0', label: 'culture', classe: '5e', photo: new File([PNG], 'p.png', { type: 'image/png' }) })
+    const q2 = (await appel('GET', '/quiz/questions', { cookie })).json.find((x: any) => x.id === autre.json.id)
+    expect((await appel('DELETE', `/quiz/questions/${r.json.id}`, { cookie })).status).toBe(200)
+    const statut = async (url: string) => (await worker.fetch(new Request(`https://taleem.test${url}`), env, ctx)).status
+    expect(await statut(q.image_url)).toBe(404)
+    expect(await statut(q2.image_url)).toBe(200)
   })
   it('refuse une question incomplète ou une fausse photo', async () => {
     const cookie = await connexion()
