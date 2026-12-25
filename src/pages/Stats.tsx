@@ -188,7 +188,7 @@ function Barres({ items }: { items: { cle: string; label: ReactNode; n: number; 
       {items.map(x => {
         const corps = (
           <>
-            <span className="w-28 shrink-0 truncate text-body-sm text-ink sm:w-40">{x.label}</span>
+            <span className="w-28 shrink-0 text-body-sm leading-snug text-ink [overflow-wrap:anywhere] sm:w-40">{x.label}</span>
             <span aria-hidden className="relative h-2.5 flex-1 overflow-hidden rounded-sm bg-sunken">
               {x.n > 0 && <span className="absolute inset-y-0 left-0 rounded-sm bg-accent" style={{ width: `${Math.max(2, (x.n / max) * 100)}%` }} />}
             </span>
