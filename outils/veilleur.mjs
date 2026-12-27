@@ -368,6 +368,9 @@ async function reprendreCours(d, f, dossier, progres) {
   } catch (e) { journal('reprise du cours :', e.message); return false }
 }
 
+/** Les langues : Claude écrit les exercices lui-même (skill, « Les langues vivantes »). */
+const LANGUES = ['anglais', 'espagnol', 'allemand']
+
 export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}) {
   mkdirSync(dossier, { recursive: true })
   const ctx = await appel(`/agent/eleves/${eleveId}/contexte`)
@@ -407,6 +410,7 @@ export async function preparerDossier(eleveId, dossier, { matiere, notion } = {}
   writeFileSync(join(dossier, 'bibliotheque.txt'), pages.length
     ? `Pages de la bibliothèque les plus proches de « ${notion} » (lire les pages avec node outils/ressources.mjs page <id> <n>) :\n\n` +
       pages.map(p => `${p.id} p. ${p.page} (${p.public}, corrigé : ${p.corrige})${p.chapitre ? ` · ${p.chapitre}` : ''}\n   ${p.titre}\n   « ${p.extrait} »`).join('\n')
+    : LANGUES.includes(matiere) ? 'Langue vivante : la bibliothèque n’a que des sujets de bac. Écris les exercices toi-même (skill, « Les langues vivantes »).'
     : 'Pas de recherche préparée (notion à choisir ou rien trouvé) : cherche avec node outils/ressources.mjs chercher.')
   return ctx
 }
@@ -469,6 +473,7 @@ export async function traiterDemande(d) {
       : `Type : ${d.type}. Matière : ${d.matiere}. ` +
         `${d.lecon_id ? 'Leçon' : 'Notion'} : ${d.notion || (d.lecon_id ? 'voir les photos' : 'à choisir d’après son suivi')}. `) +
     (d.type === 'jeu' && !d.notion ? `Mini-jeu sans notion donnée : suis la partie « Le mini-jeu de fin de séance » du skill (annee.txt). Forme imposée : ${formeImposee(contexte)} (latex/jeux.md). ` : '') +
+    (LANGUES.includes(d.matiere) && d.type !== 'bac_blanc' ? 'Langue vivante : tu écris les exercices toi-même, d’après le programme de sa classe (partie « Les langues vivantes » du skill) ; ne passe pas la demande en échec parce que la bibliothèque est vide. ' : '') +
     `Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` + lecon +
     (d.duree_min ? `Durée voulue : ${d.duree_min} minutes, la fiche doit l'occuper ce temps-là (partie « Une durée demandée » du skill, publier avec --duree ${d.duree_min}). ` : '') +
     (d.lecon_id ? '' : PREPARE(dossier)) +

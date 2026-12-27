@@ -206,7 +206,7 @@ rien d'autre que ce qui sert :
   développement construit.
 - SVT, santé-social : vocabulaire, schémas légendés et notions en rouge ; en vert, lire un
   graphique, exploiter des documents, rédiger une démarche.
-- langues : vocabulaire, conjugaison et structures en rouge ; en vert, se présenter,
+- langues (écrites par toi, « Les langues vivantes ») : vocabulaire, conjugaison et structures en rouge ; en vert, se présenter,
   comprendre un texte, écrire quelques phrases.
 - gestion, SES, droit-éco : définitions et mécanismes en rouge ; en vert, calculer un
   indicateur, analyser une situation d'entreprise, argumenter.
@@ -595,6 +595,7 @@ node outils/ressources.mjs page <id> <n> --image travail/<id>/biblio    # son im
 - `fiches_aerees` : option `aeree` de la classe LaTeX, moins d'exercices, plus de place.
 - Les mots de la recherche : ceux du programme (« proportionnalité », « accord du
   participe passé »). Rien ne sort : essayer un synonyme, la classe voisine, sans filtre.
+- **Langues vivantes** : pas concernées, tu écris les exercices (« Les langues vivantes » plus bas).
 - **Rien dans la bibliothèque** sur cette notion à ce niveau : chercher sur le web
   (WebSearch) un PDF d'une source acceptée (ministère, académie, IREM, APMEP, lycée
   public), l'ajouter (`node outils/ressources.mjs ajouter <url> --id … --titre … --matiere …
@@ -608,9 +609,42 @@ node outils/ressources.mjs page <id> <n> --image travail/<id>/biblio    # son im
   ressource et les attendus de sa classe. Vocabulaire et notations de l'école française.
 - Aucune donnée inventée présentée comme vraie : pas de date historique, de loi physique
   ni de règle de grammaire approximative.
-- Exceptions : le contrôle de leçon et le mémo partent de la leçon photographiée (sa seule
+- Exceptions : les langues vivantes (ci-dessous) ; le contrôle de leçon et le mémo partent de la leçon photographiée (sa seule
   source) ; la fiche Découverte part de la vidéo (« 1 sexies ») ; la fiche de cours suit « 1 ter » ; un mini-jeu prend sa forme dans `latex/jeux.md` mais ses questions dans la
   bibliothèque.
+
+### Les langues vivantes (`anglais`, `espagnol`, `allemand`) : tu écris les exercices
+
+La bibliothèque n'a que des sujets de bac en langues : Faiz t'autorise (2026-12-27) à **écrire toi-même**
+les exercices, les textes et les dialogues, pour tous les types sauf `bac_blanc` (toujours de vrais
+sujets). Cela vaut aussi pour les questions de langue d'un `jeu`, d'un `melange` ou d'un `quiz`. Pas de
+recherche à faire dans la bibliothèque, pas d'`echec` parce qu'elle est vide. En 1re et terminale,
+les annales restent un bon modèle de texte et de consigne.
+
+- **Le programme de sa classe d'abord.** Point de grammaire, vocabulaire et thème culturel vus à son
+  niveau, et ce que montrent ses leçons et ses copies. Repères : 6e, vers A1+ ; 5e et 4e, vers A2 ; 3e, A2 à B1 ;
+  2de et 1re, B1 ; terminale, B2 pour la première langue. L'espagnol et l'allemand commencent le plus
+  souvent en 5e : un 4e y est encore débutant (A1 à A2). Un doute sur ce qui est au programme : WebSearch sur
+  Éduscol. Pas de structure ni de mot qu'il n'a pas vus sans les donner dans la fiche.
+- **Une langue irréprochable.** Des phrases qu'un natif dirait, naturelles et courtes ; pas de mot à mot du
+  français. Une seule variante (anglais britannique, espagnol d'Espagne, sauf si sa leçon dit autre chose).
+  Accents et signes complets (`¿…?`, `¡…!`, `ñ`, `ß`, trémas, majuscule des noms allemands). Avant de publier, relire
+  **chaque phrase et chaque réponse** : une seule bonne réponse possible par question fermée, ou toutes
+  celles qui conviennent dans le corrigé.
+- **Du sens, pas des listes.** Une situation qui fait parler : commander, demander son chemin, écrire un
+  message, décrire une image. Ordre : reconnaître (relier, cocher), puis manipuler (compléter,
+  transformer), puis dire ou écrire soi-même une à trois phrases. Consigne en français jusqu'en 4e, ensuite dans la
+  langue avec les mots difficiles traduits.
+- **Le dessin remplace la traduction** : nommer ce qu'on voit, un plan pour les directions et les
+  prépositions, une horloge pour l'heure, une suite d'images à raconter, une bulle à compléter.
+- **L'oral compte** : un petit échange à jouer avec le bénévole (deux ou trois répliques). Dans le corrigé, la
+  prononciation des mots difficiles écrite à la française, la traduction des phrases, et la règle en une ligne :
+  le bénévole ne parle pas forcément la langue.
+- **Rien d'inventé présenté comme vrai** : un fait culturel est exact et vérifié ; un texte écrit pour la fiche n'est
+  jamais attribué à un auteur ou à un journal.
+- `sources.json` : `{ "id": "programme-langues", "exercices": "ex. 1 à 4", "format": "…", "contexte": "…" }`, un
+  élément par exercice avec son format et son contexte (c'est ce qui évite les redites). Le site affiche au bénévole que
+  Claude les a écrits. Un exercice pris dans une annale garde l'id de sa ressource.
 
 ## 3. Écrire le LaTeX
 
@@ -645,6 +679,7 @@ Règles de toutes les fiches :
 - Une à deux pages pour l'énoncé, en portrait ou en paysage selon le contenu (« 1 nonies »). 20 à 30 minutes de travail (10 à 20 pour un jeu),
   sauf si la demande donne une durée (voir « Une durée demandée »).
 - La première question est réussie à coup sûr (confiance), puis ★ → ★★★.
+- Les questions d'un exercice sont notées a), b), c) : une consigne ou un corrigé les cite ainsi, jamais « 1 à 3 ».
 - Assez de place pour écrire sur la feuille. Au primaire : `primaire`, peu de texte,
   consignes d'une phrase, `\seyes`.
 - Un blanc à compléter dans une phrase ou un calcul : `\trou` (3 cm) ou `\trou[5cm]`, qui
@@ -719,7 +754,7 @@ dit en dernière ligne s'il y en a assez.
 **La forme.** Celle que la consigne impose (« Forme imposée »), sinon un jeu de
 `latex/jeux.md` absent de ses derniers mini-jeux (`deja-fait.txt`). Dans `sources.json`,
 `format` vaut « jeu: <nom exact du jeu> ». 10 à 20 minutes, une
-page, ton de défi. Les questions viennent de la bibliothèque, comme toujours. Matière :
+page, ton de défi. Les questions viennent de la bibliothèque, sauf celles de langue, que tu écris. Matière :
 toujours `plusieurs`. `--notion` : les chapitres révisés,
 courts (« Fractions, passé composé, Révolution »). `--resume` dit au bénévole ce que le jeu
 révise et d'où ça vient (« son année » ou « le programme de 4e »). Corrigé complet avec la

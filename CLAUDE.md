@@ -45,7 +45,9 @@ cookie signé (`shared/session.ts`).
 - LaTeX : `latex/taleem.cls`, exemples dans `latex/exemples/`, idées de jeux dans
   `latex/jeux.md`. Compiler avec `node outils/compiler.mjs travail/<id>/enonce.tex` (vérifie les fichiers appelés, puis `tectonic --untrusted`). Brouillons dans `travail/`
   (ignoré par git).
-- Bibliothèque : les exercices des fiches viennent **uniquement** des PDF de
+- Langues vivantes (anglais, espagnol, allemand) : Claude écrit les exercices lui-même, d'après le programme (accord de Faiz du
+  2026-12-27 : la bibliothèque n'a que des sujets de bac) ; source `programme-langues`, affichée au bénévole. Pas pour `bac_blanc`.
+- Bibliothèque : hors langues et Découverte, les exercices des fiches viennent **uniquement** des PDF de
   `ressources/bibliotheque.json` (catalogue versionné ; PDF et texte sur le Mac, hors git).
   Outil : `node outils/ressources.mjs` (telecharger, liste, chercher, page, ajouter,
   bilan). Chaque fiche publiée porte ses sources (`--sources`), visibles sur le site.
@@ -96,7 +98,7 @@ cookie signé (`shared/session.ts`).
   fiche : le site montre ceux déjà eus et propose la suite.
   Trop difficile pour l'élève : `taleem.mjs avis` arrête la demande (`avis`, statut `erreur` sans message) et le site
   demande au bénévole s'il est sûr ; « Oui » la relance avec `confirme`. La fiche raconte une histoire et écrit son domaine (`notion`).
-  Seule fiche dont les exercices ne viennent pas de la bibliothèque : ils partent de la vidéo.
+  Ses exercices ne viennent pas de la bibliothèque : ils partent de la vidéo.
 - Leçons (`lecons`, `lecon_photos`) : un bénévole photographie la leçon à apprendre,
   Claude fait un contrôle (`controle`), puis corrige les réponses photographiées et fait
   un mémo (`memo`). Les demandes portent `lecon_id`, et les fiches aussi.
