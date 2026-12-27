@@ -452,7 +452,10 @@ export async function traiterDemande(d) {
     `Élève ${d.eleve_id} (${d.prenom}, ${d.classe}${d.filiere ? ` ${d.filiere}` : ''}${d.niveau === 'difficulte' ? ', en difficulté : ressources de soutien' : d.niveau === 'avance' ? ', à l’aise : approfondissement' : ''}). ` +
     (d.type === 'decouverte'
       ? `Type : decouverte (partie « La fiche Découverte » du skill). La vidéo est dans ${dossier}/video.txt (ce qui y est dit, avec les minutages) : lis-la en entier d'abord. ` +
-        `Domaine à faire découvrir : ${d.notion || 'celui de la vidéo'}. `
+        `Domaine à faire découvrir : ${d.notion || 'celui de la vidéo'}. ` +
+        (d.confirme
+          ? `Le bénévole a été prévenu que la vidéo est difficile (« ${d.avis} ») et la veut quand même : pas de nouvel avis, adapte au maximum (« Une vidéo difficile, confirmée »). `
+          : `Avant d'écrire, juge si elle est trop difficile pour lui (« Trop difficile ? » du skill) : si oui, node outils/taleem.mjs avis ${d.id} "<pourquoi>" et arrête-toi là. `)
       : `Type : ${d.type}. Matière : ${d.matiere}. ` +
         `${d.lecon_id ? 'Leçon' : 'Notion'} : ${d.notion || (d.lecon_id ? 'voir les photos' : 'à choisir d’après son suivi')}. `) +
     (d.type === 'jeu' && !d.notion ? `Mini-jeu sans notion donnée : suis la partie « Le mini-jeu de fin de séance » du skill (annee.txt). Forme imposée : ${formeImposee(contexte)} (latex/jeux.md). ` : '') +

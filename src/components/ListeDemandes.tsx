@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Button, Chip, Vide } from './ui'
-import Progression from './Progression'
+import Progression, { aConfirmer } from './Progression'
 import { api } from '../lib/api'
 import { quand } from '../lib/dates'
 import { nomEleve, type Demande } from '../lib/types'
@@ -28,7 +28,7 @@ export default function ListeDemandes({ demandes, avecEleve = false, onChange }:
           <div className="flex flex-wrap gap-2">
             {d.lecon_id && <Link to={`/lecons/${d.lecon_id}`} className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">Voir la leçon</Link>}
             {d.video_url && <a href={d.video_url} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">Voir la vidéo</a>}
-            {(d.statut === 'en_attente' || d.statut === 'erreur') && <Button variant="ghost" onClick={() => void api.post(`/demandes/${d.id}/annuler`).then(onChange)}>Annuler</Button>}
+            {(d.statut === 'en_attente' || d.statut === 'erreur') && <Button variant="ghost" onClick={() => void api.post(`/demandes/${d.id}/annuler`).then(onChange)}>{aConfirmer(d) ? 'Non, annuler' : 'Annuler'}</Button>}
           </div>
         </li>
       ))}

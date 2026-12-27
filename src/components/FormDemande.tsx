@@ -87,11 +87,11 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
         <p className="mt-1.5 text-micro text-muted">{TYPES_FICHE[type].aide}</p>
       </div>
       {decouverte && <div className="grid gap-5 sm:grid-cols-2">
-        <Champ label="Lien de la vidéo" aide={video.trim() && !idVideo(video) ? <span className="font-semibold text-ink">Ce n’est pas le lien d’une vidéo YouTube.</span> : 'Sur YouTube : Partager, puis Copier le lien. La vidéo doit avoir des sous-titres.'}>
+        <Champ label="Lien de la vidéo" aide={video.trim() && !idVideo(video) ? <span className="font-semibold text-ink">Ce n’est pas le lien d’une vidéo YouTube.</span> : 'Sur YouTube : Partager, puis Copier le lien. La vidéo doit avoir des sous-titres. Si elle est trop compliquée pour l’élève, Claude te le dit avant de faire la fiche.'}>
           <Input value={video} onChange={e => setVideo(e.target.value)} inputMode="url" autoComplete="off" placeholder="https://youtu.be/…" maxLength={300} required />
         </Champ>
         <Champ label="Domaine à faire découvrir" aide="Laisse vide pour que Claude le tire de la vidéo.">
-          <Input value={notion} onChange={e => setNotion(e.target.value)} placeholder="Ex. l’intelligence artificielle, l’évolution" maxLength={200} />
+          <Input value={notion} onChange={e => setNotion(e.target.value)} placeholder="Ex. physique : l’astrophysique" maxLength={200} />
         </Champ>
       </div>}
       {type !== 'melange' && !decouverte && <div className="grid gap-5 sm:grid-cols-2">

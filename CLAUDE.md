@@ -80,6 +80,8 @@ cookie signé (`shared/session.ts`).
 - Fiche Découverte (`decouverte`) : le bénévole colle un lien YouTube (`shared/video.ts`, `video_url` sur la demande
   puis sur la fiche). Le veilleur lit les sous-titres avant de lancer Claude (`outils/video.mjs`, yt-dlp par `uvx`,
   rien n'est téléchargé) et écrit `travail/<id>/video.txt` ; sans sous-titres, échec clair sans consommer Claude.
+  Trop difficile pour l'élève : `taleem.mjs avis` arrête la demande (`avis`, statut `erreur` sans message) et le site
+  demande au bénévole s'il est sûr ; « Oui » la relance avec `confirme`. La fiche raconte une histoire et écrit son domaine (`notion`).
   Seule fiche dont les exercices ne viennent pas de la bibliothèque : ils partent de la vidéo.
 - Leçons (`lecons`, `lecon_photos`) : un bénévole photographie la leçon à apprendre,
   Claude fait un contrôle (`controle`), puis corrige les réponses photographiées et fait

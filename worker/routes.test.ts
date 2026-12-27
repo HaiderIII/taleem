@@ -263,6 +263,21 @@ describe('fiche Découverte', () => {
     expect(f.video_url).toBe(lien)
     expect(JSON.parse(f.sources)[0].id).toBe('video')
   })
+  it('vidéo trop difficile : le bénévole doit confirmer, une seule fois', async () => {
+    const cookie = await connexion(), id = await eleve(cookie), jeton = 'jeton-mac'
+    const d = (await appel('POST', '/demandes', { cookie, corps: { eleve_id: id, type: 'decouverte', matiere: 'plusieurs', video_url: 'https://youtu.be/eMn43As24Bo' } })).json.id
+    const avis = () => appel('POST', `/agent/demandes/${d}/avis`, { jeton, corps: { avis: 'Trop de maths pour un 5e.' } })
+    const demande = async () => (await appel('GET', '/demandes', { cookie })).json[0]
+    expect((await avis()).status).toBe(409) // pas encore prise
+    await appel('POST', `/agent/demandes/${d}/prendre`, { jeton })
+    expect((await avis()).status).toBe(200)
+    expect(await demande()).toMatchObject({ statut: 'erreur', erreur: null, avis: 'Trop de maths pour un 5e.', confirme: 0 })
+    await appel('POST', `/demandes/${d}/relancer`, { cookie })
+    expect(await demande()).toMatchObject({ statut: 'en_attente', confirme: 1 })
+    await appel('POST', `/agent/demandes/${d}/prendre`, { jeton })
+    expect((await avis()).status).toBe(409)
+    expect((await demande()).statut).toBe('en_cours')
+  })
 })
 
 describe('le bon sens', () => {
