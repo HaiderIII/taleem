@@ -47,7 +47,8 @@ export function problemesTex(fichier, vus = new Set()) {
 export function compterDessins(tex) {
   const t = tex.replace(/(^|[^\\])%.*$/gm, '$1')
   const poses = new Set([...t.matchAll(/\\pic\b[^{;]*\{([^}]*)\}/g)].map(m => m[1].trim()))
-  const bulles = (t.match(/\\bulle\b/g) ?? []).length
+  for (const m of t.matchAll(/\\replique(?:\[\w*\])?\{([^}]*)\}/g)) poses.add(m[1].trim())
+  const bulles = (t.match(/\\(bulle|replique)\b/g) ?? []).length
   const schemas = (t.match(/\\(disque|barre|droite|repere|frise|thermometre|adessiner)(?![a-zA-Z])/g) ?? [])
   // Un TikZ sans dessin prêt est un schéma fait pour la fiche.
   const figures = [...t.matchAll(/\\begin\{tikzpicture\}([\s\S]*?)\\end\{tikzpicture\}/g)].filter(m => !/\\pic\b/.test(m[1])).length
