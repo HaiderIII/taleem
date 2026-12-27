@@ -1,11 +1,16 @@
+% Format : portrait, cadres de cours à lire de haut en bas, recto verso
 \documentclass[college,maths]{../taleem}
 \begin{document}
 \fiche{Lina}{5e}{Les fractions égales}{Maths}
 \legende
 
+\scene[À quoi ça sert]{\pic[scale=.85] at (-.55,-.1) {perso=pense}; \pic[scale=.55] at (.8,-.4) {pizza};}{La moitié d'une pizza, ou quatre parts sur huit : c'est la même quantité. Savoir reconnaître deux fractions égales sert à comparer, partager et calculer plus vite.}
+
 \begin{lecon}[Le vocabulaire]
-Dans la fraction $\frac{3}{4}$ : 3 est le \textbf{numérateur}, 4 est le \textbf{dénominateur}.
-Le dénominateur n'est jamais égal à 0.
+\begin{minipage}{.72\linewidth}
+Dans la fraction $\frac{3}{4}$ : 3 est le \textbf{numérateur} (les parts prises), 4 est le \textbf{dénominateur}
+(les parts en tout). Le dénominateur n'est jamais égal à 0.
+\end{minipage}\hfill\disque[9mm]{3}{4}\hspace{4mm}
 
 $\frac{3}{4}$ est le nombre qui, multiplié par 4, donne 3 : \quad $4 \times \dfrac{3}{4} = 3$.
 \end{lecon}
@@ -14,6 +19,7 @@ $\frac{3}{4}$ est le nombre qui, multiplié par 4, donne 3 : \quad $4 \times \df
 On ne change pas une fraction si on \textbf{multiplie} ou si on \textbf{divise} son numérateur
 \emph{et} son dénominateur par le \textbf{même nombre} (différent de 0).
 \[ \frac{2}{3} = \frac{2 \times 4}{3 \times 4} = \frac{8}{12} \qquad\qquad \frac{15}{20} = \frac{15 \div 5}{20 \div 5} = \frac{3}{4} \]
+\begin{center}\barre[8cm]{2}{3} \enspace $\dfrac{2}{3}$\\[3pt] \barre[8cm]{8}{12} \enspace $\dfrac{8}{12}$\end{center}
 \end{lecon}
 
 \begin{methode}[Simplifier une fraction]
@@ -36,6 +42,23 @@ Plus aucun nombre ne divise 3 et 4 : la fraction est simplifiée au maximum.}
 \exemple{Comparer $\dfrac{2}{3}$ et $\dfrac{5}{6}$ : \enspace $\dfrac{2}{3} = \dfrac{2 \times 2}{3 \times 2} = \dfrac{4}{6}$.
 Comme $4 < 5$, alors $\dfrac{4}{6} < \dfrac{5}{6}$, donc $\dfrac{2}{3} < \dfrac{5}{6}$.}
 \end{methode}
+
+\begin{methode}[Placer une fraction sur une droite graduée]
+\begin{etapes}
+  \item Je lis le dénominateur : il dit en combien de parts je coupe chaque unité.
+  \item Je compte autant de parts que le numérateur, en partant de 0.
+  \item Je vérifie : plus petite que 1 si le numérateur est plus petit que le dénominateur.
+\end{etapes}
+\exemple{Placer $\dfrac{3}{4}$ et $\dfrac{7}{4}$ : chaque unité est coupée en 4, je compte 3 parts, puis 7 parts.
+\droite[{\foreach \x in {.25,.5,...,2.75} \draw[encre, line width=.6pt] (\x,.08) -- (\x,-.08);
+  \fill[fort] (.75,0) circle (2.5pt) node[above=4pt] {$\frac{3}{4}$}; \fill[fort] (1.75,0) circle (2.5pt) node[above=4pt] {$\frac{7}{4}$};}]{0}{3}}
+\end{methode}
+
+\begin{lecon}[La même quantité, trois écritures]
+\begin{center}
+\sous{\disque{1}{2}}{$\dfrac{1}{2}$}\quad$=$\quad\sous{\disque{2}{4}}{$\dfrac{2}{4}$}\quad$=$\quad\sous{\disque{4}{8}}{$\dfrac{4}{8}$}
+\end{center}
+\end{lecon}
 
 \astuce{Ce qu'on fait en haut, on le fait en bas.}
 \end{document}

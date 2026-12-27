@@ -294,33 +294,10 @@ voyait pas. L'élève doit vivre ce chemin, dans cet ordre :
 Ne pas mettre de fausse citation dans la bouche du vidéaste : entre guillemets, seulement
 des mots qui sont dans `video.txt`.
 
-**Des dessins qui servent.** Une fiche Découverte se regarde avant de se lire. Des dessins
-sont prêts dans la classe LaTeX (planche : `latex/exemples/dessins.tex`, à lire avant le premier
-dessin), chacun dans un carré de 2 × 2 :
-- le personnage et son humeur : `\pic {perso=pense};` (`neutre`, `content`, `etonne`, `pense`,
-  `montre`, `dort`) ;
-- `planete`, `terre`, `etoile`, `soleil`, `trounoir`, `fusee`, `telescope`, `loupe`, `atome`,
-  `cellule`, `adn`, `onde`, `robot`, `ordinateur`, `de`, `balance`, `ampoule`, `arbre`, `oiseau`,
-  `fourmi`, `poisson`, `livre`, `horloge`, `montagne`, `foule` ;
-- `\scene[La question]{\pic[scale=.9] at (-.6,-.1) {perso=etonne}; \pic[scale=.6] at (.7,.5) {trounoir};}{Le récit…}` :
-  un cadre d'histoire avec son dessin à gauche (il remplace `\histoire` au moins pour la question).
-  Avec `pense` ou `dort`, le « ? » ou les « z » sont en haut à droite : poser l'autre dessin plus bas, `at (.75,-.45)` ;
-- `\bulle[pense]{…}` : le personnage dit une phrase courte (un doute, un indice, un pari) ;
-- `\adessiner[<début de dessin>]{5cm}{Consigne}` : l'élève dessine, avec ou sans amorce.
-
-Trois places, dans cet ordre d'importance :
-1. **Le schéma pour voir** : au moins un par fiche, dans une épreuve. C'est lui qui montre ce que
-   la science permet de voir (une grille, une trajectoire, un graphe, une échelle, un arbre de
-   possibilités, un avant et un après). En TikZ, exact, avec ses légendes ; l'élève y complète,
-   trace, colorie, mesure. Une valeur lue sur le schéma doit être juste au millimètre.
-2. **La main de l'élève** : au moins une fois, il dessine ou complète lui-même (`\adessiner`, une
-   figure à finir). Dessiner son idée avant la vidéo, puis la corriger après, marche très bien.
-3. **La scène** : la question en `\scene`, et une ou deux `\bulle` au plus.
-Pas de dessin pour décorer, jamais deux fois le même dans la page. Un objet qui manque se
-compose avec des formes simples (ronds, traits, rectangles) ou se remplace par un schéma : ne pas
-tenter un animal, un visage ou un vrai personnage en TikZ. Un dessin ne donne pas la réponse et
-reste lisible en noir et blanc (hachures, légendes, pas la couleur seule). Après la compilation,
-**regarder** le PDF : rien ne se chevauche, rien n'est coupé, chaque légende touche son objet.
+**Des dessins, encore plus qu'ailleurs** (« 1 octies »). Une fiche Découverte se regarde avant de
+se lire : la question en `\scene`, un schéma pour voir dans chaque épreuve (c'est lui qui montre ce que
+la science permet de voir : une grille, une trajectoire, une échelle, un arbre de possibilités, un
+avant et un après), et l'élève dessine : son idée avant la vidéo, corrigée après, marche très bien.
 
 **Moins, mais mieux.** Une page remplie jusqu'au bord fait fuir, surtout celui qu'on veut
 attirer. Le budget, à ne pas dépasser (sauf durée demandée plus longue) :
@@ -338,10 +315,6 @@ Une idée seulement, vue sous un angle. Quand ça ne tient pas : enlever une ép
 plusieurs étapes : 4 lignes au moins). La fin aussi se resserre : « Dans la vraie vie » dans le cadre
 du dénouement, la phrase « Au début je pensais… », puis un `\retenir` de deux lignes. La question à
 discuter va dans le résumé pour le bénévole, sauf au lycée.
-
-**Mise en page.** Cocher : `\coche{Vrai} \coche{Faux}` (la case et son mot ne se séparent pas),
-les choix sur leur propre ligne ; `\case` sert à écrire un nombre. Une question et le schéma dont
-elle parle dans un même `\begin{bloc} … \end{bloc}` : jamais de part et d'autre d'une page.
 
 **La forme aussi s'adapte.** Après le niveau, l'âge et l'élève changent la page :
 - **primaire** : le dessin porte la fiche. Une scène, un grand schéma, un grand cadre à
@@ -485,6 +458,117 @@ concrète ; impersonnel dans un cours, qui sert à toute la classe. `decouverte`
 de « 1 sexies », avec ses passages de récit dans des cadres `\histoire`. `bac_blanc` : pas
 d'histoire, les sujets officiels se recopient tels quels.
 
+## 1 octies. Les dessins, dans toutes les fiches (sauf `bac_blanc`)
+
+Règle de Faiz : **beaucoup de dessins, et des dessins propres**. L'élève doit avoir envie de
+prendre la feuille, et comprendre plus vite grâce à eux. Lire d'abord `latex/exemples/dessins.tex`
+(la planche : chaque dessin et chaque commande, avec un exemple), et le modèle du type demandé
+(`exercices-5e.tex`, `exercices-francais-6e.tex` pour le français et les langues, `jeu-cm1.tex`, `cours-5e.tex`, `cours-histoire-4e.tex`) : c'est la quantité de dessins attendue.
+Les modèles montrent la forme : ne pas en recopier le contenu, l'histoire ni le schéma.
+
+**Les dessins prêts** (`\pic {nom};` dans un TikZ, carré de 2 × 2, `scale` pour la taille) :
+- personnage : `perso=neutre|content|etonne|pense|montre|dort`, `foule` ;
+- espace, physique, chimie : `planete`, `terre`, `etoile`, `soleil`, `trounoir`, `fusee`, `telescope`,
+  `atome`, `onde`, `erlenmeyer`, `becher`, `aimant`, `pile`, `ampoule`, `engrenage`, `balance`, `loupe` ;
+- vivant, Terre : `cellule`, `adn`, `feuille`, `fleur`, `arbre`, `coeur`, `oiseau`, `poisson`, `fourmi`,
+  `papillon`, `tortue`, `volcan`, `montagne`, `goutte`, `nuage` ;
+- maths : `regle`, `equerre`, `compas`, `rapporteur`, `calculatrice`, `cube`, `cylindre`, `cone`, `pizza`, `de` ;
+- français, langues : `plume`, `crayon`, `lettre`, `parchemin`, `livre`, `masque`, `dialogue`, `avion`, `valise` ;
+- histoire-géo : `chateau`, `temple`, `pyramide`, `couronne`, `bateau`, `boussole`, `carte`, `drapeau` ;
+- vie quotidienne, économie : `ballon`, `velo`, `voiture`, `maison`, `gateau`, `pomme`, `piece`,
+  `boutique`, `graphique`, `horloge`, `robot`, `ordinateur` ;
+- aventure, récompense : `coupe`, `medaille`, `coffre`, `cle`, `cadenas`, `cible`.
+
+**Les schémas réglables** : `\disque{3}{8}` et `\barre{3}{8}` (fractions, `0` pour laisser à colorier),
+`\droite{-3}{5}` (droite graduée), `\repere{-3}{5}{-2}{4}{…}` (repère, courbe en plus), `\frise{1780}{1820}{10}{1789/Révolution, 1799/}`
+(intitulé vide : à légender), `\thermometre{-10}{30}{12}`. Une réponse sous son dessin : `\sous{\disque{3}{4}}{\fracvide}`, jamais une ligne de cases
+à part, qui ne tombe pas en face. Du TikZ entre crochets se met entre
+accolades : `\droite[{\fill …;}]{0}{8}`. Le reste (triangle coté, circuit, arbre de probabilités, tableau
+de signes, coupe, croquis) en TikZ exact.
+
+**Où les mettre :**
+1. **La scène** : le premier cadre d'histoire en `\scene[…]{…}{…}`, avec le personnage et un objet du
+   sujet (il remplace `\histoire`). Avec `pense` ou `dort`, poser l'autre dessin plus bas, `at (.75,-.45)`.
+2. **La vignette** : `\vignette{\pic {velo};}{L'énoncé…}`, l'objet du problème à côté de l'énoncé, pour
+   se représenter la situation. Une par exercice au plus, et seulement l'objet dont on parle.
+3. **Le schéma qui sert** : au moins un par fiche. L'élève le lit, le complète, mesure, trace,
+   légende ou colorie. Les valeurs lues sont exactes.
+4. **La main de l'élève** : une figure à finir, un schéma à légender ou `\adessiner{4cm}{…}`, dès que la
+   notion s'y prête (toujours au primaire).
+5. **La bulle**, dans l'exercice (après son titre, jamais au-dessus) : `\bulle[pense]{…}`, un indice, un doute ou l'erreur d'un autre élève à corriger. Une ou deux.
+
+**Selon le type** : `exercices` : scène, une vignette par problème, un schéma qui sert. `jeu` et
+`melange` : un dessin par épreuve ou par défi, et la récompense à la fin (`coupe`, `coffre`). `quiz` :
+des questions qui se répondent en regardant (quelle fraction, quel solide, quel monument).
+`evaluation` et `controle` : une scène sobre, puis seulement les figures d'un vrai contrôle, sans vignette
+ni bulle qui aideraient. `cours` : un schéma dans chaque cadre qui s'y prête (il aide à retenir
+mieux qu'une phrase) et un petit dessin repère par chapitre. `memo` : l'essentiel en un grand schéma.
+Au lycée : plus sobre, des schémas surtout, une vignette de temps en temps, pas de bulle enfantine.
+
+**Le compte.** Au moins 6 dessins ou schémas différents par fiche (4 au lycée), dont un schéma qui sert.
+`compiler.mjs` les compte et le dit (4 aussi pour une fiche de cours) : s'il en manque, compléter **avant** de publier. Au moins un tiers
+des questions se font en regardant ou en dessinant, pas en lisant.
+
+**Dessiner quand la matière n'a pas de figures :**
+- français : le dessin dit le sens (un poisson ou trois poissons : « nage » ou « nagent » ?), la flèche de l'accord
+  du sujet au verbe, une scène à décrire, une phrase découpée en boîtes, une ligne du temps pour les temps ;
+- langues : l'image à la place de la traduction (`velo`, `maison`, `pomme` à nommer), un plan pour les directions ;
+- histoire-géo : frise, croquis, pyramide sociale, schéma d'un pouvoir, monument à reconnaître ;
+- SES, gestion, philo : circuit, flèches de cause à effet, tableau dessiné, situation en deux scènes ;
+- calcul : barres, disques, droite, balance à équilibrer, objets à compter ou à partager.
+
+**Propre, c'est :**
+- tous les dessins de la boîte, dans la couleur de la matière ; pas de style mélangé, pas d'emoji,
+  pas d'image prise sur le web (sauf la figure d'une page de la bibliothèque, avec sa source) ;
+- un objet qui manque : formes simples ou schéma. Ne pas tenter un animal, un visage ou un vrai
+  personnage en TikZ ;
+- de l'air autour, tailles régulières (vignettes toutes à la même échelle), jamais deux fois le même
+  dessin sur une page ;
+- lisible en noir et blanc (hachures et légendes, pas la couleur seule) ;
+- il ne donne pas la réponse et ne trompe pas (un triangle dessiné rectangle l'est vraiment, ou la
+  figure porte « figure à main levée »).
+
+**Moins de texte, pas plus de pages.** Le dessin remplace des mots et des questions de trop : si ça ne
+tient pas, enlever une question, **jamais** rapetisser un schéma ni la place pour écrire. Élève en
+difficulté : trois exercices courts au plus, un exemple dessiné, une étape par question.
+
+**Mise en page.** Cocher : `\coche{Vrai} \coche{Faux}` (la case et son mot ne se séparent pas), les choix
+sur leur propre ligne ; `\case` sert à écrire un nombre. Une question et le schéma dont elle parle dans un
+même `\begin{bloc} … \end{bloc}` : jamais de part et d'autre d'une page. Après la compilation, **regarder**
+chaque page du PDF : rien ne se chevauche, rien n'est coupé, chaque légende touche son objet.
+
+## 1 nonies. Portrait ou paysage, peu de feuilles, peu d'encre
+
+Règle de Faiz : **choisir le format à chaque fiche**, avant d'écrire, pour qu'elle soit lisible et
+coûte le moins de feuilles et d'encre. Écrire le choix et sa raison en première ligne du `.tex` :
+`% Format : paysage, réponses courtes, tient sur une page`. Ni le portrait ni le paysage n'est le choix par défaut. Se demander : quelle forme a ce que l'élève regarde et écrit ?
+
+**Paysage** (option `paysage` de la classe), quand la fiche tient sur **une seule page** et que :
+- les réponses sont courtes (calculs, QCM, mots à compléter, vocabulaire) : deux colonnes,
+  `\begin{colonnes} … \columnbreak … \end{colonnes}`, évitent des lignes à moitié vides ;
+- un document, une carte, un texte ou un schéma se lit **avec** ses questions : `\cote[.45]{document}{questions}` ;
+- le dessin est large : frise, droite graduée, plateau de jeu, tableau à beaucoup de colonnes, chaîne de cause à effet ;
+- c'est un `memo` ou un grand schéma à garder sous les yeux.
+
+**Portrait**, quand :
+- l'élève rédige (longues lignes à écrire, paragraphe, démonstration), ou lit un texte long d'une traite ;
+- la fiche a besoin de deux pages : recto verso, une seule feuille. Jamais deux pages en paysage : au dos, il
+  s'imprime à l'envers ;
+- le schéma est haut (thermomètre, pyramide, arbre, coupe du sol) ;
+- primaire et `aeree` : le plus souvent, avec de grands cadres. `\begin{colonnes}` marche aussi en portrait pour une
+  série de petits calculs.
+
+**Les feuilles.** Une page si possible, sinon deux bien remplies ; jamais trois (sauf une heure ou plus). Une page 2
+presque vide : resserrer sur une page, ou rendre la place à l'écriture et au dessin. Ne pas gagner de la place en
+réduisant le texte ou les lignes : la lisibilité passe avant la feuille.
+
+**L'encre.** Des contours, pas d'aplats : pas de fond coloré derrière un texte, pas de grande surface pleine
+(hachures, `pattern`, ou rien, à colorier par l'élève), pas de cadre dans un cadre. Les dessins prêts suffisent.
+
+`compiler.mjs` termine par une ligne « Format : … » (sens, pages, vide, encre) avec ce qui est à revoir :
+la lire **chaque fois** et décider, avant de publier. Le corrigé reste en portrait, serré, sans dessins inutiles.
+Modèle en paysage : `latex/exemples/exercices-paysage-4e.tex`.
+
 ## 2. Prendre les exercices dans la bibliothèque
 
 **Règle de Faiz : les exercices viennent uniquement de la bibliothèque**
@@ -534,7 +618,7 @@ Dossier de travail : `travail/<demande_id ou reserve-eleve-date>/` (ignoré par 
 Partir de la classe `latex/taleem.cls` et des exemples `latex/exemples/` :
 
 ```latex
-\documentclass[college,maths]{../../latex/taleem}   % primaire | college | lycee, + corrige, + aeree
+\documentclass[college,maths]{../../latex/taleem}   % primaire | college | lycee, + corrige, + aeree, + paysage (« 1 nonies »)
 \begin{document}
 \fiche{Prénom}{Classe}{Titre}{Matière}
 ...
@@ -544,11 +628,10 @@ Partir de la classe `latex/taleem.cls` et des exemples `latex/exemples/` :
 
 Couleur de la matière, en option : `maths`, `francais`, `histoire`, `sciences` (SVT,
 physique, techno), `langues`, `gestion` (STMG, SES) ; sans option, indigo. La fiche est en
-couleurs douces et doit rester lisible imprimée en noir et blanc : aucune information
-portée seulement par la couleur.
+couleurs douces, sans aplat (peu d'encre), et doit rester lisible imprimée en noir et blanc :
+aucune information portée seulement par la couleur.
 
-Commandes : `\histoire{…}` (le récit, voir « 1 septies »), les dessins `\scene`, `\bulle`, `\adessiner` et
-`\pic` (« 1 sexies », utilisables dans toute fiche quand un schéma aide), `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `lecon`, `methode`,
+Commandes : `\histoire{…}` (le récit, voir « 1 septies »), les dessins et schémas (« 1 octies »), `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `lecon`, `methode`,
 `etapes`, `\exemple{…}` et `\legende` (fiche de cours, voir « 1 ter »), `exo` avec titre et
 étoiles (1 à 3), `\trou[largeur]` (blanc dans une phrase), `\lignes{n}`, `\seyes{n}` (primaire), `\carreaux{5cm}`, `\cadre{3cm}`,
 `\case[1cm]`, `jeu`, `\bilan`. Le reste en LaTeX ordinaire et TikZ.
@@ -557,8 +640,9 @@ Commandes : `\histoire{…}` (le récit, voir « 1 septies »), les dessins `\sc
 d'`\include` d'un autre fichier, pour que le `.tex` déposé sur le site se recompile seul.
 
 Règles de toutes les fiches :
-- L'histoire dans ses cadres `\histoire{…}` (partie « 1 septies »), sauf bac ou brevet blanc.
-- Une à deux pages pour l'énoncé. 20 à 30 minutes de travail (10 à 20 pour un jeu),
+- L'histoire dans ses cadres `\histoire{…}` (partie « 1 septies ») et des dessins propres qui
+  servent (« 1 octies »), sauf bac ou brevet blanc.
+- Une à deux pages pour l'énoncé, en portrait ou en paysage selon le contenu (« 1 nonies »). 20 à 30 minutes de travail (10 à 20 pour un jeu),
   sauf si la demande donne une durée (voir « Une durée demandée »).
 - La première question est réussie à coup sûr (confiance), puis ★ → ★★★.
 - Assez de place pour écrire sur la feuille. Au primaire : `primaire`, peu de texte,

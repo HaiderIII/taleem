@@ -1,31 +1,47 @@
-\documentclass[college]{../taleem}
+% Format : portrait, de grands schémas à colorier sur deux pages, recto verso
+\documentclass[college,maths]{../taleem}
 \begin{document}
-\fiche{Lina}{5e}{Les fractions égales}{Maths}
+\fiche{Lina}{5e}{La dispute des pizzas}{Maths : fractions égales}
+
+\scene[L'histoire]{\pic[scale=.9] at (-.6,-.1) {perso=content}; \pic[scale=.6] at (.75,.2) {pizza};}{Ce soir, tu tiens la pizzeria du quartier. Deux clients ont pris la même part, mais leurs pizzas ne sont pas coupées pareil. Ils se disputent : qui a raison ?}
 
 \rappel{On ne change pas une fraction si on multiplie (ou divise) le numérateur \emph{et} le dénominateur par le même nombre : $\dfrac{2}{3} = \dfrac{2\times 4}{3\times 4} = \dfrac{8}{12}$.}
 
-\begin{exo}[Compléter]{1}
-Complète avec le bon nombre.
+\begin{exo}[La même part, vue deux fois]{1}
+Écris la fraction coloriée sous chaque pizza. Entoure les deux qui sont égales.
+
+\begin{center}
+\sous{\disque{1}{2}}{\fracvide}\qquad\quad \sous{\disque{3}{4}}{\fracvide}\qquad\quad \sous{\disque{4}{8}}{\fracvide}\qquad\quad \sous{\disque{2}{3}}{\fracvide}
+\end{center}
+\end{exo}
+
+\begin{exo}[Colorie pour voir]{2}
+\bulle[pense]{Trois grandes parts, ou douze petites… Combien de petites dans une grande ?}
 \begin{enumerate}
-  \item $\dfrac{1}{2} = \dfrac{\case[8mm]}{10}$ \qquad $\dfrac{3}{4} = \dfrac{9}{\case[8mm]}$ \qquad $\dfrac{5}{6} = \dfrac{\case[8mm]}{18}$
-  \item $\dfrac{12}{16} = \dfrac{3}{\case[8mm]}$ \qquad $\dfrac{20}{30} = \dfrac{\case[8mm]}{3}$
+  \item Colorie $\dfrac{2}{3}$ de la première barre et la même longueur sur la seconde.
+
+  \barre[9cm]{0}{3}
+
+  \smallskip\barre[9cm]{0}{12}
+  \item Complète ce que tu vois : $\dfrac{2}{3} = \dfrac{\case[8mm]}{12}$ \quad puis, sans dessin : $\dfrac{3}{4} = \dfrac{9}{\case[8mm]}$ \qquad $\dfrac{12}{16} = \dfrac{3}{\case[8mm]}$
 \end{enumerate}
 \end{exo}
 
-\begin{exo}[Simplifier]{2}
-Simplifie le plus possible. Écris le calcul.
-\begin{enumerate}
-  \item $\dfrac{18}{24}$
-  \item $\dfrac{35}{45}$
-\end{enumerate}
-\lignes{4}
-\end{exo}
+\begin{bloc}
+\histoire[Au coin de la rue]{Dehors, deux équipes jouent au foot. Elles aussi se disputent : laquelle tire le mieux ?}
 
 \begin{exo}[Le match]{3}
-Sur 40 tirs, l'équipe de Lina en a réussi 24. Sur 25 tirs, l'équipe adverse en a réussi 15.
-Quelle équipe a la meilleure proportion de tirs réussis ? Explique.
-\lignes{5}
+\vignette{\pic {ballon};}{Sur 40 tirs, l'équipe de Lina en a réussi 24. Sur 25 tirs, l'équipe adverse en a réussi 15. Quelle équipe a la meilleure proportion de tirs réussis ? Explique.}
+\lignes{4}
 \end{exo}
+\end{bloc}
+
+\begin{exo}[Ta pizza à toi]{3}
+\adessiner[{\foreach \x in {-4.2,0,4.2} \draw[encre, line width=1pt] (\x,-.2) circle (1.5);}]{5.4cm}{Coupe ces trois pizzas de trois façons différentes, et colorie la même quantité sur chacune.}
+Écris les trois fractions : \quad \fracvide \enspace $=$ \enspace \fracvide \enspace $=$ \enspace \fracvide
+\end{exo}
+
+\histoire[Le dénouement]{Tu sais maintenant départager les clients et les équipes. Deux fractions peuvent s'écrire autrement et dire la même chose.}
 
 \bilan
 \end{document}

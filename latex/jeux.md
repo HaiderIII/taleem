@@ -33,6 +33,12 @@ Le corrigé donne la solution.
 | Qui suis-je ? | histoire, sciences, géographie, grammaire | 3 indices par devinette, du plus difficile au plus facile ; moins d'indices, plus de points. |
 | Le bon chemin | toutes les notions | un parcours de cases numérotées ; **la réponse donne la case suivante**, sans que la forme la trahisse : pour un calcul, le résultat est le numéro de la case (« va à la case qui porte ton résultat ») ; pour un QCM, chaque réponse, bonne ou mauvaise, envoie vers une case, jamais « Impasse » écrit à côté. Les mauvaises réponses mènent à des cases pièges qui ressemblent aux autres : « Oups : retourne à la case d'où tu viens », ou une case piège par mauvaise réponse qui renvoie à la bonne case. Jamais un renvoi fixe vers une case qui ne serait pas celle d'où l'élève arrive. Mélanger les numéros pour qu'on ne devine pas l'ordre. |
 
+**Un jeu se voit.** Il est dessiné (skill, « 1 octies ») : une `\scene` au début, le plateau, la grille ou la carte en grand
+(au moins la moitié de la largeur, cases de 1,2 cm ou plus), un petit dessin par épreuve, indice ou défi, et la récompense à la fin
+(`coffre`, `coupe`, `medaille`). Départ et arrivée se marquent avec un dessin (`perso`, `robot`, `bateau`, `coffre`), pas avec un mot.
+Peu de texte : une question par épreuve, une ligne chacune. Au moins un tiers des épreuves se font sur un dessin : dans L'intrus, des
+vitrines de dessins (`oiseau`, `poisson`, `papillon`, `velo`, `tortue`), dans Memory, des images, dans Qui suis-je, un objet à reconnaître.
+
 **La forme d'un jeu ne doit jamais donner la réponse** : pas de mot comme « Impasse » ou « Faux » à côté d'un choix, pas de chemin qui se devine au dessin, pas de case piège reconnaissable, pas de lettres du code secret qu'on peut deviner sans calculer. Vérifier avant de publier : un élève qui répondrait au hasard ou qui suivrait la forme ne doit pas pouvoir finir.
 
 Varier d'une fois à l'autre : le veilleur impose la forme d'un mini-jeu sans notion (« Forme imposée »), tirée parmi celles que l'élève n'a pas eues récemment. Noter dans `sources.json` le `format` « jeu: <nom du jeu> » (le nom exact de cette liste) : c'est ce qui permet la rotation.

@@ -1,7 +1,10 @@
+% Format : portrait, beaucoup de texte à apprendre, recto verso
 \documentclass[college,histoire]{../taleem}
 \begin{document}
 \fiche{Camille}{4e}{La Révolution française et l'Empire}{Histoire}
 \legende
+
+\scene[À quoi ça sert]{\pic[scale=.85] at (-.6,-.1) {perso=montre}; \pic[scale=.6] at (.75,.35) {drapeau};}{Le 14 juillet, la devise sur les mairies, le droit de vote : beaucoup de ce qui nous entoure vient de ces vingt-cinq années.}
 
 \begin{lecon}[Les dates à connaître]
 \begin{center}
@@ -30,16 +33,30 @@
 \begin{lecon}[Avant 1789 : la monarchie absolue]
 \textbf{Monarchie absolue} : le roi a tous les pouvoirs ; il dit les tenir de Dieu (exemple : Louis XIV, de 1661 à 1715).
 
-\smallskip La société est divisée en \textbf{trois ordres} : le clergé, la noblesse et le \textbf{tiers état}
-(tous les autres). Le clergé et la noblesse ont des \textbf{privilèges} : des droits que les autres n'ont pas,
-comme ne pas payer certains impôts.
+\smallskip
+\begin{minipage}{.5\linewidth}
+La société est divisée en \textbf{trois ordres}. Le clergé et la noblesse ont des \textbf{privilèges} :
+des droits que les autres n'ont pas, comme ne pas payer certains impôts.
+\end{minipage}\hfill
+\begin{tikzpicture}[font=\small, baseline=(current bounding box.center)]
+  \draw[encre, line width=.8pt, fill=white] (-3.2,0) -- (3.2,0) -- (1.7,1.1) -- (-1.7,1.1) -- cycle;
+  \draw[encre, line width=.8pt, fill=pale] (-1.7,1.1) -- (1.7,1.1) -- (1,1.65) -- (-1,1.65) -- cycle;
+  \draw[encre, line width=.8pt, fill=fort!35] (-1,1.65) -- (1,1.65) -- (.35,2.15) -- (-.35,2.15) -- cycle;
+  \node[align=center] at (0,.55) {\textbf{tiers état}\\tous les autres};
+  \node at (0,1.375) {noblesse}; \node[font=\footnotesize] at (0,1.88) {clergé};
+\end{tikzpicture}
 \end{lecon}
 
 \begin{lecon}[Ce que la Révolution change]
 \begin{itemize}[leftmargin=*, itemsep=2pt]
   \item \textbf{4 août 1789} : abolition des privilèges. Tous les Français sont égaux devant la loi.
   \item \textbf{Déclaration des droits de l'homme et du citoyen} : « Les hommes naissent et demeurent libres et égaux en droits » (article 1). Le pouvoir vient de la nation : c'est la \textbf{souveraineté nationale}.
-  \item \textbf{Séparation des pouvoirs} (idée du philosophe Montesquieu) : celui qui fait les lois n'est pas celui qui les fait appliquer, ni celui qui juge.
+  \item \textbf{Séparation des pouvoirs} (idée du philosophe Montesquieu) : ce ne sont pas les mêmes personnes.
+
+  \begin{tikzpicture}[font=\small]
+    \foreach \x/\d/\t/\q in {0/parchemin/législatif/fait les lois, 4.6/couronne/exécutif/les fait appliquer, 9.2/balance/judiciaire/juge}
+      {\pic[scale=.45] at (\x,0) {\d}; \node[right, align=left] at (\x+.55,0) {\textbf{\t}\\\q};}
+  \end{tikzpicture}
   \item \textbf{République} : un régime politique sans roi, dont les dirigeants sont élus par les citoyens.
   \item \textbf{La Terreur} (1793-1794) : la République en guerre fait arrêter et exécuter ses opposants. Robespierre, avocat et député, dirige le Comité de salut public.
 \end{itemize}
@@ -51,16 +68,6 @@ en 1804. Il garde une partie des acquis de la Révolution, comme l'égalité dev
 \textbf{Code civil} (1804), mais il gouverne seul et supprime les libertés (presse surveillée, opposants arrêtés).
 Ses conquêtes diffusent les idées de la Révolution en Europe. Battu à Waterloo en 1815, il abdique.
 \end{lecon}
-
-\begin{methode}[Placer une date dans un siècle]
-\begin{etapes}
-  \item Je prends les deux premiers chiffres de l'année et j'ajoute 1 : c'est le siècle.
-  \item Je l'écris en chiffres romains (XVIII\textsuperscript{e}, XIX\textsuperscript{e}).
-  \item Exception : une année ronde (1800, 1900) termine le siècle d'avant.
-\end{etapes}
-\exemple{1789 : 17 + 1 = 18, donc le XVIII\textsuperscript{e} siècle. 1804 : 18 + 1 = 19, donc le XIX\textsuperscript{e} siècle.
-La Révolution commence à la fin du XVIII\textsuperscript{e} siècle ; l'Empire est au début du XIX\textsuperscript{e}.}
-\end{methode}
 
 \begin{methode}[Analyser un document]
 \begin{etapes}

@@ -77,8 +77,12 @@ cookie signé (`shared/session.ts`).
   `cours-ses-2de.tex`. Une fiche de cours sert à toute la classe : le veilleur reprend sans Claude celle d'un
   autre élève (même classe, filière, chapitre et besoin : `jumelle`), sinon Claude part de
   `cours-autres.txt`.
-- Dessins : `latex/taleem.cls` garde une trentaine de dessins prêts (`\pic {perso=pense}`, planète, atome, robot…), `\scene`,
-  `\bulle` et `\adessiner` ; planche `latex/exemples/dessins.tex` (à tenir à jour pour tout dessin ajouté).
+- Dessins, dans toute fiche sauf `bac_blanc` (skill « 1 octies ») : `latex/taleem.cls` garde environ 80 dessins prêts (`\pic {velo}`),
+  des schémas réglables (`\disque`, `\barre`, `\droite`, `\repere`, `\frise`, `\thermometre`), `\scene`, `\vignette`, `\bulle` et `\adessiner` ;
+  `outils/compiler.mjs` compte les dessins d'un énoncé et prévient s'il en manque (6, ou 4 au lycée) ; Claude imite les fiches modèles de
+  `latex/exemples/` : c'est là qu'on règle le style ; planche `latex/exemples/dessins.tex` (à tenir à jour pour tout dessin ajouté).
+- Format : Claude choisit portrait ou paysage à chaque fiche (skill « 1 nonies ») ; option `paysage`, `colonnes`, `\cote`. Peu d'encre :
+  contours, pas d'aplats. `outils/compiler.mjs` mesure pages, vide et encre (`pdftoppm`) et conseille.
 - Histoire : toute fiche sauf `bac_blanc` raconte une petite histoire dans des cadres `\histoire{…}` (`latex/taleem.cls`,
   skill « 1 septies »), séparée des consignes : les exercices se comprennent sans elle.
 - Fiche Découverte (`decouverte`) : le bénévole colle un lien YouTube (`shared/video.ts`, `video_url` sur la demande
