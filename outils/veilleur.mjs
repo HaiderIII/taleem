@@ -238,7 +238,7 @@ const ORDRE = ['dossier', 'video', 'lecon', 'sources', 'copie', 'ecriture', 'pdf
  * « cat ») lui fait croire que tout le shell est fermé, et il abandonne la fiche.
  */
 const REGLES_SHELL = `Permissions de cette session (automatique, personne pour valider) :
-- Commandes shell permises, et seulement elles : node outils/taleem.mjs …, node outils/ressources.mjs …, node outils/compiler.mjs travail/<id>/enonce.tex, mkdir -p travail/…, cd, ls, pwd. Lance-les depuis la racine du dépôt, une commande simple à la fois : pas de pipe (| head, | grep), pas de cat, head, tail, grep, wc, tectonic, python.
+- Commandes shell permises, et seulement elles : node outils/taleem.mjs …, node outils/ressources.mjs …, node outils/compiler.mjs travail/<id>/enonce.tex, node outils/coder.mjs …, mkdir -p travail/…, cd, ls, pwd. Lance-les depuis la racine du dépôt, une commande simple à la fois : pas de pipe (| head, | grep), pas de cat, head, tail, grep, wc, tectonic, python.
 - Pour lire un fichier : l'outil Read (avec offset et limit pour un extrait) ; pour chercher : Glob et Grep. Pour écrire : Write ou Edit, seulement dans travail/ et ressources/index/.
 - Une commande refusée ne veut pas dire que le shell est fermé : refais-la sous une forme permise (sans pipe, sans cd devant, ou avec Read/Grep) et continue. N'abandonne jamais la tâche pour une permission ; n'en demande pas, personne ne répondra.`
 
@@ -255,7 +255,7 @@ function claude(consigne, etiquette, surEtape = () => {}, modele = MODELES.fiche
       // compiler par outils/compiler.mjs (LaTeX vérifié, tectonic --untrusted).
       '--permission-mode', 'dontAsk',
       '--allowedTools',
-      'Bash(node outils/taleem.mjs:*)', 'Bash(node outils/ressources.mjs:*)', 'Bash(node outils/compiler.mjs:*)', 'Bash(mkdir -p travail/*)', 'Bash(cd:*)', 'Bash(ls:*)', 'Bash(pwd)',
+      'Bash(node outils/taleem.mjs:*)', 'Bash(node outils/ressources.mjs:*)', 'Bash(node outils/compiler.mjs:*)', 'Bash(node outils/coder.mjs:*)', 'Bash(mkdir -p travail/*)', 'Bash(cd:*)', 'Bash(ls:*)', 'Bash(pwd)',
       'Read(./**)', 'Glob(./**)', 'Grep(./**)', 'Edit(./travail/**)', 'Edit(./ressources/index/**)', 'Write(./travail/**)', 'Write(./ressources/index/**)', 'WebSearch',
       // En plus : jamais le code du site, ses outils ou ses consignes, ni les secrets.
       '--disallowedTools',
@@ -463,6 +463,7 @@ export async function traiterDemande(d) {
     (d.type === 'decouverte'
       ? `Type : decouverte (partie « La fiche Découverte » du skill). La vidéo est dans ${dossier}/video.txt (ce qui y est dit, avec les minutages) : lis-la en entier d'abord. ` +
         `Domaine à faire découvrir : ${d.notion || 'celui de la vidéo'}. ` +
+        'Fiche vivante (« Vivante, et utile » du skill) : les personnages de la vidéo se parlent dans des bulles, un message à décoder avec une notion de sa classe, et le lien avec son programme écrit sur la fiche. ' +
         (d.unEpisode
           ? `Un épisode est choisi dans la bibliothèque : ${dossier}/episode.txt dit la question, l'idée, ce que la science permet de voir et le passage (« Un épisode de la bibliothèque » du skill). La fiche porte sur lui seul ; dans video.txt, lis surtout ce passage. ` : '') +
         (d.unEpisode && !d.confirme

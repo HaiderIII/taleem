@@ -324,8 +324,8 @@ discuter va dans le résumé pour le bénévole, sauf au lycée.
   déjà faite, un dessin de l'élève ;
 - **4e et 3e** : le schéma devient un outil (mesurer, placer des points, lire un graphique,
   comparer deux situations) ; une seule bulle ;
-- **lycée** : une scène sobre, sans bulle enfantine ; schémas annotés, courbe à exploiter, modèle
-  à critiquer ; l'élève trace son propre schéma ou graphique (pas une
+- **lycée** : le même entrain, avec un ton de roman ou de série, jamais bébé : dialogues, énigme, rebondissement ;
+  schémas annotés, courbe à exploiter, modèle à critiquer ; l'élève trace son propre schéma ou graphique (pas une
   « scène » à dessiner).
 **En difficulté** ou `fiches_aerees` : plus de schémas et moins de lignes à écrire, une
 étape par dessin, un exemple dessiné avant de demander. **À l'aise** : un schéma à inventer.
@@ -333,6 +333,46 @@ discuter va dans le résumé pour le bénévole, sauf au lycée.
 sujet de la vidéo. **Ses fiches Découverte d'avant** (`fiches` du contexte, et l'analyse des
 copies quand il y en a) : garder ce qui a marché, plus simple si c'était « difficile », et ne pas
 reprendre le même schéma ni la même épreuve.
+
+**Vivante, et utile : ce qu'il apprend en classe a un sens.** Demande de Faiz, pour toutes les fiches
+Découverte, lycée compris. L'élève doit finir en se disant : « ah, c'est à ça que ça sert ».
+
+*Le lien avec son programme.* Choisir **une ou deux notions de sa classe**, d'abord ce qu'il travaille en ce
+moment (`annee.txt`, travaux, leçons), sinon un chapitre de l'année. Cette notion est **l'outil qui fait
+avancer l'histoire** : sans elle, on reste bloqué. Quelques liens honnêtes : fonction, image et antécédent (coder,
+décoder) ; proportionnalité et échelles (comparer des tailles) ; pourcentages et statistiques (juger une annonce) ;
+probabilités (parier, prévoir) ; puissances de 10 (atomes, étoiles) ; suites (propagation, croissance) ; repérage et vecteurs
+(trajectoires) ; circuits, vitesse, énergie, signaux ; cellule, génétique, évolution ; réseau et données (SNT) ; argumenter, lire
+un texte, situer sur une frise. Écrire le lien là où la notion sert, avec
+`\programme{Maths, 2de : image et antécédent}{C'est ce qui ouvre le message.}`, une ou deux fois, et y revenir dans le
+dénouement (« Ta leçon sur les fonctions vient de … »). Nom exact du chapitre ; un doute sur le programme : WebSearch
+(Éduscol). Pas de lien forcé : s'il n'y en a pas avec ce passage, prendre une compétence (lire un graphique, justifier). Le résumé
+pour le bénévole se termine par « Programme : maths 2de (fonctions), SNT (Internet) ».
+
+*Les personnages se parlent.* Ceux de la vidéo, quand il y en a, avec leur nom et un dessin à eux :
+`\replique{robot}{Guy}{…}` et `\replique[d]{ordinateur}{Guy 2}{…}` (à droite). Trois à cinq répliques courtes, réparties : elles
+lancent chaque étape, se trompent, doutent, demandent de l'aide à l'élève. Elles font sentir la question du vidéaste. Un nom entendu
+dans des sous-titres automatiques peut être déformé (« Guideau » pour « Guy 2 ») : le retrouver par le contexte.
+
+*Un message à décoder* (sauf si le sujet ne s'y prête vraiment pas : alors une autre énigme, un relevé, un indice à mesurer). La clé
+est la notion de sa classe. Le message, de 6 à 16 lettres, dit quelque chose qui compte pour la suite : un indice, une réponse, la
+question d'après. **Toujours** le fabriquer avec l'outil, qui vérifie qu'il se décode, et coller sa ligne `\decoder{…}` :
+
+```bash
+node outils/coder.mjs grille "BONJOUR"         # repérage dans un quadrillage (CM, 6e)
+node outils/coder.mjs decalage 5 "BONJOUR"     # compter, relatifs (6e, 5e)
+node outils/coder.mjs premiers "BONJOUR"       # nombres premiers (5e à 3e)
+node outils/coder.mjs fonction 3 2 "BONJOUR"   # équation (4e), fonction, antécédent (3e à 1re)
+node outils/coder.mjs binaire "BONJOUR"        # base deux, SNT, informatique
+```
+
+Donner la règle en langage de la classe (« f(x) = 3x + 2, A = 1, B = 2… »), la première lettre déjà faite, une table A à Z
+si elle aide, et de la place pour calculer. L'élève peut aussi répondre en codant son propre message.
+Le message ne doit pas se deviner sans calculer. Ensuite une question qui relie à la vraie vie : pourquoi ce code est facile à casser, ce qu'on
+utilise pour de vrai.
+
+*Vrai ou inventé.* Les répliques et les messages codés sont inventés pour la fiche : le dire dans « Dans la vraie vie », avec ce qui
+s'est vraiment passé d'après la vidéo. Ne jamais présenter un message inventé comme authentique, ni donner de méthode d'attaque utilisable.
 
 **Trop difficile ?** À juger juste après la lecture, avant d'écrire. La question : même avec
 les passages les plus simples et tes explications, un élève de sa classe (et de son

@@ -515,6 +515,37 @@
     \draw[encre, line width=.8pt] ([yshift=3pt]b.west) -- ++(-.32,-.12) -- ([yshift=-5pt]b.west);
   \end{tikzpicture}\par\medskip}
 
+% Quelqu'un parle : n'importe quel dessin, son nom, sa bulle. À droite avec [d], pour un dialogue.
+% \replique{robot}{Guy}{Texte court} \replique[d]{ordinateur}{Guy 2}{La réponse}
+\newcommand{\replique}[4][g]{%
+  \par\noindent\begin{tikzpicture}
+    \path (0,0) -- (\linewidth-1pt,0);
+    \ifx#1d%
+      \node[draw=encre, line width=.8pt, rounded corners=6pt, inner xsep=9pt, inner ysep=6pt, text width=\linewidth-3.4cm, anchor=north east] (b) at (\linewidth-2.2cm,0) {#4};
+      \pic[scale=.62] at (\linewidth-.95cm,-.62) {#2}; \node[font=\small\bfseries, text=fort] at (\linewidth-.95cm,-1.45) {#3};
+      \fill[white] ([yshift=-9pt]b.north east) ++(-.04,0) -- ++(.34,-.1) -- ++(-.34,-.12) -- cycle;
+      \draw[encre, line width=.8pt] ([yshift=-9pt]b.north east) -- ++(.32,-.1) -- ++(-.32,-.12);
+    \else
+      \node[draw=encre, line width=.8pt, rounded corners=6pt, inner xsep=9pt, inner ysep=6pt, text width=\linewidth-3.4cm, anchor=north west] (b) at (2.2,0) {#4};
+      \pic[scale=.62] at (.95,-.62) {#2}; \node[font=\small\bfseries, text=fort] at (.95,-1.45) {#3};
+      \fill[white] ([yshift=-9pt]b.north west) ++(.04,0) -- ++(-.34,-.1) -- ++(.34,-.12) -- cycle;
+      \draw[encre, line width=.8pt] ([yshift=-9pt]b.north west) -- ++(-.32,-.1) -- ++(.32,-.12);
+    \fi
+  \end{tikzpicture}\par\smallskip}
+
+% Un message à décoder : chaque code au-dessus d'une case vide, « / » entre deux mots.
+% La ligne se fabrique avec outils/coder.mjs, jamais de tête : \decoder{31,23,/,45,43}
+\def\taleem@barre{/}
+\newcommand{\decoder}[1]{\par\smallskip{\centering\foreach \taleem@c in {#1}{%
+    \ifx\taleem@c\taleem@barre\hspace{5mm plus 2mm}\allowbreak\else
+    \begin{tikzpicture}[baseline=0pt]\draw[encre, line width=.7pt, rounded corners=1pt] (0,-.75) rectangle (.78,-.05); \node[font=\small\ttfamily\bfseries, inner sep=1pt] at (.39,.2) {\taleem@c};\end{tikzpicture}\hspace{.6mm}\fi}\par}\medskip}
+
+% Le lien avec la classe : \programme{Maths, 2de : image et antécédent}{C'est ce qui ouvre le message.}
+\newcommand{\programme}[2]{\par\noindent\begin{tikzpicture}
+    \pic[scale=.36] at (.42,0) {livre};
+    \node[anchor=west, text width=\linewidth-1.4cm, inner sep=2pt] at (1,0) {{\bfseries\color{fort}Tu l'apprends en classe.} \textbf{#1.} #2};
+  \end{tikzpicture}\par\smallskip}
+
 % L'élève dessine : un cadre avec sa consigne et, si utile, un début de dessin (TikZ, origine au
 % centre). \adessiner[\pic {terre};]{5cm}{Dessine l'ombre de la Terre.}
 % Jamais moins de 4 cm : en dessous, on ne dessine pas.

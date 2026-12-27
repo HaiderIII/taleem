@@ -83,6 +83,8 @@ cookie signé (`shared/session.ts`).
   des schémas réglables (`\disque`, `\barre`, `\droite`, `\repere`, `\frise`, `\thermometre`), `\scene`, `\vignette`, `\bulle` et `\adessiner` ;
   `outils/compiler.mjs` compte les dessins d'un énoncé et prévient s'il en manque (6, ou 4 au lycée) ; Claude imite les fiches modèles de
   `latex/exemples/` : c'est là qu'on règle le style ; planche `latex/exemples/dessins.tex` (à tenir à jour pour tout dessin ajouté).
+- Fiche Découverte vivante et utile (demande de Faiz) : `\replique` (les personnages se parlent), `\decoder` (message codé avec une notion de
+  la classe, fabriqué par `outils/coder.mjs`, jamais de tête) et `\programme` (le lien écrit avec ce qu'il apprend en classe).
 - Format : Claude choisit portrait ou paysage à chaque fiche (skill « 1 nonies ») ; option `paysage`, `colonnes`, `\cote`. Peu d'encre :
   contours, pas d'aplats. `outils/compiler.mjs` mesure pages, vide et encre (`pdftoppm`) et conseille.
 - Histoire : toute fiche sauf `bac_blanc` raconte une petite histoire dans des cadres `\histoire{…}` (`latex/taleem.cls`,
