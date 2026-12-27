@@ -19,7 +19,8 @@ Pendant la séance :
   dans les créneaux où l'appel a commencé.
 - **Fiches** : les fiches prêtes à imprimer (l'énoncé pour l'élève, le corrigé pour soi),
   et le formulaire pour en demander une : exercices, mini-jeu, quiz, évaluation, bac ou
-  brevet blanc, mélange, cours et méthodes.
+  brevet blanc, mélange, découverte (des mini-exercices à partir d'une vidéo YouTube), cours et
+  méthodes.
 - **Comportement** : vert, orange ou rouge pour chaque élève, et une note pour le
   prochain bénévole (ce qu'il a fait, où il bloque, ce qui a marché).
 

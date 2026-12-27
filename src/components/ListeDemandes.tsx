@@ -18,7 +18,7 @@ export default function ListeDemandes({ demandes, avecEleve = false, onChange }:
               {!!d.urgent && d.statut === 'en_attente' && <Chip tone="attention">Urgent</Chip>}
               <span>
                 {avecEleve && `${nomEleve(d)} · `}{TYPES_FICHE[d.type].label}
-                {d.type !== 'melange' && `, ${MATIERES[d.matiere]}`}{d.notion && ` : ${d.notion}`}
+                {d.type !== 'melange' && d.type !== 'decouverte' && `, ${MATIERES[d.matiere]}`}{d.notion && ` : ${d.notion}`}
               </span>
               {!!d.duree_min && <Chip tone="neutre">{dureeLisible(d.duree_min)}</Chip>}
             </p>
@@ -27,6 +27,7 @@ export default function ListeDemandes({ demandes, avecEleve = false, onChange }:
           <Progression d={d} onChange={onChange} />
           <div className="flex flex-wrap gap-2">
             {d.lecon_id && <Link to={`/lecons/${d.lecon_id}`} className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">Voir la leçon</Link>}
+            {d.video_url && <a href={d.video_url} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center text-body-sm font-semibold text-accent">Voir la vidéo</a>}
             {(d.statut === 'en_attente' || d.statut === 'erreur') && <Button variant="ghost" onClick={() => void api.post(`/demandes/${d.id}/annuler`).then(onChange)}>Annuler</Button>}
           </div>
         </li>

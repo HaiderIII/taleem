@@ -8,6 +8,7 @@ describe('etapeDe (barre de progression)', () => {
     expect(etapeDe('Bash', { command: 'node outils/taleem.mjs contexte abc > x.json' })).toBe('dossier')
     expect(etapeDe('Bash', { command: 'node outils/taleem.mjs lecon abc travail/d' })).toBe('dossier')
     expect(etapeDe('Read', { file_path: 'travail/d/lecon_1.jpg' })).toBe('lecon')
+    expect(etapeDe('Read', { file_path: 'travail/d/video.txt' })).toBe('video')
     expect(etapeDe('Read', { file_path: 'travail/d/reponses_ab_cd.jpg' })).toBe('copie')
     expect(etapeDe('Bash', { command: 'node outils/taleem.mjs analyse c1 a.txt --fiche f' })).toBe('copie')
     expect(etapeDe('Write', { file_path: 'travail/d/enonce.tex' })).toBe('ecriture')
@@ -23,7 +24,7 @@ describe('etapeDe (barre de progression)', () => {
   })
 
   it('ne renvoie que des étapes connues du site', () => {
-    for (const e of ['dossier', 'lecon', 'sources', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']) expect(e in ETAPES).toBe(true)
+    for (const e of ['dossier', 'video', 'lecon', 'sources', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']) expect(e in ETAPES).toBe(true)
   })
 })
 

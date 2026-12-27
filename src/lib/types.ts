@@ -45,14 +45,14 @@ export interface Fiche {
   sources?: string | null
   type: TypeFiche; matiere: Matiere; notion: string; titre: string; resume: string; statut: StatutFiche
   cree_le: string; imprimee_le: string | null; imprimee_par: string | null; a_corrige: number
-  lecon_id?: string | null
+  lecon_id?: string | null; video_url?: string | null
   duree_min?: number | null
 }
 export interface Demande {
   id: string; eleve_id: string; prenom?: string; initiale?: string; classe?: string; filiere?: string | null
   type: TypeFiche; matiere: Matiere; notion: string; consignes: string; urgent: number; duree_min?: number | null; par: string
   statut: StatutDemande; erreur: string | null; fiche_id: string | null; cree_le: string
-  lecon_id?: string | null
+  lecon_id?: string | null; video_url?: string | null
   /** Avancement : l'étape en cours et le pourcentage (0 à 100). */
   etape?: Etape | null; progres?: number; prise_le?: string | null; faite_le?: string | null
   /** En attente : combien de fiches passent avant celle-ci. */

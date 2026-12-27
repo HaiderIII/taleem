@@ -12,11 +12,12 @@
  *                                                          déjà faits (LaTeX) et les réponses de l'élève
  *   node outils/taleem.mjs prendre <demande>               marque la demande « en cours »
  *   node outils/taleem.mjs echec <demande> "<raison>"      marque la demande en échec
- *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|melange|cours|controle|memo --matiere <m>
+ *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|bac_blanc|melange|decouverte|cours|controle|memo --matiere <m>
  *        --titre "<titre>" [--notion "<n>"] [--resume "<r>"] --enonce <pdf> [--corrige <pdf>]
  *        [--tex <fichier.tex>] [--demande <id>] [--sources <sources.json>] [--duree <minutes>]
  *                                                          dépose la fiche sur le site ; sources.json :
  *                                                          [{ "id": "<id bibliothèque>", "pages": "12-13", "exercices": "ex. 4 et 7" }]
+ *                                                          (id « video » : la vidéo de la fiche, video.json à côté ; pages = le passage)
  *   node outils/taleem.mjs corrige <fiche> <corrige.pdf>   ajoute le corrigé à une fiche déjà publiée
  *   node outils/taleem.mjs demander --eleve <id> --type cours --matiere <m> --notion "<chapitre>" [--consignes "<c>"]
  *                                                          met une demande dans la file (une seule par chapitre)
@@ -109,7 +110,7 @@ export function dejaFait(contexte, n = 10) {
     const contextes = sources.map(s => s.contexte).filter(Boolean)
     lignes.push(`- ${String(f.cree_le).slice(0, 10)} · ${f.type} · ${f.matiere} · « ${f.titre} »` +
       (formats.length ? ` · formats : ${formats.join(', ')}` : '') + (contextes.length ? ` · contextes : ${contextes.join(', ')}` : ''))
-    for (const s of sources) if (s.id) pages.add(`${s.id} p. ${s.pages}${s.exercices ? ` (${s.exercices})` : ''}`)
+    for (const s of sources) if (s.id && s.id !== 'video') pages.add(`${s.id} p. ${s.pages}${s.exercices ? ` (${s.exercices})` : ''}`)
   }
   if (pages.size) lignes.push('', 'Exercices déjà pris (ne pas reprendre) :', ...[...pages].map(p => `- ${p}`))
   // Son classeur de cours : les chapitres qui ont déjà leur fiche (rouge : par cœur, vert : méthodes).
@@ -192,8 +193,12 @@ function sourcesDe(fichier) {
   const cat = lireCatalogue().ressources
   const liste = JSON.parse(lire(fichier))
   if (!Array.isArray(liste)) throw new Error('sources : une liste [{ id, pages, exercices }] attendue')
+  const fVideo = join(dirname(fichier), 'video.json')
+  const video = existsSync(fVideo) ? JSON.parse(lire(fVideo)) : null
   return liste.map(s => {
-    const r = cat.find(x => x.id === s.id)
+    const r = s.id === 'video' && video
+      ? { id: 'video', titre: `Vidéo « ${video.titre} » (${video.chaine})`, url: video.url }
+      : cat.find(x => x.id === s.id)
     if (!r) throw new Error(`sources : « ${s.id} » n’est pas dans la bibliothèque (node outils/ressources.mjs liste)`)
     return { id: r.id, titre: r.titre, url: r.url, pages: String(s.pages ?? ''), exercices: String(s.exercices ?? ''),
       format: String(s.format ?? ''), contexte: String(s.contexte ?? '') }

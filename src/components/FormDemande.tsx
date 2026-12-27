@@ -8,6 +8,7 @@ import { nomEleve, type EleveListe, type Fiche } from '../lib/types'
 import ListeFiches from './ListeFiches'
 import { aujourdhui } from '../lib/dates'
 import { DUREES_FICHE, MATIERES, TYPES_FICHE, TYPES_FORMULAIRE, dureeLisible, estJourDeSeance, type Matiere, type TypeFiche } from '../../shared/scolaire'
+import { idVideo } from '../../shared/video'
 
 const TYPES = TYPES_FORMULAIRE.map(id => ({ id, label: TYPES_FICHE[id].label }))
 const DUREES = [{ id: 'libre', label: 'Peu importe' }, ...DUREES_FICHE.map(m => ({ id: String(m), label: dureeLisible(m) }))]
@@ -22,6 +23,7 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
   const [matiere, setMatiere] = useState<Matiere | ''>(matieres?.[0] ?? '')
   const [notion, setNotion] = useState('')
   const [consignes, setConsignes] = useState('')
+  const [video, setVideo] = useState('')
   // null : pas touché, la valeur par défaut s'applique (voir plus bas).
   const [urgent, setUrgent] = useState<boolean | null>(null)
   const [duree, setDuree] = useState('libre')
@@ -39,13 +41,14 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
   // Avec une durée demandée, seulement celles qui tiennent à peu près ce temps (± 1/3).
   // Une fiche de cours n'a pas de durée : c'est l'élève qui la garde pour réviser.
   const cours = type === 'cours'
+  const decouverte = type === 'decouverte'
   // Le jour de séance, l'élève est là : la fiche est pour tout de suite. Une fiche de cours, elle, part à la maison.
   const { sans } = useSansSeance()
   const seance = estJourDeSeance(aujourdhui()) && !sans.includes(aujourdhui())
   const pourTouteSuite = urgent ?? (seance && !cours)
   const minutes = duree === 'libre' || cours ? null : Number(duree)
   const pretes = (reserve.donnees ?? []).filter(f =>
-    (type === 'melange' || cours ? f.type === type : f.type !== 'melange' && f.type !== 'cours' && (!matiere || f.matiere === matiere)) &&
+    (type === 'melange' || cours || decouverte ? f.type === type : f.type !== 'melange' && f.type !== 'cours' && f.type !== 'decouverte' && (!matiere || f.matiere === matiere)) &&
     (!cours || !matiere || f.matiere === matiere) &&
     (!minutes || (!!f.duree_min && Math.abs(f.duree_min - minutes) <= minutes / 3)))
 
@@ -55,8 +58,10 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
     try {
       await api.post('/demandes', type === 'melange'
         ? { eleve_id: eleve, type, matiere: 'plusieurs', notion: '', consignes, urgent: pourTouteSuite, duree_min: minutes }
+        : decouverte
+        ? { eleve_id: eleve, type, matiere: 'plusieurs', notion, video_url: video, consignes, urgent: pourTouteSuite, duree_min: minutes }
         : { eleve_id: eleve, type, matiere, notion, consignes, urgent: pourTouteSuite, duree_min: minutes })
-      setNotion(''); setConsignes(''); setUrgent(null); setDuree('libre'); setOk(true)
+      setNotion(''); setConsignes(''); setVideo(''); setUrgent(null); setDuree('libre'); setOk(true)
       onEnvoyee?.()
     } catch (err) {
       setErreur((err as Error).message)
@@ -81,7 +86,15 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
         <Choix label="Type de fiche" options={TYPES} value={type} onChange={v => v && setType(v)} />
         <p className="mt-1.5 text-micro text-muted">{TYPES_FICHE[type].aide}</p>
       </div>
-      {type !== 'melange' && <div className="grid gap-5 sm:grid-cols-2">
+      {decouverte && <div className="grid gap-5 sm:grid-cols-2">
+        <Champ label="Lien de la vidéo" aide={video.trim() && !idVideo(video) ? <span className="font-semibold text-ink">Ce n’est pas le lien d’une vidéo YouTube.</span> : 'Sur YouTube : Partager, puis Copier le lien. La vidéo doit avoir des sous-titres.'}>
+          <Input value={video} onChange={e => setVideo(e.target.value)} inputMode="url" autoComplete="off" placeholder="https://youtu.be/…" maxLength={300} required />
+        </Champ>
+        <Champ label="Domaine à faire découvrir" aide="Laisse vide pour que Claude le tire de la vidéo.">
+          <Input value={notion} onChange={e => setNotion(e.target.value)} placeholder="Ex. l’intelligence artificielle, l’évolution" maxLength={200} />
+        </Champ>
+      </div>}
+      {type !== 'melange' && !decouverte && <div className="grid gap-5 sm:grid-cols-2">
         <Champ label="Matière">
           <Select value={matiere} onChange={e => setMatiere(e.target.value as Matiere)} required>
             <option value="">Choisir</option>
@@ -100,7 +113,8 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
         <span className="mb-1.5 block text-label font-semibold">Combien de temps l’occuper</span>
         <Choix label="Durée de la fiche" options={DUREES} value={duree} onChange={v => v && setDuree(v)} className="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2" />
         <p className="mt-1.5 text-micro text-muted">{minutes
-          ? `Claude dose la fiche pour ${dureeLisible(minutes)} de travail à son rythme, avec un bonus si la fiche est finie avant.`
+          ? `Claude dose la fiche pour ${dureeLisible(minutes)} de travail à son rythme${decouverte ? ', vidéo comprise' : ''}, avec un bonus si la fiche est finie avant.`
+          : decouverte ? 'Sinon, 5 à 10 minutes de vidéo, puis 15 à 20 minutes d’exercices.'
           : 'Sinon, une fiche normale : 20 à 30 minutes, 10 à 20 pour un jeu.'}</p>
       </div>}
       {/* Les fiches de cours prêtes sont déjà rangées par chapitre dans l'onglet Cours. */}
@@ -111,9 +125,9 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
           <ListeFiches fiches={pretes.slice(0, 3)} onChange={() => void reserve.recharger()} vide="" />
         </section>
       )}
-      <Champ label="Précisions" aide={cours ? 'Ce que la classe a déjà vu du chapitre, ce qui pose problème…' : 'Ce que tu as vu aujourd’hui, ce qui l’intéresse…'}>
+      <Champ label="Précisions" aide={cours ? 'Ce que la classe a déjà vu du chapitre, ce qui pose problème…' : decouverte ? 'Un passage à garder ou à éviter, ce qui l’intéresse…' : 'Ce que tu as vu aujourd’hui, ce qui l’intéresse…'}>
         <Textarea value={consignes} onChange={e => setConsignes(e.target.value)} maxLength={2000}
-          placeholder="Ex. devoirs finis, adore le foot. Confond encore numérateur et dénominateur." />
+          placeholder={decouverte ? 'Ex. seulement les 10 premières minutes. Aime les jeux vidéo.' : 'Ex. devoirs finis, adore le foot. Confond encore numérateur et dénominateur.'} />
       </Champ>
       <label className="flex min-h-[44px] items-start gap-3">
         <input type="checkbox" checked={pourTouteSuite} onChange={e => setUrgent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
@@ -121,7 +135,7 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
       </label>
       {erreur && <Erreur>{erreur}</Erreur>}
       {ok && <p className="text-body-sm font-semibold text-success" role="status">Demande envoyée. Tu peux suivre où elle en est juste en dessous ; elle arrivera ensuite dans « À imprimer ».</p>}
-      <Button variant="primary" type="submit" disabled={envoi || !(eleveId || eleve) || (type !== 'melange' && !matiere)}>{envoi ? 'Envoi…' : 'Demander la fiche'}</Button>
+      <Button variant="primary" type="submit" disabled={envoi || !(eleveId || eleve) || (decouverte ? !idVideo(video) : type !== 'melange' && !matiere)}>{envoi ? 'Envoi…' : 'Demander la fiche'}</Button>
     </form>
   )
 }
