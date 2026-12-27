@@ -267,13 +267,40 @@ qui portent l'idée la plus étonnante. Laisser les publicités et les remerciem
 bénévole a donné un passage ou une durée, le suivre. Avec une durée demandée, la vidéo
 compte dedans.
 
+**Un épisode de la bibliothèque.** Quand `episode.txt` est dans le dossier, la vidéo est
+découpée et le bénévole a choisi un épisode : l'élève découvre une vidéo dense petit à
+petit, une fiche à la fois. La fiche ne porte que sur cette question, cette idée et ce
+passage (le raccourcir si l'élève est jeune, ne pas en sortir). S'il y a un épisode d'avant, le
+rappeler en une phrase pour celui qui ne l'a pas eu. Au dénouement, laisser entrevoir la
+question de l'épisode d'après, sans y répondre : il doit avoir envie de la suite. Dans le résumé :
+« Épisode 2 sur 8 ».
+
+**La question d'abord, puis l'outil pour voir.** C'est l'âme de cette fiche : ces vidéos
+partent d'une question vertigineuse et montrent qu'une science permet de voir ce qu'on ne
+voyait pas. L'élève doit vivre ce chemin, dans cet ordre :
+1. **La question** du vidéaste, seule, en grand, dans le premier cadre d'histoire (`\histoire[La question]{…}`) :
+   celle du passage, avec son étonnement, dans des mots de son âge. Pas « Nous allons
+   étudier les automates », mais « Deux règles, une grille vide. Peut-il y naître quelque
+   chose de vivant ? ». Lui laisser le temps d'y répondre avant de savoir.
+2. **Sans l'outil** : une petite question où l'intuition seule bute ou se trompe (deviner,
+   parier, regarder sans compter).
+3. **Avec l'outil** : les épreuves lui font utiliser lui-même ce que les maths, la physique
+   ou une autre science apportent ici (compter les voisines, tracer, mesurer, estimer une
+   probabilité, changer d'échelle). Le nommer : « C'est ça que les probabilités permettent de voir ».
+4. **Ce que je vois maintenant** : revenir à la question de départ et comparer avec sa
+   première réponse. Une phrase à compléter : « Au début je pensais… Grâce à … je vois que… ».
+5. Ce que la science **ne dit pas** encore, ou ce qui reste à chacun de penser, quand la
+   question est philosophique : ne pas trancher à sa place.
+Ne pas mettre de fausse citation dans la bouche du vidéaste : entre guillemets, seulement
+des mots qui sont dans `video.txt`.
+
 **Trop difficile ?** À juger juste après la lecture, avant d'écrire. La question : même avec
 les passages les plus simples et tes explications, un élève de sa classe (et de son
 `niveau`) comprendrait-il l'idée ? Trop difficile si les passages reposent sur des notions
 vues au moins deux ans plus tard, sur un vocabulaire abstrait à chaque phrase, ou sur un
 raisonnement long qu'on perd si on rate une étape. Une vidéo longue, un sujet étonnant ou
 quelques mots nouveaux ne suffisent pas : ça, la fiche le règle. Si c'est trop difficile et
-que la consigne ne dit pas que le bénévole a confirmé :
+que la consigne ne dit ni que le bénévole a confirmé, ni que le site a déjà vérifié la classe :
 `node outils/taleem.mjs avis <demande> "<pourquoi>"`, puis s'arrêter, sans fiche ni échec. Le
 site demande alors au bénévole s'il est sûr. L'avis tient en deux phrases simples, pour un
 bénévole pressé : ce qui coince et à partir de quelle classe ça passerait (« Elle parle

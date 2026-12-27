@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Button, Champ, Choix, Erreur, Input, Select, Textarea } from './ui'
 import MacStatut from './MacStatut'
 import { api } from '../lib/api'
@@ -9,13 +9,17 @@ import ListeFiches from './ListeFiches'
 import { aujourdhui } from '../lib/dates'
 import { DUREES_FICHE, MATIERES, TYPES_FICHE, TYPES_FORMULAIRE, dureeLisible, estJourDeSeance, type Matiere, type TypeFiche } from '../../shared/scolaire'
 import { idVideo } from '../../shared/video'
+import type { ChoixFait } from './ChoixEpisode'
+
+// La bibliothèque de vidéos se charge seulement quand on demande une fiche Découverte.
+const ChoixEpisode = lazy(() => import('./ChoixEpisode'))
 
 const TYPES = TYPES_FORMULAIRE.map(id => ({ id, label: TYPES_FICHE[id].label }))
 const DUREES = [{ id: 'libre', label: 'Peu importe' }, ...DUREES_FICHE.map(m => ({ id: String(m), label: dureeLisible(m) }))]
 
 /** Demander une fiche à Claude : le Mac la fabrique (LaTeX → PDF) et la dépose sur le site. */
-export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial = 'exercices' }: {
-  eleveId?: string; matieres?: Matiere[]; onEnvoyee?: () => void; typeInitial?: TypeFiche
+export default function FormDemande({ eleveId, classeEleve, matieres, onEnvoyee, typeInitial = 'exercices' }: {
+  eleveId?: string; classeEleve?: string; matieres?: Matiere[]; onEnvoyee?: () => void; typeInitial?: TypeFiche
 }) {
   const { donnees: eleves } = useDonnees<EleveListe[]>(eleveId ? null : '/eleves')
   const [eleve, setEleve] = useState(eleveId ?? '')
@@ -24,6 +28,9 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
   const [notion, setNotion] = useState('')
   const [consignes, setConsignes] = useState('')
   const [video, setVideo] = useState('')
+  const [depuis, setDepuis] = useState<'bibliotheque' | 'lien'>('bibliotheque')
+  const [episode, setEpisode] = useState<ChoixFait | null>(null)
+  const [sur, setSur] = useState(false)
   // null : pas touché, la valeur par défaut s'applique (voir plus bas).
   const [urgent, setUrgent] = useState<boolean | null>(null)
   const [duree, setDuree] = useState('libre')
@@ -38,6 +45,12 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
   // Les fiches déjà prêtes pour lui (réserve) : à imprimer tout de suite, sans attendre.
   const qui = eleveId ?? eleve
   const reserve = useDonnees<Fiche[]>(qui ? `/fiches?eleve=${qui}&statut=reserve` : null)
+  // Découverte : les épisodes que cet élève a déjà eus, pour proposer la suite.
+  const siennes = useDonnees<Fiche[]>(qui && type === 'decouverte' ? `/fiches?eleve=${qui}` : null)
+  const dejaFaits = useMemo(() => new Set((siennes.donnees ?? []).flatMap(f => f.episode ?? [])), [siennes.donnees])
+  const classe = classeEleve ?? choisi?.classe
+  const parEpisode = type === 'decouverte' && depuis === 'bibliotheque'
+  const choisirEpisode = (c: ChoixFait | null) => { setEpisode(c); setSur(false) }
   // Avec une durée demandée, seulement celles qui tiennent à peu près ce temps (± 1/3).
   // Une fiche de cours n'a pas de durée : c'est l'élève qui la garde pour réviser.
   const cours = type === 'cours'
@@ -58,10 +71,12 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
     try {
       await api.post('/demandes', type === 'melange'
         ? { eleve_id: eleve, type, matiere: 'plusieurs', notion: '', consignes, urgent: pourTouteSuite, duree_min: minutes }
+        : parEpisode
+        ? { eleve_id: eleve, type, matiere: 'plusieurs', notion: episode?.domaine ?? '', video_url: episode?.video, episode: episode?.cle, avis: episode?.avis, confirme: sur, consignes, urgent: pourTouteSuite, duree_min: minutes }
         : decouverte
         ? { eleve_id: eleve, type, matiere: 'plusieurs', notion, video_url: video, consignes, urgent: pourTouteSuite, duree_min: minutes }
         : { eleve_id: eleve, type, matiere, notion, consignes, urgent: pourTouteSuite, duree_min: minutes })
-      setNotion(''); setConsignes(''); setVideo(''); setUrgent(null); setDuree('libre'); setOk(true)
+      setNotion(''); setConsignes(''); setVideo(''); choisirEpisode(null); setUrgent(null); setDuree('libre'); setOk(true)
       onEnvoyee?.()
     } catch (err) {
       setErreur((err as Error).message)
@@ -75,7 +90,7 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
       <MacStatut />
       {!eleveId && (
         <Champ label="Pour qui">
-          <Select value={eleve} onChange={e => { setEleve(e.target.value); setMatiere('') }} required>
+          <Select value={eleve} onChange={e => { setEleve(e.target.value); setMatiere(''); choisirEpisode(null) }} required>
             <option value="">Choisir un élève</option>
             {eleves?.filter(e => e.actif).map(e => <option key={e.id} value={e.id}>{nomEleve(e)} ({e.classe})</option>)}
           </Select>
@@ -86,7 +101,19 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
         <Choix label="Type de fiche" options={TYPES} value={type} onChange={v => v && setType(v)} />
         <p className="mt-1.5 text-micro text-muted">{TYPES_FICHE[type].aide}</p>
       </div>
-      {decouverte && <div className="grid gap-5 sm:grid-cols-2">
+      {decouverte && <Choix label="D’où vient la vidéo" options={[{ id: 'bibliotheque', label: 'Choisir dans la bibliothèque' }, { id: 'lien', label: 'Coller un lien' }]} value={depuis} onChange={v => v && setDepuis(v)} />}
+      {parEpisode && (
+        <Suspense fallback={<p className="text-body-sm text-muted">Chargement des vidéos…</p>}>
+          <ChoixEpisode key={qui} prenom={choisi?.prenom} classe={classe} dejaFaits={dejaFaits} valeur={episode?.cle ?? null} onChange={choisirEpisode} />
+        </Suspense>
+      )}
+      {parEpisode && episode?.avis && (
+        <label className="flex min-h-[44px] items-start gap-3 rounded-lg bg-now/20 px-4 py-3">
+          <input type="checkbox" checked={sur} onChange={e => setSur(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0" />
+          <span className="text-body text-ink"><span className="font-semibold">Peut-être trop compliqué{classe && ` pour la classe de ${classe}`}.</span> {episode.avis} Je suis sûr de mon choix.</span>
+        </label>
+      )}
+      {decouverte && !parEpisode && <div className="grid gap-5 sm:grid-cols-2">
         <Champ label="Lien de la vidéo" aide={video.trim() && !idVideo(video) ? <span className="font-semibold text-ink">Ce n’est pas le lien d’une vidéo YouTube.</span> : 'Sur YouTube : Partager, puis Copier le lien. La vidéo doit avoir des sous-titres. Si elle est trop compliquée pour l’élève, Claude te le dit avant de faire la fiche.'}>
           <Input value={video} onChange={e => setVideo(e.target.value)} inputMode="url" autoComplete="off" placeholder="https://youtu.be/…" maxLength={300} required />
         </Champ>
@@ -135,7 +162,7 @@ export default function FormDemande({ eleveId, matieres, onEnvoyee, typeInitial 
       </label>
       {erreur && <Erreur>{erreur}</Erreur>}
       {ok && <p className="text-body-sm font-semibold text-success" role="status">Demande envoyée. Tu peux suivre où elle en est juste en dessous ; elle arrivera ensuite dans « À imprimer ».</p>}
-      <Button variant="primary" type="submit" disabled={envoi || !(eleveId || eleve) || (decouverte ? !idVideo(video) : type !== 'melange' && !matiere)}>{envoi ? 'Envoi…' : 'Demander la fiche'}</Button>
+      <Button variant="primary" type="submit" disabled={envoi || !(eleveId || eleve) || (parEpisode ? !episode || (!!episode.avis && !sur) : decouverte ? !idVideo(video) : type !== 'melange' && !matiere)}>{envoi ? 'Envoi…' : 'Demander la fiche'}</Button>
     </form>
   )
 }
