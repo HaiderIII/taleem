@@ -459,7 +459,6 @@ export async function traiterDemande(d) {
     (d.type === 'decouverte'
       ? `Type : decouverte (partie « La fiche Découverte » du skill). La vidéo est dans ${dossier}/video.txt (ce qui y est dit, avec les minutages) : lis-la en entier d'abord. ` +
         `Domaine à faire découvrir : ${d.notion || 'celui de la vidéo'}. ` +
-        'Avec des dessins qui servent (« Des dessins qui servent » du skill, planche latex/exemples/dessins.tex) : une scène, au moins un schéma à exploiter, et l’élève dessine. ' +
         (d.unEpisode
           ? `Un épisode est choisi dans la bibliothèque : ${dossier}/episode.txt dit la question, l'idée, ce que la science permet de voir et le passage (« Un épisode de la bibliothèque » du skill). La fiche porte sur lui seul ; dans video.txt, lis surtout ce passage. ` : '') +
         (d.unEpisode && !d.confirme
@@ -480,7 +479,8 @@ export async function traiterDemande(d) {
     (d.type === 'cours'
       ? `Fiche de cours (partie « Fiche de cours » du skill) : pas de corrigé, publie dès qu'elle est prête (avec --demande ${d.id}). `
       : `L'élève attend : va droit au but, publie l'énoncé dès qu'il est prêt (avec --demande ${d.id}), puis fais le corrigé. `) +
-    (d.type === 'bac_blanc' ? '' : 'La fiche raconte une histoire, dans des cadres \\histoire{…} (partie « L’histoire, dans son cadre » du skill). ') +
+    (d.type === 'bac_blanc' ? '' : 'La fiche raconte une histoire, dans des cadres \\histoire{…} (partie « L’histoire, dans son cadre » du skill), avec des dessins propres qui servent (partie « Les dessins, dans toutes les fiches », planche latex/exemples/dessins.tex) : au moins 6 différents, 4 au lycée ; compiler.mjs les compte, complète avant de publier s’il en manque. ') +
+    'Choisis portrait ou paysage selon le contenu (partie « Portrait ou paysage » du skill), pour la lisibilité, peu de feuilles et peu d’encre ; suis la ligne « Format » de compiler.mjs. ' +
     `Travaille dans ${dossier}/. Termine par une ligne de résumé.`,
     `demande ${d.id}`,
     progres,
