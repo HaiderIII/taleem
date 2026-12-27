@@ -63,7 +63,7 @@ export default function Eleve() {
             <ListeFiches fiches={d.fiches.filter(f => f.statut === 'reserve' || f.statut === 'imprimee')} onChange={recharger}
               vide="Pas de fiche prête. Demande-en une ci-dessous, ou attends la réserve préparée par le Mac." />
           </Block>
-          <Block title="Demander une fiche"><FormDemande eleveId={e.id} matieres={e.matieres} onEnvoyee={recharger} /></Block>
+          <Block title="Demander une fiche"><FormDemande eleveId={e.id} classeEleve={e.classe} matieres={e.matieres} onEnvoyee={recharger} /></Block>
           {d.demandes.some(x => x.statut !== 'faite' && x.statut !== 'annulee') && (
             <Block title="Demandes en cours"><ListeDemandes demandes={d.demandes.filter(x => x.statut !== 'faite' && x.statut !== 'annulee')} onChange={recharger} /></Block>
           )}

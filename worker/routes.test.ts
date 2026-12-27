@@ -263,6 +263,20 @@ describe('fiche Découverte', () => {
     expect(f.video_url).toBe(lien)
     expect(JSON.parse(f.sources)[0].id).toBe('video')
   })
+  it('un épisode de la bibliothèque suit la demande puis la fiche ; confirmé d’avance si trop difficile', async () => {
+    const cookie = await connexion(), id = await eleve(cookie), jeton = 'jeton-mac'
+    const demander = async (corps: object) => (await appel('POST', '/demandes', { cookie, corps: { eleve_id: id, type: 'decouverte', matiere: 'plusieurs', video_url: 'https://youtu.be/eMn43As24Bo', ...corps } })).json.id
+    const lire = async (d: string) => (await appel('GET', '/demandes', { cookie })).json.find((x: any) => x.id === d)
+    const d = await demander({ episode: 'eMn43As24Bo:2' })
+    expect(await lire(d)).toMatchObject({ episode: 'eMn43As24Bo:2', avis: null, confirme: 0 })
+    expect(await lire(await demander({ episode: 'autreVideo1:2' }))).toMatchObject({ episode: null })
+    expect(await lire(await demander({ episode: 'eMn43As24Bo:6', avis: 'Plutôt dès la 2de.', confirme: true }))).toMatchObject({ avis: 'Plutôt dès la 2de.', confirme: 1 })
+    const fd = new FormData()
+    for (const [k, v] of Object.entries({ eleve_id: id, type: 'decouverte', matiere: 'maths', titre: 'Le blinker', demande_id: d })) fd.set(k, v)
+    fd.set('enonce', new File(['%PDF'], 'e.pdf', { type: 'application/pdf' }))
+    await worker.fetch(new Request('https://taleem.test/api/agent/fiches', { method: 'POST', headers: { authorization: `Bearer ${jeton}` }, body: fd }), env, ctx)
+    expect((await appel('GET', `/fiches?eleve=${id}`, { cookie })).json[0].episode).toBe('eMn43As24Bo:2')
+  })
   it('vidéo trop difficile : le bénévole doit confirmer, une seule fois', async () => {
     const cookie = await connexion(), id = await eleve(cookie), jeton = 'jeton-mac'
     const d = (await appel('POST', '/demandes', { cookie, corps: { eleve_id: id, type: 'decouverte', matiere: 'plusieurs', video_url: 'https://youtu.be/eMn43As24Bo' } })).json.id

@@ -15,3 +15,21 @@ export function idVideo(lien: unknown): string | null {
 
 /** Le lien rangé dans la base : toujours la même forme, sans suivi ni liste de lecture. */
 export const lienVideo = (id: string) => `https://www.youtube.com/watch?v=${id}`
+
+/** Un épisode de la bibliothèque : une question et une idée, un passage (secondes), une fiche. */
+export interface Episode {
+  n: number; titre: string; question: string; idee: string; voir: string; domaine: string; matiere: string
+  de: number; a: number; classe: string; attention: string
+}
+export interface VideoIndexee { id: string; titre: string; chaine: string; duree_s: number; sujet: string; episodes: Episode[] }
+
+export const cleEpisode = (video: string, n: number) => `${video}:${n}`
+/** La clé d'un épisode, si elle appartient bien à cette vidéo. */
+export const lireEpisode = (cle: unknown, video: string): string | null =>
+  typeof cle === 'string' && /^[\w-]{11}:\d{1,2}$/.test(cle) && cle.startsWith(`${video}:`) ? cle : null
+
+/** 130 → « 2:10 », 3725 → « 1:02:05 ». */
+export function minutage(s: number): string {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = String(Math.floor(s % 60)).padStart(2, '0')
+  return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`
+}

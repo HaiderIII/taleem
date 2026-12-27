@@ -30,6 +30,7 @@ import { appel, dejaFait, faitCetteAnnee } from './taleem.mjs'
 import { chercher, classeAvant } from './ressources.mjs'
 import { compiler } from './compiler.mjs'
 import { preparerVideo } from './video.mjs'
+import { ecrireEpisode } from './indexer-videos.mjs'
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
 const env = (k, d) => process.env[k] ?? lireEnvAgent()[k] ?? d
@@ -436,6 +437,7 @@ export async function traiterDemande(d) {
     try {
       mkdirSync(join(racine, dossier), { recursive: true })
       await preparerVideo(d.video_url, join(racine, dossier))
+      if (d.episode) d.unEpisode = ecrireEpisode(d.episode, join(racine, dossier))
     } catch (e) {
       journal('vidéo :', e.message, e.cause ?? '')
       return void await appel(`/agent/demandes/${d.id}/echec`, {
@@ -453,7 +455,11 @@ export async function traiterDemande(d) {
     (d.type === 'decouverte'
       ? `Type : decouverte (partie « La fiche Découverte » du skill). La vidéo est dans ${dossier}/video.txt (ce qui y est dit, avec les minutages) : lis-la en entier d'abord. ` +
         `Domaine à faire découvrir : ${d.notion || 'celui de la vidéo'}. ` +
-        (d.confirme
+        (d.unEpisode
+          ? `Un épisode est choisi dans la bibliothèque : ${dossier}/episode.txt dit la question, l'idée, ce que la science permet de voir et le passage (« Un épisode de la bibliothèque » du skill). La fiche porte sur lui seul ; dans video.txt, lis surtout ce passage. ` : '') +
+        (d.unEpisode && !d.confirme
+          ? 'Le site a déjà vérifié la classe : pas d’avis à donner. '
+          : d.confirme
           ? `Le bénévole a été prévenu que la vidéo est difficile (« ${d.avis} ») et la veut quand même : pas de nouvel avis, adapte au maximum (« Une vidéo difficile, confirmée »). `
           : `Avant d'écrire, juge si elle est trop difficile pour lui (« Trop difficile ? » du skill) : si oui, node outils/taleem.mjs avis ${d.id} "<pourquoi>" et arrête-toi là. `)
       : `Type : ${d.type}. Matière : ${d.matiere}. ` +
