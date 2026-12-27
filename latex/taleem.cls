@@ -197,6 +197,220 @@
       {{\bfseries\color{fort}#1.} \itshape #2};
   \end{tikzpicture}\par\medskip}
 
+% ── Les dessins (fiches Découverte, et toute fiche qui en a besoin) ─────────
+% Des dessins prêts, tous dans un carré de 2 × 2 centré en (0,0), trait foncé et teinte de la
+% matière : \pic {planete}; \pic[scale=.6] at (2,1) {etoile}; Le personnage prend une humeur :
+% \pic {perso=pense}; (neutre, content, etonne, pense, montre, dort). Planche : latex/exemples/dessins.tex.
+\usetikzlibrary{decorations.pathmorphing, arrows.meta}
+\tikzset{
+  every pic/.append style={transform shape},
+  tr/.style={draw=encre, line width=1pt, line cap=round, line join=round},
+  fin/.style={draw=encre, line width=0.6pt, line cap=round, line join=round},
+  teinte/.style={fill=pale}, plein/.style={fill=fort!55}, noir/.style={fill=encre},
+  % Le personnage : tête, corps, et une humeur.
+  perso/.pic={
+    \draw[tr] (0,.12) -- (0,-.42) (0,-.42) -- (-.26,-.98) (0,-.42) -- (.26,-.98);
+    \draw[tr, fill=white] (0,.52) circle (.4);
+    \begin{scope}[shift={(0,.52)}]\taleem@humeur{#1}\end{scope}
+  },
+  perso/.default=neutre,
+  planete/.pic={
+    \draw[tr, teinte] (0,0) circle (.6);
+    \begin{scope}\clip (0,0) circle (.6);
+      \fill[fort!30] (-.7,.12) .. controls (-.2,.3) and (.2,0) .. (.7,.2) -- (.7,.36) .. controls (.2,.18) and (-.2,.46) .. (-.7,.28) -- cycle;
+      \fill[fort!30] (-.7,-.3) .. controls (-.2,-.12) and (.2,-.42) .. (.7,-.22) -- (.7,-.1) .. controls (.2,-.28) and (-.2,0) .. (-.7,-.18) -- cycle;
+    \end{scope}
+    \draw[tr] (0,0) circle (.6);
+    \draw[tr, rotate=-18] (-.59,.192) arc[start angle=127, end angle=413, x radius=.98, y radius=.24];
+  },
+  terre/.pic={
+    \draw[tr, teinte] (0,0) circle (.8);
+    \begin{scope}\clip (0,0) circle (.8);
+      \fill[fort!45] (-.62,.5) .. controls (-.2,.7) and (0,.45) .. (-.12,.2) .. controls (-.2,0) and (-.5,.15) .. (-.52,-.08) .. controls (-.75,0) and (-.8,.3) .. cycle;
+      \fill[fort!45] (-.3,-.15) .. controls (0,-.15) and (0,-.4) .. (-.15,-.72) .. controls (-.35,-.6) and (-.42,-.3) .. cycle;
+      \fill[fort!45] (.22,.55) .. controls (.6,.6) and (.8,.3) .. (.72,-.05) .. controls (.55,-.5) and (.4,-.45) .. (.36,-.1) .. controls (.1,.05) and (.1,.35) .. cycle;
+    \end{scope}
+    \draw[tr] (0,0) circle (.8);
+  },
+  etoile/.pic={\node[star, star points=5, star point ratio=2.3, draw=encre, line width=1pt, fill=etoile!60, minimum size=1.5cm, inner sep=0pt, rounded corners=.6pt] at (0,0) {};},
+  soleil/.pic={
+    \foreach \a in {0,30,...,330} \draw[tr] (\a:.66) -- (\a:.92);
+    \draw[tr, fill=etoile!55] (0,0) circle (.5);
+  },
+  trounoir/.pic={
+    \draw[tr, fill=fort!20] (0,0) ellipse (.98 and .34);
+    \draw[fin] (0,0) ellipse (.76 and .23);
+    \fill[encre] (0,0) circle (.38);
+    \draw[tr, fill=fort!20] (-.76,-.06) .. controls (-.5,-.32) and (.5,-.32) .. (.76,-.06) .. controls (.5,-.14) and (.36,-.15) .. (.3,-.15) .. controls (.1,-.17) and (-.1,-.17) .. (-.3,-.15) .. controls (-.36,-.15) and (-.5,-.14) .. cycle;
+  },
+  fusee/.pic={
+    \draw[tr, plein] (-.27,-.3) -- (-.56,-.72) -- (-.24,-.6) (.27,-.3) -- (.56,-.72) -- (.24,-.6);
+    \draw[tr, fill=white] (0,.95) .. controls (.4,.55) and (.36,-.1) .. (.24,-.6) -- (-.24,-.6) .. controls (-.36,-.1) and (-.4,.55) .. cycle;
+    \draw[tr, teinte] (0,.22) circle (.15);
+    \draw[tr, fill=etoile!60] (-.15,-.6) .. controls (-.2,-.8) .. (0,-.99) .. controls (.2,-.8) .. (.15,-.6);
+  },
+  telescope/.pic={
+    \draw[tr] (0,-.05) -- (-.42,-.95) (0,-.05) -- (.42,-.95) (0,-.05) -- (0,-.95);
+    \begin{scope}[rotate=32]
+      \draw[tr, teinte] (-.5,-.14) rectangle (.45,.18);
+      \draw[tr, fill=white] (.45,-.2) rectangle (.86,.24);
+      \draw[tr, plein] (-.72,-.08) rectangle (-.5,.12);
+    \end{scope}
+  },
+  loupe/.pic={
+    \draw[tr, line width=3pt] (.32,-.32) -- (.82,-.82);
+    \draw[tr, teinte] (-.12,.12) circle (.6);
+    \draw[fin] (-.5,.2) arc[start angle=170, end angle=110, radius=.4];
+  },
+  atome/.pic={
+    \foreach \r in {0,60,120} \draw[tr, rotate=\r] (0,0) ellipse (.92 and .32);
+    \fill[fort] (0,0) circle (.15);
+    \fill[encre] (.92,0) circle (.08) (120:.92) circle (.08) (240:.92) circle (.08);
+  },
+  cellule/.pic={
+    \draw[tr, teinte] plot[smooth cycle, tension=.8] coordinates {(-.9,.05) (-.55,.68) (.2,.74) (.88,.32) (.8,-.42) (.1,-.76) (-.65,-.6)};
+    \draw[tr, plein] (.08,.05) circle (.28);
+    \fill[encre] (.14,.1) circle (.08);
+    \draw[fin, fill=white, rotate around={35:(-.5,-.2)}] (-.5,-.2) ellipse (.18 and .09);
+    \draw[fin, fill=white, rotate around={-30:(.5,-.35)}] (.5,-.35) ellipse (.17 and .08);
+    \draw[fin, fill=white] (-.38,.38) circle (.09);
+  },
+  adn/.pic={
+    \foreach \y in {-.8,-.6,...,.81} \draw[fin] ({.34*cos(\y*225)},\y) -- ({-.34*cos(\y*225)},\y);
+    \draw[tr, domain=-.95:.95, samples=60, variable=\y] plot ({.34*cos(\y*225)},\y);
+    \draw[tr, draw=fort, domain=-.95:.95, samples=60, variable=\y] plot ({-.34*cos(\y*225)},\y);
+  },
+  onde/.pic={
+    \draw[fin, -{Stealth[length=4pt]}] (-.98,0) -- (.98,0);
+    \draw[tr, draw=fort, domain=-.9:.8, samples=80, variable=\x] plot (\x,{.5*sin(\x*420)});
+  },
+  robot/.pic={
+    \draw[tr] (0,.72) -- (0,.9); \fill[fort] (0,.93) circle (.07);
+    \draw[tr, teinte, rounded corners=2pt] (-.42,.16) rectangle (.42,.72);
+    \fill[encre] (-.18,.48) circle (.075) (.18,.48) circle (.075); \draw[tr] (-.16,.3) -- (.16,.3);
+    \draw[tr, fill=white, rounded corners=2pt] (-.36,-.6) rectangle (.36,.08);
+    \draw[tr] (-.36,-.08) -- (-.68,-.34) (.36,-.08) -- (.68,-.34) (-.18,-.6) -- (-.18,-.95) (.18,-.6) -- (.18,-.95) (-.18,-.95) -- (-.34,-.95) (.18,-.95) -- (.34,-.95);
+    \draw[fin, plein] (-.18,-.36) rectangle (.18,-.16);
+  },
+  ordinateur/.pic={
+    \draw[tr, fill=white, rounded corners=2pt] (-.85,-.32) rectangle (.85,.75);
+    \draw[fin, teinte] (-.72,-.2) rectangle (.72,.62);
+    \draw[tr] (-.14,-.32) -- (-.2,-.62) (.14,-.32) -- (.2,-.62) (-.45,-.62) -- (.45,-.62);
+    \draw[tr, draw=fort] (-.52,.36) -- (-.3,.2) -- (-.52,.04) (-.18,.04) -- (.14,.04);
+  },
+  de/.pic={
+    \draw[tr, fill=white, rounded corners=1pt] (-.7,-.8) rectangle (.35,.25);
+    \draw[tr, teinte] (-.7,.25) -- (-.32,.72) -- (.73,.72) -- (.35,.25) -- cycle;
+    \draw[tr, plein] (.35,.25) -- (.73,.72) -- (.73,-.33) -- (.35,-.8) -- cycle;
+    \fill[encre] (-.45,0) circle (.075) (-.175,-.275) circle (.075) (.1,-.55) circle (.075) (.1,0) circle (.075) (-.45,-.55) circle (.075);
+  },
+  balance/.pic={
+    \draw[tr] (0,.75) -- (0,-.8) (-.4,-.8) -- (.4,-.8) (-.75,.55) -- (.75,.55);
+    \fill[fort] (0,.75) circle (.09);
+    \foreach \s in {-1,1} {\draw[fin] (\s*.75,.55) -- (\s*.75-.25,-.05) (\s*.75,.55) -- (\s*.75+.25,-.05); \draw[tr, teinte] (\s*.75-.27,-.05) arc[start angle=180, end angle=360, x radius=.27, y radius=.2] -- cycle;}
+  },
+  ampoule/.pic={
+    \draw[tr, fill=etoile!45] (-.2,-.38) .. controls (-.2,-.1) and (-.55,0) .. (-.55,.38) arc[start angle=180, end angle=0, radius=.55] .. controls (.55,0) and (.2,-.1) .. (.2,-.38) -- cycle;
+    \draw[tr] (-.18,-.52) -- (.18,-.52) (-.16,-.66) -- (.16,-.66) (-.08,-.8) -- (.08,-.8);
+    \draw[fin] (-.1,-.38) -- (-.18,.2) -- (0,.06) -- (.18,.2) -- (.1,-.38);
+  },
+  arbre/.pic={
+    \draw[tr, fill=white] (-.12,-.95) -- (-.09,-.1) -- (.09,-.1) -- (.12,-.95) -- cycle;
+    \draw[tr, teinte] plot[smooth cycle, tension=.9] coordinates {(-.72,.02) (-.66,.5) (-.25,.9) (.3,.88) (.7,.48) (.68,0) (.2,-.18) (-.3,-.18)};
+  },
+  oiseau/.pic={
+    \draw[tr, fill=etoile!60] (.62,.36) -- (.92,.27) -- (.6,.18);
+    \draw[tr, teinte] (-.95,.1) .. controls (-.5,.05) and (-.3,.05) .. (0,.22) .. controls (.05,.62) and (.6,.62) .. (.63,.27) .. controls (.62,-.25) and (.2,-.5) .. (-.15,-.45) .. controls (-.5,-.4) and (-.7,-.2) .. cycle;
+    \draw[tr, plein] (-.42,0) .. controls (-.1,.1) and (.15,0) .. (.2,-.15) .. controls (0,-.3) and (-.3,-.25) .. cycle;
+    \fill[encre] (.38,.34) circle (.05);
+    \draw[tr] (-.05,-.46) -- (-.05,-.8) (.17,-.42) -- (.17,-.8) (-.05,-.8) -- (.07,-.8) (.17,-.8) -- (.29,-.8);
+  },
+  fourmi/.pic={
+    \draw[tr] (-.02,-.05) -- (-.32,-.5) (.05,-.07) -- (.05,-.52) (.12,-.05) -- (.42,-.5);
+    \draw[tr] (.6,.18) .. controls (.7,.45) .. (.88,.48) (.54,.2) .. controls (.56,.5) .. (.68,.62);
+    \draw[tr, plein] (-.52,.02) ellipse (.36 and .24);
+    \draw[tr, teinte] (.05,.02) ellipse (.22 and .14);
+    \draw[tr, plein] (.5,.05) circle (.2);
+    \fill[white] (.56,.1) circle (.045);
+  },
+  poisson/.pic={
+    \draw[tr, plein] (-.48,0) -- (-.92,.36) -- (-.8,0) -- (-.92,-.36) -- cycle;
+    \draw[tr, teinte] (-.52,0) .. controls (-.1,.58) and (.6,.46) .. (.88,0) .. controls (.6,-.46) and (-.1,-.58) .. cycle;
+    \fill[encre] (.55,.1) circle (.055); \draw[fin] (.32,.28) .. controls (.2,.1) and (.2,-.1) .. (.32,-.28);
+  },
+  livre/.pic={
+    \draw[tr, plein] (-.92,-.55) -- (-.92,.52) -- (.92,.52) -- (.92,-.55) -- cycle;
+    \draw[tr, fill=white] (0,.42) .. controls (-.25,.62) and (-.6,.6) .. (-.8,.56) -- (-.8,-.44) .. controls (-.6,-.4) and (-.25,-.38) .. (0,-.58) .. controls (.25,-.38) and (.6,-.4) .. (.8,-.44) -- (.8,.56) .. controls (.6,.6) and (.25,.62) .. (0,.42) -- (0,-.58);
+    \foreach \y in {.3,.1,-.1} \draw[fin] (-.64,\y) -- (-.2,\y-.04) (.64,\y) -- (.2,\y-.04);
+  },
+  horloge/.pic={
+    \draw[tr, fill=white] (0,0) circle (.82);
+    \foreach \a in {0,30,...,330} \draw[fin] (\a:.68) -- (\a:.76);
+    \draw[tr] (0,0) -- (0,.5) (0,0) -- (.34,.2); \fill[fort] (0,0) circle (.07);
+  },
+  montagne/.pic={
+    \draw[tr, teinte] (-.98,-.6) -- (-.28,.68) -- (.12,-.02) -- (.4,.38) -- (.98,-.6) -- cycle;
+    \draw[tr, fill=white] (-.28,.68) -- (-.5,.28) -- (-.36,.36) -- (-.26,.22) -- (-.16,.34) -- (-.08,.33) -- cycle;
+  },
+  foule/.pic={
+    \foreach \x/\y in {-.62/.28,0/.34,.62/.28,-.32/-.12,.32/-.12} {
+      \draw[tr, teinte] (\x-.26,\y-.55) .. controls (\x-.26,\y-.16) and (\x+.26,\y-.16) .. (\x+.26,\y-.55) -- cycle;
+      \draw[tr, fill=white] (\x,\y) circle (.18);}
+  },
+}
+% Les humeurs du personnage (dessinées dans la tête et autour).
+\newcommand{\taleem@yeux}{\fill[encre] (-.14,.06) circle (.045) (.14,.06) circle (.045);}
+\newcommand{\taleem@bras}{\draw[tr] (0,-.52) -- (-.34,-.76) (0,-.52) -- (.34,-.76);}
+\newcommand{\taleem@humeur}[1]{\csname taleem@humeur@#1\endcsname}
+\newcommand{\taleem@humeur@neutre}{\taleem@yeux\taleem@bras\draw[fin] (-.1,-.14) -- (.1,-.14);}
+\newcommand{\taleem@humeur@content}{\taleem@yeux\draw[fin] (-.16,-.09) arc[start angle=200, end angle=340, radius=.17];
+  \draw[tr] (0,-.52) -- (-.46,-.46) -- (-.6,-.1) (0,-.52) -- (.46,-.46) -- (.6,-.1);}
+\newcommand{\taleem@humeur@etonne}{\draw[fin, fill=white] (-.14,.08) circle (.08) (.14,.08) circle (.08); \fill[encre] (-.14,.08) circle (.03) (.14,.08) circle (.03);
+  \draw[fin, fill=encre] (0,-.17) ellipse (.055 and .08); \draw[tr] (0,-.52) -- (-.44,-.4) (0,-.52) -- (.44,-.4);
+  \draw[tr] (-.36,.46) -- (-.44,.58) (0,.5) -- (0,.66) (.36,.46) -- (.44,.58);}
+\newcommand{\taleem@humeur@pense}{\fill[encre] (-.1,.12) circle (.045) (.18,.12) circle (.045); \draw[fin] (-.04,-.16) -- (.12,-.13);
+  \draw[tr] (0,-.52) -- (-.3,-.78) (0,-.52) -- (.32,-.62) -- (.2,-.3); \node[font=\bfseries\large, text=fort, inner sep=0pt] at (.62,.34) {?};}
+\newcommand{\taleem@humeur@montre}{\taleem@yeux\draw[fin] (-.13,-.1) arc[start angle=205, end angle=335, radius=.14];
+  \draw[tr] (0,-.52) -- (-.3,-.78) (0,-.52) -- (.72,-.34);}
+\newcommand{\taleem@humeur@dort}{\draw[fin] (-.21,.05) -- (-.07,.05) (.07,.05) -- (.21,.05) (-.06,-.14) -- (.06,-.14);\taleem@bras
+  \node[font=\bfseries\small, text=fort, inner sep=0pt] at (.5,.3) {z}; \node[font=\bfseries, text=fort, inner sep=0pt] at (.68,.5) {z};}
+
+% Une scène : un cadre d'histoire avec un dessin à gauche. \scene[Titre]{\pic {perso=pense};}{Texte}
+% Le dessin tient dans un carré de 2,4 cm ; plusieurs \pic se placent avec at (x,y) et scale.
+\newcommand{\scene}[3][L'histoire]{%
+  \par\noindent\begin{tikzpicture}
+    \node[draw=fort, dashed, line width=0.8pt, rounded corners=4pt, inner xsep=10pt, inner ysep=7pt, anchor=north west] at (0,0)
+      {\begin{minipage}{2.6cm}\centering\tikz[baseline=(current bounding box.center)]{#2}\end{minipage}\hspace{10pt}%
+       \begin{minipage}{\dimexpr\linewidth-2.6cm-31pt\relax}\raggedright{\bfseries\color{fort}#1.} \itshape #3\end{minipage}};
+  \end{tikzpicture}\par\medskip}
+
+% Une réplique : le personnage et sa bulle. \bulle[etonne]{Texte court}
+\newcommand{\bulle}[2][montre]{%
+  \par\noindent\begin{tikzpicture}
+    \pic[scale=.8] at (.7,-.85) {perso=#1};
+    \node[draw=encre, line width=.8pt, rounded corners=6pt, fill=white, inner xsep=9pt, inner ysep=6pt, text width=\linewidth-2.9cm, anchor=west] (b) at (1.9,-.55) {#2};
+    \fill[white] ([yshift=3pt]b.west) -- ++(-.32,-.12) -- ([yshift=-5pt]b.west) -- ++(.04,0) -- ([xshift=.04cm,yshift=3pt]b.west) -- cycle;
+    \draw[encre, line width=.8pt] ([yshift=3pt]b.west) -- ++(-.32,-.12) -- ([yshift=-5pt]b.west);
+  \end{tikzpicture}\par\medskip}
+
+% L'élève dessine : un cadre avec sa consigne et, si utile, un début de dessin (TikZ, origine au
+% centre). \adessiner[\pic {terre};]{5cm}{Dessine l'ombre de la Terre.}
+% Jamais moins de 4 cm : en dessous, on ne dessine pas.
+\newlength{\taleem@haut}
+\newcommand{\adessiner}[3][]{%
+  \setlength{\taleem@haut}{#2}\ifdim\taleem@haut<4cm\setlength{\taleem@haut}{4cm}\fi
+  \par\noindent\begin{tikzpicture}
+    \draw[trait, line width=.8pt, rounded corners=4pt] (0,0) rectangle (\linewidth-1pt,-\taleem@haut);
+    \node[anchor=north west, inner sep=6pt, text width=\linewidth-14pt, text=encre] at (0,0) {#3};
+    \begin{scope}[shift={(.5\linewidth,-.5\taleem@haut-.2cm)}]#1\end{scope}
+  \end{tikzpicture}\par\medskip}
+
+% Une réponse à cocher, jamais coupée de sa case : \coche{Vrai} \coche{Faux}
+\newcommand{\coche}[1]{\mbox{\tikz[baseline=.4ex]\draw[encre, line width=.8pt, rounded corners=1pt] (0,0) rectangle (.34,.34);\hspace{.35em}#1}\hspace{1.4em plus 1em}\allowbreak}
+
+% Ce qui doit rester sur la même page : une question et son schéma.
+\newenvironment{bloc}{\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}{\end{minipage}\par\medskip}
+
 % Un encadré « À retenir » (mémo) et un « Astuce » (moyen de retenir), mêmes couleurs.
 \newcommand{\retenir}[1]{%
   \par\noindent\begin{tikzpicture}

@@ -294,6 +294,73 @@ voyait pas. L'élève doit vivre ce chemin, dans cet ordre :
 Ne pas mettre de fausse citation dans la bouche du vidéaste : entre guillemets, seulement
 des mots qui sont dans `video.txt`.
 
+**Des dessins qui servent.** Une fiche Découverte se regarde avant de se lire. Des dessins
+sont prêts dans la classe LaTeX (planche : `latex/exemples/dessins.tex`, à lire avant le premier
+dessin), chacun dans un carré de 2 × 2 :
+- le personnage et son humeur : `\pic {perso=pense};` (`neutre`, `content`, `etonne`, `pense`,
+  `montre`, `dort`) ;
+- `planete`, `terre`, `etoile`, `soleil`, `trounoir`, `fusee`, `telescope`, `loupe`, `atome`,
+  `cellule`, `adn`, `onde`, `robot`, `ordinateur`, `de`, `balance`, `ampoule`, `arbre`, `oiseau`,
+  `fourmi`, `poisson`, `livre`, `horloge`, `montagne`, `foule` ;
+- `\scene[La question]{\pic[scale=.9] at (-.6,-.1) {perso=etonne}; \pic[scale=.6] at (.7,.5) {trounoir};}{Le récit…}` :
+  un cadre d'histoire avec son dessin à gauche (il remplace `\histoire` au moins pour la question).
+  Avec `pense` ou `dort`, le « ? » ou les « z » sont en haut à droite : poser l'autre dessin plus bas, `at (.75,-.45)` ;
+- `\bulle[pense]{…}` : le personnage dit une phrase courte (un doute, un indice, un pari) ;
+- `\adessiner[<début de dessin>]{5cm}{Consigne}` : l'élève dessine, avec ou sans amorce.
+
+Trois places, dans cet ordre d'importance :
+1. **Le schéma pour voir** : au moins un par fiche, dans une épreuve. C'est lui qui montre ce que
+   la science permet de voir (une grille, une trajectoire, un graphe, une échelle, un arbre de
+   possibilités, un avant et un après). En TikZ, exact, avec ses légendes ; l'élève y complète,
+   trace, colorie, mesure. Une valeur lue sur le schéma doit être juste au millimètre.
+2. **La main de l'élève** : au moins une fois, il dessine ou complète lui-même (`\adessiner`, une
+   figure à finir). Dessiner son idée avant la vidéo, puis la corriger après, marche très bien.
+3. **La scène** : la question en `\scene`, et une ou deux `\bulle` au plus.
+Pas de dessin pour décorer, jamais deux fois le même dans la page. Un objet qui manque se
+compose avec des formes simples (ronds, traits, rectangles) ou se remplace par un schéma : ne pas
+tenter un animal, un visage ou un vrai personnage en TikZ. Un dessin ne donne pas la réponse et
+reste lisible en noir et blanc (hachures, légendes, pas la couleur seule). Après la compilation,
+**regarder** le PDF : rien ne se chevauche, rien n'est coupé, chaque légende touche son objet.
+
+**Moins, mais mieux.** Une page remplie jusqu'au bord fait fuir, surtout celui qu'on veut
+attirer. Le budget, à ne pas dépasser (sauf durée demandée plus longue) :
+
+| Élève | Mission | Épreuves | Il dessine | Phrases à écrire | Pages |
+|---|---|---|---|---|---|
+| Primaire | 2 questions | 1, très visuelle | un cadre de 6 cm | aucune, des mots | 1 à 2, aérées |
+| 6e, 5e | 3 | 2 courtes | un cadre de 5 cm | 2 | 2 |
+| 4e, 3e | 3 ou 4 | 2 | une figure à finir, ou 5 cm | 3 | 2 |
+| Lycée | 4 | 2, dont une longue | son propre schéma ou graphique | 4 ou 5 | 2 |
+| En difficulté, quelle que soit la classe | 2 | 1, en petites étapes | un cadre de 5 cm | 1 | 2, aérées |
+
+Une idée seulement, vue sous un angle. Quand ça ne tient pas : enlever une épreuve ou une question,
+**jamais** rapetisser un schéma, un cadre à dessiner ou la place pour écrire (un calcul à
+plusieurs étapes : 4 lignes au moins). La fin aussi se resserre : « Dans la vraie vie » dans le cadre
+du dénouement, la phrase « Au début je pensais… », puis un `\retenir` de deux lignes. La question à
+discuter va dans le résumé pour le bénévole, sauf au lycée.
+
+**Mise en page.** Cocher : `\coche{Vrai} \coche{Faux}` (la case et son mot ne se séparent pas),
+les choix sur leur propre ligne ; `\case` sert à écrire un nombre. Une question et le schéma dont
+elle parle dans un même `\begin{bloc} … \end{bloc}` : jamais de part et d'autre d'une page.
+
+**La forme aussi s'adapte.** Après le niveau, l'âge et l'élève changent la page :
+- **primaire** : le dessin porte la fiche. Une scène, un grand schéma, un grand cadre à
+  dessiner (6 cm), réponses à relier, entourer, colorier ; une ligne à écrire au plus par
+  question ; deux ou trois activités en tout ;
+- **6e et 5e** : scène, une bulle qui doute, un schéma à compléter pas à pas avec la première étape
+  déjà faite, un dessin de l'élève ;
+- **4e et 3e** : le schéma devient un outil (mesurer, placer des points, lire un graphique,
+  comparer deux situations) ; une seule bulle ;
+- **lycée** : une scène sobre, sans bulle enfantine ; schémas annotés, courbe à exploiter, modèle
+  à critiquer ; l'élève trace son propre schéma ou graphique (pas une
+  « scène » à dessiner).
+**En difficulté** ou `fiches_aerees` : plus de schémas et moins de lignes à écrire, une
+étape par dessin, un exemple dessiné avant de demander. **À l'aise** : un schéma à inventer.
+**Ses goûts** (`eleve.infos`) choisissent le décor ou l'exemple d'une épreuve, sans remplacer le
+sujet de la vidéo. **Ses fiches Découverte d'avant** (`fiches` du contexte, et l'analyse des
+copies quand il y en a) : garder ce qui a marché, plus simple si c'était « difficile », et ne pas
+reprendre le même schéma ni la même épreuve.
+
 **Trop difficile ?** À juger juste après la lecture, avant d'écrire. La question : même avec
 les passages les plus simples et tes explications, un élève de sa classe (et de son
 `niveau`) comprendrait-il l'idée ? Trop difficile si les passages reposent sur des notions
@@ -354,10 +421,10 @@ durée d'une heure ou plus est demandée) :
   français met un espace avant les deux-points. Pas de QR code pour la vidéo : celui de la fiche suffit ;
 - **Le mystère**, avant de regarder : l'histoire commence, puis une question courte où l'élève dit ce qu'il imagine (pas de
   bonne réponse), pour lancer sa curiosité ;
-- **La mission**, pendant la vidéo : 3 à 5 questions rapides, dans l'ordre de la vidéo, chacune avec son
+- **La mission**, pendant la vidéo : quelques questions rapides (voir le budget), dans l'ordre de la vidéo, chacune avec son
   minutage pour pouvoir y revenir (QCM, vrai ou faux, compléter, relier ; les cases d'un QCM
   sur leur propre ligne) ;
-- **Les épreuves** : 2 mini-exercices (3 si la place le permet) où il **fait** quelque chose du domaine, à la
+- **Les épreuves** : 1 ou 2 mini-exercices (voir le budget) où il **fait** quelque chose du domaine, à la
   main et à son niveau (simuler quelques tours sur une grille, classer, décoder, calculer
   un ordre de grandeur, imaginer une règle et la tester). C'est le cœur de la fiche ;
 - **Le dénouement** : la fin de l'histoire, « Dans la vraie vie », une question ouverte à discuter avec le bénévole, et un métier,
@@ -480,7 +547,8 @@ physique, techno), `langues`, `gestion` (STMG, SES) ; sans option, indigo. La fi
 couleurs douces et doit rester lisible imprimée en noir et blanc : aucune information
 portée seulement par la couleur.
 
-Commandes : `\histoire{…}` (le récit, voir « 1 septies »), `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `lecon`, `methode`,
+Commandes : `\histoire{…}` (le récit, voir « 1 septies »), les dessins `\scene`, `\bulle`, `\adessiner` et
+`\pic` (« 1 sexies », utilisables dans toute fiche quand un schéma aide), `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `lecon`, `methode`,
 `etapes`, `\exemple{…}` et `\legende` (fiche de cours, voir « 1 ter »), `exo` avec titre et
 étoiles (1 à 3), `\trou[largeur]` (blanc dans une phrase), `\lignes{n}`, `\seyes{n}` (primaire), `\carreaux{5cm}`, `\cadre{3cm}`,
 `\case[1cm]`, `jeu`, `\bilan`. Le reste en LaTeX ordinaire et TikZ.

@@ -459,6 +459,7 @@ export async function traiterDemande(d) {
     (d.type === 'decouverte'
       ? `Type : decouverte (partie « La fiche Découverte » du skill). La vidéo est dans ${dossier}/video.txt (ce qui y est dit, avec les minutages) : lis-la en entier d'abord. ` +
         `Domaine à faire découvrir : ${d.notion || 'celui de la vidéo'}. ` +
+        'Avec des dessins qui servent (« Des dessins qui servent » du skill, planche latex/exemples/dessins.tex) : une scène, au moins un schéma à exploiter, et l’élève dessine. ' +
         (d.unEpisode
           ? `Un épisode est choisi dans la bibliothèque : ${dossier}/episode.txt dit la question, l'idée, ce que la science permet de voir et le passage (« Un épisode de la bibliothèque » du skill). La fiche porte sur lui seul ; dans video.txt, lis surtout ce passage. ` : '') +
         (d.unEpisode && !d.confirme
