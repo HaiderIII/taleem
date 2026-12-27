@@ -77,6 +77,10 @@ cookie signé (`shared/session.ts`).
   `cours-ses-2de.tex`. Une fiche de cours sert à toute la classe : le veilleur reprend sans Claude celle d'un
   autre élève (même classe, filière, chapitre et besoin : `jumelle`), sinon Claude part de
   `cours-autres.txt`.
+- Fiche Découverte (`decouverte`) : le bénévole colle un lien YouTube (`shared/video.ts`, `video_url` sur la demande
+  puis sur la fiche). Le veilleur lit les sous-titres avant de lancer Claude (`outils/video.mjs`, yt-dlp par `uvx`,
+  rien n'est téléchargé) et écrit `travail/<id>/video.txt` ; sans sous-titres, échec clair sans consommer Claude.
+  Seule fiche dont les exercices ne viennent pas de la bibliothèque : ils partent de la vidéo.
 - Leçons (`lecons`, `lecon_photos`) : un bénévole photographie la leçon à apprendre,
   Claude fait un contrôle (`controle`), puis corrige les réponses photographiées et fait
   un mémo (`memo`). Les demandes portent `lecon_id`, et les fiches aussi.

@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url'
 import { appel, dejaFait, faitCetteAnnee } from './taleem.mjs'
 import { chercher, classeAvant } from './ressources.mjs'
 import { compiler } from './compiler.mjs'
+import { preparerVideo } from './video.mjs'
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
 const env = (k, d) => process.env[k] ?? lireEnvAgent()[k] ?? d
@@ -178,6 +179,7 @@ export function etapeDe(outil, entree = {}) {
   }
   if (outil === 'Read') {
     if (/\.pdf$/i.test(fichier)) return 'relecture'
+    if (/(^|\/)video\.txt$/.test(fichier)) return 'video'
     if (/\.(jpe?g|png|webp)$/i.test(fichier)) return /reponses_|copie_/.test(fichier) ? 'copie' : 'lecon'
     return null
   }
@@ -220,7 +222,7 @@ async function noter(genre, debut, resultat = {}, plus = {}) {
 }
 
 /** L'ordre des étapes (le même que ETAPES dans shared/scolaire.ts) : la barre ne recule pas. */
-const ORDRE = ['dossier', 'lecon', 'sources', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']
+const ORDRE = ['dossier', 'video', 'lecon', 'sources', 'copie', 'ecriture', 'pdf', 'relecture', 'depot']
 
 /**
  * Lance Claude Code sans fenêtre dans le dépôt, avec seulement les outils utiles.
@@ -428,6 +430,19 @@ export async function traiterDemande(d) {
     try { contexte = await preparerDossier(d.eleve_id, join(racine, dossier), d); await progres('dossier') }
     catch (e) { journal('préparation :', e.message) }
   }
+  // Découverte : ce qui est dit dans la vidéo. Illisible, on le dit au bénévole sans lancer Claude.
+  if (d.type === 'decouverte') {
+    await progres('video')
+    try {
+      mkdirSync(join(racine, dossier), { recursive: true })
+      await preparerVideo(d.video_url, join(racine, dossier))
+    } catch (e) {
+      journal('vidéo :', e.message, e.cause ?? '')
+      return void await appel(`/agent/demandes/${d.id}/echec`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ erreur: e.message }),
+      })
+    }
+  }
   const lecon = d.lecon_id
     ? `Cette fiche part d'une leçon photographiée : commence par node outils/taleem.mjs lecon ${d.lecon_id} travail/${d.id} ` +
       `et suis la partie « Leçon » du skill (${d.type === 'memo' ? 'mémo : corrige d’abord ses réponses s’il y en a de nouvelles' : d.type === 'cours' ? 'fiche de cours de cette leçon, avec ses mots' : 'contrôle de leçon'}). `
@@ -435,8 +450,11 @@ export async function traiterDemande(d) {
   const resultat = await claude(
     `Traite la demande Taleem ${d.id} en suivant .claude/skills/taleem-fiche/SKILL.md. ` +
     `Élève ${d.eleve_id} (${d.prenom}, ${d.classe}${d.filiere ? ` ${d.filiere}` : ''}${d.niveau === 'difficulte' ? ', en difficulté : ressources de soutien' : d.niveau === 'avance' ? ', à l’aise : approfondissement' : ''}). ` +
-    `Type : ${d.type}. Matière : ${d.matiere}. ` +
-    `${d.lecon_id ? 'Leçon' : 'Notion'} : ${d.notion || (d.lecon_id ? 'voir les photos' : 'à choisir d’après son suivi')}. ` +
+    (d.type === 'decouverte'
+      ? `Type : decouverte (partie « La fiche Découverte » du skill). La vidéo est dans ${dossier}/video.txt (ce qui y est dit, avec les minutages) : lis-la en entier d'abord. ` +
+        `Domaine à faire découvrir : ${d.notion || 'celui de la vidéo'}. `
+      : `Type : ${d.type}. Matière : ${d.matiere}. ` +
+        `${d.lecon_id ? 'Leçon' : 'Notion'} : ${d.notion || (d.lecon_id ? 'voir les photos' : 'à choisir d’après son suivi')}. `) +
     (d.type === 'jeu' && !d.notion ? `Mini-jeu sans notion donnée : suis la partie « Le mini-jeu de fin de séance » du skill (annee.txt). Forme imposée : ${formeImposee(contexte)} (latex/jeux.md). ` : '') +
     `Précisions du bénévole (${d.par}) : ${d.consignes || 'aucune'}. ` + lecon +
     (d.duree_min ? `Durée voulue : ${d.duree_min} minutes, la fiche doit l'occuper ce temps-là (partie « Une durée demandée » du skill, publier avec --duree ${d.duree_min}). ` : '') +

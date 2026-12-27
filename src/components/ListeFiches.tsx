@@ -1,4 +1,4 @@
-import { FileText, Printer, Check, Archive, BookOpen } from 'lucide-react'
+import { FileText, Printer, Check, Archive, BookOpen, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button, Chip, Vide } from './ui'
 import { ClasseChip, MatiereChip } from './Teintes'
@@ -23,7 +23,7 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide,
       {fiches.map(f => (
         <li key={f.id} className="apparait py-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' ? 'now' : f.type === 'memo' ? 'succes' : f.type === 'controle' || f.type === 'cours' ? 'attention' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
+            <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' || f.type === 'decouverte' ? 'now' : f.type === 'memo' ? 'succes' : f.type === 'controle' || f.type === 'cours' ? 'attention' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
             <MatiereChip matiere={f.matiere} />
             {!!f.duree_min && <Chip tone="neutre">{dureeLisible(f.duree_min)}</Chip>}
             {f.type === 'cours' && f.statut !== 'faite' && f.statut !== 'archivee' && <Chip tone="neutre">À donner à l’élève</Chip>}
@@ -45,6 +45,12 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide,
               className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-body-sm font-semibold text-on-accent no-underline transition-colors duration-court hover:bg-accent/90">
               <Printer size={16} aria-hidden /> Imprimer
             </a>
+            {f.video_url && (
+              <a href={f.video_url} target="_blank" rel="noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg border border-line/20 px-4 text-body-sm font-semibold text-ink no-underline transition-colors duration-court hover:border-line/50">
+                <Play size={16} aria-hidden /> Voir la vidéo
+              </a>
+            )}
             {!f.a_corrige && f.type !== 'cours' && Date.now() - Date.parse(f.cree_le) < 20 * 60e3 && (
               <span className="inline-flex min-h-[44px] items-center gap-2 px-2 text-body-sm text-muted motion-safe:animate-pulse">
                 <FileText size={16} aria-hidden /> Corrigé en préparation…
@@ -79,7 +85,7 @@ function Sources({ f }: { f: Fiche }) {
         {sources.map((s, i) => (
           <li key={i} className="text-body-sm">
             {s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="font-medium text-accent">{s.titre}</a> : <span className="font-medium text-ink">{s.titre}</span>}
-            {(s.pages || s.exercices) && <span className="text-muted">{s.pages && ` · p. ${s.pages}`}{s.exercices && ` · ${s.exercices}`}</span>}
+            {(s.pages || s.exercices) && <span className="text-muted">{s.pages && ` · ${s.id === 'video' ? '' : 'p. '}${s.pages}`}{s.exercices && ` · ${s.exercices}`}</span>}
           </li>
         ))}
       </ul>

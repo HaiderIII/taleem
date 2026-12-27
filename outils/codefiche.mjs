@@ -12,7 +12,7 @@ export const ALPHABET_CODE = 'ACDEFHJKMNPRTUVWXY3479'  // le même que shared/co
 export const nouveauCode = () => Array.from({ length: 5 }, () => ALPHABET_CODE[randomInt(ALPHABET_CODE.length)]).join('')
 
 /** Les fiches qu'on rapporte pour les photographier ; les autres restent chez l'élève. */
-export const TYPES_A_CODE = ['exercices', 'jeu', 'quiz', 'evaluation', 'melange', 'controle']
+export const TYPES_A_CODE = ['exercices', 'jeu', 'quiz', 'evaluation', 'melange', 'decouverte', 'controle']
 
 const MM = 72 / 25.4
 

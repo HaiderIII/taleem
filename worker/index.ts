@@ -15,6 +15,7 @@ import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
   PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, dateSaisie, derniereSeance, ecrireCreneaux, estCreneau, lireCreneaux, estDate, estImage, estFiliere, estMatiere, estJourDeSeance, joursEntre, lireDuree,
 } from '../shared/scolaire'
+import { idVideo, lienVideo } from '../shared/video'
 import { lireCode } from '../shared/code'
 import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
 import { routeDuMac } from './mac'
@@ -450,12 +451,12 @@ const avecEnonces = (t: Record<string, unknown>) => ({ ...t, enonces: JSON.parse
  * passent avant elle, celle que le Mac fabrique comprise) pour la barre de progression.
  */
 const DEMANDE_COLS = `d.id, d.eleve_id, d.type, d.matiere, d.notion, d.consignes, d.urgent, d.duree_min, d.par, d.statut, d.erreur,
-  d.fiche_id, d.lecon_id, d.etape, d.progres, d.cree_le, d.prise_le, d.faite_le,
+  d.fiche_id, d.lecon_id, d.video_url, d.etape, d.progres, d.cree_le, d.prise_le, d.faite_le,
   CASE WHEN d.statut = 'en_attente' THEN
     (SELECT COUNT(*) FROM demandes x WHERE x.statut = 'en_cours'
        OR (x.statut = 'en_attente' AND (x.urgent > d.urgent OR (x.urgent = d.urgent AND x.cree_le < d.cree_le))))
   END AS avant`
-const FICHE_COLS = `f.id, f.code, f.eleve_id, f.type, f.matiere, f.notion, f.titre, f.resume, f.statut, f.demande_id, f.lecon_id, f.sources, f.duree_min,
+const FICHE_COLS = `f.id, f.code, f.eleve_id, f.type, f.matiere, f.notion, f.titre, f.resume, f.statut, f.demande_id, f.lecon_id, f.video_url, f.sources, f.duree_min,
   f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige`
 
 async function dossier(db: D1Database, id: string) {
@@ -797,7 +798,7 @@ app.get('/fiches', async c => {
   if (eleve) { conds.push('f.eleve_id = ?'); vals.push(eleve) }
   const { results } = await c.env.DB.prepare(`
     SELECT f.id, f.eleve_id, e.prenom, e.initiale, e.classe, e.filiere, f.type, f.matiere, f.notion, f.titre, f.resume,
-      f.statut, f.lecon_id, f.sources, f.duree_min, f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige
+      f.statut, f.lecon_id, f.video_url, f.sources, f.duree_min, f.cree_le, f.imprimee_le, f.imprimee_par, f.corrige IS NOT NULL AS a_corrige
     FROM fiches f JOIN eleves e ON e.id = f.eleve_id
     ${conds.length ? 'WHERE ' + conds.join(' AND ') : ''}
     ORDER BY f.cree_le DESC LIMIT 200`).bind(...vals).all()
@@ -1298,6 +1299,9 @@ app.post('/demandes', async c => {
   // Bac ou brevet blanc : de vrais sujets d'examen, donc en 3e (brevet), 1re (épreuves anticipées) ou terminale.
   if (b.type === 'bac_blanc' && !['3e', '1re', 'Tle'].includes(e.classe))
     return refus(c, 400, 'Un examen blanc se fait en 3e (brevet), en 1re ou en terminale (bac).')
+  // Découverte : la fiche part d'une vidéo ; sa matière, c'est Claude qui la dit en publiant.
+  const video = b.type === 'decouverte' ? idVideo(b.video_url) : null
+  if (b.type === 'decouverte' && !video) return refus(c, 400, 'Colle le lien d’une vidéo YouTube.')
   const id = nouvelId()
   if (b.duree_min != null && lireDuree(b.duree_min) === null) return refus(c, 400, `Durée : entre ${DUREE_MIN} et ${DUREE_MAX} minutes.`)
   // Une fiche de cours par chapitre : si la même attend déjà, on ne la demande pas deux fois.
@@ -1306,9 +1310,9 @@ app.post('/demandes', async c => {
       AND lower(trim(notion)) = lower(trim(?)) AND statut IN ('en_attente', 'en_cours')`).bind(b.eleve_id, b.matiere, texte(b.notion, 200)).first<{ id: string }>()
     if (deja) return c.json({ id: deja.id, deja: true })
   }
-  await c.env.DB.prepare(`INSERT INTO demandes (id, eleve_id, type, matiere, notion, consignes, urgent, duree_min, par, cree_le)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
-    id, b.eleve_id, b.type, b.matiere, texte(b.notion, 200), texte(b.consignes, 2000), b.urgent ? 1 : 0, lireDuree(b.duree_min), c.get('qui'), maintenant(),
+  await c.env.DB.prepare(`INSERT INTO demandes (id, eleve_id, type, matiere, notion, consignes, urgent, duree_min, par, cree_le, video_url)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    id, b.eleve_id, b.type, b.matiere, texte(b.notion, 200), texte(b.consignes, 2000), b.urgent ? 1 : 0, lireDuree(b.duree_min), c.get('qui'), maintenant(), video && lienVideo(video),
   ).run()
   return c.json({ id }, 201)
 })
@@ -1605,6 +1609,8 @@ function lireSources(v: unknown): string | null | false {
     const o = (s ?? {}) as Record<string, unknown>
     const url = texte(o.url, 500)
     return {
+      // L'identifiant dans la bibliothèque : sans lui, deja-fait.txt ne sait pas quels exercices sont pris.
+      ...(texte(o.id, 100) ? { id: texte(o.id, 100) } : {}),
       titre: texte(o.titre, 200), url: /^https?:\/\//.test(url) ? url : '',
       pages: texte(o.pages, 60), exercices: texte(o.exercices, 300),
       format: texte(o.format, 80), contexte: texte(o.contexte, 80),
@@ -1623,9 +1629,10 @@ app.post('/agent/fiches', async c => {
   if (!(enonce instanceof File) || enonce.size > PDF_MAX_OCTETS) return refus(c, 400, 'PDF de l’énoncé manquant ou trop lourd.')
   if (corrige instanceof File && corrige.size > PDF_MAX_OCTETS) return refus(c, 413, 'PDF du corrigé trop lourd.')
   const id = nouvelId(), demandeId = champ('demande_id') || null
-  const lecon = champ('lecon_id') || (demandeId
-    ? (await c.env.DB.prepare('SELECT lecon_id FROM demandes WHERE id = ?').bind(demandeId).first<{ lecon_id: string | null }>())?.lecon_id ?? null
-    : null)
+  const demande = demandeId
+    ? await c.env.DB.prepare('SELECT lecon_id, video_url FROM demandes WHERE id = ?').bind(demandeId).first<{ lecon_id: string | null; video_url: string | null }>()
+    : null
+  const lecon = champ('lecon_id') || demande?.lecon_id
   const sources = lireSources(f.get('sources'))
   if (sources === false) return refus(c, 400, 'sources : JSON attendu, [{ "titre", "url", "pages", "exercices" }].')
   const avecCorrige = corrige instanceof File, cree = maintenant()
@@ -1633,11 +1640,12 @@ app.post('/agent/fiches', async c => {
   const code = f.get('code') ? lireCode(f.get('code')) : null
   if (f.get('code') && !code) return refus(c, 400, 'Code de fiche invalide.')
   if (code && await c.env.DB.prepare('SELECT 1 FROM fiches WHERE code = ?').bind(code).first()) return refus(c, 409, 'Code déjà pris.')
-  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, code, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, sources, duree_min, cree_le, corrige_le)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+  const stmts = [c.env.DB.prepare(`INSERT INTO fiches (id, code, eleve_id, type, matiere, notion, titre, resume, enonce, corrige, tex, demande_id, lecon_id, sources, duree_min, cree_le, corrige_le, video_url)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
     id, code, eleveId, type, matiere, champ('notion', 200), champ('titre', 200), champ('resume', 1000),
     await enonce.arrayBuffer(), avecCorrige ? await corrige.arrayBuffer() : null,
     texte(f.get('tex'), 200_000), demandeId, lecon || null, sources, lireDuree(champ('duree_min')), cree, avecCorrige ? cree : null,
+    type === 'decouverte' ? demande?.video_url ?? null : null,
   )]
   if (demandeId) {
     stmts.push(c.env.DB.prepare("UPDATE demandes SET statut = 'faite', faite_le = ?, fiche_id = ?, erreur = NULL, etape = NULL, progres = 100 WHERE id = ?")

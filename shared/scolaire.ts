@@ -143,6 +143,7 @@ export const TYPES_FICHE = {
   evaluation: { label: 'Évaluation', aide: 'Un contrôle comme en classe sur une notion : des questions de cours, de vrais exercices de contrôle, et un exercice type examen (brevet ou bac) pour finir.' },
   bac_blanc:  { label: 'Bac ou brevet blanc', aide: 'De vrais sujets d’examen (Métropole, Polynésie, Asie, Centres étrangers dont l’Afrique, Amériques…) sur le thème choisi, en temps limité : le brevet en 3e, les épreuves de 1re et de terminale au lycée. La source de chaque exercice est écrite sur la fiche.' },
   melange:    { label: 'Mélange',    aide: 'Quand les devoirs sont finis : un peu de tout à son niveau (calcul, français, histoire, sciences, énigmes), pour le plaisir.' },
+  decouverte: { label: 'Découverte', aide: 'Pour faire découvrir un domaine à partir d’une vidéo YouTube (EGO, par exemple) : l’élève regarde les passages choisis par Claude, puis fait des mini-exercices dessus. Colle le lien de la vidéo.' },
   cours:      { label: 'Cours et méthodes', aide: 'À donner à l’élève pour réviser à la maison : en rouge la leçon à savoir par cœur, en vert les méthodes pour réussir les exercices. Une fiche par chapitre.' },
   // Ces deux-là partent d'une leçon photographiée (page Leçon), pas du formulaire.
   // (Le cours peut aussi partir d'une leçon : il en reprend alors les mots.)
@@ -159,6 +160,7 @@ export const TYPES_FORMULAIRE = (Object.keys(TYPES_FICHE) as TypeFiche[]).filter
  */
 export const ETAPES = {
   dossier:  { label: 'Claude lit le dossier de l’élève', progres: 10 },
+  video:    { label: 'Claude lit ce qui est dit dans la vidéo', progres: 18 },
   lecon:    { label: 'Claude lit la leçon',              progres: 22 },
   sources:  { label: 'Claude choisit les exercices dans la bibliothèque', progres: 26 },
   copie:    { label: 'Claude corrige ses réponses',      progres: 30 },

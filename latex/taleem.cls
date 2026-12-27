@@ -177,6 +177,18 @@
     \fill[fort] ([yshift=-3pt]r.north west) rectangle ([xshift=3pt, yshift=3pt]r.south west);
   \end{tikzpicture}\par\medskip}
 
+% Fiche Découverte : \minute{2:10} (sans l'espace français avant « : », jamais coupé), et
+% l'encadré de la vidéo, \regarde{Titre}{Chaîne}{youtu.be/…}{les passages}.
+\newcommand{\minute}[1]{\mbox{\XeTeXinterchartokenstate=0 #1}}
+\newcommand{\regarde}[4]{%
+  \par\noindent\begin{tikzpicture}
+    \node[fill=pale, rounded corners=4pt, inner xsep=10pt, inner ysep=7pt, text width=\linewidth-20pt, anchor=north west] (r) at (0,0)
+      {{\bfseries\color{fort}Regarde d'abord} «~#1~», de la chaîne #2\\[2pt]
+       {\bfseries Passages :} #4\\[2pt]
+       {\bfseries Lien :} \mbox{#3}};
+    \fill[fort] ([yshift=-3pt]r.north west) rectangle ([xshift=3pt, yshift=3pt]r.south west);
+  \end{tikzpicture}\par\medskip}
+
 % Un encadré « À retenir » (mémo) et un « Astuce » (moyen de retenir), mêmes couleurs.
 \newcommand{\retenir}[1]{%
   \par\noindent\begin{tikzpicture}

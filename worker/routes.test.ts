@@ -245,6 +245,26 @@ describe('bac blanc', () => {
   })
 })
 
+describe('fiche Découverte', () => {
+  it('part d’un lien YouTube, que la fiche garde ; les ressources gardent leur identifiant', async () => {
+    const cookie = await connexion(), id = await eleve(cookie)
+    const demander = (corps: object) => appel('POST', '/demandes', { cookie, corps: { eleve_id: id, type: 'decouverte', matiere: 'plusieurs', ...corps } })
+    expect((await demander({})).status).toBe(400)
+    expect((await demander({ video_url: 'https://vimeo.com/123' })).status).toBe(400)
+    const d = await demander({ video_url: 'https://youtu.be/eMn43As24Bo?si=suivi' })
+    expect(d.status).toBe(201)
+    const lien = 'https://www.youtube.com/watch?v=eMn43As24Bo'
+    expect((await appel('GET', '/agent/travail?reserve=0', { jeton: 'jeton-mac' })).json.demandes[0].video_url).toBe(lien)
+    const fd = new FormData()
+    for (const [k, v] of Object.entries({ eleve_id: id, type: 'decouverte', matiere: 'maths', titre: 'Le Jeu de la vie', demande_id: d.json.id, sources: JSON.stringify([{ id: 'video', titre: 'Vidéo', url: lien, pages: '0:00 à 5:00' }]) })) fd.set(k, v)
+    fd.set('enonce', new File(['%PDF'], 'e.pdf', { type: 'application/pdf' }))
+    expect((await worker.fetch(new Request('https://taleem.test/api/agent/fiches', { method: 'POST', headers: { authorization: 'Bearer jeton-mac' }, body: fd }), env, ctx)).status).toBe(201)
+    const f = (await appel('GET', '/fiches', { cookie })).json[0]
+    expect(f.video_url).toBe(lien)
+    expect(JSON.parse(f.sources)[0].id).toBe('video')
+  })
+})
+
 describe('le bon sens', () => {
   it('planche à son niveau, la même toute la journée', async () => {
     const cookie = await connexion(), id = await eleve(cookie)
