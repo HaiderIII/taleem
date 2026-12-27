@@ -15,7 +15,7 @@ import {
   CLASSES, COULEURS, ETAPES, ETATS_NOTION, ORIGINES, PRESENCES, STATUTS_FICHE, TYPES_FICHE,
   PDF_MAX_OCTETS, PHOTO_MAX_OCTETS, POULS_MAX_MS, NIVEAUX_ELEVE, DUREE_MIN, DUREE_MAX, aujourdhui, cycle, dateSaisie, derniereSeance, ecrireCreneaux, estCreneau, lireCreneaux, estDate, estImage, estFiliere, estMatiere, estJourDeSeance, joursEntre, lireDuree,
 } from '../shared/scolaire'
-import { idVideo, lienVideo, lireEpisode } from '../shared/video'
+import { idVideo, lienVideo, lireEpisode, lireVideoIndexee, pourChercher, rangClasse } from '../shared/video'
 import { lireCode } from '../shared/code'
 import { avatarHasard, ecrireAvatar, lireAvatar } from '../shared/avatars'
 import { routeDuMac } from './mac'
@@ -1277,6 +1277,64 @@ app.put('/agent/quiz/images', async c => {
   return c.json({ ok: true, n: stmts.length })
 })
 const db = (c: Context<{ Bindings: Env; Variables: Vars }>) => c.env.DB
+
+// ── La bibliothèque de vidéos (fiches Découverte) ────────────────────────────
+
+const VIDEO_COLS = 'id, titre, chaine, duree_s, sujet, nb, rang_min'
+
+/** Chercher une vidéo : mots, chaîne, matière, au plus la classe de l'élève (`rang`). `ids` : celles-là seulement. */
+app.get('/videos', async c => {
+  const db = c.env.DB
+  const ids = (c.req.query('ids') ?? '').split(',').filter(x => /^[\w-]{11}$/.test(x)).slice(0, 10)
+  if (ids.length) {
+    const { results } = await db.prepare(`SELECT ${VIDEO_COLS} FROM videos WHERE nb > 0 AND id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()
+    return c.json({ videos: results, total: results.length, chaines: [] })
+  }
+  const conds = ['nb > 0'], vals: (string | number)[] = []
+  const chaine = c.req.query('chaine'), matiere = c.req.query('matiere'), rang = Number(c.req.query('rang') ?? NaN)
+  if (chaine) { conds.push('chaine = ?'); vals.push(chaine) }
+  if (estMatiere(matiere)) { conds.push("matieres LIKE '%,' || ? || ',%'"); vals.push(matiere) }
+  if (Number.isInteger(rang) && rang >= 0) { conds.push('rang_min <= ?'); vals.push(rang) }
+  for (const m of pourChercher(texte(c.req.query('q'), 100)).split(' ').filter(Boolean).slice(0, 6)) { conds.push('instr(recherche, ?) > 0'); vals.push(m) }
+  const ou = conds.join(' AND ')
+  const [videos, total, chaines] = await db.batch([
+    db.prepare(`SELECT ${VIDEO_COLS} FROM videos WHERE ${ou} ORDER BY publiee_le DESC, titre LIMIT 30`).bind(...vals),
+    db.prepare(`SELECT COUNT(*) AS n FROM videos WHERE ${ou}`).bind(...vals),
+    db.prepare('SELECT chaine, COUNT(*) AS n FROM videos WHERE nb > 0 GROUP BY chaine ORDER BY chaine'),
+  ])
+  return c.json({ videos: videos.results, total: (total.results[0] as { n: number }).n, chaines: chaines.results })
+})
+
+async function uneVideo(db: D1Database, id: string) {
+  const v = await db.prepare('SELECT id, titre, chaine, duree_s, sujet, episodes FROM videos WHERE id = ? AND nb > 0').bind(id).first<Record<string, unknown>>()
+  return v ? { ...v, episodes: JSON.parse(String(v.episodes)) } : null
+}
+app.get('/videos/:id', async c => {
+  const v = await uneVideo(c.env.DB, c.req.param('id'))
+  return v ? c.json(v) : refus(c, 404, 'Vidéo introuvable.')
+})
+app.get('/agent/videos/:id', async c => {
+  const v = await uneVideo(c.env.DB, c.req.param('id'))
+  return v ? c.json(v) : refus(c, 404, 'Vidéo introuvable.')
+})
+/** Les vidéos déjà lues, écartées comprises : le Mac ne les refait pas. */
+app.get('/agent/videos', async c => {
+  const { results } = await c.env.DB.prepare('SELECT id, nb FROM videos').all()
+  return c.json(results)
+})
+app.put('/agent/videos', async c => {
+  const b = await corpsJson(c)
+  const v = lireVideoIndexee(b)
+  if (!v) return refus(c, 400, 'Vidéo ou épisode invalide.')
+  const e = v.episodes, rangs = e.map(x => rangClasse(x.classe))
+  const recherche = pourChercher([v.titre, v.chaine, v.sujet, ...e.flatMap(x => [x.titre, x.question, x.idee, x.voir, x.domaine])].join(' '))
+  await c.env.DB.prepare(`INSERT OR REPLACE INTO videos (id, chaine, titre, duree_s, sujet, episodes, nb, rang_min, matieres, recherche, publiee_le, indexee_le)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(
+    v.id, v.chaine, v.titre, v.duree_s, v.sujet, JSON.stringify(e), e.length, e.length ? Math.min(...rangs) : 0,
+    `,${[...new Set(e.map(x => x.matiere))].join(',')},`, recherche, v.publiee_le, maintenant(),
+  ).run()
+  return c.json({ ok: true, episodes: e.length })
+})
 
 // ── Demandes ─────────────────────────────────────────────────────────────────
 

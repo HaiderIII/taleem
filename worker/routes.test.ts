@@ -294,6 +294,39 @@ describe('fiche Découverte', () => {
   })
 })
 
+describe('la bibliothèque de vidéos', () => {
+  const ep = (plus = {}) => ({ titre: 'Un trou noir', question: 'Où va la lumière ?', idee: 'Elle ne ressort pas.', voir: 'La gravité courbe sa route.', domaine: 'Physique : astrophysique', matiere: 'physique', de: 10, a: 200, classe: '3e', attention: '', ...plus })
+  const video = (id: string, plus = {}) => ({ id, titre: 'L’espace étrange', chaine: 'EGO', duree_s: 600, sujet: 'Les trous noirs.', publiee_le: '2025-01-02', episodes: [ep()], ...plus })
+  const deposer = (v: object) => appel('PUT', '/agent/videos', { jeton: 'jeton-mac', corps: v })
+
+  it('se cherche par mot sans accent, chaîne, matière et niveau', async () => {
+    const cookie = await connexion()
+    expect((await deposer(video('aaaaaaaaaa1'))).status).toBe(200)
+    expect((await deposer(video('aaaaaaaaaa2', { titre: 'Les fourmis', chaine: 'Fouloscopie', sujet: 'Marcher en file.', episodes: [ep({ classe: '6e', matiere: 'svt', titre: 'File', question: 'Qui guide ?' })] }))).status).toBe(200)
+    expect((await deposer(video('aaaaaaaaaa3', { titre: 'Bande-annonce', episodes: [] }))).status).toBe(200) // écartée
+    const chercher = async (q: string) => (await appel('GET', `/videos?${q}`, { cookie })).json
+    const ids = async (q: string) => (await chercher(q)).videos.map((v: any) => v.id).sort()
+    expect(await ids('')).toEqual(['aaaaaaaaaa1', 'aaaaaaaaaa2'])
+    expect((await chercher('')).chaines).toEqual([{ chaine: 'EGO', n: 1 }, { chaine: 'Fouloscopie', n: 1 }])
+    expect(await ids('q=ESPACE%20etrange')).toEqual(['aaaaaaaaaa1'])
+    expect(await ids('q=%25')).toEqual([])
+    expect(await ids('chaine=Fouloscopie')).toEqual(['aaaaaaaaaa2'])
+    expect(await ids('matiere=physique')).toEqual(['aaaaaaaaaa1'])
+    expect(await ids('rang=5')).toEqual(['aaaaaaaaaa2']) // une 6e
+    expect(await ids('ids=aaaaaaaaaa1,aaaaaaaaaa3')).toEqual(['aaaaaaaaaa1'])
+    expect((await appel('GET', '/videos/aaaaaaaaaa1', { cookie })).json.episodes[0]).toMatchObject({ n: 1, de: 10, classe: '3e' })
+    expect((await appel('GET', '/videos/aaaaaaaaaa3', { cookie })).status).toBe(404)
+    expect((await appel('GET', '/agent/videos', { jeton: 'jeton-mac' })).json).toHaveLength(3)
+  })
+  it('refuse un épisode impossible, et un envoi qui ne vient pas du Mac', async () => {
+    expect((await deposer(video('aaaaaaaaaa1', { episodes: [ep({ a: 5 })] }))).status).toBe(400)
+    expect((await deposer(video('aaaaaaaaaa1', { episodes: [ep({ classe: 'sixième' })] }))).status).toBe(400)
+    expect((await deposer(video('court'))).status).toBe(400)
+    expect((await appel('PUT', '/agent/videos', { cookie: await connexion(), corps: video('aaaaaaaaaa1') })).status).toBe(403)
+    expect((await appel('GET', '/videos')).status).toBe(401)
+  })
+})
+
 describe('le bon sens', () => {
   it('planche à son niveau, la même toute la journée', async () => {
     const cookie = await connexion(), id = await eleve(cookie)
