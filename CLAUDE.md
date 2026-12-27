@@ -77,6 +77,8 @@ cookie signé (`shared/session.ts`).
   `cours-ses-2de.tex`. Une fiche de cours sert à toute la classe : le veilleur reprend sans Claude celle d'un
   autre élève (même classe, filière, chapitre et besoin : `jumelle`), sinon Claude part de
   `cours-autres.txt`.
+- Dessins : `latex/taleem.cls` garde une trentaine de dessins prêts (`\pic {perso=pense}`, planète, atome, robot…), `\scene`,
+  `\bulle` et `\adessiner` ; planche `latex/exemples/dessins.tex` (à tenir à jour pour tout dessin ajouté).
 - Histoire : toute fiche sauf `bac_blanc` raconte une petite histoire dans des cadres `\histoire{…}` (`latex/taleem.cls`,
   skill « 1 septies »), séparée des consignes : les exercices se comprennent sans elle.
 - Fiche Découverte (`decouverte`) : le bénévole colle un lien YouTube (`shared/video.ts`, `video_url` sur la demande
