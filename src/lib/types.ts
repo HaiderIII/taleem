@@ -53,6 +53,8 @@ export interface Demande {
   type: TypeFiche; matiere: Matiere; notion: string; consignes: string; urgent: number; duree_min?: number | null; par: string
   statut: StatutDemande; erreur: string | null; fiche_id: string | null; cree_le: string
   lecon_id?: string | null; video_url?: string | null
+  /** Découverte : la vidéo semble trop difficile (avis de Claude) ; `confirme` : le bénévole la veut quand même. */
+  avis?: string | null; confirme?: number
   /** Avancement : l'étape en cours et le pourcentage (0 à 100). */
   etape?: Etape | null; progres?: number; prise_le?: string | null; faite_le?: string | null
   /** En attente : combien de fiches passent avant celle-ci. */

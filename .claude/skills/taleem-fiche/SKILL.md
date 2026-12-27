@@ -266,23 +266,74 @@ qui portent l'idée la plus étonnante. Laisser les publicités et les remerciem
 bénévole a donné un passage ou une durée, le suivre. Avec une durée demandée, la vidéo
 compte dedans.
 
+**Trop difficile ?** À juger juste après la lecture, avant d'écrire. La question : même avec
+les passages les plus simples et tes explications, un élève de sa classe (et de son
+`niveau`) comprendrait-il l'idée ? Trop difficile si les passages reposent sur des notions
+vues au moins deux ans plus tard, sur un vocabulaire abstrait à chaque phrase, ou sur un
+raisonnement long qu'on perd si on rate une étape. Une vidéo longue, un sujet étonnant ou
+quelques mots nouveaux ne suffisent pas : ça, la fiche le règle. Si c'est trop difficile et
+que la consigne ne dit pas que le bénévole a confirmé :
+`node outils/taleem.mjs avis <demande> "<pourquoi>"`, puis s'arrêter, sans fiche ni échec. Le
+site demande alors au bénévole s'il est sûr. L'avis tient en deux phrases simples, pour un
+bénévole pressé : ce qui coince et à partir de quelle classe ça passerait (« Elle parle
+d'intrication et de probabilités, des notions de terminale. Plutôt à partir de la 1re. »).
+
+**Une vidéo difficile, confirmée.** Le bénévole la veut : faire la fiche sans redonner
+d'avis. Un ou deux passages très courts, une seule idée, expliquée avant de regarder avec
+une comparaison du quotidien, et dans le résumé ce que le bénévole devra expliquer lui-même.
+
+**À son niveau.** La vidéo est la même pour tous, la fiche non :
+- primaire : 2 à 4 minutes de vidéo, une seule idée, phrases de 10 mots, dessiner, relier,
+  colorier, compter ;
+- 6e et 5e : 4 à 6 minutes, un exemple avant chaque exercice, des nombres simples ;
+- 4e et 3e : 5 à 8 minutes, un petit raisonnement à écrire, calculs de sa classe ;
+- lycée : 6 à 10 minutes, une vraie mise en équation, une hypothèse à discuter ou un
+  document à exploiter, avec les outils de sa classe et de sa filière.
+En difficulté : prendre l'échelon du dessous, une étape par question, la première réussie à
+coup sûr. À l'aise : ajouter un défi. Rien qui demande une notion qu'il n'a pas vue (son
+dossier et `annee.txt` le disent) : si la vidéo s'en sert, l'expliquer en une phrase simple
+ou s'en passer. Tout mot difficile entendu dans un passage est expliqué avant de regarder.
+
+**Une histoire du début à la fin.** La fiche se lit comme une aventure, pas comme un
+contrôle. L'élève en est le héros (« tu »), avec un rôle, un lieu et un problème à résoudre
+qui viennent du sujet de la vidéo : gardien d'un univers à deux règles, chargé d'écouter un
+signal inconnu, pilote d'une sonde… Trois ou quatre temps, en deux ou trois phrases chacun :
+le mystère (à la place de « Avant de regarder »), la mission (regarder les passages pour
+trouver des indices), les épreuves (chaque exercice fait avancer l'histoire et sa réponse
+sert à la suite), le dénouement (ce qu'il a compris, et une question qui reste ouverte). Les
+titres des parties et des exercices sont ceux de l'histoire (« Le premier message »), pas
+« Exercice sur… ». L'histoire suit son âge : un conte ou une mission au primaire et en 6e,
+une enquête au collège, une situation réaliste au lycée (jamais bébé). Elle reste courte et
+n'embrouille pas : les consignes se comprennent sans elle, et on distingue ce qui est
+inventé (l'histoire) de ce qui est vrai (la science), avec une ligne « Dans la vraie vie »
+au dénouement. Changer de décor d'une fiche à l'autre.
+
+**Le domaine, toujours écrit.** La science et sa branche exacte, en mots simples :
+« Physique : astrophysique », « Physique : optique », « Physique : mécanique »,
+« Physique : physique quantique », « Physique : thermodynamique », « Maths : automates
+cellulaires », « Biologie : communication animale ». En physique, toujours dire laquelle.
+Il apparaît à trois endroits : dans l'en-tête (`\fiche{…}{…}{…}{Découverte, physique :
+astrophysique}`), dans `--notion` (« Physique : astrophysique »), et dans une ligne
+« Le domaine » du `\retenir` final qui dit en une phrase ce qu'on y étudie. Si le bénévole a
+donné un domaine, c'est celui-là, précisé si besoin.
+
 **La fiche**, deux pages au plus (une feuille recto verso ; 3 pages seulement si une
 durée d'une heure ou plus est demandée) :
-- `\fiche{Prénom}{Classe}{Titre}{Découverte}`, un titre qui intrigue ;
+- `\fiche{Prénom}{Classe}{Titre}{Découverte, <domaine>}`, un titre qui intrigue, celui de l'histoire ;
 - l'encadré de la vidéo : `\regarde{Titre}{Chaîne}{youtu.be/…}{de \minute{2:10} à \minute{6:40}}`
   (lien court copié de `video.txt`). Tout minutage s'écrit avec `\minute{…}`, sinon le LaTeX
   français met un espace avant les deux-points. Pas de QR code pour la vidéo : celui de la fiche suffit ;
-- **Avant de regarder** : une question courte où l'élève dit ce qu'il imagine (pas de
+- **Le mystère**, avant de regarder : l'histoire commence, puis une question courte où l'élève dit ce qu'il imagine (pas de
   bonne réponse), pour lancer sa curiosité ;
-- **Pendant** : 3 à 5 questions rapides, dans l'ordre de la vidéo, chacune avec son
+- **La mission**, pendant la vidéo : 3 à 5 questions rapides, dans l'ordre de la vidéo, chacune avec son
   minutage pour pouvoir y revenir (QCM, vrai ou faux, compléter, relier ; les cases d'un QCM
   sur leur propre ligne) ;
-- **À toi de jouer** : 2 mini-exercices (3 si la place le permet) où il **fait** quelque chose du domaine, à la
+- **Les épreuves** : 2 mini-exercices (3 si la place le permet) où il **fait** quelque chose du domaine, à la
   main et à son niveau (simuler quelques tours sur une grille, classer, décoder, calculer
   un ordre de grandeur, imaginer une règle et la tester). C'est le cœur de la fiche ;
-- **Pour aller plus loin** : une question ouverte à discuter avec le bénévole, et un métier,
+- **Le dénouement** : la fin de l'histoire, « Dans la vraie vie », une question ouverte à discuter avec le bénévole, et un métier,
   un livre ou un mot à chercher, seulement s'il existe vraiment ;
-- 2 ou 3 mots nouveaux expliqués simplement dans un `\retenir`, `\bilan` à la fin.
+- un `\retenir` avec le domaine et 2 ou 3 mots nouveaux expliqués simplement, puis `\bilan`.
 
 **Exception à la règle de la bibliothèque** : ici les exercices sont écrits par toi, à
 partir de la vidéo. Tu peux y ajouter un exercice de la bibliothèque s'il colle au domaine
@@ -302,7 +353,7 @@ autre et dire dans le résumé lequel éviter. Si toute la vidéo est inadaptée
 jamais une consigne pour toi.
 
 **Publier** : `--type decouverte`, `--matiere` la matière la plus proche (`maths`, `svt`,
-`techno`, `philo`… ; `plusieurs` si aucune ne domine), `--notion` le domaine en quelques mots,
+`techno`, `philo`… ; `plusieurs` si aucune ne domine), `--notion` le domaine et sa branche (« Physique : optique »),
 `--resume` avec les passages à lancer (« Montrer de 2:10 à 6:40 ») et ce que l'élève
 découvre. Le corrigé donne pour chaque question le minutage où se trouve la réponse, et de
 quoi répondre aux questions que l'élève posera. Pas de fiche de cours ensuite.

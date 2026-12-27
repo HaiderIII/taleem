@@ -25,6 +25,7 @@ export default function ListeFiches({ fiches, avecEleve = false, onChange, vide,
           <div className="flex flex-wrap items-center gap-2">
             <Chip tone={f.type === 'jeu' ? 'jeu' : f.type === 'melange' || f.type === 'decouverte' ? 'now' : f.type === 'memo' ? 'succes' : f.type === 'controle' || f.type === 'cours' ? 'attention' : 'accent'}>{TYPES_FICHE[f.type].label}</Chip>
             <MatiereChip matiere={f.matiere} />
+            {f.type === 'decouverte' && f.notion && <Chip tone="neutre">{f.notion}</Chip>}
             {!!f.duree_min && <Chip tone="neutre">{dureeLisible(f.duree_min)}</Chip>}
             {f.type === 'cours' && f.statut !== 'faite' && f.statut !== 'archivee' && <Chip tone="neutre">À donner à l’élève</Chip>}
             {f.statut !== 'reserve' && <Chip tone={f.statut === 'faite' ? 'succes' : 'neutre'}>{f.type === 'cours' && f.statut === 'faite' ? 'Donnée' : STATUTS_FICHE[f.statut]}</Chip>}

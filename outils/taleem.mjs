@@ -12,6 +12,7 @@
  *                                                          déjà faits (LaTeX) et les réponses de l'élève
  *   node outils/taleem.mjs prendre <demande>               marque la demande « en cours »
  *   node outils/taleem.mjs echec <demande> "<raison>"      marque la demande en échec
+ *   node outils/taleem.mjs avis <demande> "<pourquoi>"     Découverte : vidéo trop difficile, le bénévole doit confirmer
  *   node outils/taleem.mjs publier --eleve <id> --type exercices|jeu|quiz|evaluation|bac_blanc|melange|decouverte|cours|controle|memo --matiere <m>
  *        --titre "<titre>" [--notion "<n>"] [--resume "<r>"] --enonce <pdf> [--corrige <pdf>]
  *        [--tex <fichier.tex>] [--demande <id>] [--sources <sources.json>] [--duree <minutes>]
@@ -333,6 +334,8 @@ const commandes = {
   async prendre(o) { afficher(await appel(`/agent/demandes/${o._[0]}/prendre`, { method: 'POST' })) },
 
   async echec(o) { afficher(await appel(`/agent/demandes/${o._[0]}/echec`, json('POST', { erreur: o._.slice(1).join(' ') }))) },
+
+  async avis(o) { afficher(await appel(`/agent/demandes/${o._[0]}/avis`, json('POST', { avis: o._.slice(1).join(' ') }))) },
 
   async publier(o) {
     for (const k of ['eleve', 'type', 'matiere', 'titre', 'enonce']) if (!o[k]) throw new Error(`--${k} manquant`)

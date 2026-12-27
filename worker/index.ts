@@ -451,7 +451,7 @@ const avecEnonces = (t: Record<string, unknown>) => ({ ...t, enonces: JSON.parse
  * passent avant elle, celle que le Mac fabrique comprise) pour la barre de progression.
  */
 const DEMANDE_COLS = `d.id, d.eleve_id, d.type, d.matiere, d.notion, d.consignes, d.urgent, d.duree_min, d.par, d.statut, d.erreur,
-  d.fiche_id, d.lecon_id, d.video_url, d.etape, d.progres, d.cree_le, d.prise_le, d.faite_le,
+  d.fiche_id, d.lecon_id, d.video_url, d.avis, d.confirme, d.etape, d.progres, d.cree_le, d.prise_le, d.faite_le,
   CASE WHEN d.statut = 'en_attente' THEN
     (SELECT COUNT(*) FROM demandes x WHERE x.statut = 'en_cours'
        OR (x.statut = 'en_attente' AND (x.urgent > d.urgent OR (x.urgent = d.urgent AND x.cree_le < d.cree_le))))
@@ -1324,7 +1324,8 @@ app.post('/demandes/:id/annuler', async c => {
 })
 
 app.post('/demandes/:id/relancer', async c => {
-  await c.env.DB.prepare("UPDATE demandes SET statut = 'en_attente', erreur = NULL, prise_le = NULL, etape = NULL, progres = 0 WHERE id = ? AND statut IN ('erreur', 'annulee')")
+  await c.env.DB.prepare(`UPDATE demandes SET statut = 'en_attente', erreur = NULL, prise_le = NULL, etape = NULL, progres = 0,
+    confirme = CASE WHEN avis IS NOT NULL THEN 1 ELSE 0 END WHERE id = ? AND statut IN ('erreur', 'annulee')`)
     .bind(c.req.param('id')).run()
   return c.json({ ok: true })
 })
@@ -1518,6 +1519,18 @@ app.post('/agent/demandes/:id/echec', async c => {
   await c.env.DB.prepare("UPDATE demandes SET statut = 'erreur', erreur = ? WHERE id = ?")
     .bind(texte(b.erreur, 500) || 'Échec sans détail.', c.req.param('id')).run()
   return c.json({ ok: true })
+})
+
+/**
+ * Fiche Découverte : la vidéo semble trop difficile pour cet élève. La demande attend que le
+ * bénévole confirme (« Réessayer » la relance avec `confirme`) ; une fois confirmée, plus d'avis.
+ */
+app.post('/agent/demandes/:id/avis', async c => {
+  const avis = texte((await corpsJson(c)).avis, 500)
+  if (!avis) return refus(c, 400, 'avis attendu.')
+  const res = await c.env.DB.prepare(`UPDATE demandes SET statut = 'erreur', erreur = NULL, avis = ?, etape = NULL, progres = 0
+    WHERE id = ? AND type = 'decouverte' AND statut = 'en_cours' AND confirme = 0`).bind(avis, c.req.param('id')).run()
+  return res.meta.changes ? c.json({ ok: true }) : refus(c, 409, 'Le bénévole a déjà confirmé (ou la demande n’est plus en cours) : fais la fiche.')
 })
 
 /** L'étape où en est la fabrication (barre de progression du site). */
@@ -1733,7 +1746,7 @@ app.get('/stats', async c => {
   const [fiches, demandes, executions, total, premiere] = await db.batch([
     db.prepare(`SELECT f.type, f.matiere, f.statut, f.cree_le, f.imprimee_le, f.demande_id, f.eleve_id, e.prenom, e.initiale
       FROM fiches f JOIN eleves e ON e.id = f.eleve_id WHERE f.cree_le >= ?`).bind(fichesDepuis),
-    db.prepare('SELECT type, statut, cree_le, prise_le, faite_le FROM demandes WHERE cree_le >= ?').bind(depuis ?? ''),
+    db.prepare(`SELECT type, CASE WHEN statut = 'erreur' AND avis IS NOT NULL AND confirme = 0 THEN 'en_attente' ELSE statut END AS statut, cree_le, prise_le, faite_le FROM demandes WHERE cree_le >= ?`).bind(depuis ?? ''),
     db.prepare(`SELECT genre, type, matiere, modele, ok, quota, debut, duree_s, enonce_s, corrige_s, etapes, tours,
       jetons_entree, jetons_sortie, jetons_cache, cout_usd FROM executions WHERE debut >= ?`).bind(depuis ?? ''),
     db.prepare('SELECT COUNT(*) AS n FROM fiches'),

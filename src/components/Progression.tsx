@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { Check, RotateCcw, TriangleAlert } from 'lucide-react'
 import { Button, cx, erreurLisible } from './ui'
 import { api } from '../lib/api'
 import { useDonnees } from '../lib/useDonnees'
@@ -17,6 +17,9 @@ export function useRafraichir(actif: boolean, recharger: () => unknown, ms = 400
   }, [actif, recharger, ms])
 }
 
+/** Claude trouve la vidéo trop difficile : la fiche attend la réponse du bénévole. */
+export const aConfirmer = (d: Demande) => d.statut === 'erreur' && !!d.avis && !d.confirme
+
 export const estActive = (d: Demande) => d.statut === 'en_attente' || d.statut === 'en_cours'
 
 /**
@@ -27,6 +30,15 @@ export default function Progression({ d, onChange, compact = false }: { d: Deman
   const { donnees: etat, recharger } = useDonnees<Etat>(estActive(d) ? '/etat' : null)
   useRafraichir(estActive(d), recharger, 15_000)
 
+  if (aConfirmer(d)) {
+    return (
+      <div className="space-y-3 rounded-lg bg-now/20 px-4 py-3" role="status">
+        <p className="flex items-center gap-2 text-body font-semibold text-ink"><TriangleAlert size={18} aria-hidden className="shrink-0" /> Vidéo peut-être trop compliquée. Tu es sûr de ton choix ?</p>
+        <p className="text-body-sm text-ink">{d.avis}</p>
+        {onChange && <Button onClick={() => void api.post(`/demandes/${d.id}/relancer`).then(onChange)}><Check size={16} aria-hidden /> Oui, faire la fiche quand même</Button>}
+      </div>
+    )
+  }
   if (d.statut === 'erreur') {
     return (
       <div className="space-y-2" role="status">
