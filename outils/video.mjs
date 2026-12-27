@@ -95,7 +95,8 @@ export async function preparerVideo(url, dossier, { lire = ytDlp, charger = fetc
     texte = transcrire(await r.json())
   } catch (e) { throw new ErreurVideo(`Les sous-titres de la vidéo n’ont pas pu être lus (${e.message}). Réessaie dans quelques minutes.`) }
   if (texte.length < 300) throw new ErreurVideo('On n’entend presque pas parler dans cette vidéo : Claude n’a pas de quoi en tirer une fiche. Choisis-en une autre.')
-  const v = { id: 'video', titre: titrePropre(info.title ?? 'Vidéo'), chaine: String(info.channel ?? info.uploader ?? ''), url, duree_s: Math.round(info.duration ?? 0), langue: piste.langue }
+  const v = { id: 'video', titre: titrePropre(info.title ?? 'Vidéo'), chaine: String(info.channel ?? info.uploader ?? ''), url, duree_s: Math.round(info.duration ?? 0), langue: piste.langue,
+    publiee_le: String(info.upload_date ?? '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3') || null }
   const chapitres = (info.chapters ?? []).map(c => `- ${minutage(c.start_time)} ${c.title}`).join('\n')
   writeFileSync(join(dossier, 'video.json'), JSON.stringify(v, null, 2))
   writeFileSync(join(dossier, 'video.txt'), [

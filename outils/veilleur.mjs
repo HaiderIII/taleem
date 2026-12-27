@@ -30,7 +30,7 @@ import { appel, dejaFait, faitCetteAnnee } from './taleem.mjs'
 import { chercher, classeAvant } from './ressources.mjs'
 import { compiler } from './compiler.mjs'
 import { preparerVideo } from './video.mjs'
-import { ecrireEpisode } from './indexer-videos.mjs'
+import { chainesSuivies, ecrireEpisode, lireFile, resteALire } from './indexer-videos.mjs'
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..')
 const env = (k, d) => process.env[k] ?? lireEnvAgent()[k] ?? d
@@ -53,6 +53,8 @@ const ATTENTE_COPIES_MS = Number(env('TALEEM_ATTENTE_COPIES_MIN', 10)) * 60e3
 // fois, au plus TALEEM_INDEX_PAR_NUIT par nuit, pour ne pas entamer le quota de la semaine.
 const NUIT = [Number(env('TALEEM_NUIT_DEBUT', 1)), Number(env('TALEEM_NUIT_FIN', 6))]
 const INDEX_PAR_NUIT = Number(env('TALEEM_INDEX_PAR_NUIT', 8))
+// Les vidéos des fiches Découverte (ressources/chaines-videos.json), lues la nuit aussi, avec Haiku.
+const VIDEOS_PAR_NUIT = Number(env('TALEEM_VIDEOS_PAR_NUIT', 100))
 const DUREE_MAX_MS = 15 * 60e3
 // Demandes de fiches traitées en même temps (une seule à la fois par élève, pour qu'elles
 // ne se répètent pas). Le reste (copies, réserve, index) attend que la file soit vide.
@@ -96,6 +98,8 @@ function noterIndex() {
   writeFileSync(fichierEtat, JSON.stringify({ ...e, nuit: nuitDe(), index: n }))
 }
 const indexDeLaNuit = () => { const e = etat(); return e.nuit === nuitDe() ? e.index ?? 0 : 0 }
+const videosDeLaNuit = () => { const e = etat(); return e.nuitVideos === nuitDe() ? e.videos ?? 0 : 0 }
+const noterVideos = n => writeFileSync(fichierEtat, JSON.stringify({ ...etat(), nuitVideos: nuitDe(), videos: videosDeLaNuit() + n }))
 const reserveDuJour = () => { const e = etat(); return e.jour === jour() ? e.reserve ?? 0 : 0 }
 
 /** Ce qui tourne en ce moment : clé → libellé (« fiche pour Lina »). */
@@ -437,7 +441,7 @@ export async function traiterDemande(d) {
     try {
       mkdirSync(join(racine, dossier), { recursive: true })
       await preparerVideo(d.video_url, join(racine, dossier))
-      if (d.episode) d.unEpisode = ecrireEpisode(d.episode, join(racine, dossier))
+      if (d.episode) d.unEpisode = await ecrireEpisode(d.episode, join(racine, dossier))
     } catch (e) {
       journal('vidéo :', e.message, e.cause ?? '')
       return void await appel(`/agent/demandes/${d.id}/echec`, {
@@ -649,6 +653,17 @@ export function aLancer(demandes, occupes, places) {
   return choix
 }
 
+/** Une fournée de vidéos par nuit : la suite la nuit d'après. Le jour, plus rien. */
+async function lireVideosDeLaNuit() {
+  const reste = VIDEOS_PAR_NUIT - videosDeLaNuit()
+  // Comptée d'avance : une fournée arrêtée (quota, réseau, redémarrage) ne recommence pas dans la même nuit.
+  noterVideos(reste)
+  const ids = await resteALire(chainesSuivies(), { dire: journal })
+  if (!ids.length) return journal('vidéos : toutes les chaînes suivies sont à jour')
+  journal(`vidéos : ${ids.length} à lire, ${Math.min(reste, ids.length)} cette nuit`)
+  await lireFile(ids.slice(0, reste), { ensemble: 2, attendrePause: false, dire: journal, continuer: () => estLaNuit() && !estLaSeance() && !economie() })
+}
+
 const clesOccupees = () => [...enCours.keys()].flatMap(k => k.split('|'))
 
 async function tour() {
@@ -683,6 +698,7 @@ async function tour() {
     const r = await aIndexer()
     if (r) return void lancer('fond:index', 'rangement de la bibliothèque', () => indexer(r))
   }
+  if (estLaNuit() && videosDeLaNuit() < VIDEOS_PAR_NUIT) return void lancer('fond:videos', 'lecture de vidéos', lireVideosDeLaNuit)
 }
 
 async function boucle() {

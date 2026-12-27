@@ -1,0 +1,4 @@
+{
+  "note": "Les chaînes YouTube lues la nuit par le veilleur (outils/indexer-videos.mjs), en alternance, vidéos récentes d'abord. Ajouter ou retirer un nom suffit.",
+  "chaines": ["@ego_one", "@kurzgesagt_fr", "@Micmaths", "@Fouloscopie", "@BaladeMentale", "@VeritasiumFR", "@ScienceEtonnante", "@ElJj", "@MonsieurPhi", "@Micode", "@Underscore_"]
+}
