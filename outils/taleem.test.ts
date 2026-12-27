@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 // @ts-expect-error module JavaScript sans types
-import { dejaFait, faitCetteAnnee, rentree } from './taleem.mjs'
+import { dejaFait, faitCetteAnnee, rentree, sourcesDe } from './taleem.mjs'
 
 describe('dejaFait (pas de redite entre les fiches)', () => {
   it('dit quand il n’y a rien à éviter', () => {
@@ -115,5 +115,18 @@ describe('faitCetteAnnee (ce que le mini-jeu de fin de séance révise)', () => 
   it('dit quand il y a assez pour réviser l’année', () => {
     const travaux = ['Fractions', 'Puissances', 'Pythagore', 'Proportionnalité'].map(titre => ({ matiere: 'maths', titre, date: '2026-11-01', origine: 'cours' }))
     expect(faitCetteAnnee({ travaux }, dec)).toMatch(/4 chapitres : assez pour un mini-jeu/)
+  })
+})
+
+describe('sourcesDe : les langues', () => {
+  it('accepte les exercices de langue écrits par Claude, et refuse toujours une source inconnue', async () => {
+    const { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path')
+    const f = join(mkdtempSync(join(tmpdir(), 'sources-')), 'sources.json')
+    writeFileSync(f, JSON.stringify([{ id: 'programme-langues', pages: '3', exercices: 'ex. 1', format: 'QCM', contexte: 'en ville' }]))
+    const [s] = sourcesDe(f)
+    expect(s).toMatchObject({ id: 'programme-langues', pages: '', exercices: 'ex. 1', format: 'QCM' })
+    expect(s.titre).toContain('écrits par Claude'); expect(s.url).toContain('eduscol.education.gouv.fr')
+    writeFileSync(f, JSON.stringify([{ id: 'inventee' }]))
+    expect(() => sourcesDe(f)).toThrow('bibliothèque')
   })
 })
