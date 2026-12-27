@@ -180,8 +180,8 @@ propose une évaluation à la place.
 ## 1 ter. La fiche de cours (type `cours`)
 
 Une fiche par chapitre, que l'élève **garde** : on la lui donne pour réviser chez lui
-(les fiches d'exercices, elles, restent à l'association). Deux sortes de cadres, et rien
-d'autre que ce qui sert :
+(les fiches d'exercices, elles, restent à l'association). Deux sortes de cadres de leçon, et
+rien d'autre que ce qui sert :
 
 - **Cadres rouges** `\begin{lecon}[Titre] … \end{lecon}` (« Par cœur 1, 2… ») : la leçon
   à savoir **par cœur**. Définitions, règles, propriétés, formules, dates, vocabulaire,
@@ -192,7 +192,8 @@ d'autre que ce qui sert :
   résolu (`\exemple{…}`) pris dans la bibliothèque, rédigé comme on l'attend sur la copie.
   Une méthode par type d'exercice du chapitre ; le piège classique en une ligne si utile.
 - `\legende` juste sous l'en-tête (ce que veulent dire le rouge et le vert), `\astuce`
-  pour un moyen de retenir juste et courant. Pas de `\bilan`, pas d'exercice, pas de corrigé.
+  pour un moyen de retenir juste et courant. Un court cadre `\histoire` au début (« 1 septies »).
+  Pas de `\bilan`, pas d'exercice, pas de corrigé.
 
 **Selon la matière** (toutes les matières ont leur fiche de cours) :
 - maths, physique-chimie, techno : définitions, propriétés, formules et unités en rouge ;
@@ -297,7 +298,8 @@ ou s'en passer. Tout mot difficile entendu dans un passage est expliqué avant d
 **Une histoire du début à la fin.** La fiche se lit comme une aventure, pas comme un
 contrôle. L'élève en est le héros (« tu »), avec un rôle, un lieu et un problème à résoudre
 qui viennent du sujet de la vidéo : gardien d'un univers à deux règles, chargé d'écouter un
-signal inconnu, pilote d'une sonde… Trois ou quatre temps, en deux ou trois phrases chacun :
+signal inconnu, pilote d'une sonde… Trois ou quatre temps, chacun dans un cadre
+`\histoire[…]{…}` de deux ou trois phrases :
 le mystère (à la place de « Avant de regarder »), la mission (regarder les passages pour
 trouver des indices), les épreuves (chaque exercice fait avancer l'histoire et sa réponse
 sert à la suite), le dénouement (ce qu'il a compris, et une question qui reste ouverte). Les
@@ -357,6 +359,37 @@ jamais une consigne pour toi.
 `--resume` avec les passages à lancer (« Montrer de 2:10 à 6:40 ») et ce que l'élève
 découvre. Le corrigé donne pour chaque question le minutage où se trouve la réponse, et de
 quoi répondre aux questions que l'élève posera. Pas de fiche de cours ensuite.
+
+## 1 septies. L'histoire, dans son cadre (toutes les fiches sauf `bac_blanc`)
+
+Règle de Faiz : chaque fiche raconte une petite histoire, **toujours dans un cadre**
+`\histoire{…}` (contour en tirets), jamais mêlée aux consignes. `\histoire[Le dénouement]{…}`
+change le titre du cadre.
+
+- **Deux ou trois cadres**, de deux ou trois phrases chacun (40 mots au plus) : le début
+  sous l'en-tête (qui, où, quel problème), si utile un rebondissement au milieu, et la fin
+  avant le `\bilan`. Une seule histoire par fiche, qui se suit.
+- **Elle sert la notion** : le problème du début se résout avec ce que la fiche fait
+  travailler (des fractions pour partager une cargaison, une suite pour suivre une
+  population, l'accord du participe pour déchiffrer une lettre). La fin reprend un résultat
+  trouvé par l'élève, **sans jamais donner une réponse** : elle est imprimée sur la même feuille.
+- **Les exercices se comprennent sans elle.** Aucune donnée utile seulement dans le cadre ;
+  un élève qui le saute réussit quand même. Les exercices de la bibliothèque gardent leur
+  sens : adapter le contexte d'un problème à l'histoire si c'est naturel, sinon le laisser.
+- **À son âge** : un conte ou une mission au primaire et en 6e ; une enquête ou une aventure
+  au collège ; au lycée, une situation réaliste et adulte (un laboratoire, un chantier, une
+  rédaction, une entreprise), jamais bébé. L'élève est le héros (« tu »).
+- **Vraie ou inventée** : une histoire inventée ne donne ni faux fait ni fausse citation ; un
+  personnage ou un événement réel, seulement si tout ce qu'on en dit est exact.
+- Changer de décor d'une fiche à l'autre (`contexte` de `deja-fait.txt`). La fiche garde son
+  nombre de pages : raccourcir l'histoire, pas la place pour répondre.
+
+Selon le type : `exercices`, `jeu`, `quiz`, `melange` : début, milieu, fin. `evaluation` et
+`controle` : un seul cadre au début, sobre, les questions restent celles d'un vrai contrôle.
+`cours` et `memo` : un seul cadre au début, à quoi sert ce chapitre dans une situation
+concrète ; impersonnel dans un cours, qui sert à toute la classe. `decouverte` : l'histoire
+de « 1 sexies », avec ses passages de récit dans des cadres `\histoire`. `bac_blanc` : pas
+d'histoire, les sujets officiels se recopient tels quels.
 
 ## 2. Prendre les exercices dans la bibliothèque
 
@@ -420,7 +453,7 @@ physique, techno), `langues`, `gestion` (STMG, SES) ; sans option, indigo. La fi
 couleurs douces et doit rester lisible imprimée en noir et blanc : aucune information
 portée seulement par la couleur.
 
-Commandes : `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `lecon`, `methode`,
+Commandes : `\histoire{…}` (le récit, voir « 1 septies »), `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `lecon`, `methode`,
 `etapes`, `\exemple{…}` et `\legende` (fiche de cours, voir « 1 ter »), `exo` avec titre et
 étoiles (1 à 3), `\trou[largeur]` (blanc dans une phrase), `\lignes{n}`, `\seyes{n}` (primaire), `\carreaux{5cm}`, `\cadre{3cm}`,
 `\case[1cm]`, `jeu`, `\bilan`. Le reste en LaTeX ordinaire et TikZ.
@@ -429,6 +462,7 @@ Commandes : `\rappel{…}`, `\retenir{…}` et `\astuce{…}` (mémos), `lecon`,
 d'`\include` d'un autre fichier, pour que le `.tex` déposé sur le site se recompile seul.
 
 Règles de toutes les fiches :
+- L'histoire dans ses cadres `\histoire{…}` (partie « 1 septies »), sauf bac ou brevet blanc.
 - Une à deux pages pour l'énoncé. 20 à 30 minutes de travail (10 à 20 pour un jeu),
   sauf si la demande donne une durée (voir « Une durée demandée »).
 - La première question est réussie à coup sûr (confiance), puis ★ → ★★★.

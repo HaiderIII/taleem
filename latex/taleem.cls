@@ -189,6 +189,14 @@
     \fill[fort] ([yshift=-3pt]r.north west) rectangle ([xshift=3pt, yshift=3pt]r.south west);
   \end{tikzpicture}\par\medskip}
 
+% L'histoire de la fiche, dans son cadre : \histoire{…} ou \histoire[Le dénouement]{…}. Contour
+% en tirets, sans fond : on la distingue des consignes, même imprimée en noir et blanc.
+\newcommand{\histoire}[2][L'histoire]{%
+  \par\noindent\begin{tikzpicture}
+    \node[draw=fort, dashed, line width=0.8pt, rounded corners=4pt, inner xsep=10pt, inner ysep=7pt, text width=\linewidth-21pt, anchor=north west] at (0,0)
+      {{\bfseries\color{fort}#1.} \itshape #2};
+  \end{tikzpicture}\par\medskip}
+
 % Un encadré « À retenir » (mémo) et un « Astuce » (moyen de retenir), mêmes couleurs.
 \newcommand{\retenir}[1]{%
   \par\noindent\begin{tikzpicture}

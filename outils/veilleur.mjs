@@ -469,6 +469,7 @@ export async function traiterDemande(d) {
     (d.type === 'cours'
       ? `Fiche de cours (partie « Fiche de cours » du skill) : pas de corrigé, publie dès qu'elle est prête (avec --demande ${d.id}). `
       : `L'élève attend : va droit au but, publie l'énoncé dès qu'il est prêt (avec --demande ${d.id}), puis fais le corrigé. `) +
+    (d.type === 'bac_blanc' ? '' : 'La fiche raconte une histoire, dans des cadres \\histoire{…} (partie « L’histoire, dans son cadre » du skill). ') +
     `Travaille dans ${dossier}/. Termine par une ligne de résumé.`,
     `demande ${d.id}`,
     progres,
