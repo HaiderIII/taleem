@@ -350,7 +350,8 @@ dénouement (« Ta leçon sur les fonctions vient de … »). Nom exact du chapi
 pour le bénévole se termine par « Programme : maths 2de (fonctions), SNT (Internet) ».
 
 *Les personnages se parlent.* Ceux de la vidéo, quand il y en a, avec leur nom et un dessin à eux :
-`\replique{robot}{Guy}{…}` et `\replique[d]{ordinateur}{Guy 2}{…}` (à droite). Trois à cinq répliques courtes, réparties : elles
+`\replique{robot}{Guy}{…}` et `\replique[d]{ordinateur}{Guy 2}{…}` (à droite). Trois à cinq répliques courtes, dont une **dès la
+première page** (juste après la question) et une à la fin : elles
 lancent chaque étape, se trompent, doutent, demandent de l'aide à l'élève. Elles font sentir la question du vidéaste. Un nom entendu
 dans des sous-titres automatiques peut être déformé (« Guideau » pour « Guy 2 ») : le retrouver par le contexte.
 
