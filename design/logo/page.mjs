@@ -1,6 +1,6 @@
 /** La page de comparaison (public/logos.html), le temps de choisir : `node design/logo/page.mjs`. */
 import { writeFileSync } from 'node:fs'
-import { ARCADES, LOGOS, SERIE2 } from './generer.mjs'
+import { ARCADES, LOGOS, MARIAGE, SERIE2 } from './generer.mjs'
 const couleurs = (svg, c) => svg.replace(/(fill|stroke)="([PSFC])"/g, (_, q, k) => `style="${q}:${c[k]}"`)
 const V = { P: 'var(--p)', S: 'var(--s)', F: 'var(--f)', C: 'var(--clair)' }
 const dessin = (l, t, c = V) => `<svg width="${t}" height="${t}" viewBox="0 0 64 64" aria-hidden="true">${couleurs(l.svg, c)}</svg>`
@@ -19,7 +19,9 @@ const icone = (l, t, a) => { const [, , , , , fond, s] = ACCORDS[a] ?? [], F = f
     : `<span class="icone" style="width:${t}px;height:${t}px;background:${F}">${dessin(l, Math.round(t * .7), { P: '#FDFBF5', S, F, C: '#FDFBF5' })}</span>` }
 const bloc = (l, titre, t = 200) => `<section><h2>${titre}</h2><p>${l.idee}</p><div class="grille"><div>${dessin(l, t)}</div><div class="usages"><div class="entete">${dessin(l, 44)}<b>Taleem</b></div><div class="ligne">${icone(l, 84)}${icone(l, 48)}${dessin(l, 32)}${dessin(l, 20)}</div></div></div></section>`
 const formes = Object.values(ARCADES).map((l, i) => bloc(l, `${'ABCDE'[i]}. ${l.nom}`)).join('')
-const tableau = `<div class="defile"><table><thead><tr><th></th>${Object.values(ARCADES).map((l, i) => `<th>${'ABCDE'[i]}</th>`).join('')}</tr></thead><tbody>${Object.entries(ACCORDS).map(([k, a], i) => `<tr><th>${i + 1}. ${a[0]}</th>${Object.values(ARCADES).map(l => `<td>${icone(l, 72, k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+const reunis = Object.values(MARIAGE).map((l, i) => bloc(l, `${'FGH'[i]}. ${l.nom}`)).join('')
+const COLONNES = { F: MARIAGE.feuilles, A: ARCADES.fer, B: ARCADES.brise, C: ARCADES.pierres, D: ARCADES.livre, E: ARCADES.jour, 14: SERIE2.pousse }
+const tableau = `<div class="defile"><table><thead><tr><th></th>${['F', 'A', 'B', 'C', 'D', 'E', '14'].map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${Object.entries(ACCORDS).map(([k, a], i) => `<tr><th>${i + 1}. ${a[0]}</th>${['F', 'A', 'B', 'C', 'D', 'E', '14'].map(c => `<td>${icone(COLONNES[c], 72, k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
 const autres = [...Object.values(LOGOS), ...Object.values(SERIE2)].map((l, i) => `<figure>${dessin(l, 88)}<figcaption>${i + 1}. ${l.nom}</figcaption></figure>`).join('')
 const regle = (sel, p, s, plein, clair) => `${sel}{--p:${p};--s:${s}${plein ? `;--plein:${plein};--s-clair:${clair}` : ''}}`
 writeFileSync(new URL('../../public/logos.html', import.meta.url), `<!doctype html>
@@ -39,9 +41,9 @@ section{padding:32px 0;border-bottom:1px solid var(--trait)}.grille{display:flex
 .defile{overflow-x:auto;margin-top:16px}table{border-collapse:collapse}th{font-weight:600;text-align:left;padding:8px 18px 8px 0;font-size:15px;position:sticky;left:0;background:var(--f)}thead th{text-align:center;position:static}td{padding:8px 12px 8px 0}
 .autres{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:24px;margin-top:20px}figure{margin:0}figcaption{font-size:15px;color:var(--doux);margin-top:8px}
 </style></head><body><main>
-<h1>Le T d’arcade</h1><p>Entre deux arches, la colonne dessine le T de Taleem. Cinq formes, sept accords de couleurs. Donne-moi une lettre et un numéro, par exemple « A2 ».</p>
+<h1>Le T d’arcade</h1><p>Entre deux arches, la colonne dessine le T de Taleem. En tête, il se marie avec la pousse : ses bras deviennent deux feuilles. Donne-moi une lettre et un numéro, par exemple « F1 ».</p>
 <div class="choix" role="group" aria-label="Couleurs">${Object.entries(ACCORDS).map(([k, a], i) => `<button data-c="${k}" aria-pressed="${!i}">${i + 1}. ${a[0]}</button>`).join('')}<button data-nuit aria-pressed="false">Nuit</button></div>
-<div class="liste">${formes}</div>
+<h2 class="serie">Le T et la pousse réunis</h2><div class="liste">${reunis}</div><h2 class="serie">Le T d’arcade seul</h2><div class="liste">${formes}</div>
 <h2 class="serie">Toutes les combinaisons, en icône</h2>${tableau}
 <h2 class="serie">Les autres pistes</h2><div class="autres">${autres}</div>
 </main><script src="/logos.js"></script></body></html>
