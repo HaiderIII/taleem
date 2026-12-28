@@ -7,8 +7,8 @@
  * du creux, on voit la page, et seules les étincelles et les étoiles
  * débordent dans la marge, en s'effaçant vers ses bords.
  *
- * Le même fichier que dans Athar Finance (frontend/src/ui/eclipse/moteur.ts) : une retouche
- * se fait dans les deux.
+ * Le mouvement est celui d'Athar Finance (frontend/src/ui/eclipse/moteur.ts) ; les couleurs sont
+ * celles de Taleem, et les étoiles ont huit branches.
  *
  * Repère : celui de la page d'origine, 1024 x 768 unités, y vers le bas.
  */
@@ -46,11 +46,13 @@ const rampS = (st: Palier<number>[], x: number): number => { const { a, b, k } =
 const teintes = (l: [number, string][]): Palier<Vec>[] => l.map(([a, h]) => [a, hex(h)]);
 
 /* ---------- couleurs et courbes ---------- */
-const LEFT = teintes([[0, '#e2e2e2'], [.2, '#c5c7d0'], [.35, '#a9aec2'], [.5, '#7f88a4'], [.65, '#4b546f'], [.78, '#292e3f'], [.9, '#15171e'], [1, '#111317']]);
-const RIGHT = teintes([[0, '#f8f1ea'], [.2, '#e5dfd9'], [.35, '#d8cdcd'], [.5, '#c7b3b3'], [.65, '#b1897f'], [.78, '#875f4f'], [.9, '#513a2d'], [1, '#14161a']]);
-const RIGHT2 = teintes([[0, '#f8f1ea'], [.16, '#ebddd3'], [.28, '#d9d2d4'], [.39, '#c9bec4'], [.48, '#b9acb4'], [.54, '#ad9a9f'], [.62, '#9d8488'], [.69, '#8d6c6c'], [.765, '#75564d'], [.87, '#634631'], [.92, '#4a3326'], [.98, '#201919'], [1, '#14161a']]);
-const SUNC = teintes([[0, '#fffef3'], [.39, '#fff8cf'], [.54, '#fbecb0'], [.69, '#fae28a'], [.765, '#f9cf75'], [.88, '#dfa85f'], [.92, '#c5854a'], [1, '#a5562c']]);
-const SUNE = teintes([[0, '#fbf09c'], [.39, '#f8e595'], [.54, '#f3d980'], [.69, '#efc661'], [.765, '#eeb455'], [.88, '#d2954c'], [.92, '#b8753c'], [1, '#974b25']]);
+// La trousse de Taleem : bleu nuit pour le creux, jaune surligneur pour le soleil. La dernière teinte
+// est celle des cartes la nuit (--sunken, src/index.css).
+const LEFT = teintes([[0, '#dbe2f3'], [.2, '#c0c9e4'], [.35, '#a2aed4'], [.5, '#7887bb'], [.65, '#45538c'], [.78, '#27325e'], [.9, '#182038'], [1, '#1c2542']]);
+const RIGHT = teintes([[0, '#fbf5e2'], [.2, '#eee7d9'], [.35, '#dcd4dc'], [.5, '#c0b6d8'], [.65, '#9c8dc8'], [.78, '#6d5ea6'], [.9, '#3a3468'], [1, '#1e2745']]);
+const RIGHT2 = teintes([[0, '#fbf5e2'], [.16, '#f3e8cb'], [.28, '#e5dad0'], [.39, '#d1c7d6'], [.48, '#beb3d6'], [.54, '#ab9ecd'], [.62, '#9587c0'], [.69, '#7f70b1'], [.765, '#66589c'], [.87, '#4a4082'], [.92, '#342f61'], [.98, '#1d213b'], [1, '#1e2745']]);
+const SUNC = teintes([[0, '#ffe88a'], [.39, '#ffe47c'], [.54, '#ffe079'], [.69, '#ffd43b'], [.765, '#fcc732'], [.88, '#e6a52e'], [.92, '#cc8a33'], [1, '#a8692f']]);
+const SUNE = teintes([[0, '#ffcb1f'], [.39, '#ffca22'], [.54, '#fcc52d'], [.69, '#f5b828'], [.765, '#edaa23'], [.88, '#d08c28'], [.92, '#b6742c'], [1, '#955b2b']]);
 const DARK: Palier<number>[] = [[0, 0], [.33, .03], [.425, .1], [.51, .2], [.59, .35], [.69, .43], [.74, .5], [.81, .58], [.87, .65], [.91, .72], [.947, .78], [.965, .9], [.985, 1], [1, 1]];
 
 /* ---------- cratères : x, y, rayon sur le disque, face claire puis face sombre ---------- */
@@ -149,7 +151,7 @@ void main(){
     float cor=exp(-rd/2.6)*.50*min(k*1.7,1.)+exp(-rd/11.)*.56*k+exp(-rd/36.)*.34*ray*k*k+exp(-rd/95.)*.05*ray*k;
     col=1.-(1.-col)*(1.-clamp(cor*vec3(.95,.925,.89),0.,1.));
   }
-  /* hors du creux, la page d'Athar : rien n'est peint */
+  /* hors du creux, la page : rien n'est peint */
   float keep=ss(aa,-aa,sd-1.4);
   float dz=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
   o=vec4((col+(dz-.5)/255.)*keep,keep);
@@ -183,7 +185,7 @@ void main(){
     float am=dot(N,normalize(vec3(-.28,-.72,.62)));
     float amb=.69+.31*am;amb*=mix(.72,1.,ss(0.,.45,n.z));
     float dim=mix(1.,.74,ss(.12,.45,uD))*(1.-.92*ss(.70,.985,uD));
-    vec3 base=mix(uL,vec3(dot(uL,vec3(.33))),.15);
+    vec3 base=mix(uL,vec3(dot(uL,vec3(.33))),.12);
     col=base*alb*amb*dim*1.06;
     vec2 ts=S-uM;float dist=max(length(ts),1.);
     float k=.36*pow(${TR}/max(dist,40.),2.2);
@@ -233,15 +235,15 @@ void main(){
   if(!inn){
     h=outp(uO.x,r);t=outp(max(uO.x-.062,0.),r0);
     float x=uO.x/2.75;
-    col=rp(x*1.22+jt*mix(.2,.62,ss(.2,.4,x)),vec3(1.,.90,.60),vec3(1.,.74,.42),vec3(.96,.52,.42),vec3(.92,.47,.56),vec3(.55,.50,.96),vec3(.78,.79,.88));
+    col=rp(x*1.22+jt*mix(.2,.62,ss(.2,.4,x)),vec3(1.,.95,.66),vec3(1.,.83,.23),vec3(.98,.68,.34),vec3(.72,.58,.94),vec3(.40,.52,1.),vec3(.74,.82,1.));
     al=ss(100.,132.,r)*mix(1.05,.95,ss(.1,.5,x));
     float life=.66+.36*i1.y;al*=1.-ss(life-.2,life,x);
     al*=uO.y;
   }else{
     h=inp(uI.x,r);t=inp(uI.y,r0);
     float x=uI.x;float nr=ss(560.,130.,r);
-    vec3 dk=rp(x*1.55+jt*.38+nr*.42*ss(.1,.5,x),vec3(.78,.78,.90),vec3(.50,.45,1.),vec3(.66,.46,.98),vec3(1.,.50,.52),vec3(1.,.66,.40),vec3(1.,.84,.45));
-    vec3 lt=rp(nr*.62+x*.32-.10+jt*.42,vec3(.66,.28,.66),vec3(.86,.22,.38),vec3(.90,.27,.28),vec3(.93,.42,.16),vec3(.95,.56,.20),vec3(.97,.74,.32));
+    vec3 dk=rp(x*1.55+jt*.38+nr*.42*ss(.1,.5,x),vec3(.74,.82,1.),vec3(.40,.52,1.),vec3(.62,.50,.96),vec3(.90,.62,.72),vec3(1.,.74,.32),vec3(1.,.83,.23));
+    vec3 lt=rp(nr*.62+x*.32-.10+jt*.42,vec3(.43,.33,.73),vec3(.14,.28,.72),vec3(.28,.38,.82),vec3(.80,.56,.12),vec3(.92,.66,.10),vec3(1.,.80,.22));
     col=mix(dk,lt,ss(.50,.26,uD));
     al=ss(100.,134.,r)*ss(.0,.05,x-.03*i1.y)*uI.z*mix(.8,.92,ss(.5,.3,uD));
     if(i1.z>mix(.8,.5,ss(.5,.25,uD)))al=0.;al*=1.15;
@@ -266,7 +268,9 @@ void main(){float R=i0.z;float tw=.78+.22*sin(uT*(1.1+2.3*i1.w)+i1.w*40.);
 const FT = H + BORD + `in vec2 e;in vec4 k;in float z;out vec4 o;
 void main(){vec2 p=e*z;float d=length(p);
   float a=exp(-d*d/1.5);
-  if(z>8.){a+=.13*exp(-d/5.5);a+=ss(22.,30.,z)*.42*(exp(-abs(p.y)/.55)*exp(-abs(p.x)/5.)+exp(-abs(p.x)/.55)*exp(-abs(p.y)/5.));a*=ss(1.,.6,length(e));}
+  if(z>8.){a+=.13*exp(-d/5.5);a+=ss(22.,30.,z)*.42*(exp(-abs(p.y)/.55)*exp(-abs(p.x)/5.)+exp(-abs(p.x)/.55)*exp(-abs(p.y)/5.));
+    /* les diagonales : une étoile à huit branches, comme sur les zelliges */
+    vec2 g=vec2(p.x+p.y,p.x-p.y)*.7071;a+=ss(16.,26.,z)*.34*(exp(-abs(g.y)/.55)*exp(-abs(g.x)/3.6)+exp(-abs(g.x)/.55)*exp(-abs(g.y)/3.6));a*=ss(1.,.6,length(e));}
   o=vec4(k.rgb*a*k.a*bord(),0);}`;
 
 type Programme = { p: WebGLProgram; u: Record<string, WebGLUniformLocation | null> };
