@@ -44,6 +44,22 @@ Pas de code couleur en dur dans les pages.
   nombre de résultats, adresse qui garde la sélection (`?type=…&niveau=…&q=…`).
   Une ressource s'ouvre directement, avec son format.
 
+## Où chercher une animation
+
+Avant d'écrire un effet ou une micro-interaction, regarder dans ces dépôts :
+
+- [React Bits](https://github.com/DavidHDev/react-bits) (MIT + Commons Clause), version TypeScript + Tailwind
+- [Magic UI](https://github.com/magicuidesign/magicui) (MIT), à adapter à Tailwind 3
+- [Motion Primitives](https://github.com/ibelick/motion-primitives) (MIT)
+- [Uiverse Galaxy](https://github.com/uiverse-io/galaxy) (MIT), en HTML et CSS
+- [Codrops](https://github.com/codrops), pour les idées ; licence à lire démo par démo
+
+La charte passe avant l'effet : on reprend le geste, avec nos jetons, nos durées et la
+coupure sous « réduire les animations ». Le code est copié dans le dépôt, rien n'est chargé
+de l'extérieur, et on évite d'ajouter une bibliothèque pour un seul effet. Le dépôt est
+public : garder la mention de copyright et l'adresse d'origine en commentaire. Les effets
+les plus vifs vont au quiz et aux jeux, le reste du site demeure discret.
+
 ## Composants
 
 `src/components/ui.tsx` : `Page` → `PageHeader` → `Tabs` → `Block`. Listes plutôt que
