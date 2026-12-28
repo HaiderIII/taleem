@@ -76,6 +76,16 @@ export const SERIE2 = {
   pousse: { nom: 'La pousse', idee: 'Deux feuilles d’arabesque sortent d’un livre ouvert : ce qu’on apprend grandit.',
     svg: `<path d="M31 43C18 41 9.5 29 12.5 13C17 17 20.5 17.5 23 17C28.5 24 31.5 33 31 43Z" fill="P"/><path d="M34.5 43C33.5 33 38.5 23.5 51.5 20.5C50.5 25.5 51.5 28 53 30C49 38 42.5 42.5 34.5 43Z" fill="S"/><path d="M32 60C26 53.5 17 51.5 6 52.5V45.5C17 44.5 27 46 32 51C37 46 47 44.5 58 45.5V52.5C47 51.5 38 53.5 32 60Z" fill="P"/>` },
 }
+/** Le bras du T en feuille : dessous, l'arc de l'arcade ; dessus, un bord presque plat qui file en pointe. */
+const BRAS = 'M30.7 36.6V10.5C24 6.6 13 5.4 3.5 7.4C4.8 13 7.4 18.4 12.6 18.5A12.5 12.5 0 0 1 23.4 36.6Z', BRAS_D = 'M33.3 36.6V10.5C40 6.6 51 5.4 60.5 7.4C59.2 13 56.6 18.4 51.4 18.5A12.5 12.5 0 0 0 40.6 36.6Z'
+const NERVURE = '<path d="M27 32C26.6 22 20.5 14 11 10.4" stroke="F" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M37 32C37.4 22 43.5 14 53 10.4" stroke="F" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
+/** Le T et la pousse réunis (29/12/2026) : Faiz hésite entre les deux. */
+export const MARIAGE = {
+  feuilles: { nom: 'Le T qui pousse', idee: 'Les deux bras du T sont deux feuilles, une pétrole et une dorée. Dessous, on garde les arches.', svg: `<path d="${BRAS}" fill="P"/><path d="${BRAS_D}" fill="S"/><path d="M22 39.4H42V43.4H38V53H42.5V58.4H21.5V53H26V43.4H22Z" fill="P"/>` },
+  nervures: { nom: 'Avec les nervures', idee: 'Le même, avec une nervure dans chaque feuille : l’idée se lit plus vite en grand.', svg: `<path d="${BRAS}" fill="P"/><path d="${BRAS_D}" fill="S"/>${NERVURE}<path d="M22 39.4H42V43.4H38V53H42.5V58.4H21.5V53H26V43.4H22Z" fill="P"/>` },
+  livre: { nom: 'Sur un livre', idee: 'La tige du T sort d’un livre ouvert, comme dans la pousse.', svg: `<path d="${BRAS}" fill="P"/><path d="${BRAS_D}" fill="S"/><path d="M26.4 39.4H37.6V47.6C43 45 50 44.4 58 45.4V52.2C47.5 51.2 38 53.6 32 60C26 53.6 16.5 51.2 6 52.2V45.4C14 44.4 21 45 26.4 47.6Z" fill="P"/>` },
+}
+
 /** Le T d'arcade (choisi le 28/12/2026) : les formes à comparer. L'arc outrepassé a son centre en (51,5 ; 31), rayon 12,5. */
 const PIED = 'M26.5 41.6H37.5V53H42V58.4H22V53H26.5Z', CHAPITEAU = '<path d="M20.8 37.2H43.2L41.4 41.8H22.6Z" fill="S"/>'
 const FER = 'M5 7.6H59V21A12.5 12.5 0 0 0 40.67 37.25H23.33A12.5 12.5 0 0 0 5 21Z'
@@ -95,4 +105,4 @@ export const ARCADES = {
 }
 export const remplir = (svg, p, s, fond) => svg.replace(/"P"/g, `"${p}"`).replace(/"S"/g, `"${s}"`).replace(/"F"/g, `"${fond}"`).replace(/"C"/g, '"#FDFBF5"')
 if (process.argv[1] === new URL(import.meta.url).pathname)
-  for (const [k, l] of Object.entries({ ...LOGOS, ...SERIE2, ...Object.fromEntries(Object.entries(ARCADES).map(([k, l]) => [`t-${k}`, l])) })) writeFileSync(new URL(`${k}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${remplir(l.svg, '#2348B8', '#E0A526', '#FFFFFF')}</svg>\n`)
+  for (const [k, l] of Object.entries({ ...LOGOS, ...SERIE2, ...Object.fromEntries(Object.entries(ARCADES).map(([k, l]) => [`t-${k}`, l])), ...Object.fromEntries(Object.entries(MARIAGE).map(([k, l]) => [`pousse-${k}`, l])) })) writeFileSync(new URL(`${k}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${remplir(l.svg, '#2348B8', '#E0A526', '#FFFFFF')}</svg>\n`)
