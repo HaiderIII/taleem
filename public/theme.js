@@ -4,7 +4,7 @@
   try {
     if (localStorage.getItem('taleem-theme') === 'nuit') {
       document.documentElement.dataset.theme = 'nuit'
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#10141F')
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0E181B')
     }
   } catch (e) { /* stockage refusé : le site reste en jour */ }
 })()

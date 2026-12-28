@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 import { cx } from './ui'
 
-/** Une couleur par jeu ; tout ce qui touche au quiz garde le violet du quiz. */
+/** Une couleur par jeu ; tout ce qui touche au quiz garde l'aubergine du quiz. */
 const TEINTES = {
   quiz:  { fond: 'bg-jeu', texte: 'text-jeu' },
   sens:  { fond: 'bg-accent', texte: 'text-accent' },

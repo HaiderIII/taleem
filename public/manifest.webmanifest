@@ -3,8 +3,8 @@
   "short_name": "Taleem",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#FDFBF5",
+  "theme_color": "#FDFBF5",
   "lang": "fr",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

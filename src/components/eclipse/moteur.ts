@@ -46,13 +46,13 @@ const rampS = (st: Palier<number>[], x: number): number => { const { a, b, k } =
 const teintes = (l: [number, string][]): Palier<Vec>[] => l.map(([a, h]) => [a, hex(h)]);
 
 /* ---------- couleurs et courbes ---------- */
-// La trousse de Taleem : bleu nuit pour le creux, jaune surligneur pour le soleil. La dernière teinte
-// est celle des cartes la nuit (--sunken, src/index.css).
-const LEFT = teintes([[0, '#dbe2f3'], [.2, '#c0c9e4'], [.35, '#a2aed4'], [.5, '#7887bb'], [.65, '#45538c'], [.78, '#27325e'], [.9, '#182038'], [1, '#1c2542']]);
-const RIGHT = teintes([[0, '#fbf5e2'], [.2, '#eee7d9'], [.35, '#dcd4dc'], [.5, '#c0b6d8'], [.65, '#9c8dc8'], [.78, '#6d5ea6'], [.9, '#3a3468'], [1, '#1e2745']]);
-const RIGHT2 = teintes([[0, '#fbf5e2'], [.16, '#f3e8cb'], [.28, '#e5dad0'], [.39, '#d1c7d6'], [.48, '#beb3d6'], [.54, '#ab9ecd'], [.62, '#9587c0'], [.69, '#7f70b1'], [.765, '#66589c'], [.87, '#4a4082'], [.92, '#342f61'], [.98, '#1d213b'], [1, '#1e2745']]);
-const SUNC = teintes([[0, '#ffe88a'], [.39, '#ffe47c'], [.54, '#ffe079'], [.69, '#ffd43b'], [.765, '#fcc732'], [.88, '#e6a52e'], [.92, '#cc8a33'], [1, '#a8692f']]);
-const SUNE = teintes([[0, '#ffcb1f'], [.39, '#ffca22'], [.54, '#fcc52d'], [.69, '#f5b828'], [.765, '#edaa23'], [.88, '#d08c28'], [.92, '#b6742c'], [1, '#955b2b']]);
+// Le manuscrit de Taleem : du papier ivoire au pétrole pour le creux, l'or pour le soleil. La dernière
+// teinte est proche de --sunken la nuit (src/index.css) : le creux reste visible.
+const LEFT = teintes([[0, '#dfe6e3'], [.2, '#c2d0ce'], [.35, '#9fb8b8'], [.5, '#6f979a'], [.65, '#3c6d73'], [.78, '#1f4a51'], [.9, '#173036'], [1, '#1c2f34']]);
+const RIGHT = teintes([[0, '#fbf3dc'], [.2, '#efe4cf'], [.35, '#e0cfcb'], [.5, '#c8adc4'], [.65, '#a582a8'], [.78, '#74507c'], [.9, '#3c3349'], [1, '#1d3136']]);
+const RIGHT2 = teintes([[0, '#fbf3dc'], [.16, '#f5e6c0'], [.28, '#ecd7bd'], [.39, '#dcc0bd'], [.48, '#caaec2'], [.54, '#b998ba'], [.62, '#a583ab'], [.69, '#8f6c98'], [.765, '#745380'], [.87, '#523c61'], [.92, '#3b3149'], [.98, '#22303a'], [1, '#1d3136']]);
+const SUNC = teintes([[0, '#fbdf92'], [.39, '#f9d984'], [.54, '#f5d06c'], [.69, '#efc353'], [.765, '#e8b645'], [.88, '#d0953a'], [.92, '#b67c35'], [1, '#94602f']]);
+const SUNE = teintes([[0, '#e9b741'], [.39, '#e8b43e'], [.54, '#e4ad3a'], [.69, '#dea336'], [.765, '#d59833'], [.88, '#b97d30'], [.92, '#a1682d'], [1, '#83522a']]);
 const DARK: Palier<number>[] = [[0, 0], [.33, .03], [.425, .1], [.51, .2], [.59, .35], [.69, .43], [.74, .5], [.81, .58], [.87, .65], [.91, .72], [.947, .78], [.965, .9], [.985, 1], [1, 1]];
 
 /* ---------- cratères : x, y, rayon sur le disque, face claire puis face sombre ---------- */
@@ -235,15 +235,15 @@ void main(){
   if(!inn){
     h=outp(uO.x,r);t=outp(max(uO.x-.062,0.),r0);
     float x=uO.x/2.75;
-    col=rp(x*1.22+jt*mix(.2,.62,ss(.2,.4,x)),vec3(1.,.95,.66),vec3(1.,.83,.23),vec3(.98,.68,.34),vec3(.72,.58,.94),vec3(.40,.52,1.),vec3(.74,.82,1.));
+    col=rp(x*1.22+jt*mix(.2,.62,ss(.2,.4,x)),vec3(1.,.95,.72),vec3(.98,.80,.34),vec3(.95,.62,.36),vec3(.80,.50,.82),vec3(.34,.76,.80),vec3(.74,.94,.94));
     al=ss(100.,132.,r)*mix(1.05,.95,ss(.1,.5,x));
     float life=.66+.36*i1.y;al*=1.-ss(life-.2,life,x);
     al*=uO.y;
   }else{
     h=inp(uI.x,r);t=inp(uI.y,r0);
     float x=uI.x;float nr=ss(560.,130.,r);
-    vec3 dk=rp(x*1.55+jt*.38+nr*.42*ss(.1,.5,x),vec3(.74,.82,1.),vec3(.40,.52,1.),vec3(.62,.50,.96),vec3(.90,.62,.72),vec3(1.,.74,.32),vec3(1.,.83,.23));
-    vec3 lt=rp(nr*.62+x*.32-.10+jt*.42,vec3(.43,.33,.73),vec3(.14,.28,.72),vec3(.28,.38,.82),vec3(.80,.56,.12),vec3(.92,.66,.10),vec3(1.,.80,.22));
+    vec3 dk=rp(x*1.55+jt*.38+nr*.42*ss(.1,.5,x),vec3(.74,.94,.94),vec3(.34,.76,.80),vec3(.72,.48,.78),vec3(.92,.60,.58),vec3(.98,.74,.36),vec3(.98,.82,.38));
+    vec3 lt=rp(nr*.62+x*.32-.10+jt*.42,vec3(.47,.26,.49),vec3(.06,.36,.40),vec3(.14,.50,.54),vec3(.72,.46,.12),vec3(.85,.60,.14),vec3(.93,.74,.28));
     col=mix(dk,lt,ss(.50,.26,uD));
     al=ss(100.,134.,r)*ss(.0,.05,x-.03*i1.y)*uI.z*mix(.8,.92,ss(.5,.3,uD));
     if(i1.z>mix(.8,.5,ss(.5,.25,uD)))al=0.;al*=1.15;

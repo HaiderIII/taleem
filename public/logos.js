@@ -1,6 +1,7 @@
 const r = document.documentElement
+r.dataset.p = 'petrole'
 document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
-  if (b.dataset.c) r.dataset.p = b.dataset.c; else delete r.dataset.p
+  r.dataset.p = b.dataset.c
   document.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', String(x === b)))
 }))
 const n = document.querySelector('[data-nuit]')

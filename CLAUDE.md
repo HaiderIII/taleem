@@ -165,8 +165,8 @@ mêmes skills et publier sur le site.
 
 ## Charte
 
-`docs/charte.md` : règles du site Fineec (`~/Projects/association/site`), couleurs « la
-trousse ». Jour par défaut, nuit au choix (`BoutonTheme`, `src/lib/theme.ts`), rien sous 14 px, marges 32/80 px, texte justifié dès 768 px,
+`docs/charte.md` : règles du site Fineec (`~/Projects/association/site`), couleurs « le
+manuscrit ». Jour par défaut, nuit au choix (`BoutonTheme`, `src/lib/theme.ts`), rien sous 14 px, marges 32/80 px, texte justifié dès 768 px,
 rien de coupé, Geist servie par le site, pas de surtitre ni de tic d'écriture d'IA,
 aucun texte inventé présenté comme vrai.
 

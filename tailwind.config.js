@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 
-// Charte Taleem : règles du site Fineec (association/site), couleurs « la trousse ».
+// Charte Taleem : règles du site Fineec (association/site), couleurs « le manuscrit ».
 // Voir docs/charte.md. Toutes les couleurs passent par des variables CSS (src/index.css).
 const v = (name) => `rgb(var(--${name}) / <alpha-value>)`
 
@@ -21,23 +21,23 @@ export default {
         subtle: v('subtle'),
         line:   v('line'),
 
-        // Bleu stylo : agir.
+        // Bleu canard : agir.
         accent:      v('accent'),
         'on-accent': v('on-accent'),
         // Le texte posé sur une couleur pleine (vert, rouge, encre…) : blanc le jour, foncé la nuit.
         'sur-plein': v('sur-plein'),
         // Le voile derrière un panneau ouvert.
         voile: v('voile'),
-        // Vert tableau : acquis, fait.
+        // Vert olive : acquis, fait.
         success: v('success'),
-        // Jaune surligneur : aujourd'hui, maintenant.
+        // Or : aujourd'hui, maintenant.
         now:       v('now'),
         'now-ink': v('now-ink'),
-        // Le texte posé sur le surligneur plein : foncé, jour et nuit.
-        'sur-now': 'rgb(20 30 56 / <alpha-value>)',
-        // Rouge correcteur : attention.
+        // Le texte posé sur l'or plein : foncé, jour et nuit.
+        'sur-now': 'rgb(24 40 45 / <alpha-value>)',
+        // Rouge brique : attention.
         attention: v('attention'),
-        // Violet des lignes Seyès : les jeux.
+        // Aubergine : les jeux.
         jeu: v('jeu'),
 
         // Code couleur du comportement (toujours accompagné du mot).
