@@ -6,7 +6,7 @@
  *   node outils/indexer-videos.mjs @ego_one @Micmaths …     les vidéos de ces chaînes pas encore lues
  *   node outils/indexer-videos.mjs <lien ou id> […]         des vidéos précises
  *        [--max 5]        s'arrêter après 5 vidéos          [--refaire]   même celles déjà lues
- *        [--ensemble 3]   en même temps                     [--modele haiku]
+ *        [--espace 20]    secondes entre deux vidéos        [--modele haiku]     [--ensemble 1]
  *        [--semaine 60]   s'arrêter quand l'abonnement en est à 60 % de la semaine (75 % des 5 heures : pause)
  *   node outils/indexer-videos.mjs reste                    combien il en reste dans ressources/chaines-videos.json
  *   node outils/indexer-videos.mjs envoyer <videos.json>    remet sur le site un fichier déjà découpé
@@ -194,10 +194,13 @@ const fichierEchecs = join(racine, 'travail', 'videos', 'echecs.json')
 const lireEchecs = () => { try { return JSON.parse(readFileSync(fichierEchecs, 'utf8')) } catch { return {} } }
 const noterEchec = id => { const e = lireEchecs(); e[id] = (e[id] ?? 0) + 1; mkdirSync(dirname(fichierEchecs), { recursive: true }); writeFileSync(fichierEchecs, JSON.stringify(e)) }
 
-/** Lit une file de vidéos. `continuer` : redemandé avant chaque vidéo (la nuit finit, une séance commence). */
-export async function lireFile(ids, { modele = 'haiku', ensemble = 3, semaine = 60, attendrePause = true, continuer = () => true, dire = console.log } = {}) {
+/**
+ * Lit une file de vidéos, sans presser YouTube : `espace` secondes entre deux débuts ; s'il demande d'attendre
+ * (429), une pause de `frein` secondes, trois fois au plus, et la vidéo est relue ensuite.
+ * `continuer` : redemandé avant chaque vidéo (la nuit finit, une séance commence). */
+export async function lireFile(ids, { modele = 'haiku', ensemble = 1, espace = 20, frein = 1200, semaine = 60, attendrePause = true, continuer = () => true, dire = console.log } = {}) {
   const file = [...ids], total = file.length
-  let cout = 0, vues = 0, suite = 0, arret = ''
+  let cout = 0, vues = 0, suite = 0, arret = '', freins = 0, prochaine = 0
   const ouvrier = async () => {
     while (file.length && !arret) {
       if (!continuer()) { arret = 'ce n’est plus l’heure'; break }
@@ -208,12 +211,22 @@ export async function lireFile(ids, { modele = 'haiku', ensemble = 3, semaine = 
         await attendre(quota.repriseA - Date.now() + 60e3); quota.cinqHeures = 0
         continue
       }
+      const patience = prochaine - Date.now()
+      if (patience > 0) { await attendre(Math.min(patience, 30e3)); continue } // on redemande l'heure toutes les 30 s
+      prochaine = Date.now() + espace * 1000
       const id = file.shift()
       try {
         const { fiche, cout: c } = await indexer(id, modele)
         cout += c; suite = 0
         dire(`vidéo ${++vues}/${total} ${fiche.episodes.length ? `✓ ${fiche.episodes.length} épisodes` : '– écartée'} · ${fiche.chaine} · ${fiche.titre}`)
       } catch (e) {
+        if (e instanceof ErreurVideo && e.freine) {
+          file.unshift(id)
+          if (++freins > 3) { arret = 'YouTube demande d’attendre'; break }
+          dire(`YouTube demande d’attendre : pause de ${Math.round(frein / 60)} minutes`)
+          prochaine = Date.now() + frein * 1000
+          continue
+        }
         dire(`vidéo ${++vues}/${total} ✗ ${id} : ${e instanceof ErreurVideo ? `${e.message} ${e.cause ?? ''}` : e.message.slice(0, 300)}`)
         // Dix échecs de suite : YouTube, Claude ou le réseau refuse, la vidéo n'y est pour rien.
         if (++suite >= 10) arret = 'dix échecs de suite'
@@ -238,10 +251,10 @@ export async function resteALire(chaines, { dire = console.log } = {}) {
 export const chainesSuivies = () => JSON.parse(readFileSync(join(racine, 'ressources', 'chaines-videos.json'), 'utf8')).chaines
 
 async function principal(args) {
-  const o = { max: Infinity, refaire: false, modele: 'haiku', ensemble: 3, semaine: 60 }, quoi = []
+  const o = { max: Infinity, refaire: false, modele: 'haiku', ensemble: 1, espace: 20, semaine: 60 }, quoi = []
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--refaire') o.refaire = true
-    else if (/^--(max|ensemble|semaine)$/.test(args[i])) o[args[i].slice(2)] = Number(args[++i])
+    else if (/^--(max|ensemble|espace|semaine)$/.test(args[i])) o[args[i].slice(2)] = Number(args[++i])
     else if (args[i] === '--modele') o.modele = args[++i]
     else quoi.push(args[i])
   }

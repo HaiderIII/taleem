@@ -23,7 +23,7 @@ export default function IlAFini({ d, recharger }: { d: Dossier; recharger: () =>
     return (
       <a href={`/api/fiches/${prete.id}/enonce`} target="_blank" rel="noreferrer"
         onClick={() => prete.statut === 'reserve' && void api.patch(`/fiches/${prete.id}`, { statut: 'imprimee' }).then(recharger)}
-        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-now px-3 text-center leading-tight text-body-sm font-semibold text-ink no-underline transition-transform duration-court hover:-translate-y-px">
+        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-now px-3 text-center leading-tight text-body-sm font-semibold text-sur-now no-underline transition-transform duration-court hover:-translate-y-px">
         <Sparkles size={16} aria-hidden className="shrink-0" /> Devoirs finis
       </a>
     )

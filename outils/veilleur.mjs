@@ -22,7 +22,7 @@
  * site l'affiche ; une demande en cours retourne dans la file.
  */
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -444,7 +444,10 @@ export async function traiterDemande(d) {
     await progres('video')
     try {
       mkdirSync(join(racine, dossier), { recursive: true })
-      await preparerVideo(d.video_url, join(racine, dossier))
+      // Déjà lue pour la bibliothèque : on reprend ses sous-titres sans redemander à YouTube.
+      const gardee = join(racine, 'travail', 'videos', d.video_url.slice(-11))
+      if (['video.txt', 'video.json'].every(f => existsSync(join(gardee, f)))) for (const f of ['video.txt', 'video.json']) copyFileSync(join(gardee, f), join(racine, dossier, f))
+      else await preparerVideo(d.video_url, join(racine, dossier))
       if (d.episode) d.unEpisode = await ecrireEpisode(d.episode, join(racine, dossier))
     } catch (e) {
       journal('vidéo :', e.message, e.cause ?? '')
@@ -668,7 +671,8 @@ async function lireVideosDeLaNuit() {
   const ids = await resteALire(chainesSuivies(), { dire: journal })
   if (!ids.length) return journal('vidéos : toutes les chaînes suivies sont à jour')
   journal(`vidéos : ${ids.length} à lire, ${Math.min(reste, ids.length)} cette nuit`)
-  await lireFile(ids.slice(0, reste), { ensemble: 2, attendrePause: false, dire: journal, continuer: () => estLaNuit() && !estLaSeance() && !economie() })
+  // Cinq heures pour cent vidéos : une toutes les deux minutes et demie, YouTube freine sinon (28/12/2026).
+  await lireFile(ids.slice(0, reste), { espace: 150, attendrePause: false, dire: journal, continuer: () => estLaNuit() && !estLaSeance() && !economie() })
 }
 
 const clesOccupees = () => [...enCours.keys()].flatMap(k => k.split('|'))

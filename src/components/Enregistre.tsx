@@ -8,7 +8,7 @@ export default function Enregistre({ texte, detail, onFin }: { texte: string; de
   useEffect(() => { const t = setTimeout(onFin, 1800); return () => clearTimeout(t) }, [onFin])
   return (
     <div role="status" aria-live="assertive" onClick={onFin}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/20 px-6" style={{ animation: 'fondu .2s ease-out both' }}>
+      className="fixed inset-0 z-50 flex items-center justify-center bg-voile/30 px-6" style={{ animation: 'fondu .2s ease-out both' }}>
       <div className="flex max-w-xs flex-col items-center rounded-2xl bg-card px-8 py-7 text-center shadow-xl">
         <svg viewBox="0 0 52 52" className="coche-rond h-20 w-20" aria-hidden>
           <circle cx="26" cy="26" r="25" className="fill-success" />

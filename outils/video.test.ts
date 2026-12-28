@@ -32,5 +32,6 @@ describe('la vidéo d’une fiche Découverte', () => {
     await expect(preparerVideo(url, d, { lire: async () => ({ ...info, subtitles: {} }), charger })).rejects.toThrow('pas de sous-titres')
     await expect(preparerVideo(url, d, { lire: async () => ({ ...info, age_limit: 18 }), charger })).rejects.toThrow('adultes')
     await expect(preparerVideo(url, d, { lire: async () => { throw new Error('Private video') }, charger })).rejects.toThrow('pas pu être lue')
+    await expect(preparerVideo(url, d, { lire: async () => info, charger: async () => new Response('', { status: 429 }) })).rejects.toMatchObject({ freine: true })
   })
 })

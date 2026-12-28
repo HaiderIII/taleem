@@ -15,8 +15,8 @@ export interface Tuile { to: string; titre: string; detail: string; icone: Lucid
 export default function TuileJeu({ to, titre, detail, icone: Icone, teinte }: Tuile) {
   const t = TEINTES[teinte]
   return (
-    <Link to={to} className={cx('flex h-full min-h-[168px] flex-col items-center justify-center gap-1 rounded-2xl p-4 text-center text-white transition-transform duration-court hover:-translate-y-0.5 active:scale-[.98] motion-reduce:transform-none', t.fond)}>
-      <span className={cx('mb-2 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white', t.texte)}><Icone size={30} strokeWidth={1.9} aria-hidden /></span>
+    <Link to={to} className={cx('flex h-full min-h-[168px] flex-col items-center justify-center gap-1 rounded-2xl p-4 text-center text-sur-plein transition-transform duration-court hover:-translate-y-0.5 active:scale-[.98] motion-reduce:transform-none', t.fond)}>
+      <span className={cx('mb-2 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-bg', t.texte)}><Icone size={30} strokeWidth={1.9} aria-hidden /></span>
       <span className="text-body font-semibold leading-tight">{titre}</span>
       <span className="text-micro">{detail}</span>
     </Link>

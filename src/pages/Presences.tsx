@@ -16,10 +16,10 @@ const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`
 
 const OPTIONS = (Object.keys(PRESENCES) as Presence[]).map(id => ({ id, label: PRESENCES[id] }))
 const TONS: Partial<Record<Presence, string>> = {
-  present: 'border-success bg-success text-white',
-  retard:  'border-orange bg-orange text-white',
-  absent:  'border-attention bg-attention text-white',
-  excuse:  'border-ink bg-ink text-white',
+  present: 'border-success bg-success text-sur-plein',
+  retard:  'border-orange bg-orange text-sur-plein',
+  absent:  'border-attention bg-attention text-sur-plein',
+  excuse:  'border-ink bg-ink text-sur-plein',
 }
 const ONGLETS = ['appel', 'historique'] as const
 

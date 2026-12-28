@@ -76,7 +76,7 @@ export default function QuizNouvelle() {
                       <span className={cx('flex h-11 w-11 shrink-0 items-center justify-center rounded-lg', F.fond)}><F.icone size={20} aria-hidden className={cx('fill-current', F.texte)} /></span>
                       <Input value={c} onChange={e => setChoix(l => l.map((x, k) => k === i ? e.target.value : x))} maxLength={120} placeholder={i < 2 ? `Proposition ${i + 1}` : `Proposition ${i + 1} (facultative)`} aria-label={`Proposition ${i + 1}`} />
                       <button type="button" onClick={() => setBonne(i)} disabled={!c.trim()} aria-pressed={bonne === i} aria-label={`Proposition ${i + 1} : la bonne réponse`}
-                        className={cx('flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 disabled:opacity-30', bonne === i ? 'border-success bg-success text-white' : 'border-line/25 text-transparent')}>
+                        className={cx('flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 disabled:opacity-30', bonne === i ? 'border-success bg-success text-sur-plein' : 'border-line/25 text-transparent')}>
                         <Check size={20} aria-hidden />
                       </button>
                     </li>

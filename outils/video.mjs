@@ -10,8 +10,9 @@ import { join } from 'node:path'
 
 const TEXTE_MAX = 90_000
 
-/** Une raison claire, écrite telle quelle au bénévole. */
-export class ErreurVideo extends Error {}
+/** Une raison claire, écrite telle quelle au bénévole. `freine` : YouTube demande d'attendre, la vidéo n'y est pour rien. */
+export class ErreurVideo extends Error { freine = false }
+const freinee = e => Object.assign(e, { freine: true })
 
 /** 130 → « 2:10 », 3725 → « 1:02:05 ». */
 export function minutage(s) {
@@ -81,6 +82,7 @@ export async function preparerVideo(url, dossier, { lire = ytDlp, charger = fetc
   let info
   try { info = await lire(url) } catch {
     try { info = await lire(url, 'yt-dlp@latest') } catch (e) {
+      if (/429|not a bot|Too Many Requests/i.test(e.message)) throw freinee(new ErreurVideo('YouTube demande d’attendre un peu avant de lire d’autres vidéos. Réessaie dans une heure.', { cause: e.message }))
       throw new ErreurVideo(`La vidéo n’a pas pu être lue (privée, supprimée ou refusée par YouTube). Vérifie le lien, ou choisis-en une autre.`, { cause: e.message })
     }
   }
@@ -91,9 +93,10 @@ export async function preparerVideo(url, dossier, { lire = ytDlp, charger = fetc
   let texte = ''
   try {
     const r = await charger(piste.url)
+    if (r.status === 429) throw freinee(new ErreurVideo('YouTube demande d’attendre un peu avant de lire d’autres vidéos. Réessaie dans une heure.'))
     if (!r.ok) throw new Error(`YouTube ${r.status}`)
     texte = transcrire(await r.json())
-  } catch (e) { throw new ErreurVideo(`Les sous-titres de la vidéo n’ont pas pu être lus (${e.message}). Réessaie dans quelques minutes.`) }
+  } catch (e) { if (e instanceof ErreurVideo) throw e; throw new ErreurVideo(`Les sous-titres de la vidéo n’ont pas pu être lus (${e.message}). Réessaie dans quelques minutes.`) }
   if (texte.length < 300) throw new ErreurVideo('On n’entend presque pas parler dans cette vidéo : Claude n’a pas de quoi en tirer une fiche. Choisis-en une autre.')
   const v = { id: 'video', titre: titrePropre(info.title ?? 'Vidéo'), chaine: String(info.channel ?? info.uploader ?? ''), url, duree_s: Math.round(info.duration ?? 0), langue: piste.langue,
     publiee_le: String(info.upload_date ?? '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3') || null }
