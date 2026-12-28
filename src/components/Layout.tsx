@@ -25,6 +25,7 @@ export default function Layout() {
   const { prenom, pret, deconnecter } = useSession()
   const location = useLocation()
   const [plus, setPlus] = useState(false)
+  const ordinateur = useOrdinateur()
 
   useEffect(() => {
     const s = sectionPour(location.pathname)
@@ -48,7 +49,7 @@ export default function Layout() {
             <span className="text-title font-semibold text-ink">Taleem</span>
           </NavLink>
           <span className="ml-auto truncate text-label text-muted">{prenom}</span>
-          <BoutonTheme />
+          {ordinateur && <span className="mx-3"><BoutonTheme largeur={84} /></span>}
           <button onClick={() => void deconnecter()} className="flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors duration-court hover:bg-sunken hover:text-ink" aria-label="Se déconnecter" title="Se déconnecter">
             <LogOut size={18} aria-hidden />
           </button>
@@ -104,6 +105,17 @@ export default function Layout() {
   )
 }
 
+/** Vrai à partir de 768 px : l'interrupteur jour / nuit est alors dans l'en-tête, sinon dans « Plus ». */
+function useOrdinateur() {
+  const [oui, setOui] = useState(() => matchMedia('(min-width: 768px)').matches)
+  useEffect(() => {
+    const m = matchMedia('(min-width: 768px)'), suivre = () => setOui(m.matches)
+    m.addEventListener('change', suivre)
+    return () => m.removeEventListener('change', suivre)
+  }, [])
+  return oui
+}
+
 /** Toutes les sections en grand, depuis le bas de l'écran (téléphone). */
 function PanneauPlus({ onFermer, onDeconnecter }: { onFermer: () => void; onDeconnecter: () => void }) {
   const boite = useRef<HTMLDivElement>(null)
@@ -129,11 +141,12 @@ function PanneauPlus({ onFermer, onDeconnecter }: { onFermer: () => void; onDeco
   return (
     <div ref={boite} className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Toutes les sections">
       <button aria-label="Fermer" tabIndex={-1} onClick={onFermer} className="absolute inset-0 bg-voile/40 motion-safe:animate-[fondu_160ms_ease-out]" />
-      <div className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-bg px-5 pt-3 shadow-xl motion-safe:animate-[monte_280ms_cubic-bezier(.2,.7,.2,1)]"
+      <div className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto rounded-t-2xl bg-bg px-5 pt-3 shadow-xl motion-safe:animate-[monte_280ms_cubic-bezier(.2,.7,.2,1)]"
         style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}>
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line/20" aria-hidden />
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-title font-semibold text-ink">Toutes les sections</h2>
+        <div className="mb-4 mt-2 flex items-center gap-3">
+          <h2 className="flex-1 text-title font-semibold text-ink">Toutes les sections</h2>
+          <BoutonTheme largeur={96} />
           <button data-premier onClick={onFermer} aria-label="Fermer" className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-sunken">
             <X size={20} aria-hidden />
           </button>
