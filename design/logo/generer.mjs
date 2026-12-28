@@ -79,7 +79,7 @@ export const SERIE2 = {
 /** Le bras du T en feuille : dessous, l'arc de l'arcade ; dessus, un bord presque plat qui file en pointe. */
 const BRAS = 'M30.7 36.6V10.5C24 6.6 13 5.4 3.5 7.4C4.8 13 7.4 18.4 12.6 18.5A12.5 12.5 0 0 1 23.4 36.6Z', BRAS_D = 'M33.3 36.6V10.5C40 6.6 51 5.4 60.5 7.4C59.2 13 56.6 18.4 51.4 18.5A12.5 12.5 0 0 0 40.6 36.6Z'
 const NERVURE = '<path d="M27 32C26.6 22 20.5 14 11 10.4" stroke="F" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M37 32C37.4 22 43.5 14 53 10.4" stroke="F" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
-/** Le T et la pousse réunis (29/12/2026) : Faiz hésite entre les deux. */
+/** Le T et la pousse réunis (28/12/2026) : Faiz hésite entre les deux. */
 export const MARIAGE = {
   feuilles: { nom: 'Le T qui pousse', idee: 'Les deux bras du T sont deux feuilles, une pétrole et une dorée. Dessous, on garde les arches.', svg: `<path d="${BRAS}" fill="P"/><path d="${BRAS_D}" fill="S"/><path d="M22 39.4H42V43.4H38V53H42.5V58.4H21.5V53H26V43.4H22Z" fill="P"/>` },
   nervures: { nom: 'Avec les nervures', idee: 'Le même, avec une nervure dans chaque feuille : l’idée se lit plus vite en grand.', svg: `<path d="${BRAS}" fill="P"/><path d="${BRAS_D}" fill="S"/>${NERVURE}<path d="M22 39.4H42V43.4H38V53H42.5V58.4H21.5V53H26V43.4H22Z" fill="P"/>` },
