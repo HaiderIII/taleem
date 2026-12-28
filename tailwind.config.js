@@ -24,11 +24,17 @@ export default {
         // Bleu stylo : agir.
         accent:      v('accent'),
         'on-accent': v('on-accent'),
+        // Le texte posé sur une couleur pleine (vert, rouge, encre…) : blanc le jour, foncé la nuit.
+        'sur-plein': v('sur-plein'),
+        // Le voile derrière un panneau ouvert.
+        voile: v('voile'),
         // Vert tableau : acquis, fait.
         success: v('success'),
         // Jaune surligneur : aujourd'hui, maintenant.
         now:       v('now'),
         'now-ink': v('now-ink'),
+        // Le texte posé sur le surligneur plein : foncé, jour et nuit.
+        'sur-now': 'rgb(20 30 56 / <alpha-value>)',
         // Rouge correcteur : attention.
         attention: v('attention'),
         // Violet des lignes Seyès : les jeux.

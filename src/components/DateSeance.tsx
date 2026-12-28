@@ -22,7 +22,7 @@ export default function DateSeance({ date, onChange }: { date: string; onChange:
       <p className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center sm:flex-row sm:justify-center sm:gap-2">
         <span className="text-title font-semibold first-letter:uppercase">{dateLongue(date)}</span>
         {date === auj
-          ? <span className="rounded-sm bg-now px-1.5 py-0.5 text-micro font-semibold text-ink">aujourd’hui</span>
+          ? <span className="rounded-sm bg-now px-1.5 py-0.5 text-micro font-semibold text-sur-now">aujourd’hui</span>
           : date === derniere && <span className="rounded-sm bg-sunken px-1.5 py-0.5 text-micro font-semibold text-muted">dernière séance</span>}
       </p>
       <Button variant="ghost" onClick={() => onChange(suivante)} disabled={suivante > auj} aria-label="Séance suivante" className="px-2.5"><ChevronRight size={20} /></Button>

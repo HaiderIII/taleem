@@ -27,7 +27,7 @@ export function teinte(h: number | null | undefined, force = 1): CSSProperties {
   return {
     backgroundColor: `hsl(${h} 80% 55% / ${0.13 * force})`,
     borderColor: `hsl(${h} 60% 45% / ${0.28 * force})`,
-    color: `hsl(${h} 60% 27%)`,
+    color: `hsl(${h} 60% var(--teinte-texte))`,
   }
 }
 

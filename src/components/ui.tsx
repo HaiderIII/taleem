@@ -168,7 +168,7 @@ const CHIP: Record<ChipTone, string> = {
   accent:    'bg-accent/10 text-accent',
   succes:    'bg-success/10 text-success',
   attention: 'bg-attention/10 text-attention',
-  now:       'bg-now text-ink',
+  now:       'bg-now text-sur-now',
   jeu:       'bg-jeu/10 text-jeu',
 }
 
@@ -322,9 +322,9 @@ export function erreurLisible(e: string | null | undefined): string {
 // ── Comportement ─────────────────────────────────────────────────────────────
 
 export const TON_COULEUR: Record<Couleur, string> = {
-  vert:   'border-vert bg-vert text-white',
-  orange: 'border-orange bg-orange text-white',
-  rouge:  'border-rouge bg-rouge text-white',
+  vert:   'border-vert bg-vert text-sur-plein',
+  orange: 'border-orange bg-orange text-sur-plein',
+  rouge:  'border-rouge bg-rouge text-sur-plein',
 }
 
 /** La couleur ne parle jamais seule : un rond et le mot. */

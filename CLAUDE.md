@@ -94,7 +94,8 @@ cookie signé (`shared/session.ts`).
   rien n'est téléchargé) et écrit `travail/<id>/video.txt` ; sans sous-titres, échec clair sans consommer Claude.
   Bibliothèque de vidéos : table `videos`, chaque vidéo découpée en épisodes (question, idée, ce que la science permet de
   voir, passage, classe) par `node outils/indexer-videos.mjs @chaine` (Haiku, un passage par vidéo ; reprenable ; s'arrête à
-  60 % de la semaine de l'abonnement). Le veilleur en lit 100 par nuit, de 1 h à 6 h, en alternant les chaînes de
+  60 % de la semaine de l'abonnement). Le veilleur en lit 100 par nuit, de 1 h à 6 h, en alternant les chaînes, une à la fois, espacées de
+  150 s (YouTube répond 429 sinon : pause de 20 min, trois fois au plus), liste dans
   `ressources/chaines-videos.json` (`TALEEM_VIDEOS_PAR_NUIT` ; `… reste` dit combien il en reste ; sous-titres et copie du découpage hors git dans `travail/videos/`). `nb` = 0 : vidéo
   écartée (annonce, publicité, actualité). Recherche par mot, chaîne, matière et niveau (`GET /videos`). Le bénévole choisit un épisode (`ChoixEpisode`), gardé dans `episode` (« <id>:<n> ») sur la demande et la
   fiche : le site montre ceux déjà eus et propose la suite.
@@ -165,7 +166,7 @@ mêmes skills et publier sur le site.
 ## Charte
 
 `docs/charte.md` : règles du site Fineec (`~/Projects/association/site`), couleurs « la
-trousse ». Thème clair, rien sous 14 px, marges 32/80 px, texte justifié dès 768 px,
+trousse ». Jour par défaut, nuit au choix (`BoutonTheme`, `src/lib/theme.ts`), rien sous 14 px, marges 32/80 px, texte justifié dès 768 px,
 rien de coupé, Geist servie par le site, pas de surtitre ni de tic d'écriture d'IA,
 aucun texte inventé présenté comme vrai.
 

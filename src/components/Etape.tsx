@@ -14,7 +14,7 @@ export function Etape({ n, titre, etat, aide, children }: {
       <span aria-hidden className="absolute bottom-0 left-[1.0625rem] top-10 w-px bg-line/15 group-last:hidden" />
       <span className={cx(
         'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-body-sm font-bold',
-        etat === 'fait' ? 'bg-success text-white' : etat === 'actuel' ? 'bg-accent text-on-accent' : 'border border-line/25 bg-card text-muted',
+        etat === 'fait' ? 'bg-success text-sur-plein' : etat === 'actuel' ? 'bg-accent text-on-accent' : 'border border-line/25 bg-card text-muted',
       )}>
         {etat === 'fait' ? <Check size={18} strokeWidth={2.6} /> : n}
       </span>

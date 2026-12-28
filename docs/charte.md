@@ -22,7 +22,7 @@ Pas de code couleur en dur dans les pages.
 
 ## Règles reprises de Fineec
 
-- Thème clair seulement.
+- Jour par défaut, nuit au choix du bénévole (`src/lib/theme.ts`, couleurs dans `src/index.css`) ; le quiz garde ses couleurs. Sur une couleur pleine, `text-sur-plein`, jamais `text-white`.
 - Texte : rien sous 14 px, 16 px pour le texte courant. Champs à 16 px (pas de zoom iOS).
 - Marges : 32 px sur téléphone, 80 px sur ordinateur, colonne de 80rem centrée
   (classe `colonne`).
