@@ -8,6 +8,7 @@ import { useApparition } from '../lib/apparition'
 import Connexion from './Connexion'
 import { cx } from './ui'
 import BoutonTheme from './BoutonTheme'
+import Logo from './Logo'
 
 /*
  * La navigation :
@@ -45,7 +46,7 @@ export default function Layout() {
       <header className="sticky top-0 z-40 border-b border-line/10 bg-bg/95 backdrop-blur-sm" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
         <div className="colonne flex h-14 items-center gap-3">
           <NavLink to="/" className="flex items-center gap-2.5 no-underline">
-            <img src="/icon.svg" alt="" className="h-8 w-8" />
+            <Logo className="h-9 w-9" />
             <span className="text-title font-semibold text-ink">Taleem</span>
           </NavLink>
           <span className="ml-auto truncate text-label text-muted">{prenom}</span>

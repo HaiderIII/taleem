@@ -23,6 +23,12 @@ jamais seule : toujours le rond et le mot.
 Les couleurs vivent dans `src/index.css` (variables) et `tailwind.config.js` (jetons).
 Pas de code couleur en dur dans les pages.
 
+## Logo : la pousse
+
+Deux feuilles sortent d'un livre ouvert : ce qu'on apprend grandit. Choisi par sondage auprès des bénévoles le
+28/12/2026. Dans le site : `src/components/Logo.tsx` (suit le jour et la nuit). Fichiers : `design/logo/logo.svg` ;
+icônes refaites par `design/logo/icones.mjs`. Les autres pistes restent dans `design/logo/`.
+
 ## Règles reprises de Fineec
 
 - Jour par défaut, nuit au choix du bénévole (`src/lib/theme.ts`, couleurs dans `src/index.css`, interrupteur éclipse d'Athar dans `src/components/eclipse/`) ; le quiz garde ses couleurs. Sur une couleur pleine, `text-sur-plein`, jamais `text-white`.

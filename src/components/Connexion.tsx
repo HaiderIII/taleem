@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useSession } from '../lib/session'
+import Logo from './Logo'
 import { Button, Champ, Erreur, Input } from './ui'
 
 export default function Connexion() {
@@ -25,7 +26,7 @@ export default function Connexion() {
   return (
     <main className="colonne flex min-h-screen flex-col justify-center py-12">
       <div className="mx-auto w-full max-w-sm">
-        <img src="/icon.svg" alt="" className="mb-6 h-14 w-14" />
+        <Logo className="mb-6 h-20 w-20" />
         <h1 className="text-heading font-semibold">Taleem</h1>
         <p className="mt-2 text-body text-muted">Le suivi de l’aide aux devoirs. Entre ton prénom et le code de l’association.</p>
         <form onSubmit={envoyer} className="mt-8 space-y-5">

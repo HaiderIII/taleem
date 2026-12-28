@@ -33,6 +33,8 @@ export default {
         // Or : aujourd'hui, maintenant.
         now:       v('now'),
         'now-ink': v('now-ink'),
+        // La feuille dorée du logo.
+        'logo-or': v('logo-or'),
         // Le texte posé sur l'or plein : foncé, jour et nuit.
         'sur-now': 'rgb(24 40 45 / <alpha-value>)',
         // Rouge brique : attention.
