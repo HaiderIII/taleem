@@ -11,63 +11,63 @@
 }
 
 /*
- * Charte Taleem, « la trousse » (docs/charte.md). Jour par défaut, nuit au choix (src/lib/theme.ts).
- *   bleu stylo        agir (boutons, liens, onglet choisi)
- *   vert tableau      acquis, fait
- *   jaune surligneur  aujourd'hui, maintenant
- *   rouge correcteur  ce qui demande de l'attention
- *   violet Seyès      les mini-jeux
+ * Charte Taleem, « le manuscrit » (docs/charte.md). Jour par défaut, nuit au choix (src/lib/theme.ts).
+ *   bleu canard    agir (boutons, liens, onglet choisi)
+ *   vert olive     acquis, fait
+ *   or             aujourd'hui, maintenant
+ *   rouge brique   ce qui demande de l'attention
+ *   aubergine      les jeux
  */
 @layer base {
   :root {
     color-scheme: light;
-    --bg:        255 255 255;
+    --bg:        253 251 245;  /* papier ivoire */
     --card:      255 255 255;
-    --sunken:    243 245 250;
-    --ink:       20 30 56;     /* bleu nuit, l'encre */
-    --muted:     74 84 110;
-    --subtle:    100 110 134;
-    --line:      20 30 56;
+    --sunken:    243 238 226;
+    --ink:       24 40 45;     /* encre pétrole */
+    --muted:     76 92 95;
+    --subtle:    92 106 108;
+    --line:      24 40 45;
 
-    --accent:    35 72 184;    /* bleu stylo */
+    --accent:    15 92 102;    /* bleu canard */
     --on-accent: 255 255 255;
-    --success:   26 110 78;    /* vert tableau */
-    --now:       255 212 59;   /* surligneur */
-    --now-ink:   112 84 0;
-    --attention: 196 36 56;    /* correcteur */
-    --jeu:       110 84 186;   /* lignes Seyès */
+    --success:   62 104 30;    /* vert olive */
+    --now:       235 188 72;   /* or */
+    --now-ink:   104 74 0;
+    --attention: 176 48 40;    /* rouge brique */
+    --jeu:       120 66 126;   /* aubergine */
 
     --vert:      31 135 84;
     --orange:    214 116 0;
     --rouge:     204 45 45;
     --sur-plein: 255 255 255;
-    --voile:     20 30 56;
+    --voile:     14 26 29;
     --teinte-texte: 27%;       /* le texte des pastilles de classe et de matière */
   }
 
-  /* La nuit : fond bleu nuit, encre claire, les mêmes couleurs éclaircies (contraste AA). */
+  /* La nuit : fond pétrole, encre ivoire, les mêmes couleurs éclaircies (contraste AA). */
   :root[data-theme="nuit"] {
     color-scheme: dark;
-    --bg:        16 20 31;
-    --card:      24 30 45;
-    --sunken:    33 40 59;
-    --ink:       232 236 246;
-    --muted:     176 185 207;
-    --subtle:    148 158 184;
-    --line:      196 206 232;
+    --bg:        14 24 27;
+    --card:      21 34 38;
+    --sunken:    30 46 51;
+    --ink:       240 236 224;
+    --muted:     182 193 190;
+    --subtle:    152 166 164;
+    --line:      204 216 212;
 
-    --accent:    138 170 255;
-    --on-accent: 13 20 42;
-    --success:   98 208 156;
-    --now:       214 170 30;
-    --now-ink:   255 222 120;
-    --attention: 255 138 148;
-    --jeu:       184 164 246;
+    --accent:    108 201 207;
+    --on-accent: 8 26 30;
+    --success:   168 208 124;
+    --now:       222 174 66;
+    --now-ink:   250 219 138;
+    --attention: 255 148 132;
+    --jeu:       216 168 222;
 
     --vert:      92 206 148;
     --orange:    255 172 84;
     --rouge:     255 132 132;
-    --sur-plein: 13 20 42;
+    --sur-plein: 8 26 30;
     --voile:     0 0 0;
     --teinte-texte: 80%;
   }
@@ -141,21 +141,21 @@
 .coche-trait { stroke-dasharray: 48; animation: coche-trait .35s .3s ease-out both }
 @media (prefers-reduced-motion: reduce) { .coche-rond, .coche-trait { animation: none } }
 
-/* ── Le quiz : fond violet (aucune couleur des réponses), textes clairs dessus, cartes
+/* ── Le quiz : fond aubergine (aucune couleur des réponses), textes clairs dessus, cartes
    blanches qui gardent l'encre normale. ── */
 .fond-jeu {
-  --ink: 255 255 255; --muted: 221 214 250; --subtle: 200 190 240; --line: 255 255 255;
-  --accent: 255 255 255; --on-accent: 59 31 130;
+  --ink: 255 255 255; --muted: 236 216 238; --subtle: 220 194 224; --line: 255 255 255;
+  --accent: 255 255 255; --on-accent: 74 34 80;
   /* Le quiz garde ses couleurs de jour, même la nuit. */
   color-scheme: light;
-  --card: 255 255 255; --sunken: 243 245 250; --success: 26 110 78; --now: 255 212 59; --now-ink: 112 84 0; --attention: 196 36 56;
+  --card: 255 255 255; --sunken: 243 238 226; --success: 62 104 30; --now: 235 188 72; --now-ink: 104 74 0; --attention: 176 48 40;
   --sur-plein: 255 255 255; --teinte-texte: 27%;
-  background: radial-gradient(120% 90% at 50% 0%, #4b2a9a 0%, #2b1666 55%, #1d0f47 100%);
+  background: radial-gradient(120% 90% at 50% 0%, #7a4380 0%, #4c2552 55%, #2b1430 100%);
   color: rgb(var(--ink));
 }
 .fond-jeu :is(.bg-card, .bg-sunken, .bg-white) {
-  --ink: 20 30 56; --muted: 74 84 110; --subtle: 100 110 134; --line: 20 30 56;
-  --accent: 35 72 184; --on-accent: 255 255 255;
+  --ink: 24 40 45; --muted: 76 92 95; --subtle: 92 106 108; --line: 24 40 45;
+  --accent: 15 92 102; --on-accent: 255 255 255;
   color: rgb(var(--ink));
 }
 @keyframes jeu-pop { 0% { transform: scale(.6); opacity: 0 } 70% { transform: scale(1.05); opacity: 1 } 100% { transform: scale(1) } }

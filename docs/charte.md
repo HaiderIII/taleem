@@ -3,16 +3,19 @@
 Les règles viennent du site de l'association Fineec (`~/Projects/association/site`,
 `SUIVI.md` et `tmp/brief.md`). Seules les couleurs changent, pour coller à l'école.
 
-## Couleurs : la trousse
+## Couleurs : le manuscrit
 
-| Rôle | Couleur | Jeton | Sert à |
+Depuis le 28/12/2026 (« la trousse », bleue, avant) : le papier, l'encre, l'or et la céramique.
+
+| Rôle | Couleur (jour) | Jeton | Sert à |
 |---|---|---|---|
-| Encre | bleu nuit `#141E38` | `ink` | le texte |
-| Stylo bleu | `#2348B8` | `accent` | agir : boutons, liens, onglet choisi |
-| Tableau vert | `#1A6E4E` | `success` | acquis, fait, présent |
-| Surligneur | `#FFD43B` | `now` | aujourd'hui, la note à lire en arrivant |
-| Correcteur rouge | `#C42438` | `attention` | absent, erreur, notion difficile |
-| Lignes Seyès | `#6E54BA` | `jeu` | les mini-jeux |
+| Papier | ivoire `#FDFBF5` | `bg` | le fond |
+| Encre | pétrole `#18282D` | `ink` | le texte |
+| Bleu canard | `#0F5C66` | `accent` | agir : boutons, liens, onglet choisi |
+| Vert olive | `#3E681E` | `success` | acquis, fait, présent |
+| Or | `#EBBC48` | `now` | aujourd'hui, la note à lire en arrivant |
+| Rouge brique | `#B03028` | `attention` | absent, erreur, notion difficile |
+| Aubergine | `#78427E` | `jeu` | les jeux |
 
 Comportement : `vert` `#1F8754`, `orange` `#D67400`, `rouge` `#CC2D2D`. La couleur n'est
 jamais seule : toujours le rond et le mot.

@@ -16,7 +16,7 @@ export function useTheme(): { theme: Theme; basculer: () => void } {
     const t: Theme = actuel() === 'nuit' ? 'jour' : 'nuit'
     if (t === 'nuit') document.documentElement.dataset.theme = 'nuit'
     else delete document.documentElement.dataset.theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'nuit' ? '#10141F' : '#FFFFFF')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'nuit' ? '#0E181B' : '#FDFBF5')
     try { localStorage.setItem(CLE, t) } catch { /* stockage refusé : le choix vaut pour cette visite */ }
     window.dispatchEvent(new Event(EVENEMENT))
   }, [])
